@@ -1,0 +1,40 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/player/player_controller.gd" id="1_ctrl"]
+[ext_resource type="Resource" path="res://data/player/movement.tres" id="2_move"]
+[ext_resource type="Resource" path="res://data/player/stats.tres" id="3_stats"]
+[ext_resource type="Script" path="res://scripts/player/camera_rig.gd" id="4_rig"]
+[ext_resource type="Script" path="res://scripts/player/player_weapon_handler.gd" id="5_handler"]
+[ext_resource type="PackedScene" path="res://scenes/weapons/vk4_rifle.tscn" id="6_rifle"]
+[ext_resource type="Script" path="res://scripts/combat/health_component.gd" id="7_health"]
+
+[node name="Player" type="CharacterBody3D"]
+collision_layer = 2
+script = ExtResource("1_ctrl")
+movement = ExtResource("2_move")
+stats = ExtResource("3_stats")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+
+[node name="CeilingCast" type="ShapeCast3D" parent="."]
+enabled = false
+
+[node name="Head" type="Node3D" parent="."]
+
+[node name="CameraRig" type="Node3D" parent="Head"]
+script = ExtResource("4_rig")
+
+[node name="Camera3D" type="Camera3D" parent="Head/CameraRig"]
+current = true
+fov = 90.0
+near = 0.03
+far = 600.0
+
+[node name="WeaponHandler" type="Node3D" parent="Head/CameraRig/Camera3D" node_paths=PackedStringArray("player")]
+script = ExtResource("5_handler")
+player = NodePath("../../../..")
+
+[node name="VK4Rifle" parent="Head/CameraRig/Camera3D/WeaponHandler" instance=ExtResource("6_rifle")]
+
+[node name="HealthComponent" type="Node" parent="."]
+script = ExtResource("7_health")

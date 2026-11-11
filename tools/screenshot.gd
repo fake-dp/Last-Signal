@@ -1,0 +1,60 @@
+extends SceneTree
+## 씬을 띄워 뷰포트 이미지를 저장한다 (클라우드에서 시각 확인용).
+## 헤드리스는 렌더링이 없으므로 가상 디스플레이 + OpenGL 로 실행한다 → tools/screenshot.sh 참고.
+##
+## 인자(-- 뒤): <씬 경로> <출력 png> [--frames=N] [--hold=액션,액션] [--pos=x,y,z] [--look=yaw도,pitch도]
+##   --hold  캡처 전까지 누르고 있을 입력 액션 (예: aim,fire)
+##   --pos / --look  "Player" 노드를 옮기고 시점을 맞춘다
+
+var _frames_left: int = 90
+var _output: String = ""
+var _started: bool = false
+
+
+func _initialize() -> void:
+	var args: PackedStringArray = OS.get_cmdline_user_args()
+	if args.size() < 2:
+		printerr("사용법: -- <씬 경로> <출력 png> [--frames=N] [--hold=a,b] [--pos=x,y,z] [--look=yaw,pitch]")
+		quit(1)
+		return
+	_output = args[1]
+	var packed: PackedScene = load(args[0])
+	if packed == null:
+		printerr("씬을 열 수 없음: %s" % args[0])
+		quit(1)
+		return
+	var scene: Node = packed.instantiate()
+	root.add_child(scene)
+	var player: Node = scene.get_node_or_null("Player")
+	for i: int in range(2, args.size()):
+		var arg: String = args[i]
+		if arg.begins_with("--frames="):
+			_frames_left = int(arg.trim_prefix("--frames="))
+		elif arg.begins_with("--hold="):
+			for action: String in arg.trim_prefix("--hold=").split(","):
+				Input.action_press(action)
+		elif arg.begins_with("--pos=") and player != null:
+			var p: PackedStringArray = arg.trim_prefix("--pos=").split(",")
+			player.call(&"teleport", Vector3(float(p[0]), float(p[1]), float(p[2])))
+		elif arg.begins_with("--look=") and player != null:
+			var l: PackedStringArray = arg.trim_prefix("--look=").split(",")
+			player.set(&"look_yaw", deg_to_rad(float(l[0])))
+			player.set(&"look_pitch", deg_to_rad(float(l[1])))
+	_started = true
+
+
+func _process(_delta: float) -> bool:
+	if not _started:
+		return false
+	_frames_left -= 1
+	if _frames_left > 0:
+		return false
+	var image: Image = root.get_texture().get_image()
+	DirAccess.make_dir_recursive_absolute(_output.get_base_dir())
+	var error: Error = image.save_png(_output)
+	if error != OK:
+		printerr("저장 실패: %s" % _output)
+	else:
+		print("저장: %s" % _output)
+	quit(0 if error == OK else 1)
+	return true

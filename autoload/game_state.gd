@@ -1,0 +1,38 @@
+extends Node
+## 현재 진행 상태(장·스테이지·난이도). 영구 저장은 SaveManager가 맡는다.
+
+enum Difficulty { NORMAL, HARD, NIGHTMARE }
+
+signal difficulty_changed(difficulty: Difficulty)
+signal stage_changed(chapter: int, stage_id: String)
+
+var difficulty: Difficulty = Difficulty.NORMAL
+var current_chapter: int = 1
+var current_stage_id: String = ""
+
+
+func set_difficulty(value: Difficulty) -> void:
+	if difficulty == value:
+		return
+	difficulty = value
+	difficulty_changed.emit(difficulty)
+
+
+func set_stage(chapter: int, stage_id: String) -> void:
+	current_chapter = chapter
+	current_stage_id = stage_id
+	stage_changed.emit(chapter, stage_id)
+
+
+func to_dict() -> Dictionary:
+	return {
+		"difficulty": int(difficulty),
+		"current_chapter": current_chapter,
+		"current_stage_id": current_stage_id,
+	}
+
+
+func from_dict(data: Dictionary) -> void:
+	difficulty = int(data.get("difficulty", Difficulty.NORMAL)) as Difficulty
+	current_chapter = int(data.get("current_chapter", 1))
+	current_stage_id = str(data.get("current_stage_id", ""))

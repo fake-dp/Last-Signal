@@ -1,0 +1,425 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/stages/shooting_range/range_target.tscn" id="1_a3kmf"]
+[ext_resource type="Script" path="res://scripts/stage/range_target.gd" id="2_7107f"]
+[ext_resource type="Resource" path="res://data/targets/range_target.tres" id="3_c4s5y"]
+[ext_resource type="Resource" path="res://data/targets/range_target_moving.tres" id="4_4cmit"]
+[ext_resource type="FontFile" path="res://assets/fonts/Pretendard-SemiBold.ttf" id="5_u5im2"]
+[ext_resource type="FontFile" path="res://assets/fonts/Pretendard-Regular.ttf" id="6_ejlqs"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="7_su622"]
+[ext_resource type="Script" path="res://scripts/player/player_controller.gd" id="8_l84w5"]
+[ext_resource type="Resource" path="res://data/player/movement.tres" id="9_ccrgu"]
+[ext_resource type="Resource" path="res://data/player/stats.tres" id="10_i3fr5"]
+[ext_resource type="Script" path="res://scripts/util/impact_pool.gd" id="11_7e6da"]
+[ext_resource type="Resource" path="res://data/effects/impact.tres" id="12_3nvww"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="13_p3h5p"]
+[ext_resource type="Script" path="res://scripts/ui/hud.gd" id="14_inrgx"]
+[ext_resource type="PackedScene" path="res://scenes/stages/shooting_range/range_help.tscn" id="15_ohhfa"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_5oimf"]
+sky_top_color = Color(0.2, 0.27, 0.38, 1)
+sky_horizon_color = Color(0.62, 0.56, 0.5, 1)
+ground_bottom_color = Color(0.12, 0.12, 0.13, 1)
+ground_horizon_color = Color(0.62, 0.56, 0.5, 1)
+
+[sub_resource type="Sky" id="Sky_wkcmp"]
+sky_material = SubResource("ProceduralSkyMaterial_5oimf")
+
+[sub_resource type="Environment" id="Environment_jopj7"]
+background_mode = 2
+sky = SubResource("Sky_wkcmp")
+ambient_light_source = 3
+ambient_light_energy = 1.8
+tonemap_mode = 2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bvwql"]
+resource_name = "floor"
+albedo_color = Color(0.42, 0.43, 0.44, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xfxxv"]
+resource_name = "wall"
+albedo_color = Color(0.3, 0.31, 0.33, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_muwwf"]
+resource_name = "prop"
+albedo_color = Color(0.58, 0.58, 0.56, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gdqbg"]
+resource_name = "marker"
+albedo_color = Color(0.75, 0.62, 0.2, 1)
+roughness = 0.9
+
+[node name="ShootingRange" type="Node3D" unique_id=134577443]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1954658146]
+environment = SubResource("Environment_jopj7")
+
+[node name="Sun" type="DirectionalLight3D" parent="." unique_id=1928116435]
+transform = Transform3D(0.9396926, 0.22885615, -0.25417048, 0, 0.7431448, 0.6691306, 0.34202012, -0.6287771, 0.6983277, 0, 0, 0)
+light_color = Color(1, 0.93, 0.82, 1)
+shadow_enabled = true
+directional_shadow_max_distance = 120.0
+
+[node name="Geometry" type="Node3D" parent="." unique_id=671145646]
+
+[node name="Floor" type="CSGBox3D" parent="Geometry" unique_id=10288458]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, -38)
+use_collision = true
+size = Vector3(44, 1, 104)
+material = SubResource("StandardMaterial3D_bvwql")
+
+[node name="WallNorth" type="CSGBox3D" parent="Geometry" unique_id=1295837300]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, -90.5)
+use_collision = true
+size = Vector3(46, 6, 1)
+material = SubResource("StandardMaterial3D_xfxxv")
+
+[node name="WallSouth" type="CSGBox3D" parent="Geometry" unique_id=1581074357]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 14.5)
+use_collision = true
+size = Vector3(46, 6, 1)
+material = SubResource("StandardMaterial3D_xfxxv")
+
+[node name="WallWest" type="CSGBox3D" parent="Geometry" unique_id=1715448418]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.5, 3, -38)
+use_collision = true
+size = Vector3(1, 6, 104)
+material = SubResource("StandardMaterial3D_xfxxv")
+
+[node name="WallEast" type="CSGBox3D" parent="Geometry" unique_id=369252955]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.5, 3, -38)
+use_collision = true
+size = Vector3(1, 6, 104)
+material = SubResource("StandardMaterial3D_xfxxv")
+
+[node name="DividerWest" type="CSGBox3D" parent="Geometry" unique_id=623338052]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 1.25, -38)
+use_collision = true
+size = Vector3(0.4, 2.5, 76)
+material = SubResource("StandardMaterial3D_xfxxv")
+
+[node name="DividerEast" type="CSGBox3D" parent="Geometry" unique_id=1049871087]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 1.25, -38)
+use_collision = true
+size = Vector3(0.4, 2.5, 76)
+material = SubResource("StandardMaterial3D_xfxxv")
+
+[node name="FiringLine" type="Node3D" parent="." unique_id=208657526]
+
+[node name="Counter0" type="CSGBox3D" parent="FiringLine" unique_id=1053179954]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0.5, -3)
+use_collision = true
+size = Vector3(4, 1, 0.5)
+material = SubResource("StandardMaterial3D_muwwf")
+
+[node name="Counter1" type="CSGBox3D" parent="FiringLine" unique_id=946112961]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -3)
+use_collision = true
+size = Vector3(4, 1, 0.5)
+material = SubResource("StandardMaterial3D_muwwf")
+
+[node name="Counter2" type="CSGBox3D" parent="FiringLine" unique_id=1960209214]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0.5, -3)
+use_collision = true
+size = Vector3(4, 1, 0.5)
+material = SubResource("StandardMaterial3D_muwwf")
+
+[node name="PillarWest" type="CSGBox3D" parent="FiringLine" unique_id=1515034577]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 1.5, -3)
+use_collision = true
+size = Vector3(0.8, 3, 0.8)
+material = SubResource("StandardMaterial3D_muwwf")
+
+[node name="PillarEast" type="CSGBox3D" parent="FiringLine" unique_id=739675719]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 1.5, -3)
+use_collision = true
+size = Vector3(0.8, 3, 0.8)
+material = SubResource("StandardMaterial3D_muwwf")
+
+[node name="LeanWall" type="CSGBox3D" parent="FiringLine" unique_id=212600446]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 1.25, -1.2)
+use_collision = true
+size = Vector3(0.3, 2.5, 2)
+material = SubResource("StandardMaterial3D_muwwf")
+
+[node name="Targets" type="Node3D" parent="." unique_id=1157655972]
+
+[node name="Target_10m_0" type="Node3D" parent="Targets" unique_id=1378301117 instance=ExtResource("1_a3kmf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, -10)
+script = ExtResource("2_7107f")
+data = ExtResource("3_c4s5y")
+
+[node name="Target_10m_1" type="Node3D" parent="Targets" unique_id=1111684399 instance=ExtResource("1_a3kmf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, -10)
+script = ExtResource("2_7107f")
+data = ExtResource("3_c4s5y")
+
+[node name="Target_10m_2" type="Node3D" parent="Targets" unique_id=1833665222 instance=ExtResource("1_a3kmf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, -10)
+script = ExtResource("2_7107f")
+data = ExtResource("3_c4s5y")
+
+[node name="Target_10m_3" type="Node3D" parent="Targets" unique_id=44946158 instance=ExtResource("1_a3kmf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, -10)
+script = ExtResource("2_7107f")
+data = ExtResource("3_c4s5y")
+
+[node name="Target_20m_0" type="Node3D" parent="Targets" unique_id=69371610 instance=ExtResource("1_a3kmf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, -20)
+script = ExtResource("2_7107f")
+data = ExtResource("3_c4s5y")
+
+[node name="Target_20m_1" type="Node3D" parent="Targets" unique_id=1295519959 instance=ExtResource("1_a3kmf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, -20)
+script = ExtResource("2_7107f")
+data = ExtResource("3_c4s5y")
+
+[node name="Target_20m_2" type="Node3D" parent="Targets" unique_id=652654530 instance=ExtResource("1_a3kmf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, -20)
+script = ExtResource("2_7107f")
+data = ExtResource("3_c4s5y")
+
+[node name="Target_20m_3" type="Node3D" parent="Targets" unique_id=1744443396 instance=ExtResource("1_a3kmf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, -20)
+script = ExtResource("2_7107f")
+data = ExtResource("3_c4s5y")
+
+[node name="Target_35m_0" type="Node3D" parent="Targets" unique_id=54630255 instance=ExtResource("1_a3kmf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, -35)
+script = ExtResource("2_7107f")
+data = ExtResource("3_c4s5y")
+
+[node name="Target_35m_1" type="Node3D" parent="Targets" unique_id=812933288 instance=ExtResource("1_a3kmf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, -35)
+script = ExtResource("2_7107f")
+data = ExtResource("3_c4s5y")
+
+[node name="Target_35m_2" type="Node3D" parent="Targets" unique_id=1788842375 instance=ExtResource("1_a3kmf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, -35)
+script = ExtResource("2_7107f")
+data = ExtResource("3_c4s5y")
+
+[node name="Target_35m_3" type="Node3D" parent="Targets" unique_id=1158950808 instance=ExtResource("1_a3kmf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, -35)
+script = ExtResource("2_7107f")
+data = ExtResource("3_c4s5y")
+
+[node name="Target_50m_1" type="Node3D" parent="Targets" unique_id=825606639 instance=ExtResource("1_a3kmf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, -50)
+script = ExtResource("2_7107f")
+data = ExtResource("3_c4s5y")
+
+[node name="Target_50m_2" type="Node3D" parent="Targets" unique_id=1076053475 instance=ExtResource("1_a3kmf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, -50)
+script = ExtResource("2_7107f")
+data = ExtResource("3_c4s5y")
+
+[node name="Target_75m_1" type="Node3D" parent="Targets" unique_id=1455891884 instance=ExtResource("1_a3kmf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, -75)
+script = ExtResource("2_7107f")
+data = ExtResource("3_c4s5y")
+
+[node name="Target_75m_2" type="Node3D" parent="Targets" unique_id=1743367397 instance=ExtResource("1_a3kmf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, -75)
+script = ExtResource("2_7107f")
+data = ExtResource("3_c4s5y")
+
+[node name="MovingTarget_15m" type="Node3D" parent="Targets" unique_id=1805144355 instance=ExtResource("1_a3kmf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -15)
+script = ExtResource("2_7107f")
+data = ExtResource("4_4cmit")
+
+[node name="MovingTarget_42m" type="Node3D" parent="Targets" unique_id=537334335 instance=ExtResource("1_a3kmf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -42)
+script = ExtResource("2_7107f")
+data = ExtResource("4_4cmit")
+
+[node name="DistanceSigns" type="Node3D" parent="." unique_id=613916495]
+
+[node name="SignPost_10m" type="CSGBox3D" parent="DistanceSigns" unique_id=183993140]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.2, 0.6, -10)
+use_collision = true
+size = Vector3(0.9, 1.2, 0.1)
+material = SubResource("StandardMaterial3D_xfxxv")
+
+[node name="Sign_10m" type="Label3D" parent="DistanceSigns" unique_id=2138811120]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.2, 0.75, -9.93)
+pixel_size = 0.004
+modulate = Color(1, 0.45, 0.1, 1)
+text = "10 m"
+font = ExtResource("5_u5im2")
+font_size = 96
+outline_size = 0
+
+[node name="SignPost_20m" type="CSGBox3D" parent="DistanceSigns" unique_id=1523714966]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.2, 0.6, -20)
+use_collision = true
+size = Vector3(0.9, 1.2, 0.1)
+material = SubResource("StandardMaterial3D_xfxxv")
+
+[node name="Sign_20m" type="Label3D" parent="DistanceSigns" unique_id=722109549]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.2, 0.75, -19.93)
+pixel_size = 0.004
+modulate = Color(1, 0.45, 0.1, 1)
+text = "20 m"
+font = ExtResource("5_u5im2")
+font_size = 96
+outline_size = 0
+
+[node name="SignPost_35m" type="CSGBox3D" parent="DistanceSigns" unique_id=617137813]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.2, 0.6, -35)
+use_collision = true
+size = Vector3(0.9, 1.2, 0.1)
+material = SubResource("StandardMaterial3D_xfxxv")
+
+[node name="Sign_35m" type="Label3D" parent="DistanceSigns" unique_id=1039043246]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.2, 0.75, -34.93)
+pixel_size = 0.004
+modulate = Color(1, 0.45, 0.1, 1)
+text = "35 m"
+font = ExtResource("5_u5im2")
+font_size = 96
+outline_size = 0
+
+[node name="SignPost_50m" type="CSGBox3D" parent="DistanceSigns" unique_id=115985018]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.2, 0.6, -50)
+use_collision = true
+size = Vector3(0.9, 1.2, 0.1)
+material = SubResource("StandardMaterial3D_xfxxv")
+
+[node name="Sign_50m" type="Label3D" parent="DistanceSigns" unique_id=979741377]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.2, 0.75, -49.93)
+pixel_size = 0.007
+modulate = Color(1, 0.45, 0.1, 1)
+text = "50 m"
+font = ExtResource("5_u5im2")
+font_size = 96
+outline_size = 0
+
+[node name="SignPost_75m" type="CSGBox3D" parent="DistanceSigns" unique_id=1678826390]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.2, 0.6, -75)
+use_collision = true
+size = Vector3(0.9, 1.2, 0.1)
+material = SubResource("StandardMaterial3D_xfxxv")
+
+[node name="Sign_75m" type="Label3D" parent="DistanceSigns" unique_id=109998699]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.2, 0.75, -74.93)
+pixel_size = 0.007
+modulate = Color(1, 0.45, 0.1, 1)
+text = "75 m"
+font = ExtResource("5_u5im2")
+font_size = 96
+outline_size = 0
+
+[node name="CourseWest" type="Node3D" parent="." unique_id=1490910944]
+
+[node name="SprintLabel" type="Label3D" parent="CourseWest" unique_id=14166808]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 2.9, -11.7)
+modulate = Color(1, 0.45, 0.1, 1)
+text = "질주 → 슬라이딩"
+font = ExtResource("6_ejlqs")
+font_size = 96
+outline_size = 0
+
+[node name="SlideBeam" type="CSGBox3D" parent="CourseWest" unique_id=1141104172]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 1.95, -12)
+use_collision = true
+size = Vector3(11.6, 1.3, 0.4)
+material = SubResource("StandardMaterial3D_gdqbg")
+
+[node name="CrouchLabel" type="Label3D" parent="CourseWest" unique_id=784081053]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 2.9, -27.7)
+modulate = Color(1, 0.45, 0.1, 1)
+text = "앉아서 통과"
+font = ExtResource("6_ejlqs")
+font_size = 96
+outline_size = 0
+
+[node name="TunnelRoof" type="CSGBox3D" parent="CourseWest" unique_id=1963455408]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 1.95, -31)
+use_collision = true
+size = Vector3(11.6, 1.3, 6)
+material = SubResource("StandardMaterial3D_gdqbg")
+
+[node name="TunnelBlockL" type="CSGBox3D" parent="CourseWest" unique_id=800810990]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.5, 0.65, -31)
+use_collision = true
+size = Vector3(4.6, 1.3, 6)
+material = SubResource("StandardMaterial3D_muwwf")
+
+[node name="TunnelBlockR" type="CSGBox3D" parent="CourseWest" unique_id=1763526020]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.5, 0.65, -31)
+use_collision = true
+size = Vector3(4.6, 1.3, 6)
+material = SubResource("StandardMaterial3D_muwwf")
+
+[node name="CourseEast" type="Node3D" parent="." unique_id=734160344]
+
+[node name="JumpLabel" type="Label3D" parent="CourseEast" unique_id=550890594]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 2.9, -7.7)
+modulate = Color(1, 0.45, 0.1, 1)
+text = "점프"
+font = ExtResource("6_ejlqs")
+font_size = 96
+outline_size = 0
+
+[node name="Step1" type="CSGBox3D" parent="CourseEast" unique_id=501628178]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 0.25, -9)
+use_collision = true
+size = Vector3(4, 0.5, 2)
+material = SubResource("StandardMaterial3D_muwwf")
+
+[node name="Step2" type="CSGBox3D" parent="CourseEast" unique_id=805619404]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 0.5, -12)
+use_collision = true
+size = Vector3(4, 1, 2)
+material = SubResource("StandardMaterial3D_muwwf")
+
+[node name="Step3" type="CSGBox3D" parent="CourseEast" unique_id=1602663559]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 0.75, -15.5)
+use_collision = true
+size = Vector3(4, 1.5, 3)
+material = SubResource("StandardMaterial3D_muwwf")
+
+[node name="GapPlatform" type="CSGBox3D" parent="CourseEast" unique_id=203862084]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 0.75, -21)
+use_collision = true
+size = Vector3(4, 1.5, 3)
+material = SubResource("StandardMaterial3D_muwwf")
+
+[node name="Ramp" type="CSGBox3D" parent="CourseEast" unique_id=1694846606]
+transform = Transform3D(1, 0, 0, 0, 0.98293537, 0.18395135, 0, -0.18395135, 0.98293537, 16, 0.68, -27.2)
+use_collision = true
+size = Vector3(4, 0.2, 8.2)
+material = SubResource("StandardMaterial3D_muwwf")
+
+[node name="HighDeck" type="CSGBox3D" parent="CourseEast" unique_id=1696576708]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 1.25, -40)
+use_collision = true
+size = Vector3(8, 2.5, 6)
+material = SubResource("StandardMaterial3D_muwwf")
+
+[node name="DeckRamp" type="CSGBox3D" parent="CourseEast" unique_id=893739113]
+transform = Transform3D(1, 0, 0, 0, 0.95371693, -0.3007058, 0, 0.3007058, 0.95371693, 16, 1.15, -33.2)
+use_collision = true
+size = Vector3(3, 0.2, 8.4)
+material = SubResource("StandardMaterial3D_muwwf")
+
+[node name="Player" type="CharacterBody3D" parent="." unique_id=623146457 instance=ExtResource("7_su622")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 2)
+collision_layer = 2
+script = ExtResource("8_l84w5")
+movement = ExtResource("9_ccrgu")
+stats = ExtResource("10_i3fr5")
+
+[node name="ImpactPool" type="Node3D" parent="." unique_id=107421514]
+script = ExtResource("11_7e6da")
+data = ExtResource("12_3nvww")
+
+[node name="Hud" type="CanvasLayer" parent="." unique_id=1176329966 instance=ExtResource("13_p3h5p")]
+script = ExtResource("14_inrgx")
+
+[node name="RangeHelp" type="CanvasLayer" parent="." unique_id=600623432 instance=ExtResource("15_ohhfa")]

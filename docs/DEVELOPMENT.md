@@ -9,10 +9,11 @@
 
 | 영역 | 선택 | 비고 |
 |---|---|---|
-| 엔진 | **Godot 4 최신 안정판 (4.5 이상)** | 무료·오픈소스. 버전은 `project.godot`과 `tools/GODOT_VERSION`에 고정 |
+| 엔진 | **Godot 4.7.2 stable** | 무료·오픈소스. 버전은 `project.godot`과 `tools/GODOT_VERSION`에 고정 |
 | 언어 | **GDScript (정적 타입)** | 모든 변수·함수에 타입 표기. C#은 쓰지 않음 |
 | 렌더러 | Forward+ | Windows: Vulkan/D3D12, macOS: Metal |
-| 테스트 | GUT 또는 GdUnit4 (M0에서 하나로 확정) | 헤드리스 실행 |
+| 물리 | Jolt Physics + 물리 보간 | 60Hz 물리, 카메라는 렌더 프레임마다 직접 갱신 |
+| 테스트 | **GUT 9.7.1** (`addons/gut`, M0에서 확정) | 헤드리스 실행: `tools/run_tests.sh` |
 | 버전 관리 | Git + Git LFS (중간 크기 에셋) | §6 참고 |
 | 빌드 | Godot export (Windows x86_64, macOS Universal) | GitHub Actions로 자동화 |
 | 배포 | itch.io (무료) | macOS 서명·공증은 하지 않음(처음 실행 안내로 대체) |
@@ -23,6 +24,8 @@
 
 ```
 project.godot
+default_bus_layout.tres   # 오디오 버스: Gunfire/Enemies/Ambient/Music/Radio/UI
+addons/gut/               # 테스트 프레임워크 (GUT, MIT)
 autoload/                 # 전역 싱글톤
   game_state.gd           # 진행도, 현재 장/스테이지, 난이도
   save_manager.gd         # user:// 저장/불러오기 (JSON)
@@ -36,20 +39,26 @@ scenes/
   stages/ch1_1/ ...       # 스테이지별 씬
   ui/                     # 메뉴, HUD, 브리핑, 결과, 상점
 scripts/
-  player/ weapons/ ai/ stage/ ui/ util/
+  player/ weapons/ combat/ ai/ stage/ ui/ util/   # combat = 피해 흐름(Hitbox·HealthComponent·DamageInfo)
 data/                     # Resource(.tres) — 수치는 전부 여기
   weapons/*.tres          # WeaponData
   enemies/*.tres          # EnemyData
   stages/*.tres           # StageData (국면·웨이브 정의)
   difficulty/*.tres
+  player/*.tres           # PlayerMovementData, PlayerStatsData
+  targets/ effects/       # 사격장 표적, 착탄 자국 풀
 assets/                   # 게임에 들어가는 최적화된 에셋 (LFS)
   textures/ models/ characters/ weapons/ audio/ fonts/
 assets_src/               # 원본·고해상도 (gitignore, 다운로드 스크립트로 받음)
 tools/
-  setup_godot.sh          # 리눅스/맥에 Godot 바이너리 + export 템플릿 설치
+  setup_godot.sh          # 리눅스/맥에 Godot 바이너리(+ `--with-templates`로 export 템플릿) 설치
+  run_tests.sh            # 헤드리스 임포트 검사 + GUT 테스트
+  screenshot.sh / .gd     # 씬을 렌더링해 artifacts/ 에 PNG 저장
   fetch_assets.py         # assets_manifest.json 기준으로 CC0 에셋 다운로드
   assets_manifest.json    # 에셋 목록: URL·라이선스·해상도·저장 경로
 tests/
+  unit/                   # 씬 없이 도는 로직 테스트
+  integration/            # 씬을 띄워 입력을 넣어보는 통합·스모크 테스트
 docs/
 ASSETS_LICENSE.md
 ```
@@ -74,6 +83,8 @@ ASSETS_LICENSE.md
 - 관통: 얇은 재질(나무·석고)은 데미지 감소 후 관통 (선택, M7 이후).
 - 반동: 패턴 + 랜덤 소량, 카메라 킥 + 뷰모델 킥 분리, 연사 중단 시 복귀.
 - 뷰모델: 별도 렌더 레이어 + FOV 고정(벽 뚫림 방지). 재장전·교체·흔들림은 **절차 애니메이션(Tween/스프링)** 으로 시작.
+  - M1 그레이박스는 카메라 자식 메시로 단순 구현(벽 뚫림·FOV 왜곡 있음). 레이어 분리·FOV 고정은 실제 모델이 들어오는 M5에서 적용.
+- 로직(`Weapon`)과 모형(`WeaponViewmodel`)을 분리한다. `Weapon`은 씬 트리 없이 `tick()`만으로 돌아 테스트·적 AI에서 재사용한다.
 - 착탄: 표면 재질 태그 → 데칼·파티클·소리 선택. 데칼은 풀링(최대 개수 제한).
 
 ### 3.4 피격 · 데미지
@@ -125,12 +136,13 @@ ASSETS_LICENSE.md
 
 ## 5. 개발 환경 (클라우드 세션 포함)
 
-- 클라우드 세션에는 Godot가 없다 → `tools/setup_godot.sh`가 공식 릴리스에서 리눅스 바이너리와 export 템플릿을 받아 설치한다(M0에서 작성).
-- 확인 명령 (헤드리스):
-  - 프로젝트 임포트·스크립트 오류 검사: `godot --headless --path . --import`
-  - 테스트: `godot --headless --path . -s <테스트 러너>` (M0에서 확정 후 CLAUDE.md에 기록)
-  - 스모크: 테스트 맵을 N초 실행 후 오류 없이 종료되는지
-- 화면을 직접 볼 수 없으므로, **시각 확인이 필요한 작업은 스크린샷 캡처 스크립트**(뷰포트 이미지를 `artifacts/`에 저장)로 남기고, 사용자가 로컬에서 최종 확인한다.
+- 클라우드 세션에는 Godot가 없다 → `tools/setup_godot.sh`가 공식 릴리스(godot-builds)에서 바이너리를 받아 SHA-512를 대조한 뒤 설치한다. export 템플릿(약 1GB)은 `--with-templates`를 줄 때만 받는다(M10에서 필요).
+- 확인 명령 (헤드리스): **`tools/run_tests.sh`** 하나로 아래를 차례로 한다.
+  - 프로젝트 임포트·스크립트 오류 검사: `godot --headless --path . --import` (오류가 있어도 0으로 끝나므로 로그를 검사)
+  - 테스트: `godot --headless --path . -s addons/gut/gut_cmdln.gd` (설정은 `.gutconfig.json`)
+  - 스모크: `tests/integration/`이 실제 씬을 띄워 입력을 넣고 오류 없이 도는지 확인한다
+- CI: `.github/workflows/ci.yml`이 main 푸시·PR마다 같은 스크립트를 돌린다.
+- 화면을 직접 볼 수 없으므로, **시각 확인이 필요한 작업은 `tools/screenshot.sh`**(xvfb + OpenGL 소프트웨어 렌더로 뷰포트 이미지를 `artifacts/`에 저장)로 남기고, 사용자가 로컬에서 최종 확인한다. `artifacts/`는 커밋하지 않는다.
 
 ---
 

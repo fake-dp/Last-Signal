@@ -24,9 +24,12 @@
 - `.godot/`, `assets_src/`, `export/`는 커밋하지 않는다. `.import` 파일은 커밋한다.
 
 ## 환경 (클라우드 세션)
-- Godot가 없으면 `tools/setup_godot.sh`로 설치 (M0에서 작성). 버전은 `tools/GODOT_VERSION`.
-- 확인: `godot --headless --path . --import` 후 테스트 러너 실행 (M0에서 확정해 여기 추가).
-- 화면을 볼 수 없으므로 시각 결과는 스크린샷 스크립트로 `artifacts/`에 저장해 남긴다.
+- Godot가 없으면 `tools/setup_godot.sh`로 설치 (export 템플릿까지는 `--with-templates`). 버전은 `tools/GODOT_VERSION`.
+- 확인: `tools/run_tests.sh` — 헤드리스 임포트(스크립트 오류 검사) 후 GUT 테스트(`tests/unit`, `tests/integration`)를 돌린다.
+  - 직접 실행: `godot --headless --path . --import` → `godot --headless --path . -s addons/gut/gut_cmdln.gd`
+  - 일부만: `tools/run_tests.sh -gtest=res://tests/unit/test_weapon.gd`
+- 화면을 볼 수 없으므로 시각 결과는 `tools/screenshot.sh <씬> artifacts/<이름>.png [--hold=aim,fire] [--pos=x,y,z] [--look=yaw,pitch]`로 남긴다 (xvfb + OpenGL 소프트웨어 렌더).
+- `-s`로 실행하는 스크립트는 컴파일 시점에 오토로드 이름(EventBus 등)을 모른다 → 도구 스크립트에서는 오토로드·오토로드를 쓰는 클래스를 정적으로 참조하지 않는다.
 
 ## 에셋·라이선스
 - CC0 우선. 모든 외부 에셋은 `ASSETS_LICENSE.md`에 출처·라이선스·작성자 기록. 불분명하면 쓰지 않는다.

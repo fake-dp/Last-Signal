@@ -1,0 +1,35 @@
+name: CI
+
+# 비공개 레포 무료 Actions 시간을 아끼기 위해 main 푸시와 PR에서만 돈다.
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  headless-check:
+    name: 헤드리스 임포트 · 테스트
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+
+      - name: Godot 캐시
+        uses: actions/cache@v4
+        with:
+          path: ~/.local/share/godot-bin
+          key: godot-${{ runner.os }}-${{ hashFiles('tools/GODOT_VERSION') }}
+
+      - name: Godot 설치
+        run: |
+          GODOT_BIN_DIR="$HOME/.local/bin" tools/setup_godot.sh
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+
+      - name: 임포트 · 테스트
+        run: tools/run_tests.sh
