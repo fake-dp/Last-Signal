@@ -13,6 +13,6 @@ Godot 4 · Windows / macOS.
 
 1. Godot **4.7.2 stable** 설치 (리눅스/맥: `tools/setup_godot.sh`, Windows: 공식 사이트에서 같은 버전).
 2. `git lfs pull` (폰트 등 `assets/` 파일).
-3. Godot 에디터로 `project.godot`을 열고 F5 — 지금은 사격장(`scenes/stages/shooting_range/`)이 뜬다.
+3. Godot 에디터로 `project.godot`을 열고 F5 — 지금은 5웨이브 방어 맵(`scenes/stages/greybox_defense/`)이 뜬다. 사격장은 `scenes/stages/shooting_range/shooting_range.tscn`을 열어 F6.
 
 검사: `tools/run_tests.sh` (헤드리스 임포트 + 테스트).

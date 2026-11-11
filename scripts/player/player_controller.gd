@@ -42,6 +42,8 @@ var _gravity: float = 0.0
 var _lean_query: PhysicsRayQueryParameters3D
 
 @onready var health: HealthComponent = $HealthComponent
+@onready var vitals: PlayerVitals = $Vitals
+@onready var weapon_handler: PlayerWeaponHandler = $Head/CameraRig/Camera3D/WeaponHandler
 @onready var camera: Camera3D = $Head/CameraRig/Camera3D
 @onready var camera_rig: CameraRig = $Head/CameraRig
 @onready var _collision: CollisionShape3D = $CollisionShape3D
@@ -82,15 +84,18 @@ func _ready() -> void:
 	health.health_changed.connect(_on_health_changed)
 	health.died.connect(_on_died)
 	health.setup(stats.max_health)
+	vitals.setup(stats, health)
 	# HUD 등 다른 노드의 _ready 가 끝난 뒤에 한 번 더 알린다.
-	health.reset.call_deferred()
+	_broadcast_state.call_deferred()
 	_set_controls_active(true)
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed(&"pause"):
+	if event.is_action_pressed(&"pause") and health.is_alive():
 		_set_controls_active(not controls_active)
 		get_viewport().set_input_as_handled()
+	elif not health.is_alive():
+		return
 	elif not controls_active:
 		if event is InputEventMouseButton and (event as InputEventMouseButton).pressed:
 			_set_controls_active(true)
@@ -115,6 +120,15 @@ func teleport(target_position: Vector3, yaw: float = look_yaw) -> void:
 	look_yaw = yaw
 	reset_physics_interpolation()
 	_update_head(0.0)
+
+
+## 피해를 받는다 (방탄판 → 체력). 적의 공격이 호출한다.
+func take_damage(info: DamageInfo) -> bool:
+	return vitals.apply_damage(info)
+
+
+func current_weapon() -> Weapon:
+	return weapon_handler.weapon
 
 
 func horizontal_speed() -> float:
@@ -295,5 +309,13 @@ func _on_health_changed(current: float, maximum: float) -> void:
 	EventBus.player_health_changed.emit(current, maximum)
 
 
+func _broadcast_state() -> void:
+	health.health_changed.emit(health.current_health, health.max_health)
+	vitals.broadcast()
+
+
 func _on_died(_info: DamageInfo) -> void:
+	# 죽으면 조작을 멈춘다. 마우스는 잡아둔 채로 둔다(재시작은 스테이지가 처리).
+	controls_active = false
+	velocity = Vector3.ZERO
 	EventBus.player_died.emit()

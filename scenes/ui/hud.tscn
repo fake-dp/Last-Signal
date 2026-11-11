@@ -5,6 +5,8 @@
 [ext_resource type="Script" path="res://scripts/ui/hit_marker.gd" id="3_hit"]
 [ext_resource type="FontFile" path="res://assets/fonts/Pretendard-Regular.ttf" id="4_font"]
 [ext_resource type="FontFile" path="res://assets/fonts/Pretendard-SemiBold.ttf" id="5_bold"]
+[ext_resource type="Script" path="res://scripts/ui/armor_pips.gd" id="6_armor"]
+[ext_resource type="Script" path="res://scripts/ui/damage_indicator.gd" id="7_damage"]
 
 [sub_resource type="Theme" id="Theme_hud"]
 default_font = ExtResource("4_font")
@@ -150,6 +152,11 @@ theme_override_colors/font_color = Color(0.92, 0.94, 0.94, 0.7)
 theme_override_font_sizes/font_size = 18
 text = "체력"
 
+[node name="ArmorPips" type="Control" parent="Root/HealthPanel"]
+layout_mode = 2
+mouse_filter = 2
+script = ExtResource("6_armor")
+
 [node name="HealthBar" type="ProgressBar" parent="Root/HealthPanel"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 4)
@@ -158,3 +165,124 @@ mouse_filter = 2
 theme_override_styles/background = SubResource("Style_bar_bg")
 theme_override_styles/fill = SubResource("Style_bar_fill")
 show_percentage = false
+
+[node name="DamageIndicator" type="Control" parent="Root"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("7_damage")
+
+[node name="WavePanel" type="VBoxContainer" parent="Root"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -240.0
+offset_top = 40.0
+offset_right = 240.0
+offset_bottom = 110.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_constants/separation = 2
+
+[node name="Wave" type="Label" parent="Root/WavePanel"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_fonts/font = ExtResource("5_bold")
+theme_override_font_sizes/font_size = 24
+text = "웨이브"
+horizontal_alignment = 1
+
+[node name="Remaining" type="Label" parent="Root/WavePanel"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.92, 0.94, 0.94, 0.7)
+theme_override_font_sizes/font_size = 18
+text = "남은 적"
+horizontal_alignment = 1
+
+[node name="Announcement" type="Label" parent="Root"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -480.0
+offset_top = 250.0
+offset_right = 480.0
+offset_bottom = 300.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("5_bold")
+theme_override_font_sizes/font_size = 34
+horizontal_alignment = 1
+
+[node name="InteractPrompt" type="Label" parent="Root"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -240.0
+offset_top = 70.0
+offset_right = 240.0
+offset_bottom = 100.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 22
+horizontal_alignment = 1
+
+[node name="Result" type="Control" parent="Root"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Dim" type="ColorRect" parent="Root/Result"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0.55)
+
+[node name="Box" type="VBoxContainer" parent="Root/Result"]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -80.0
+offset_bottom = 80.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="ResultTitle" type="Label" parent="Root/Result/Box"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_fonts/font = ExtResource("5_bold")
+theme_override_font_sizes/font_size = 72
+horizontal_alignment = 1
+
+[node name="ResultHint" type="Label" parent="Root/Result/Box"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.92, 0.94, 0.94, 0.7)
+theme_override_font_sizes/font_size = 22
+text = "Enter  다시 시작"
+horizontal_alignment = 1

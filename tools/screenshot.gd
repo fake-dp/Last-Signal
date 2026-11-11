@@ -9,6 +9,8 @@ extends SceneTree
 var _frames_left: int = 90
 var _output: String = ""
 var _started: bool = false
+var _player: Node = null
+var _pose_args: PackedStringArray = PackedStringArray()
 
 
 func _initialize() -> void:
@@ -25,7 +27,7 @@ func _initialize() -> void:
 		return
 	var scene: Node = packed.instantiate()
 	root.add_child(scene)
-	var player: Node = scene.get_node_or_null("Player")
+	_player = scene.get_node_or_null("Player")
 	for i: int in range(2, args.size()):
 		var arg: String = args[i]
 		if arg.begins_with("--frames="):
@@ -33,19 +35,31 @@ func _initialize() -> void:
 		elif arg.begins_with("--hold="):
 			for action: String in arg.trim_prefix("--hold=").split(","):
 				Input.action_press(action)
-		elif arg.begins_with("--pos=") and player != null:
-			var p: PackedStringArray = arg.trim_prefix("--pos=").split(",")
-			player.call(&"teleport", Vector3(float(p[0]), float(p[1]), float(p[2])))
-		elif arg.begins_with("--look=") and player != null:
-			var l: PackedStringArray = arg.trim_prefix("--look=").split(",")
-			player.set(&"look_yaw", deg_to_rad(float(l[0])))
-			player.set(&"look_pitch", deg_to_rad(float(l[1])))
+		elif arg.begins_with("--pos=") or arg.begins_with("--look="):
+			_pose_args.append(arg)
 	_started = true
+
+
+## 씬의 _ready 가 끝난 첫 프레임에 플레이어 위치·시점을 맞춘다.
+func _apply_pose() -> void:
+	for arg: String in _pose_args:
+		if _player == null:
+			break
+		if arg.begins_with("--pos="):
+			var p: PackedStringArray = arg.trim_prefix("--pos=").split(",")
+			_player.call(&"teleport", Vector3(float(p[0]), float(p[1]), float(p[2])))
+		else:
+			var l: PackedStringArray = arg.trim_prefix("--look=").split(",")
+			_player.set(&"look_yaw", deg_to_rad(float(l[0])))
+			_player.set(&"look_pitch", deg_to_rad(float(l[1])))
+	_pose_args.clear()
 
 
 func _process(_delta: float) -> bool:
 	if not _started:
 		return false
+	if not _pose_args.is_empty():
+		_apply_pose()
 	_frames_left -= 1
 	if _frames_left > 0:
 		return false

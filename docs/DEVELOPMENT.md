@@ -36,7 +36,7 @@ scenes/
   player/                 # 플레이어, 1인칭 카메라, 뷰모델
   weapons/                # 무기 씬
   enemies/{infected,soldiers,creatures,bosses}/
-  stages/ch1_1/ ...       # 스테이지별 씬
+  stages/ch1_1/ ...       # 스테이지별 씬 (common/ = 보급 상자 등 공용, greybox_defense/, shooting_range/)
   ui/                     # 메뉴, HUD, 브리핑, 결과, 상점
 scripts/
   player/ weapons/ combat/ ai/ stage/ ui/ util/   # combat = 피해 흐름(Hitbox·HealthComponent·DamageInfo)
@@ -94,6 +94,9 @@ ASSETS_LICENSE.md
 
 ### 3.5 적 AI
 - 공통: **상태 기계**(Idle → Alert → Chase → Attack → Stagger → Dead), `NavigationAgent3D`로 길 찾기.
+  - M2 구현(`scripts/ai/enemy.gd`): Chase / Attack / Stagger / Dead. Idle·Alert(감지)는 잠입이 들어오는 M7에서 추가.
+  - 적은 `EnemyPool`이 씬별로 풀링한다(`activate` / `deactivate`). 새 적 = `EnemyData`(.tres) + 모형 씬.
+  - 내비메시는 맵 씬의 `NavigationRegion3D`에 베이크해서 저장한다(정적 충돌체 기준).
 - 감염자: 단순 추적 + 무리. 많은 수를 처리하도록 가볍게 (먼 개체는 AI·애니메이션 갱신 주기 낮춤).
 - 병사: **엄폐 지점(`CoverPoint` 마커)** 선택 → 사격/재장전/측면 이동/수류탄. 분대 단위 역할 분담(제압·측면).
 - 생명체: 종별 특수 이동(벽 타기, 은신, 땅 파기)은 개별 스크립트.
@@ -103,6 +106,8 @@ ASSETS_LICENSE.md
 ### 3.6 스테이지 · 국면 · 웨이브
 - `StageData`: 국면 목록. 각 국면 = 종류(HOLD/SEARCH/PUSH/ESCORT/STEALTH/EXTRACT) + 목표 + 웨이브 목록 + 체크포인트 위치.
 - `WaveDirector`: 웨이브 정의(적 종류·수·간격·생성 지점 그룹)를 읽어 생성. **플레이어 시야 밖 생성 지점**만 사용. 동시 활성 적 상한 준수.
+  - M2 구현: `WaveSetData`(웨이브 목록·상한·최소 거리) → `WaveData` → `WaveEntry`(씬·수·간격·그룹). 생성 지점은 `SpawnPoint`(Marker3D + group). "시야 밖" = 카메라 절두체 밖이거나 벽에 가림. 조건에 맞는 지점이 없으면 가장 먼 지점.
+  - M3의 `StageData`가 방어 국면마다 `WaveSetData`를 참조한다.
 - `ObjectiveTracker`: 국면 목표 진행 → 완료 시 다음 국면. 이벤트는 `EventBus`로.
 - 체크포인트: 국면 시작 시 플레이어 상태(무기·탄약·체력) 스냅샷 저장.
 
