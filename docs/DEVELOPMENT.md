@@ -33,6 +33,7 @@ autoload/                 # 전역 싱글톤
   audio_manager.gd        # 버스·풀링된 3D 사운드
   radio.gd                # 무전 자막 큐
   player_profile.gd       # 영구 진행: 크레딧·부품, 보유 무기·강화, 장비, 특성, 클리어 기록
+  graphics.gd             # 그래픽 옵션(프리셋·개별)을 렌더러와 스테이지 환경에 적용
   settings.gd             # 그래픽/입력/오디오 설정
 scenes/
   player/                 # 플레이어, 1인칭 카메라, 뷰모델
@@ -43,6 +44,8 @@ scenes/
 scripts/
   player/ weapons/ combat/ ai/ stage/ ui/ util/   # combat = 피해 흐름(Hitbox·HealthComponent·DamageInfo)
   economy/                # 상점 목록·강화 규칙·특성·투척물 데이터 클래스
+  graphics/               # 그래픽 프리셋, 스테이지 환경 등록, 깜빡이는 조명
+shaders/                  # 후처리(비네트·필름 그레인)
 data/                     # Resource(.tres) — 수치는 전부 여기
   weapons/*.tres          # WeaponData
   enemies/*.tres          # EnemyData
@@ -52,8 +55,11 @@ data/                     # Resource(.tres) — 수치는 전부 여기
   targets/ effects/       # 사격장 표적, 착탄 자국 풀
   economy/catalog.tres    # ArmoryCatalog: 무기·특성·투척물·스테이지 목록과 시작 상태
   perks/ throwables/      # PerkData, ThrowableData
+  graphics/               # 프리셋 4종, 스테이지 환경(env_*.tres), 조명 깜빡임 수치
 assets/                   # 게임에 들어가는 최적화된 에셋 (LFS)
   textures/ models/ characters/ weapons/ audio/ fonts/
+  hdri/                   # 하늘 (Poly Haven, 2K .hdr)
+  materials/              # 표면 이름별 재질(ground/wall/block/prop/marker) — fetch_assets.py 가 생성
 assets_src/               # 원본·고해상도 (gitignore, 다운로드 스크립트로 받음)
 tools/
   setup_godot.sh          # 리눅스/맥에 Godot 바이너리(+ `--with-templates`로 export 템플릿) 설치
@@ -158,6 +164,15 @@ ASSETS_LICENSE.md
 - 텍스처 기본 2K, VRAM 압축. 4K는 주인공 무기만.
 - 오브젝트 풀링: 탄피·데칼·파티클·적.
 - 디버그 오버레이(F3): FPS, 프레임 시간, 드로우콜, 활성 적 수.
+- 측정: `godot --path . -s tools/benchmark.gd -- --preset=1` — 1-1 광장에 적 30마리를 세우고 평균·하위 1% fps 를 출력한다. **실제 GPU 가 있는 로컬에서만 의미가 있다.**
+
+### 4.1 그래픽 구성 (M5)
+- **재질**: 지형은 표면 이름(ground/wall/block/prop/marker)으로 재질을 고른다. `assets/materials/<이름>.tres`(ORMMaterial3D, 2K 알베도·노멀·ARM, 월드 트라이플래너 — 상자 크기와 무관하게 같은 밀도)가 있으면 그것을, 없으면 단색. 텍스처를 바꾸려면 `tools/assets_manifest.json`의 `use`만 고쳐 다시 받는다.
+- **환경**: 스테이지마다 `data/graphics/env_*.tres`. 1장은 밤하늘 HDRI + 차가운 달빛 + 거리 안개 + 볼류메트릭 안개 + SSAO + 블룸 + AgX 톤매핑 + 채도 조정. `WorldEnvironment`는 `StageEnvironment` 스크립트로 `Graphics`에 등록된다.
+- **조명**: 그림자를 드리우는 것은 달빛과 점광원 1개뿐. 화재·가로등·비상등은 `FlickerLight`(그림자 없음).
+- **후처리**: 비네트·필름 그레인은 `scenes/ui/post_process.tscn`(HUD 아래 CanvasLayer).
+- **프리셋**: `data/graphics/preset_{low,medium,high,ultra}.tres`. 고르면 개별 옵션(그림자·SSAO·볼류메트릭 안개·해상도 배율·FSR·안티에일리어싱·필름 그레인)에 값이 들어가고, 개별 옵션을 손대면 "사용자 지정"이 된다. FPS 제한은 프리셋과 무관.
+- **라이트맵**: 맵에 `LightmapGI` 노드와 UV2 는 준비돼 있으나 **베이크는 에디터에서 해야 한다**(클라우드에는 GPU 가 없다). 그 전까지는 전부 실시간 조명.
 
 ---
 
@@ -185,6 +200,8 @@ GitHub LFS 무료 용량이 작으므로(약 1GB) 세 단계로 나눈다.
 
 - Godot의 `.import` 파일은 커밋한다. `.godot/` 캐시는 커밋하지 않는다.
 - 에셋 추가 시 `ASSETS_LICENSE.md`와 `tools/assets_manifest.json`을 함께 갱신.
+  - `tools/fetch_assets.py`가 목록대로 받아 `assets/`에 넣고, 재질(.tres)을 만들고, `ASSETS_LICENSE.md`의 자동 생성 구간을 다시 쓴다. `--check`는 네트워크 없이 파일 유무만 본다. `--source-quality`는 4K 원본을 `assets_src/`에 받는다.
+  - 현재 용량: 텍스처 5세트 + HDRI 1장 ≈ 45MB (LFS).
 - 레포는 **비공개** 유지 (Mixamo 원본 재배포 금지 조건).
 
 ---

@@ -14,33 +14,41 @@ var phases: Node3D
 var _materials: Dictionary = {}
 
 
-func material(name: String, color: Color) -> StandardMaterial3D:
+const MATERIALS: String = "res://assets/materials/"
+
+## 표면 이름의 재질. tools/fetch_assets.py 가 만든 실사 재질(assets/materials/<이름>.tres)이 있으면 그것을,
+## 없으면 단색 그레이박스 재질을 쓴다.
+func material(name: String, color: Color) -> Material:
 	if not _materials.has(name):
-		var m := StandardMaterial3D.new()
-		m.resource_name = name
-		m.albedo_color = color
-		m.roughness = 0.9
-		_materials[name] = m
+		var path: String = MATERIALS + name + ".tres"
+		if ResourceLoader.exists(path):
+			_materials[name] = load(path)
+		else:
+			var m := StandardMaterial3D.new()
+			m.resource_name = name
+			m.albedo_color = color
+			m.roughness = 0.9
+			_materials[name] = m
 	return _materials[name]
 
 
-func ground() -> StandardMaterial3D:
+func ground() -> Material:
 	return material("ground", Color(0.42, 0.43, 0.44))
 
 
-func wall() -> StandardMaterial3D:
+func wall() -> Material:
 	return material("wall", Color(0.3, 0.31, 0.33))
 
 
-func block() -> StandardMaterial3D:
+func block() -> Material:
 	return material("block", Color(0.36, 0.36, 0.38))
 
 
-func prop() -> StandardMaterial3D:
+func prop() -> Material:
 	return material("prop", Color(0.58, 0.58, 0.56))
 
 
-func marker() -> StandardMaterial3D:
+func marker() -> Material:
 	return material("marker", Color(0.75, 0.62, 0.2))
 
 
@@ -53,13 +61,15 @@ func begin() -> void:
 	region.add_child(geometry)
 
 
-func _static_box(name: String, center: Vector3, size: Vector3, m: StandardMaterial3D, rot_deg: Vector3, body: StaticBody3D) -> StaticBody3D:
+func _static_box(name: String, center: Vector3, size: Vector3, m: Material, rot_deg: Vector3, body: StaticBody3D) -> StaticBody3D:
 	body.name = name
 	body.position = center
 	body.rotation_degrees = rot_deg
 	var mesh := BoxMesh.new()
 	mesh.size = size
 	mesh.material = m
+	# 라이트맵 베이크용 두 번째 UV.
+	mesh.add_uv2 = true
 	var mi := MeshInstance3D.new()
 	mi.name = "Mesh"
 	mi.mesh = mesh
@@ -73,12 +83,12 @@ func _static_box(name: String, center: Vector3, size: Vector3, m: StandardMateri
 	return body
 
 
-func box(name: String, center: Vector3, size: Vector3, m: StandardMaterial3D, rot_deg := Vector3.ZERO) -> void:
+func box(name: String, center: Vector3, size: Vector3, m: Material, rot_deg := Vector3.ZERO) -> void:
 	geometry.add_child(_static_box(name, center, size, m, rot_deg, StaticBody3D.new()))
 
 
 ## x0~x1, z0~z1 범위를 바닥(y=0)부터 높이 h 까지 채운다.
-func rect(name: String, x0: float, x1: float, z0: float, z1: float, h: float, m: StandardMaterial3D) -> void:
+func rect(name: String, x0: float, x1: float, z0: float, z1: float, h: float, m: Material) -> void:
 	box(name, Vector3((x0 + x1) * 0.5, h * 0.5, (z0 + z1) * 0.5), Vector3(absf(x1 - x0), h, absf(z1 - z0)), m)
 
 
@@ -109,12 +119,48 @@ func bake(tree_root: Node) -> void:
 	tree_root.remove_child(region)
 
 
-## 스테이지 루트(StageController) + 조명 + Phases 를 만든다. bake() 뒤에 부른다.
-func make_root(name: String, stage_data: Resource, sun_rotation := Vector3(-48, -25, 0)) -> void:
+## 스테이지 루트(StageController) + 환경·조명 + Phases 를 만든다. bake() 뒤에 부른다.
+## mood: "night" = 1장의 밤(달빛·안개), 그 외 = 훈련장용 해질녘.
+func make_root(name: String, stage_data: Resource, mood: String = "dusk") -> void:
 	scene_root = load("res://scripts/stage/stage_controller.gd").new()
 	scene_root.name = name
 	scene_root.set("stage_data", stage_data)
 
+	var we: WorldEnvironment = load("res://scripts/graphics/stage_environment.gd").new()
+	we.name = "WorldEnvironment"
+	we.environment = _night_environment() if mood == "night" else _dusk_environment()
+	scene_root.add_child(we)
+	var sun := DirectionalLight3D.new()
+	sun.shadow_enabled = true
+	sun.directional_shadow_max_distance = 90.0
+	if mood == "night":
+		sun.name = "Moon"
+		sun.rotation_degrees = Vector3(-52, 35, 0)
+		sun.light_color = Color(0.62, 0.74, 1.0)
+		sun.light_energy = 0.55
+		sun.light_volumetric_fog_energy = 0.5
+	else:
+		sun.name = "Sun"
+		sun.rotation_degrees = Vector3(-48, -25, 0)
+		sun.light_color = Color(1.0, 0.93, 0.82)
+	scene_root.add_child(sun)
+	scene_root.add_child(region)
+
+	# 정적 조명 베이크용. 클라우드에서는 구울 수 없으므로 에디터에서 "Bake Lightmaps"를 누른다(PROGRESS 참고).
+	var lightmap := LightmapGI.new()
+	lightmap.name = "LightmapGI"
+	lightmap.quality = LightmapGI.BAKE_QUALITY_MEDIUM
+	lightmap.bounces = 3
+	lightmap.interior = false
+	scene_root.add_child(lightmap)
+
+	phases = Node3D.new()
+	phases.name = "Phases"
+	scene_root.add_child(phases)
+	scene_root.set("phases_root", phases)
+
+
+func _dusk_environment() -> Environment:
 	var sky_mat := ProceduralSkyMaterial.new()
 	sky_mat.sky_top_color = Color(0.2, 0.27, 0.38)
 	sky_mat.sky_horizon_color = Color(0.62, 0.56, 0.5)
@@ -128,23 +174,126 @@ func make_root(name: String, stage_data: Resource, sun_rotation := Vector3(-48, 
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_SKY
 	env.ambient_light_energy = 1.8
 	env.tonemap_mode = Environment.TONE_MAPPER_FILMIC
-	var we := WorldEnvironment.new()
-	we.name = "WorldEnvironment"
-	we.environment = env
-	scene_root.add_child(we)
-	var sun := DirectionalLight3D.new()
-	sun.name = "Sun"
-	sun.rotation_degrees = sun_rotation
-	sun.light_color = Color(1.0, 0.93, 0.82)
-	sun.shadow_enabled = true
-	sun.directional_shadow_max_distance = 90.0
-	scene_root.add_child(sun)
-	scene_root.add_child(region)
+	env.ssao_enabled = true
+	return save_resource(env, "res://data/graphics/env_training_dusk.tres")
 
-	phases = Node3D.new()
-	phases.name = "Phases"
-	scene_root.add_child(phases)
-	scene_root.set("phases_root", phases)
+
+## 1장: 무너진 도시의 밤. 차가운 청록 안개 + (맵에 놓는) 화재의 주황.
+func _night_environment() -> Environment:
+	var env := Environment.new()
+	env.background_mode = Environment.BG_SKY
+	var sky := Sky.new()
+	var hdri_path: String = "res://assets/hdri/moonless_golf_2k.hdr"
+	if ResourceLoader.exists(hdri_path):
+		var panorama := PanoramaSkyMaterial.new()
+		panorama.panorama = load(hdri_path)
+		panorama.energy_multiplier = 2.5
+		sky.sky_material = panorama
+	else:
+		var sky_mat := ProceduralSkyMaterial.new()
+		sky_mat.sky_top_color = Color(0.02, 0.03, 0.06)
+		sky_mat.sky_horizon_color = Color(0.06, 0.09, 0.12)
+		sky_mat.ground_bottom_color = Color(0.01, 0.01, 0.02)
+		sky_mat.ground_horizon_color = Color(0.06, 0.09, 0.12)
+		sky.sky_material = sky_mat
+	env.sky = sky
+	# 밤하늘 HDRI 는 매우 어두워서 주변광은 색으로 직접 준다.
+	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+	env.ambient_light_color = Color(0.3, 0.4, 0.52)
+	env.ambient_light_energy = 0.55
+	env.reflected_light_source = Environment.REFLECTION_SOURCE_SKY
+	env.tonemap_mode = Environment.TONE_MAPPER_AGX
+	env.tonemap_exposure = 1.25
+	env.ssao_enabled = true
+	env.ssao_radius = 1.5
+	env.ssao_intensity = 2.5
+	env.glow_enabled = true
+	env.glow_intensity = 0.5
+	env.glow_bloom = 0.02
+	env.glow_hdr_threshold = 1.8
+	env.fog_enabled = true
+	env.fog_light_color = Color(0.12, 0.18, 0.23)
+	env.fog_density = 0.022
+	env.fog_sky_affect = 0.6
+	env.volumetric_fog_enabled = true
+	env.volumetric_fog_density = 0.02
+	env.volumetric_fog_albedo = Color(0.72, 0.8, 0.9)
+	env.volumetric_fog_anisotropy = 0.55
+	env.volumetric_fog_length = 96.0
+	# 0 으로 둔다: 밤하늘 HDRI 의 녹색 빛(조명 공해)이 안개에 얼룩으로 번진다.
+	env.volumetric_fog_ambient_inject = 0.0
+	# 대신 안개 자체가 옅게 빛나게 해서 공기가 보이게 한다.
+	env.volumetric_fog_emission = Color(0.05, 0.075, 0.1)
+	env.volumetric_fog_emission_energy = 1.0
+	env.adjustment_enabled = true
+	env.adjustment_contrast = 1.1
+	env.adjustment_saturation = 0.88
+	return save_resource(env, "res://data/graphics/env_ch1_night.tres")
+
+
+func _lights_holder() -> Node3D:
+	var holder: Node3D = scene_root.get_node_or_null("Lights")
+	if holder == null:
+		holder = Node3D.new()
+		holder.name = "Lights"
+		scene_root.add_child(holder)
+	return holder
+
+
+func _flicker(name: String, pos: Vector3, data_path: String, shadows: bool, volumetric: float = 0.5) -> OmniLight3D:
+	var light: OmniLight3D = load("res://scripts/graphics/flicker_light.gd").new()
+	light.name = name
+	light.position = pos
+	light.set("data", load(data_path))
+	light.shadow_enabled = shadows
+	light.omni_attenuation = 1.4
+	light.light_volumetric_fog_energy = volumetric
+	_lights_holder().add_child(light)
+	return light
+
+
+func _glow_box(parent: Node3D, size: Vector3, offset: Vector3, color: Color, energy: float) -> void:
+	var mat := StandardMaterial3D.new()
+	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	mat.albedo_color = color
+	mat.emission_enabled = true
+	mat.emission = color
+	mat.emission_energy_multiplier = energy
+	var mesh := BoxMesh.new()
+	mesh.size = size
+	mesh.material = mat
+	var mi := MeshInstance3D.new()
+	mi.name = "Glow"
+	mi.mesh = mesh
+	mi.position = offset
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	parent.add_child(mi)
+
+
+## 불타는 잔해: 흔들리는 주황 조명 + 불꽃 모형. pos 는 불꽃 위치(잔해 윗면 근처).
+func fire(name: String, pos: Vector3, shadows: bool = false) -> void:
+	var light := _flicker(name, pos + Vector3(0, 0.9, 0), "res://data/graphics/flicker_fire.tres", shadows)
+	_glow_box(light, Vector3(1.1, 0.7, 0.8), Vector3(0, -0.7, 0), Color(1.0, 0.5, 0.15), 3.0)
+
+
+## 가로등: 기둥(충돌 없음) + 차가운 흰 조명. 길 안내용.
+func lamp(name: String, pos: Vector3, height: float = 4.5) -> void:
+	var light := _flicker(name, pos + Vector3(0, height, 0), "res://data/graphics/flicker_lamp.tres", false, 0.35)
+	_glow_box(light, Vector3(0.5, 0.12, 0.3), Vector3.ZERO, Color(0.85, 0.92, 1.0), 4.0)
+	var pole_mesh := BoxMesh.new()
+	pole_mesh.size = Vector3(0.14, height, 0.14)
+	pole_mesh.material = wall()
+	var pole := MeshInstance3D.new()
+	pole.name = "Pole"
+	pole.mesh = pole_mesh
+	pole.position = Vector3(0, -height * 0.5, 0)
+	light.add_child(pole)
+
+
+## 붉은 비상등(맥동).
+func emergency_light(name: String, pos: Vector3) -> void:
+	var light := _flicker(name, pos, "res://data/graphics/flicker_emergency.tres", false)
+	_glow_box(light, Vector3(0.3, 0.2, 0.3), Vector3.ZERO, Color(1.0, 0.12, 0.08), 5.0)
 
 
 func phase(id: String) -> Node3D:

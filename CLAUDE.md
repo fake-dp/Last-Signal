@@ -30,6 +30,8 @@
   - 일부만: `tools/run_tests.sh -gtest=res://tests/unit/test_weapon.gd`
 - 화면을 볼 수 없으므로 시각 결과는 `tools/screenshot.sh <씬> artifacts/<이름>.png [--hold=aim,fire] [--pos=x,y,z] [--look=yaw,pitch]`로 남긴다 (xvfb + OpenGL 소프트웨어 렌더).
   - `--tap=ui_accept`로 브리핑을 넘긴 뒤의 화면을, `--call=_on_settings_pressed`처럼 씬 루트의 메서드를 불러 메뉴 화면을 찍을 수 있다.
+  - 안개·SSAO·그림자 같은 Forward+ 효과는 `RENDERER=vulkan tools/screenshot.sh …`로 찍어야 보인다(소프트웨어 Vulkan: `apt-get install -y mesa-vulkan-drivers`, 장당 약 30초). `--preset=0`, `--set=gfx_ssao:false`로 그래픽 옵션을 바꿔 찍을 수 있다.
+- 에셋: `python3 tools/fetch_assets.py` (목록은 `tools/assets_manifest.json`). 받은 뒤 임포트하고, 새 텍스처의 `.import`는 VRAM 압축·밉맵을 켠다(기존 것 참고). 클라우드 환경에는 `api.polyhaven.com`, `dl.polyhaven.org`가 허용돼 있어야 한다.
 - 테스트는 `tests/gut_pre_run.gd`가 저장·설정 경로를 테스트용으로 돌린 뒤 시작한다(실제 저장 파일을 건드리지 않음). 프로필을 바꾸는 테스트는 끝에서 `PlayerProfile.reset()`.
 - 테스트에서 `get_tree().paused = true`인 동안에는 `await`로 프레임을 기다리지 않는다(테스트 러너도 멈춘다).
 - 그레이박스 맵은 `tools/greybox/gen_*.gd`로 만든다 (`godot --headless --path . -s tools/greybox/gen_ch1_1.gd`). 지형·국면 배치·스테이지 데이터를 한 번에 생성하며, 다시 돌리면 씬과 `data/stages/`의 해당 파일을 덮어쓴다.

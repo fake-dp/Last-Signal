@@ -23,8 +23,9 @@ func _build() -> void:
 	_geometry(b)
 	b.bake(root)
 	var stage: Resource = b.save_resource(_stage_data(b), "res://data/stages/ch1_1.tres")
-	b.make_root("Ch1_1", stage)
+	b.make_root("Ch1_1", stage, "night")
 	_phases(b)
+	_lights(b)
 	# 부품 상자: 길에서 조금 벗어난 곳
 	b.parts("PartsCourtyard", Vector3(33, 0, 44))
 	b.parts("PartsPlaza", Vector3(-33, 0, -40))
@@ -111,6 +112,27 @@ func _geometry(b: RefCounted) -> void:
 	b.box("BusWreck", Vector3(-16, 1.4, -122), Vector3(10, 2.8, 2.6), b.prop(), Vector3(0, 20, 0))
 	b.box("TruckWreck", Vector3(17, 1.2, -121), Vector3(7, 2.4, 2.5), b.prop(), Vector3(0, -25, 0))
 	b.crate_table(Vector3(7, 0, -103))
+
+
+## 1장 색감: 차가운 밤 + 화재의 주황. 가로등은 다음에 갈 문을, 붉은 비상등은 탈출 지점을 알린다.
+func _lights(b: RefCounted) -> void:
+	b.fire("FireCourtyard", Vector3(-22, 1.4, 19))
+	b.fire("FirePlaza", Vector3(-18, 1.4, -20), true)
+	b.fire("FireLotSouth", Vector3(8, 1.4, -49))
+	b.fire("FireLotNorth", Vector3(-8, 1.4, -83))
+	b.fire("FireBus", Vector3(-16, 2.8, -122))
+	b.lamp("LampStart", Vector3(3, 0, 38))
+	b.lamp("LampGatePlazaWest", Vector3(-4.5, 0, 1.5))
+	b.lamp("LampGatePlazaEast", Vector3(4.5, 0, 1.5))
+	b.lamp("LampPlaza", Vector3(7, 0, -29))
+	b.lamp("LampGateLotWest", Vector3(-4.5, 0, -42.5))
+	b.lamp("LampGateLotEast", Vector3(4.5, 0, -42.5))
+	b.lamp("LampLotA", Vector3(25, 0, -58))
+	b.lamp("LampLotB", Vector3(-25, 0, -74))
+	b.lamp("LampLotC", Vector3(25, 0, -88))
+	b.lamp("LampMainGate", Vector3(-6.5, 0, -100.8))
+	b.emergency_light("EmergencyGateWest", Vector3(-4.5, 3.2, -129.6))
+	b.emergency_light("EmergencyGateEast", Vector3(4.5, 3.2, -129.6))
 
 
 func _phases(b: RefCounted) -> void:

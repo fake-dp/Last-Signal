@@ -34,12 +34,29 @@ var objective_markers: bool = true
 var master_volume: float = 1.0
 ## 무전 자막 글자 크기.
 var subtitle_size: int = 22
+
+# --- 그래픽 (Graphics 오토로드가 적용한다. 기본값 = 중간 프리셋) ---
+## 고른 프리셋 번호(0 낮음 ~ 3 최고). 개별 옵션을 따로 바꿨으면 -1.
+var gfx_preset: int = 1
+var gfx_shadow_quality: int = 1
+var gfx_ssao: bool = true
+var gfx_volumetric_fog: bool = true
+var gfx_render_scale: float = 1.0
+var gfx_fsr: bool = false
+## 0 없음, 1 FXAA, 2 TAA.
+var gfx_antialiasing: int = 1
+var gfx_effect_quality: int = 1
+var gfx_film_grain: bool = true
+## 0 = 제한 없음.
+var gfx_fps_limit: int = 0
 ## 바꾼 키: 액션 → {"type": "key"|"mouse", "code": int}. 없는 액션은 기본 키.
 var bindings: Dictionary = {}
 
 const _KEYS: Array[StringName] = [
 	&"mouse_sensitivity", &"ads_sensitivity_multiplier", &"gamepad_look_speed",
 	&"fov", &"head_bob_enabled", &"camera_shake_enabled", &"objective_markers", &"master_volume", &"subtitle_size",
+	&"gfx_preset", &"gfx_shadow_quality", &"gfx_ssao", &"gfx_volumetric_fog", &"gfx_render_scale", &"gfx_fsr",
+	&"gfx_antialiasing", &"gfx_effect_quality", &"gfx_film_grain", &"gfx_fps_limit",
 ]
 
 

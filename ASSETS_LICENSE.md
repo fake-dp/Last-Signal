@@ -9,3 +9,18 @@
 | 도구 | 출처 | 작성자 | 라이선스 | 경로 |
 |---|---|---|---|---|
 | GUT 9.7.1 (테스트 프레임워크) | https://github.com/bitwes/Gut | Tom "Butch" Wesley | MIT (`addons/gut/LICENSE.md`) | `addons/gut/` |
+
+## 내려받은 에셋 (tools/fetch_assets.py)
+
+<!-- fetch_assets:begin (자동 생성 — 직접 고치지 말 것) -->
+
+| 에셋 | 출처 | 작성자 | 라이선스 | 경로 |
+|---|---|---|---|---|
+| Asphalt 02 (`asphalt_02`, 2k) | https://polyhaven.com/a/asphalt_02 | Rob Tuytel | CC0 1.0 | `assets/textures/asphalt_02/` |
+| Concrete Wall 008 (`concrete_wall_008`, 2k) | https://polyhaven.com/a/concrete_wall_008 | Dario Barresi, Charlotte Baglioni | CC0 1.0 | `assets/textures/concrete_wall_008/` |
+| Concrete Tile Facade (`concrete_tile_facade`, 2k) | https://polyhaven.com/a/concrete_tile_facade | Charlotte Baglioni | CC0 1.0 | `assets/textures/concrete_tile_facade/` |
+| Dirty Concrete (`dirty_concrete`, 2k) | https://polyhaven.com/a/dirty_concrete | Rob Tuytel | CC0 1.0 | `assets/textures/dirty_concrete/` |
+| Corrugated Iron (`corrugated_iron`, 2k) | https://polyhaven.com/a/corrugated_iron | Jenelle van Heerden, Dimitrios Savva | CC0 1.0 | `assets/textures/corrugated_iron/` |
+| Moonless Golf (`moonless_golf`, 2k) | https://polyhaven.com/a/moonless_golf | Greg Zaal | CC0 1.0 | `assets/hdri/` |
+
+<!-- fetch_assets:end -->
