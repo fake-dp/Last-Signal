@@ -72,3 +72,4 @@
 - 브랜치: 지침은 마일스톤별 브랜치(`m0-…`, `m1-…`)지만 이번 세션은 지정된 브랜치 `claude/gifted-pasteur-t831hb` 하나에서 M0·M1을 함께 진행했다.
 - `export_presets.cfg`(Windows/macOS 내보내기)는 M10에서 만든다. 그때 `addons/gut`, `tests/`를 내보내기에서 제외할 것.
 - 클라우드 환경 메모: `godotengine.org` 다운로드 서버는 막혀 있고 GitHub 릴리스(godot-builds)만 열려 있다 — 설치 스크립트는 후자를 쓴다.
+- 클라우드 환경 메모: 기본(Default) 환경은 `lfs.github.com`이 막혀 있어 LFS 푸시가 실패한다 → 이 레포용 클라우드 환경 **`last-signal`** 을 만들었다(`lfs.github.com` 허용, 세션 시작 시 `tools/setup_godot.sh` 자동 실행). 다음 세션부터 이 환경을 선택할 것. 설치 스크립트는 새 세션에서 아직 검증되지 않았다.
