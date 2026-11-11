@@ -1,0 +1,38 @@
+# Last Signal — 작업 지침 (Claude용)
+
+1인용 실사풍 웨이브 생존 FPS. **Godot 4 + GDScript**, PC(Windows/macOS) 설치형, 완전 무료 개발.
+
+## 먼저 읽을 문서
+- `docs/PLANNING.md` — 스토리·스테이지·국면·성장·난이도
+- `docs/DESIGN.md` — 아트 방향·적·무기·맵·사운드·UI·무료 에셋 계획
+- `docs/DEVELOPMENT.md` — 구조·시스템 설계·성능·에셋 관리·**마일스톤(§7)**
+
+기획과 다르게 구현해야 하면 해당 문서도 함께 고친다.
+
+## 작업 방식
+- `docs/DEVELOPMENT.md` §7 마일스톤 순서(M0 → M10)대로. 지시받은 마일스톤만 끝까지 완성한다.
+- **그레이박스 먼저.** 재미 검증(M0~M4) 전에는 그래픽·에셋 작업을 하지 않는다. 임시 모형(캡슐·박스)으로 진행하고, 나중에 교체만 하면 되게 만든다.
+- 마일스톤이 끝나면: 헤드리스 임포트·테스트 통과 확인 → `docs/PROGRESS.md`에 한 일·확인 방법·남은 이슈 기록.
+- 브랜치는 마일스톤 단위 (`m1-player-shooting` 등). 커밋 메시지는 한국어로 간결하게.
+- 기획서에 답이 없는 결정은 합리적으로 정하고 `docs/PLANNING.md` §8 결정 대기에 근거를 남긴다.
+
+## 코드 규칙
+- GDScript **정적 타입 필수** (`var hp: int`, `func f(x: float) -> void`).
+- 게임 수치는 `data/`의 Resource(.tres)에만. 스크립트에 수치 하드코딩 금지.
+- 시스템 간 통신은 시그널 / `EventBus`. 노드 경로 하드코딩 최소화.
+- 매 프레임 객체 생성 금지, 탄피·데칼·파티클·적은 풀링.
+- `.godot/`, `assets_src/`, `export/`는 커밋하지 않는다. `.import` 파일은 커밋한다.
+
+## 환경 (클라우드 세션)
+- Godot가 없으면 `tools/setup_godot.sh`로 설치 (M0에서 작성). 버전은 `tools/GODOT_VERSION`.
+- 확인: `godot --headless --path . --import` 후 테스트 러너 실행 (M0에서 확정해 여기 추가).
+- 화면을 볼 수 없으므로 시각 결과는 스크린샷 스크립트로 `artifacts/`에 저장해 남긴다.
+
+## 에셋·라이선스
+- CC0 우선. 모든 외부 에셋은 `ASSETS_LICENSE.md`에 출처·라이선스·작성자 기록. 불분명하면 쓰지 않는다.
+- Mixamo·Sketchfab 등 로그인 필요한 에셋은 사람이 받아 넣는다 → 필요하면 `docs/PROGRESS.md`에 "사람이 할 일"로 요청.
+- 실제 총기 상표명 사용 금지 (가상 이름). 레포는 비공개 유지.
+- `assets/` 총량 800MB 이하 (Git LFS 무료 한도).
+
+## UI
+- 절제된 군용 HUD. **이모지 아이콘·템플릿 느낌 UI 금지.** 게임 내 텍스트 한국어, 폰트 Pretendard.
