@@ -7,11 +7,14 @@ extends Node
 
 enum State { IDLE, WAITING, ACTIVE, DONE, STOPPED }
 
-@export var wave_set: WaveSetData
 @export var pool: EnemyPool
-## SpawnPoint 들을 자식으로 가진 노드.
-@export var spawn_root: Node
-@export var autostart: bool = true
+
+var wave_set: WaveSetData
+## 웨이브가 끝나면 처음부터 반복한다 (배경 적). 반복 중에는 waves_completed 를 내지 않는다.
+var loop: bool = false
+## 일부 적이 플레이어 대신 노리는 대상(호위 대상)과 그 비율.
+var alt_target: Node3D = null
+var alt_target_ratio: float = 0.0
 
 var state: State = State.IDLE
 ## 현재(또는 다음) 웨이브 번호, 0부터.
@@ -30,25 +33,35 @@ var _player: PlayerController = null
 
 func _ready() -> void:
 	rng.randomize()
-	for child: Node in spawn_root.get_children():
-		if child is SpawnPoint:
-			_spawn_points.append(child)
 	_sight_query = PhysicsRayQueryParameters3D.new()
-	_sight_query.collision_mask = PhysicsLayers.WORLD
+	_sight_query.collision_mask = PhysicsLayers.WORLD | PhysicsLayers.GATE
 	EventBus.enemy_died.connect(_on_enemy_died)
-	if autostart:
-		start.call_deferred()
 
 
-func start() -> void:
+## 웨이브 묶음과 생성 지점을 받아 시작한다.
+func start(new_wave_set: WaveSetData, spawn_points: Array[SpawnPoint], repeat: bool = false) -> void:
 	_player = get_tree().get_first_node_in_group(&"player") as PlayerController
+	wave_set = new_wave_set
+	loop = repeat
+	_spawn_points = spawn_points
+	_alive.clear()
+	_entry_left.clear()
+	_entry_timer.clear()
 	wave_index = 0
 	_begin_wait(wave_set.first_wave_delay)
 
 
-## 진행을 멈춘다(플레이어 사망 등). 이미 나온 적은 그대로 둔다.
+## 진행을 멈춘다(국면 종료·플레이어 사망). 이미 나온 적은 그대로 둔다.
 func stop() -> void:
 	state = State.STOPPED
+	alt_target = null
+	alt_target_ratio = 0.0
+	_entry_left.clear()
+	_entry_timer.clear()
+
+
+func is_running() -> bool:
+	return state == State.WAITING or state == State.ACTIVE
 
 
 func alive_count() -> int:
@@ -106,7 +119,10 @@ func _process_spawning(delta: float) -> void:
 		if point == null:
 			_entry_timer[i] = wave_set.spawn_retry_interval
 			continue
-		var enemy: Enemy = pool.spawn(entry.enemy_scene, point.global_position, _player)
+		var target: Node3D = _player
+		if is_instance_valid(alt_target) and rng.randf() < alt_target_ratio:
+			target = alt_target
+		var enemy: Enemy = pool.spawn(entry.enemy_scene, point.global_position, target)
 		_alive[enemy] = true
 		_entry_left[i] -= 1
 		_entry_timer[i] = entry.spawn_interval
@@ -157,8 +173,11 @@ func _on_enemy_died(enemy: Node, _info: DamageInfo) -> void:
 		return
 	EventBus.wave_cleared.emit(wave_index + 1, wave_set.waves.size())
 	wave_index += 1
-	if wave_index >= wave_set.waves.size():
+	if wave_index < wave_set.waves.size():
+		_begin_wait(wave_set.intermission)
+	elif loop:
+		wave_index = 0
+		_begin_wait(wave_set.intermission)
+	else:
 		state = State.DONE
 		EventBus.waves_completed.emit()
-	else:
-		_begin_wait(wave_set.intermission)

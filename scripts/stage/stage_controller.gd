@@ -1,0 +1,226 @@
+class_name StageController
+extends Node3D
+## 스테이지 진행 전체: 브리핑 → 국면들(휴식 → 진행 → 완료) → 결과.
+## 국면이 시작될 때 체크포인트(플레이어 상태)를 저장하고, 죽거나 실패하면 그 국면 시작부터 다시 한다.
+
+enum State { BRIEFING, INTERMISSION, PLAYING, FAILED, COMPLETE }
+
+## HUD 목표 문구를 갱신하는 간격(초).
+const OBJECTIVE_REFRESH: float = 0.2
+## 체크포인트로 돌아온 뒤 적이 다시 나오기 전 여유(초).
+const RETRY_DELAY: float = 1.5
+
+@export var stage_data: StageData
+@export var kit: StageKit
+@export var player: PlayerController
+## PhaseAnchor 들의 부모.
+@export var phases_root: Node
+## 브리핑 화면 없이 바로 시작한다(테스트·디버그).
+@export var skip_briefing: bool = false
+## 끄면 begin_stage() 를 직접 부를 때까지 아무것도 시작하지 않는다(테스트).
+@export var autostart: bool = true
+
+var state: State = State.BRIEFING
+## 현재 국면, 0부터.
+var phase_index: int = -1
+var runner: PhaseRunner = null
+var stats: StageStats = StageStats.new()
+
+var _anchor: PhaseAnchor = null
+var _checkpoint: Dictionary = {}
+var _delay: float = 0.0
+var _refresh: float = 0.0
+var _last_detail: String = ""
+var _marker_active: bool = false
+var _started_any: bool = false
+
+
+func _ready() -> void:
+	EventBus.player_died.connect(_on_player_died)
+	EventBus.enemy_died.connect(_on_enemy_died)
+	EventBus.weapon_fired.connect(_on_weapon_fired)
+	EventBus.hit_confirmed.connect(_on_hit_confirmed)
+	_setup.call_deferred()
+
+
+func _setup() -> void:
+	kit.briefing.accepted.connect(begin_stage.bind(0))
+	kit.result.accepted.connect(_on_result_accepted)
+	GameState.set_stage(stage_data.chapter, stage_data.id)
+	if not autostart:
+		return
+	if skip_briefing:
+		begin_stage()
+	else:
+		player.input_locked = true
+		kit.briefing.open(stage_data)
+
+
+## 스테이지를 시작한다. from_phase 를 주면 그 국면부터(이전 국면의 문은 열어 둔다) — 디버그·테스트용.
+func begin_stage(from_phase: int = 0) -> void:
+	if phase_index >= 0:
+		return
+	player.input_locked = false
+	for i: int in from_phase:
+		(phases_root.get_node(NodePath(String(stage_data.phases[i].id))) as PhaseAnchor).open_gates()
+	_start_phase(from_phase)
+
+
+## 아직 어떤 국면도 진행한 적이 없다(스테이지의 첫 국면).
+func runner_never_started() -> bool:
+	return not _started_any
+
+
+func current_phase() -> PhaseData:
+	return stage_data.phases[phase_index] if phase_index >= 0 else null
+
+
+func _physics_process(delta: float) -> void:
+	match state:
+		State.INTERMISSION:
+			stats.time += delta
+			_delay -= delta
+			if _delay <= 0.0:
+				_begin_runner()
+		State.PLAYING:
+			stats.time += delta
+			runner.tick(delta)
+			if runner.failed:
+				_fail(runner.fail_reason)
+			elif runner.completed:
+				_complete_phase()
+			else:
+				_refresh -= delta
+				if _refresh <= 0.0:
+					_refresh = OBJECTIVE_REFRESH
+					_publish_objective()
+
+
+func _start_phase(index: int) -> void:
+	phase_index = index
+	var phase: PhaseData = stage_data.phases[index]
+	_anchor = phases_root.get_node(NodePath(String(phase.id))) as PhaseAnchor
+	_anchor.open_gates()
+	_checkpoint = player.capture_state()
+	# 맵에 Checkpoint 마커가 있으면 그 자리, 없으면 국면이 시작된 순간의 플레이어 위치.
+	var has_marker: bool = _anchor.checkpoint != null or runner_never_started()
+	_checkpoint["position"] = _anchor.checkpoint_position() if has_marker else player.global_position
+	_checkpoint["yaw"] = _anchor.checkpoint_yaw() if has_marker else player.look_yaw
+	if runner_never_started():
+		player.teleport(_anchor.checkpoint_position(), _anchor.checkpoint_yaw())
+	Radio.say_all(phase.radio_on_start)
+	_enter_intermission(phase.start_delay)
+
+
+func _enter_intermission(seconds: float) -> void:
+	state = State.INTERMISSION
+	_delay = seconds
+	var phase: PhaseData = current_phase()
+	EventBus.objective_changed.emit(phase.objective, "")
+	_set_marker(false, Vector3.ZERO)
+
+
+func _begin_runner() -> void:
+	var phase: PhaseData = current_phase()
+	runner = PhaseRunner.create(phase.kind)
+	runner.data = phase
+	runner.anchor = _anchor
+	runner.director = kit.director
+	runner.pool = kit.pool
+	runner.player = player
+	state = State.PLAYING
+	_started_any = true
+	_last_detail = ""
+	_refresh = 0.0
+	EventBus.phase_started.emit(phase_index + 1, stage_data.phases.size(), phase)
+	EventBus.announcement.emit(phase.objective)
+	runner.begin()
+
+
+func _complete_phase() -> void:
+	var phase: PhaseData = current_phase()
+	runner.end()
+	runner = null
+	_set_marker(false, Vector3.ZERO)
+	Radio.say_all(phase.radio_on_complete)
+	EventBus.phase_completed.emit(phase_index + 1, stage_data.phases.size(), phase)
+	if phase_index + 1 < stage_data.phases.size():
+		_start_phase(phase_index + 1)
+		return
+	state = State.COMPLETE
+	player.input_locked = true
+	EventBus.objective_changed.emit("", "")
+	EventBus.stage_completed.emit(stats)
+	kit.result.open_success(stage_data, stats)
+
+
+func _fail(reason: String) -> void:
+	if state == State.FAILED or state == State.COMPLETE:
+		return
+	if runner != null:
+		runner.end()
+		runner = null
+	kit.director.stop()
+	state = State.FAILED
+	stats.deaths += 1
+	player.input_locked = true
+	_set_marker(false, Vector3.ZERO)
+	Radio.clear()
+	EventBus.stage_failed.emit(reason)
+	kit.result.open_failure(reason)
+
+
+## 현재 국면의 시작 상태로 되돌린다.
+func restore_checkpoint() -> void:
+	kit.pool.release_all()
+	_anchor.reset_state()
+	player.restore_state(_checkpoint, _checkpoint["position"], _checkpoint["yaw"])
+	player.input_locked = false
+	EventBus.checkpoint_restored.emit(phase_index)
+	_enter_intermission(RETRY_DELAY)
+
+
+func _publish_objective() -> void:
+	var detail: String = runner.detail()
+	if detail != _last_detail:
+		_last_detail = detail
+		EventBus.objective_changed.emit(current_phase().objective, detail)
+	if runner.has_marker():
+		_set_marker(true, runner.marker_position())
+	else:
+		_set_marker(false, Vector3.ZERO)
+
+
+func _set_marker(active: bool, marker_position: Vector3) -> void:
+	if not active and not _marker_active:
+		return
+	_marker_active = active
+	EventBus.objective_marker_changed.emit(active, marker_position)
+
+
+func _on_result_accepted() -> void:
+	if state == State.FAILED:
+		restore_checkpoint()
+	elif state == State.COMPLETE and get_tree().current_scene == self:
+		Radio.clear()
+		get_tree().reload_current_scene()
+
+
+func _on_player_died() -> void:
+	_fail("사망")
+
+
+func _on_enemy_died(_enemy: Node, info: DamageInfo) -> void:
+	if info.source != player:
+		return
+	stats.kills += 1
+	if info.zone == Hitbox.Zone.HEAD:
+		stats.headshot_kills += 1
+
+
+func _on_weapon_fired() -> void:
+	stats.shots_fired += 1
+
+
+func _on_hit_confirmed(_zone: int, _killed: bool) -> void:
+	stats.shots_hit += 1

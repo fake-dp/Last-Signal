@@ -12,6 +12,8 @@ signal player_damaged(info: DamageInfo)
 signal interact_prompt_changed(prompt: String)
 
 # --- 무기 ---
+## 플레이어가 한 발 쐈다 (명중률 집계용).
+signal weapon_fired
 signal weapon_equipped(weapon_data: WeaponData)
 signal weapon_ammo_changed(in_magazine: int, in_reserve: int)
 signal weapon_reload_started(duration: float)
@@ -28,6 +30,8 @@ signal noise_emitted(position: Vector3, loudness: float)
 
 # --- 적 ---
 signal enemy_died(enemy: Node, info: DamageInfo)
+## 대기 중이던 적이 플레이어를 발견했다 (잠입 국면).
+signal enemy_alerted(enemy: Node)
 
 # --- 사격장 / 스테이지 ---
 signal target_destroyed(target: Node)
@@ -39,5 +43,21 @@ signal waves_completed
 signal enemies_remaining_changed(remaining: int)
 ## 화면 중앙에 잠깐 띄우는 안내 문구.
 signal announcement(text: String)
-## 스테이지 결과. 성공/실패와 안내 문구.
-signal stage_result(success: bool, text: String)
+
+# --- 스테이지 진행 (StageController) ---
+## index 는 1부터.
+signal phase_started(index: int, total: int, phase: PhaseData)
+signal phase_completed(index: int, total: int, phase: PhaseData)
+## HUD 상단 목표 문구와 진행 상황(예: "웨이브 2 / 4 · 남은 적 7").
+signal objective_changed(title: String, detail: String)
+## 목표 위치 표시. active 가 false 면 숨긴다.
+signal objective_marker_changed(active: bool, position: Vector3)
+signal search_item_collected(item: Node)
+signal checkpoint_restored(phase_index: int)
+signal stage_completed(stats: StageStats)
+## 사망·호위 실패 등. reason 은 표시용 문구.
+signal stage_failed(reason: String)
+
+# --- 무전 ---
+## 자막이 바뀌었다. text 가 비면 자막을 지운다.
+signal radio_line_changed(speaker: String, text: String)

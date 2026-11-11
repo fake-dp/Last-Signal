@@ -52,6 +52,14 @@ func add_armor_plates(count: int) -> int:
 	return added
 
 
+## 방탄판 상태를 되돌린다(체크포인트 복귀).
+func restore(plates: int, plate_health: float) -> void:
+	armor_plates = clampi(plates, 0, _stats.max_armor_plates)
+	top_plate_health = plate_health if armor_plates > 0 else 0.0
+	_time_since_damage = 0.0
+	_emit_armor()
+
+
 func broadcast() -> void:
 	_emit_armor()
 

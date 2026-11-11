@@ -17,11 +17,13 @@ var gamepad_look_speed: float = 180.0
 var fov: float = 90.0
 var head_bob_enabled: bool = true
 var camera_shake_enabled: bool = true
+## 목표 위치 표시(화면 마커).
+var objective_markers: bool = true
 var master_volume: float = 1.0
 
 const _KEYS: Array[StringName] = [
 	&"mouse_sensitivity", &"ads_sensitivity_multiplier", &"gamepad_look_speed",
-	&"fov", &"head_bob_enabled", &"camera_shake_enabled", &"master_volume",
+	&"fov", &"head_bob_enabled", &"camera_shake_enabled", &"objective_markers", &"master_volume",
 ]
 
 

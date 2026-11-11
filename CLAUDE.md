@@ -29,6 +29,8 @@
   - 직접 실행: `godot --headless --path . --import` → `godot --headless --path . -s addons/gut/gut_cmdln.gd`
   - 일부만: `tools/run_tests.sh -gtest=res://tests/unit/test_weapon.gd`
 - 화면을 볼 수 없으므로 시각 결과는 `tools/screenshot.sh <씬> artifacts/<이름>.png [--hold=aim,fire] [--pos=x,y,z] [--look=yaw,pitch]`로 남긴다 (xvfb + OpenGL 소프트웨어 렌더).
+  - `--tap=ui_accept`로 브리핑을 넘긴 뒤의 화면을 찍을 수 있다.
+- 그레이박스 맵은 `tools/greybox/gen_*.gd`로 만든다 (`godot --headless --path . -s tools/greybox/gen_ch1_1.gd`). 지형·국면 배치·스테이지 데이터를 한 번에 생성하며, 다시 돌리면 씬과 `data/stages/`의 해당 파일을 덮어쓴다.
 - `-s`로 실행하는 스크립트는 컴파일 시점에 오토로드 이름(EventBus 등)을 모른다 → 도구 스크립트에서는 오토로드·오토로드를 쓰는 클래스를 정적으로 참조하지 않는다.
 
 ## 에셋·라이선스

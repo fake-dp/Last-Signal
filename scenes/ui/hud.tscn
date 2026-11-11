@@ -7,6 +7,7 @@
 [ext_resource type="FontFile" path="res://assets/fonts/Pretendard-SemiBold.ttf" id="5_bold"]
 [ext_resource type="Script" path="res://scripts/ui/armor_pips.gd" id="6_armor"]
 [ext_resource type="Script" path="res://scripts/ui/damage_indicator.gd" id="7_damage"]
+[ext_resource type="Script" path="res://scripts/ui/objective_marker.gd" id="8_marker"]
 
 [sub_resource type="Theme" id="Theme_hud"]
 default_font = ExtResource("4_font")
@@ -15,6 +16,13 @@ Label/colors/font_color = Color(0.92, 0.94, 0.94, 1)
 Label/colors/font_shadow_color = Color(0, 0, 0, 0.5)
 Label/constants/shadow_offset_x = 1
 Label/constants/shadow_offset_y = 1
+
+[sub_resource type="StyleBoxFlat" id="Style_subtitle"]
+content_margin_left = 20.0
+content_margin_top = 8.0
+content_margin_right = 20.0
+content_margin_bottom = 8.0
+bg_color = Color(0, 0, 0, 0.5)
 
 [sub_resource type="StyleBoxFlat" id="Style_bar_bg"]
 bg_color = Color(0, 0, 0, 0.45)
@@ -178,33 +186,31 @@ grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("7_damage")
 
-[node name="WavePanel" type="VBoxContainer" parent="Root"]
+[node name="ObjectivePanel" type="VBoxContainer" parent="Root"]
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -240.0
+offset_left = -420.0
 offset_top = 40.0
-offset_right = 240.0
+offset_right = 420.0
 offset_bottom = 110.0
 grow_horizontal = 2
 mouse_filter = 2
 theme_override_constants/separation = 2
 
-[node name="Wave" type="Label" parent="Root/WavePanel"]
+[node name="Objective" type="Label" parent="Root/ObjectivePanel"]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_fonts/font = ExtResource("5_bold")
 theme_override_font_sizes/font_size = 24
-text = "웨이브"
 horizontal_alignment = 1
 
-[node name="Remaining" type="Label" parent="Root/WavePanel"]
+[node name="ObjectiveDetail" type="Label" parent="Root/ObjectivePanel"]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.92, 0.94, 0.94, 0.7)
 theme_override_font_sizes/font_size = 18
-text = "남은 적"
 horizontal_alignment = 1
 
 [node name="Announcement" type="Label" parent="Root"]
@@ -239,50 +245,54 @@ grow_vertical = 2
 theme_override_font_sizes/font_size = 22
 horizontal_alignment = 1
 
-[node name="Result" type="Control" parent="Root"]
+[node name="Subtitle" type="PanelContainer" parent="Root"]
 unique_name_in_owner = true
 layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
 anchor_bottom = 1.0
+offset_left = -560.0
+offset_top = -230.0
+offset_right = 560.0
+offset_bottom = -180.0
 grow_horizontal = 2
-grow_vertical = 2
+grow_vertical = 0
 mouse_filter = 2
+theme_override_styles/panel = SubResource("Style_subtitle")
 
-[node name="Dim" type="ColorRect" parent="Root/Result"]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
+[node name="Row" type="HBoxContainer" parent="Root/Subtitle"]
+layout_mode = 2
 mouse_filter = 2
-color = Color(0, 0, 0, 0.55)
-
-[node name="Box" type="VBoxContainer" parent="Root/Result"]
-layout_mode = 1
-anchors_preset = 14
-anchor_top = 0.5
-anchor_right = 1.0
-anchor_bottom = 0.5
-offset_top = -80.0
-offset_bottom = 80.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-theme_override_constants/separation = 16
+theme_override_constants/separation = 14
 alignment = 1
 
-[node name="ResultTitle" type="Label" parent="Root/Result/Box"]
+[node name="Speaker" type="Label" parent="Root/Subtitle/Row"]
 unique_name_in_owner = true
 layout_mode = 2
+size_flags_vertical = 0
+theme_override_colors/font_color = Color(1, 0.45, 0.1, 1)
 theme_override_fonts/font = ExtResource("5_bold")
-theme_override_font_sizes/font_size = 72
-horizontal_alignment = 1
-
-[node name="ResultHint" type="Label" parent="Root/Result/Box"]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.92, 0.94, 0.94, 0.7)
 theme_override_font_sizes/font_size = 22
-text = "Enter  다시 시작"
+
+[node name="Line" type="Label" parent="Root/Subtitle/Row"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+
+[node name="ObjectiveMarker" type="Control" parent="Root"]
+layout_mode = 0
+mouse_filter = 2
+script = ExtResource("8_marker")
+
+[node name="Distance" type="Label" parent="Root/ObjectiveMarker"]
+layout_mode = 0
+offset_left = -40.0
+offset_top = 12.0
+offset_right = 40.0
+offset_bottom = 36.0
+theme_override_colors/font_color = Color(1, 0.45, 0.1, 1)
+theme_override_font_sizes/font_size = 16
 horizontal_alignment = 1

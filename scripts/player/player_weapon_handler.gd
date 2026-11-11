@@ -33,6 +33,7 @@ func equip(new_weapon: Weapon) -> void:
 	weapon.reload_started.connect(_on_reload_started)
 	weapon.reload_finished.connect(_on_reload_finished)
 	weapon.hit_landed.connect(_on_hit_landed)
+	weapon.fired.connect(EventBus.weapon_fired.emit)
 	# HUD 등 다른 노드의 _ready 가 끝난 뒤에 알린다.
 	_broadcast_state.call_deferred()
 

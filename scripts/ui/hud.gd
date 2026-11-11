@@ -1,6 +1,6 @@
 class_name Hud
 extends CanvasLayer
-## HUD: 탄약(우하단), 체력·방탄판(좌하단), 조준선, 명중·피격 방향 표시, 웨이브 현황(상단), 안내 문구, 결과.
+## HUD: 탄약(우하단), 체력·방탄판(좌하단), 조준선, 명중·피격 방향 표시, 목표(상단), 안내 문구, 무전 자막(하단 중앙).
 ## 상태는 EventBus 로만 받는다.
 
 @export var accent_color: Color = Color(1.0, 0.45, 0.1)
@@ -22,26 +22,26 @@ var _announcement_tween: Tween
 @onready var _reload: Label = %Reload
 @onready var _health_value: Label = %HealthValue
 @onready var _health_bar: ProgressBar = %HealthBar
-@onready var _wave: Label = %Wave
-@onready var _remaining: Label = %Remaining
+@onready var _objective: Label = %Objective
+@onready var _objective_detail: Label = %ObjectiveDetail
+@onready var _subtitle: Control = %Subtitle
+@onready var _speaker: Label = %Speaker
+@onready var _line: Label = %Line
 @onready var _announcement: Label = %Announcement
 @onready var _interact: Label = %InteractPrompt
-@onready var _result: Control = %Result
-@onready var _result_title: Label = %ResultTitle
 
 
 func _ready() -> void:
 	_reload.visible = false
-	_wave.visible = false
-	_remaining.visible = false
+	_objective.visible = false
+	_objective_detail.visible = false
+	_subtitle.visible = false
 	_announcement.visible = false
 	_interact.visible = false
-	_result.visible = false
-	EventBus.wave_started.connect(_on_wave_started)
-	EventBus.enemies_remaining_changed.connect(_on_enemies_remaining_changed)
+	EventBus.objective_changed.connect(_on_objective_changed)
+	EventBus.radio_line_changed.connect(_on_radio_line_changed)
 	EventBus.announcement.connect(_on_announcement)
 	EventBus.interact_prompt_changed.connect(_on_interact_prompt_changed)
-	EventBus.stage_result.connect(_on_stage_result)
 	EventBus.weapon_equipped.connect(_on_weapon_equipped)
 	EventBus.weapon_ammo_changed.connect(_on_ammo_changed)
 	EventBus.weapon_reload_started.connect(_on_reload_started)
@@ -77,14 +77,17 @@ func _on_health_changed(current: float, maximum: float) -> void:
 	_health_value.add_theme_color_override(&"font_color", accent_color if low else text_color)
 
 
-func _on_wave_started(index: int, total: int) -> void:
-	_wave.text = "웨이브 %d / %d" % [index, total]
-	_wave.visible = true
+func _on_objective_changed(title: String, detail: String) -> void:
+	_objective.text = title
+	_objective.visible = title != ""
+	_objective_detail.text = detail
+	_objective_detail.visible = detail != ""
 
 
-func _on_enemies_remaining_changed(remaining: int) -> void:
-	_remaining.text = "남은 적 %d" % remaining
-	_remaining.visible = true
+func _on_radio_line_changed(speaker: String, text: String) -> void:
+	_subtitle.visible = text != ""
+	_speaker.text = speaker
+	_line.text = text
 
 
 func _on_announcement(text: String) -> void:
@@ -102,8 +105,3 @@ func _on_interact_prompt_changed(prompt: String) -> void:
 	_interact.visible = prompt != ""
 	_interact.text = "F  %s" % prompt
 
-
-func _on_stage_result(success: bool, text: String) -> void:
-	_result_title.text = text
-	_result_title.add_theme_color_override(&"font_color", text_color if success else accent_color)
-	_result.visible = true

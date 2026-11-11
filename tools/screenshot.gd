@@ -2,7 +2,8 @@ extends SceneTree
 ## 씬을 띄워 뷰포트 이미지를 저장한다 (클라우드에서 시각 확인용).
 ## 헤드리스는 렌더링이 없으므로 가상 디스플레이 + OpenGL 로 실행한다 → tools/screenshot.sh 참고.
 ##
-## 인자(-- 뒤): <씬 경로> <출력 png> [--frames=N] [--hold=액션,액션] [--pos=x,y,z] [--look=yaw도,pitch도]
+## 인자(-- 뒤): <씬 경로> <출력 png> [--frames=N] [--hold=액션,액션] [--tap=액션] [--pos=x,y,z] [--look=yaw도,pitch도]
+##   --tap   시작 0.5초 뒤 한 번 누르는 입력 액션 (예: ui_accept 로 브리핑 넘기기). --pos/--look 은 그 뒤에 적용
 ##   --hold  캡처 전까지 누르고 있을 입력 액션 (예: aim,fire)
 ##   --pos / --look  "Player" 노드를 옮기고 시점을 맞춘다
 
@@ -11,6 +12,8 @@ var _output: String = ""
 var _started: bool = false
 var _player: Node = null
 var _pose_args: PackedStringArray = PackedStringArray()
+var _tap_action: String = ""
+var _frame: int = 0
 
 
 func _initialize() -> void:
@@ -35,6 +38,8 @@ func _initialize() -> void:
 		elif arg.begins_with("--hold="):
 			for action: String in arg.trim_prefix("--hold=").split(","):
 				Input.action_press(action)
+		elif arg.begins_with("--tap="):
+			_tap_action = arg.trim_prefix("--tap=")
 		elif arg.begins_with("--pos=") or arg.begins_with("--look="):
 			_pose_args.append(arg)
 	_started = true
@@ -58,6 +63,15 @@ func _apply_pose() -> void:
 func _process(_delta: float) -> bool:
 	if not _started:
 		return false
+	_frame += 1
+	if _tap_action != "":
+		if _frame == 30:
+			var tap: InputEventAction = InputEventAction.new()
+			tap.action = _tap_action
+			tap.pressed = true
+			Input.parse_input_event(tap)
+		if _frame < 40:
+			return false
 	if not _pose_args.is_empty():
 		_apply_pose()
 	_frames_left -= 1

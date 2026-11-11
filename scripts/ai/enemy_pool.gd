@@ -7,7 +7,7 @@ var _scene_of: Dictionary[Enemy, PackedScene] = {}
 
 
 ## 적을 꺼내(없으면 새로 만들어) 지정 위치에 활성화한다.
-func spawn(scene: PackedScene, spawn_position: Vector3, target: Node3D) -> Enemy:
+func spawn(scene: PackedScene, spawn_position: Vector3, target: Node3D, idle: bool = false, facing_yaw: float = 0.0) -> Enemy:
 	var enemy: Enemy = null
 	var free_list: Array = _free.get_or_add(scene, [])
 	if free_list.is_empty():
@@ -17,7 +17,7 @@ func spawn(scene: PackedScene, spawn_position: Vector3, target: Node3D) -> Enemy
 		_scene_of[enemy] = scene
 	else:
 		enemy = free_list.pop_back()
-	enemy.activate(spawn_position, target)
+	enemy.activate(spawn_position, target, idle, facing_yaw)
 	return enemy
 
 

@@ -2,9 +2,11 @@ class_name Enemy
 extends CharacterBody3D
 ## 감염자 공통 AI: 상태 기계(추적 → 공격 → 휘청 → 사망) + NavigationAgent3D 길 찾기.
 ## EnemyPool 이 activate/deactivate 로 재사용한다. 수치는 EnemyData.
-## 잠입용 Idle/Alert(시야·소리 감지)는 M7에서 추가한다 — 지금은 생성 즉시 목표를 쫓는다.
+## 대기(IDLE) 상태에서는 시야·총성·피격으로 목표를 알아채면 추적으로 넘어간다(잠입 국면).
 
-enum State { INACTIVE, CHASE, ATTACK, STAGGER, DEAD }
+enum State { INACTIVE, IDLE, CHASE, ATTACK, STAGGER, DEAD }
+
+const ACTIVE_GROUP: StringName = &"active_enemies"
 
 signal died(enemy: Enemy, info: DamageInfo)
 ## 시체가 사라져 풀로 돌아갈 준비가 됐다.
@@ -14,6 +16,8 @@ signal finished(enemy: Enemy)
 
 var state: State = State.INACTIVE
 var target: Node3D = null
+## 대기 중 경계 정도(0~1). 1이 되면 발각.
+var detection: float = 0.0
 
 var _material: StandardMaterial3D
 var _gravity: float = 0.0
@@ -25,6 +29,8 @@ var _body_layer: int = 0
 var _body_mask: int = 0
 var _flash_tween: Tween
 var _death_tween: Tween
+var _target_radius: float = 0.0
+var _sight_query: PhysicsRayQueryParameters3D
 
 @onready var health: HealthComponent = $HealthComponent
 @onready var _agent: NavigationAgent3D = $NavigationAgent3D
@@ -42,15 +48,23 @@ func _ready() -> void:
 			(child as MeshInstance3D).material_override = _material
 	health.damaged.connect(_on_damaged)
 	health.died.connect(_on_died)
+	_sight_query = PhysicsRayQueryParameters3D.new()
+	_sight_query.collision_mask = PhysicsLayers.WORLD | PhysicsLayers.GATE
+	EventBus.noise_emitted.connect(_on_noise_emitted)
 	deactivate()
 
 
-## 풀에서 꺼내 지정 위치에 세운다.
-func activate(spawn_position: Vector3, new_target: Node3D) -> void:
+## 풀에서 꺼내 지정 위치에 세운다. idle 이면 목표를 알아챌 때까지 제자리에서 대기한다.
+func activate(spawn_position: Vector3, new_target: Node3D, idle: bool = false, facing_yaw: float = 0.0) -> void:
 	target = new_target
+	var radius: Variant = target.get(&"target_radius") if target != null else null
+	_target_radius = float(radius) if radius != null else 0.0
+	detection = 0.0
 	global_position = spawn_position
 	velocity = Vector3.ZERO
-	if target != null:
+	if idle:
+		rotation = Vector3(0.0, facing_yaw, 0.0)
+	elif target != null:
 		var to_target: Vector3 = target.global_position - spawn_position
 		rotation = Vector3(0.0, atan2(-to_target.x, -to_target.z), 0.0)
 	reset_physics_interpolation()
@@ -64,7 +78,8 @@ func activate(spawn_position: Vector3, new_target: Node3D) -> void:
 	_repath_timer = 0.0
 	_stagger_immunity = 0.0
 	visible = true
-	state = State.CHASE
+	state = State.IDLE if idle else State.CHASE
+	add_to_group(ACTIVE_GROUP)
 	set_physics_process(true)
 
 
@@ -72,6 +87,7 @@ func activate(spawn_position: Vector3, new_target: Node3D) -> void:
 func deactivate() -> void:
 	state = State.INACTIVE
 	target = null
+	remove_from_group(ACTIVE_GROUP)
 	visible = false
 	collision_layer = 0
 	collision_mask = 0
@@ -87,10 +103,21 @@ func is_alive() -> bool:
 	return state != State.INACTIVE and state != State.DEAD
 
 
+## 대기 상태에서 목표를 알아챈다.
+func alert() -> void:
+	if state != State.IDLE:
+		return
+	state = State.CHASE
+	detection = 1.0
+	EventBus.enemy_alerted.emit(self)
+
+
 func _physics_process(delta: float) -> void:
 	_stagger_immunity = maxf(_stagger_immunity - delta, 0.0)
 	var desired: Vector3 = Vector3.ZERO
 	match state:
+		State.IDLE:
+			_process_idle(delta)
 		State.CHASE:
 			desired = _process_chase(delta)
 		State.ATTACK:
@@ -110,11 +137,47 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 
 
+func _process_idle(delta: float) -> void:
+	if _can_see_target():
+		var distance: float = global_position.distance_to(target.global_position)
+		var closeness: float = 1.0 - clampf(distance / data.sight_range, 0.0, 1.0)
+		detection += delta / data.detect_time * lerpf(1.0, data.detect_close_multiplier, closeness)
+		if detection >= 1.0:
+			alert()
+	else:
+		detection = maxf(detection - data.detect_decay * delta, 0.0)
+
+
+func _can_see_target() -> bool:
+	if not is_instance_valid(target) or data.detect_time <= 0.0:
+		return false
+	var eye: Vector3 = global_position + Vector3(0.0, 1.5, 0.0)
+	var target_point: Vector3 = target.global_position + Vector3(0.0, 1.0, 0.0)
+	var to_target: Vector3 = target_point - eye
+	var sight: float = data.sight_range
+	if target.get(&"is_crouching") == true:
+		sight *= data.sight_crouch_multiplier
+	if to_target.length() > sight:
+		return false
+	var forward: Vector3 = -global_transform.basis.z
+	var flat: Vector3 = Vector3(to_target.x, 0.0, to_target.z).normalized()
+	if forward.angle_to(flat) > deg_to_rad(data.sight_angle) * 0.5:
+		return false
+	_sight_query.from = eye
+	_sight_query.to = target_point
+	return get_world_3d().direct_space_state.intersect_ray(_sight_query).is_empty()
+
+
+func _on_noise_emitted(noise_position: Vector3, loudness: float) -> void:
+	if state == State.IDLE and global_position.distance_to(noise_position) <= loudness:
+		alert()
+
+
 func _process_chase(delta: float) -> Vector3:
 	if not is_instance_valid(target):
 		return Vector3.ZERO
 	var to_target: Vector3 = target.global_position - global_position
-	var flat_distance: float = Vector2(to_target.x, to_target.z).length()
+	var flat_distance: float = Vector2(to_target.x, to_target.z).length() - _target_radius
 	if flat_distance <= data.attack_range and absf(to_target.y) <= data.attack_reach:
 		state = State.ATTACK
 		_state_timer = data.attack_windup
@@ -156,7 +219,7 @@ func _process_attack(delta: float) -> void:
 			_attack_landed = true
 			_state_timer = data.attack_recovery
 			_visual.rotation.x = 0.0
-			if to_target.length() <= data.attack_reach:
+			if to_target.length() - _target_radius <= data.attack_reach:
 				_strike(to_target)
 	elif _state_timer <= 0.0:
 		state = State.CHASE
@@ -180,6 +243,7 @@ func _face(direction: Vector3, delta: float) -> void:
 
 
 func _on_damaged(info: DamageInfo) -> void:
+	alert()
 	_material.albedo_color = data.hit_color
 	if _flash_tween != null:
 		_flash_tween.kill()
@@ -196,6 +260,7 @@ func _on_damaged(info: DamageInfo) -> void:
 
 func _on_died(info: DamageInfo) -> void:
 	state = State.DEAD
+	remove_from_group(ACTIVE_GROUP)
 	velocity = Vector3.ZERO
 	collision_layer = 0
 	collision_mask = 0

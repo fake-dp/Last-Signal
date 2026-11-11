@@ -1,0 +1,105 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/result_screen.gd" id="1_script"]
+[ext_resource type="FontFile" path="res://assets/fonts/Pretendard-Regular.ttf" id="2_font"]
+[ext_resource type="FontFile" path="res://assets/fonts/Pretendard-SemiBold.ttf" id="3_bold"]
+
+[sub_resource type="Theme" id="Theme_screen"]
+default_font = ExtResource("2_font")
+default_font_size = 22
+Label/colors/font_color = Color(0.92, 0.94, 0.94, 1)
+
+[node name="ResultScreen" type="CanvasLayer"]
+layer = 11
+script = ExtResource("1_script")
+
+[node name="Root" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = SubResource("Theme_screen")
+
+[node name="Background" type="ColorRect" parent="Root"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.03, 0.04, 0.05, 0.78)
+
+[node name="Box" type="VBoxContainer" parent="Root"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -360.0
+offset_top = -280.0
+offset_right = 360.0
+offset_bottom = 280.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="ResultSubtitle" type="Label" parent="Root/Box"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.92, 0.94, 0.94, 0.65)
+theme_override_font_sizes/font_size = 22
+horizontal_alignment = 1
+
+[node name="ResultTitle" type="Label" parent="Root/Box"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_bold")
+theme_override_font_sizes/font_size = 72
+horizontal_alignment = 1
+
+[node name="Rule" type="ColorRect" parent="Root/Box"]
+custom_minimum_size = Vector2(0, 1)
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.92, 0.94, 0.94, 0.35)
+
+[node name="StatsRow" type="HBoxContainer" parent="Root/Box"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="ResultStats" type="Label" parent="Root/Box/StatsRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.92, 0.94, 0.94, 0.65)
+theme_override_font_sizes/font_size = 24
+size_flags_horizontal = 3
+theme_override_constants/line_spacing = 12
+
+[node name="ResultValues" type="Label" parent="Root/Box/StatsRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_bold")
+theme_override_font_sizes/font_size = 24
+size_flags_horizontal = 3
+theme_override_constants/line_spacing = 12
+horizontal_alignment = 2
+
+[node name="Spacer" type="Control" parent="Root/Box"]
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="ResultHint" type="Label" parent="Root/Box"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.92, 0.94, 0.94, 0.65)
+theme_override_font_sizes/font_size = 22
+horizontal_alignment = 1
+

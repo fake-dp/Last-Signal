@@ -21,6 +21,19 @@ extends Resource
 @export var far_distance: float = 0.0
 @export var far_repath_multiplier: float = 1.0
 
+@export_group("감지 (대기 상태)")
+## 시야 거리(m)와 시야각(전체 각도, 도).
+@export var sight_range: float = 0.0
+@export var sight_angle: float = 0.0
+## 시야 끝에서 플레이어를 알아채는 데 걸리는 시간(초). 가까울수록 빨라진다.
+@export var detect_time: float = 0.0
+## 코앞에서는 알아채는 속도가 이 배율까지 빨라진다.
+@export var detect_close_multiplier: float = 1.0
+## 보이지 않을 때 경계가 풀리는 속도(1/초).
+@export var detect_decay: float = 0.0
+## 플레이어가 앉아 있을 때 시야 거리 배율.
+@export var sight_crouch_multiplier: float = 1.0
+
 @export_group("공격")
 @export var attack_damage: float = 0.0
 ## 이 거리 안에 들어오면 공격을 시작한다(m).

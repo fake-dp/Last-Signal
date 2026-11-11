@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="StageData" format=3]
+
+[ext_resource type="Script" path="res://scripts/stage/phase_data.gd" id="1_2stid"]
+[ext_resource type="Script" path="res://scripts/stage/radio_line.gd" id="2_elm2i"]
+[ext_resource type="Resource" path="res://data/stages/greybox_defense_waves.tres" id="3_ctfr8"]
+[ext_resource type="Script" path="res://scripts/stage/stage_data.gd" id="4_i2po1"]
+
+[sub_resource type="Resource" id="Resource_ao5st"]
+script = ExtResource("2_elm2i")
+speaker = "시그널"
+text = "훈련 종료. 나쁘지 않군."
+
+[sub_resource type="Resource" id="Resource_4i7cj"]
+script = ExtResource("2_elm2i")
+speaker = "시그널"
+text = "방어 훈련이다. 다섯 번 몰려온다. 전부 막아라."
+
+[sub_resource type="Resource" id="Resource_7ex38"]
+script = ExtResource("1_2stid")
+id = &"hold"
+objective = "마당을 지켜라"
+start_delay = 2.0
+wave_set = ExtResource("3_ctfr8")
+radio_on_start = Array[ExtResource("2_elm2i")]([SubResource("Resource_4i7cj")])
+radio_on_complete = Array[ExtResource("2_elm2i")]([SubResource("Resource_ao5st")])
+
+[resource]
+script = ExtResource("4_i2po1")
+id = "T-0"
+chapter = 0
+title = "방어 훈련"
+location = "그레이박스 훈련장"
+briefing = "가운데 마당을 지킨다. 적은 북·동·서 진입로로 들어온다.
+남쪽 데크는 높은 곳이고, 그 앞 보급 상자는 웨이브를 막아낼 때마다 다시 열린다."
+phases = Array[ExtResource("1_2stid")]([SubResource("Resource_7ex38")])

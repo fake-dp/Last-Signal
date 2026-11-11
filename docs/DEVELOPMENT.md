@@ -31,6 +31,7 @@ autoload/                 # 전역 싱글톤
   save_manager.gd         # user:// 저장/불러오기 (JSON)
   event_bus.gd            # 전역 시그널
   audio_manager.gd        # 버스·풀링된 3D 사운드
+  radio.gd                # 무전 자막 큐
   settings.gd             # 그래픽/입력/오디오 설정
 scenes/
   player/                 # 플레이어, 1인칭 카메라, 뷰모델
@@ -54,6 +55,7 @@ tools/
   setup_godot.sh          # 리눅스/맥에 Godot 바이너리(+ `--with-templates`로 export 템플릿) 설치
   run_tests.sh            # 헤드리스 임포트 검사 + GUT 테스트
   screenshot.sh / .gd     # 씬을 렌더링해 artifacts/ 에 PNG 저장
+  greybox/                # 그레이박스 맵 생성 스크립트 (gen_*.gd + greybox_builder.gd)
   fetch_assets.py         # assets_manifest.json 기준으로 CC0 에셋 다운로드
   assets_manifest.json    # 에셋 목록: URL·라이선스·해상도·저장 경로
 tests/
@@ -94,7 +96,7 @@ ASSETS_LICENSE.md
 
 ### 3.5 적 AI
 - 공통: **상태 기계**(Idle → Alert → Chase → Attack → Stagger → Dead), `NavigationAgent3D`로 길 찾기.
-  - M2 구현(`scripts/ai/enemy.gd`): Chase / Attack / Stagger / Dead. Idle·Alert(감지)는 잠입이 들어오는 M7에서 추가.
+  - 구현(`scripts/ai/enemy.gd`): Idle / Chase / Attack / Stagger / Dead. Idle 은 잠입 국면의 보초용(M3) — 시야(거리·각도·가림, 앉으면 거리 감소)로 경계가 차오르고, 총성·피격에는 즉시 반응한다. 병사용 Alert(수색)·분대 전파는 M7.
   - 적은 `EnemyPool`이 씬별로 풀링한다(`activate` / `deactivate`). 새 적 = `EnemyData`(.tres) + 모형 씬.
   - 내비메시는 맵 씬의 `NavigationRegion3D`에 베이크해서 저장한다(정적 충돌체 기준).
 - 감염자: 단순 추적 + 무리. 많은 수를 처리하도록 가볍게 (먼 개체는 AI·애니메이션 갱신 주기 낮춤).
@@ -105,11 +107,20 @@ ASSETS_LICENSE.md
 
 ### 3.6 스테이지 · 국면 · 웨이브
 - `StageData`: 국면 목록. 각 국면 = 종류(HOLD/SEARCH/PUSH/ESCORT/STEALTH/EXTRACT) + 목표 + 웨이브 목록 + 체크포인트 위치.
+  - M3 구현: `StageData`(번호·제목·브리핑·국면들) → `PhaseData`(종류·목표 문구·휴식 시간·`WaveSetData`·종류별 설정·무전 대사).
+  - 맵 쪽은 `Phases/<국면 id>` 노드(`PhaseAnchor`) 아래에 그 국면의 것들을 둔다: `Checkpoint`, `SpawnPoint`, `PhaseGate`(국면 시작 시 열리는 문), `GoalZone`, `SearchItem`, `SupplyCrate`, `EscortUnit` + `Path3D`, `SentryPoint`.
+  - `StageController`(맵 루트)가 브리핑 → 국면(휴식 → 진행 → 완료) → 결과를 진행한다. 국면 규칙은 `scripts/stage/phases/`의 `PhaseRunner` 6종.
+  - 공용 노드(적 풀·웨이브 디렉터·HUD·브리핑·결과 화면)는 `scenes/stages/common/stage_kit.tscn` 하나로 묶었다 → 새 맵 = 지형 + Phases + Player + StageKit.
+  - `PhaseGate`는 물리 레이어 `gate`(6)를 쓴다. 내비메시 베이크는 `world`(1)만 읽으므로 문 자리에도 길이 이어진다.
 - `WaveDirector`: 웨이브 정의(적 종류·수·간격·생성 지점 그룹)를 읽어 생성. **플레이어 시야 밖 생성 지점**만 사용. 동시 활성 적 상한 준수.
   - M2 구현: `WaveSetData`(웨이브 목록·상한·최소 거리) → `WaveData` → `WaveEntry`(씬·수·간격·그룹). 생성 지점은 `SpawnPoint`(Marker3D + group). "시야 밖" = 카메라 절두체 밖이거나 벽에 가림. 조건에 맞는 지점이 없으면 가장 먼 지점.
   - M3의 `StageData`가 방어 국면마다 `WaveSetData`를 참조한다.
 - `ObjectiveTracker`: 국면 목표 진행 → 완료 시 다음 국면. 이벤트는 `EventBus`로.
+  - M3에서는 별도 노드 없이 `StageController` + `PhaseRunner`가 맡는다 (`objective_changed`, `objective_marker_changed`, `phase_started/completed`).
 - 체크포인트: 국면 시작 시 플레이어 상태(무기·탄약·체력) 스냅샷 저장.
+  - 죽거나 국면에 실패(호위 대상 사망)하면 그 국면의 `Checkpoint` 위치에서 스냅샷 상태로 다시 시작한다. 적은 전부 회수, 그 국면의 목표물·보급 상자·호위 대상은 초기화, 이전 국면의 진행(열린 문 등)은 유지.
+- 무전: 오토로드 `Radio`가 `RadioLine`(화자·대사·시간)을 줄 세워 자막으로 띄운다. 국면 시작·사건·완료 때 `PhaseData`의 대사를 재생.
+- 결과 기록: `StageStats`(시간·처치·헤드샷·명중률·재시도).
 
 ### 3.7 저장
 - `user://save.json`: 장·스테이지 진행, 별, 수집품, 크레딧·부품, 무기·강화, 설정.

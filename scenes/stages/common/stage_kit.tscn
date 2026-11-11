@@ -1,0 +1,30 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/stage/stage_kit.gd" id="1_kit"]
+[ext_resource type="Script" path="res://scripts/ai/enemy_pool.gd" id="2_pool"]
+[ext_resource type="Script" path="res://scripts/stage/wave_director.gd" id="3_director"]
+[ext_resource type="Script" path="res://scripts/util/impact_pool.gd" id="4_impact"]
+[ext_resource type="Resource" path="res://data/effects/impact.tres" id="5_impact_data"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="6_hud"]
+[ext_resource type="PackedScene" path="res://scenes/ui/briefing_screen.tscn" id="7_briefing"]
+[ext_resource type="PackedScene" path="res://scenes/ui/result_screen.tscn" id="8_result"]
+
+[node name="StageKit" type="Node"]
+script = ExtResource("1_kit")
+
+[node name="EnemyPool" type="Node3D" parent="."]
+script = ExtResource("2_pool")
+
+[node name="WaveDirector" type="Node" parent="." node_paths=PackedStringArray("pool")]
+script = ExtResource("3_director")
+pool = NodePath("../EnemyPool")
+
+[node name="ImpactPool" type="Node3D" parent="."]
+script = ExtResource("4_impact")
+data = ExtResource("5_impact_data")
+
+[node name="Hud" parent="." instance=ExtResource("6_hud")]
+
+[node name="BriefingScreen" parent="." instance=ExtResource("7_briefing")]
+
+[node name="ResultScreen" parent="." instance=ExtResource("8_result")]

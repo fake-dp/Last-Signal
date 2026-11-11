@@ -6,20 +6,22 @@ const WALKER: PackedScene = preload("res://scenes/enemies/infected/walker.tscn")
 const RUNNER: PackedScene = preload("res://scenes/enemies/infected/runner.tscn")
 const ACTIONS: Array[StringName] = [&"fire", &"aim", &"interact", &"move_forward"]
 
-var stage: DefenseStage
+var stage: StageController
 var player: PlayerController
 var pool: EnemyPool
 var director: WaveDirector
+var anchor: PhaseAnchor
 var weapon: Weapon
 
 
 func before_each() -> void:
 	stage = MAP_SCENE.instantiate()
-	director = stage.get_node("WaveDirector")
-	director.autostart = false
+	stage.autostart = false
 	add_child_autofree(stage)
 	player = stage.get_node("Player")
-	pool = stage.get_node("EnemyPool")
+	pool = stage.kit.pool
+	director = stage.kit.director
+	anchor = stage.get_node("Phases/hold")
 	await wait_physics_frames(20)
 	weapon = player.current_weapon()
 	weapon.rng.seed = 7
@@ -27,6 +29,7 @@ func before_each() -> void:
 
 
 func after_each() -> void:
+	Radio.clear()
 	for action: StringName in ACTIONS:
 		Input.action_release(action)
 
@@ -55,7 +58,7 @@ func _kill(enemy: Enemy) -> void:
 
 ## 웨이브 구성은 그대로 두고 시간만 줄인 사본.
 func _fast_waves() -> WaveSetData:
-	var fast: WaveSetData = director.wave_set.duplicate_deep(Resource.DEEP_DUPLICATE_INTERNAL)
+	var fast: WaveSetData = stage.stage_data.phases[0].wave_set.duplicate_deep(Resource.DEEP_DUPLICATE_INTERNAL)
 	fast.first_wave_delay = 0.1
 	fast.intermission = 0.1
 	fast.spawn_retry_interval = 0.05
@@ -63,6 +66,16 @@ func _fast_waves() -> WaveSetData:
 		for entry: WaveEntry in wave.entries:
 			entry.start_delay = 0.0
 			entry.spawn_interval = 0.02
+	return fast
+
+
+## 시간만 줄인 웨이브로 스테이지를 시작한다.
+func _begin_fast_stage() -> WaveSetData:
+	var fast: WaveSetData = _fast_waves()
+	stage.stage_data = stage.stage_data.duplicate_deep(Resource.DEEP_DUPLICATE_INTERNAL)
+	stage.stage_data.phases[0].wave_set = fast
+	stage.stage_data.phases[0].start_delay = 0.0
+	stage.begin_stage()
 	return fast
 
 
@@ -165,9 +178,9 @@ func test_headshot_staggers() -> void:
 
 
 func test_spawn_points_are_out_of_sight() -> void:
-	director.wave_set = _fast_waves()
-	director.start()
-	director.stop()
+	var fast: WaveSetData = _fast_waves()
+	director.start(fast, anchor.spawn_points)
+	director.state = WaveDirector.State.IDLE
 	# 마당 한가운데에서 북쪽 진입로를 바라본다.
 	await _place_looking_at(Vector3(0.0, 0.05, 1.0), Vector3(0.0, 1.6, -30.0))
 	assert_true(director.is_visible_to_player(Vector3(0.0, 0.1, -30.0)), "진입로 끝은 보인다")
@@ -177,14 +190,13 @@ func test_spawn_points_are_out_of_sight() -> void:
 		var point: SpawnPoint = director.pick_spawn_point(&"north")
 		assert_eq(point.group, &"north")
 		assert_false(director.is_visible_to_player(point.global_position), "보이는 지점은 고르지 않는다")
-		assert_gte(point.global_position.distance_to(player.global_position), director.wave_set.min_spawn_distance)
+		assert_gte(point.global_position.distance_to(player.global_position), fast.min_spawn_distance)
 
 
 func test_active_enemy_cap_is_respected() -> void:
 	var fast: WaveSetData = _fast_waves()
 	fast.max_active_enemies = 3
-	director.wave_set = fast
-	director.start()
+	director.start(fast, anchor.spawn_points)
 	await wait_seconds(1.0)
 	assert_eq(director.alive_count(), 3, "상한까지만 생성")
 	assert_eq(director.remaining_count(), fast.waves[0].total_count())
@@ -199,16 +211,14 @@ func test_active_enemy_cap_is_respected() -> void:
 
 func test_five_waves_defended_end_to_end() -> void:
 	watch_signals(EventBus)
-	var fast: WaveSetData = _fast_waves()
-	director.wave_set = fast
-	director.start()
+	var fast: WaveSetData = _begin_fast_stage()
 	var total: int = 0
 	for wave: WaveData in fast.waves:
 		total += wave.total_count()
 	var killed: int = 0
 	var peak_alive: int = 0
 	var deadline: int = Time.get_ticks_msec() + 40000
-	while director.state != WaveDirector.State.DONE and Time.get_ticks_msec() < deadline:
+	while stage.state != StageController.State.COMPLETE and Time.get_ticks_msec() < deadline:
 		await wait_physics_frames(10)
 		peak_alive = maxi(peak_alive, director.alive_count())
 		for enemy: Node in pool.get_children():
@@ -216,46 +226,72 @@ func test_five_waves_defended_end_to_end() -> void:
 				_kill(enemy as Enemy)
 				killed += 1
 	assert_eq(fast.waves.size(), 5)
-	assert_eq(director.state, WaveDirector.State.DONE, "5웨이브를 모두 막아낸다")
+	assert_eq(stage.state, StageController.State.COMPLETE, "5웨이브를 모두 막아낸다")
 	assert_eq(killed, total, "정의된 수만큼만 나온다")
 	assert_lte(peak_alive, fast.max_active_enemies)
 	assert_signal_emit_count(EventBus, "wave_started", 5)
 	assert_signal_emit_count(EventBus, "wave_cleared", 5)
 	assert_signal_emit_count(EventBus, "waves_completed", 1)
-	assert_true(stage.finished)
-	var hud: Hud = stage.get_node("Hud")
-	assert_true((hud.get_node("%Result") as Control).visible)
-	assert_eq((hud.get_node("%ResultTitle") as Label).text, "방어 성공")
-	assert_eq((hud.get_node("%Wave") as Label).text, "웨이브 5 / 5")
-	assert_eq((hud.get_node("%Remaining") as Label).text, "남은 적 0")
+	assert_signal_emit_count(EventBus, "phase_completed", 1)
+	assert_signal_emitted(EventBus, "stage_completed")
+	assert_true(stage.kit.result.visible)
+	assert_eq((stage.kit.result.get_node("%ResultTitle") as Label).text, "임무 완료")
+	assert_true(player.input_locked)
 
 
-func test_player_death_fails_stage() -> void:
+func test_hud_shows_objective_and_wave_progress() -> void:
+	_begin_fast_stage()
+	await wait_seconds(0.8)
+	var hud: Hud = stage.kit.hud
+	assert_eq((hud.get_node("%Objective") as Label).text, "마당을 지켜라")
+	assert_string_starts_with((hud.get_node("%ObjectiveDetail") as Label).text, "웨이브 1 / 5")
+
+
+func test_player_death_fails_then_checkpoint_restores() -> void:
 	watch_signals(EventBus)
-	director.wave_set = _fast_waves()
-	director.start()
-	await wait_seconds(0.3)
+	_begin_fast_stage()
+	await wait_seconds(0.5)
+	weapon.ammo_in_magazine = 3
+	player.teleport(Vector3(3.0, 0.05, 3.0))
+	assert_gt(director.alive_count(), 0)
 	var info: DamageInfo = DamageInfo.new()
 	info.amount = 9999.0
 	info.direction = Vector3.FORWARD
 	assert_true(player.take_damage(info))
 	await wait_physics_frames(3)
-	assert_signal_emitted_with_parameters(EventBus, "stage_result", [false, "사망"])
-	assert_eq(director.state, WaveDirector.State.STOPPED)
+	assert_signal_emitted_with_parameters(EventBus, "stage_failed", ["사망"])
+	assert_eq(stage.state, StageController.State.FAILED)
+	assert_false(director.is_running())
 	assert_false(player.controls_active)
-	var hud: Hud = stage.get_node("Hud")
-	assert_eq((hud.get_node("%HealthValue") as Label).text, "0")
-	assert_true((hud.get_node("%Result") as Control).visible)
+	assert_true(stage.kit.result.visible)
+	assert_eq((stage.kit.result.get_node("%ResultTitle") as Label).text, "사망")
+	assert_eq((stage.kit.hud.get_node("%HealthValue") as Label).text, "0")
+
+	stage.restore_checkpoint()
+	await wait_physics_frames(3)
+	assert_signal_emitted(EventBus, "checkpoint_restored")
+	assert_true(player.health.is_alive(), "되살아난다")
+	assert_eq(player.health.current_health, player.stats.max_health)
+	assert_eq(player.vitals.armor_plates, player.stats.start_armor_plates)
+	assert_eq(weapon.ammo_in_magazine, weapon.data.magazine_size, "탄약도 국면 시작 때로")
+	assert_almost_eq(player.global_position.x, 0.0, 0.2, "체크포인트 위치로")
+	assert_true(player.controls_active)
+	assert_eq(stage.stats.deaths, 1)
+	for enemy: Node in pool.get_children():
+		assert_eq((enemy as Enemy).state, Enemy.State.INACTIVE, "적은 모두 회수")
+	await wait_seconds(StageController.RETRY_DELAY + 0.6)
+	assert_eq(stage.state, StageController.State.PLAYING, "국면을 처음부터 다시 진행")
+	assert_gt(director.alive_count(), 0)
 
 
-func test_ammo_crate_refills_once_per_wave() -> void:
-	var crate: AmmoCrate = stage.get_node("AmmoCrate")
-	var prompt: Label = stage.get_node("Hud").get_node("%InteractPrompt")
+func test_supply_crate_refills_once_per_wave() -> void:
+	var crate: SupplyCrate = anchor.get_node("SupplyCrate")
+	var prompt: Label = stage.kit.hud.get_node("%InteractPrompt")
 	weapon.reserve_ammo = 10
 	assert_false(prompt.visible)
 	await _place_looking_at(Vector3(4.6, 0.05, 6.4), crate.global_position + Vector3(0.0, 0.2, 0.0))
 	assert_true(prompt.visible, "바라보면 안내가 뜬다")
-	assert_eq(prompt.text, "F  탄약 보급")
+	assert_eq(prompt.text, "F  보급 받기")
 	Input.action_press(&"interact")
 	await wait_physics_frames(3)
 	Input.action_release(&"interact")

@@ -21,6 +21,12 @@ func reset() -> void:
 	health_changed.emit(current_health, max_health)
 
 
+## 체력을 지정 값으로 되돌린다(체크포인트 복귀).
+func set_health(value: float) -> void:
+	current_health = clampf(value, 0.0, max_health)
+	health_changed.emit(current_health, max_health)
+
+
 func is_alive() -> bool:
 	return current_health > 0.0
 

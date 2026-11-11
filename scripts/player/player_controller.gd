@@ -20,12 +20,17 @@ var look_pitch: float = 0.0
 var is_sprinting: bool = false
 var is_crouching: bool = false
 var is_sliding: bool = false
-## 조작 가능 여부 (마우스가 풀려 있으면 false).
-var controls_active: bool = true
+## 조작 가능 여부: 마우스가 잡혀 있고, 잠겨 있지 않고, 살아 있을 때.
+var controls_active: bool:
+	get:
+		return _mouse_active and not input_locked and health != null and health.is_alive()
+## 브리핑·결과 화면 동안 스테이지가 조작을 잠근다.
+var input_locked: bool = false
 ## 조준 정도(0~1)와 그에 따른 이동 속도 배율. 무기 쪽에서 넣어준다.
 var aim_blend: float = 0.0
 var aim_move_multiplier: float = 1.0
 
+var _mouse_active: bool = true
 var _capsule: CapsuleShape3D
 var _current_height: float = 0.0
 var _visual_height: float = 0.0
@@ -66,11 +71,11 @@ func _ready() -> void:
 	_ceiling_cast.shape = probe
 	_ceiling_cast.position = Vector3(0.0, movement.crouch_height - movement.capsule_radius, 0.0)
 	_ceiling_cast.target_position = Vector3(0.0, movement.stand_height - movement.crouch_height, 0.0)
-	_ceiling_cast.collision_mask = PhysicsLayers.WORLD
+	_ceiling_cast.collision_mask = PhysicsLayers.WORLD | PhysicsLayers.GATE
 	_ceiling_cast.enabled = false
 
 	_lean_query = PhysicsRayQueryParameters3D.new()
-	_lean_query.collision_mask = PhysicsLayers.WORLD
+	_lean_query.collision_mask = PhysicsLayers.WORLD | PhysicsLayers.GATE
 	_lean_query.exclude = [get_rid()]
 
 	look_yaw = rotation.y
@@ -87,20 +92,18 @@ func _ready() -> void:
 	vitals.setup(stats, health)
 	# HUD 등 다른 노드의 _ready 가 끝난 뒤에 한 번 더 알린다.
 	_broadcast_state.call_deferred()
-	_set_controls_active(true)
+	_set_mouse_active(true)
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed(&"pause") and health.is_alive():
-		_set_controls_active(not controls_active)
+	if event.is_action_pressed(&"pause"):
+		_set_mouse_active(not _mouse_active)
 		get_viewport().set_input_as_handled()
-	elif not health.is_alive():
-		return
-	elif not controls_active:
+	elif not _mouse_active:
 		if event is InputEventMouseButton and (event as InputEventMouseButton).pressed:
-			_set_controls_active(true)
+			_set_mouse_active(true)
 			get_viewport().set_input_as_handled()
-	elif event is InputEventMouseMotion:
+	elif controls_active and event is InputEventMouseMotion:
 		var motion: InputEventMouseMotion = event
 		apply_look(motion.relative * Settings.mouse_sensitivity * _aim_sensitivity())
 
@@ -125,6 +128,30 @@ func teleport(target_position: Vector3, yaw: float = look_yaw) -> void:
 ## 피해를 받는다 (방탄판 → 체력). 적의 공격이 호출한다.
 func take_damage(info: DamageInfo) -> bool:
 	return vitals.apply_damage(info)
+
+
+## 체크포인트용 상태 스냅샷(체력·방탄판·탄약).
+func capture_state() -> Dictionary:
+	var weapon: Weapon = current_weapon()
+	return {
+		"health": health.current_health,
+		"armor_plates": vitals.armor_plates,
+		"top_plate_health": vitals.top_plate_health,
+		"magazine": weapon.ammo_in_magazine if weapon != null else 0,
+		"reserve": weapon.reserve_ammo if weapon != null else 0,
+	}
+
+
+## 스냅샷 상태로 되돌리고 지정 위치에 세운다(죽었으면 되살아난다).
+func restore_state(state: Dictionary, spawn_position: Vector3, yaw: float) -> void:
+	health.set_health(float(state["health"]))
+	vitals.restore(int(state["armor_plates"]), float(state["top_plate_health"]))
+	var weapon: Weapon = current_weapon()
+	if weapon != null:
+		weapon.set_ammo(int(state["magazine"]), int(state["reserve"]))
+	is_sliding = false
+	look_pitch = 0.0
+	teleport(spawn_position, yaw)
 
 
 func current_weapon() -> Weapon:
@@ -300,8 +327,8 @@ func _aim_sensitivity() -> float:
 	return lerpf(1.0, Settings.ads_sensitivity_multiplier, aim_blend)
 
 
-func _set_controls_active(active: bool) -> void:
-	controls_active = active
+func _set_mouse_active(active: bool) -> void:
+	_mouse_active = active
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED if active else Input.MOUSE_MODE_VISIBLE
 
 
@@ -315,7 +342,6 @@ func _broadcast_state() -> void:
 
 
 func _on_died(_info: DamageInfo) -> void:
-	# 죽으면 조작을 멈춘다. 마우스는 잡아둔 채로 둔다(재시작은 스테이지가 처리).
-	controls_active = false
+	# 죽으면 조작이 멈춘다(controls_active). 재시작은 스테이지가 처리.
 	velocity = Vector3.ZERO
 	EventBus.player_died.emit()

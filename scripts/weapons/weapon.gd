@@ -106,6 +106,17 @@ func request_reload() -> bool:
 	return true
 
 
+## 탄약을 지정 값으로 되돌린다(체크포인트 복귀). 재장전·반동도 초기화한다.
+func set_ammo(in_magazine: int, in_reserve: int) -> void:
+	var was_reloading: bool = is_reloading
+	initialize()
+	ammo_in_magazine = clampi(in_magazine, 0, data.magazine_size)
+	reserve_ammo = clampi(in_reserve, 0, data.reserve_ammo_max)
+	ammo_changed.emit(ammo_in_magazine, reserve_ammo)
+	if was_reloading:
+		reload_finished.emit()
+
+
 func add_reserve_ammo(amount: int) -> int:
 	var added: int = clampi(amount, 0, data.reserve_ammo_max - reserve_ammo)
 	if added > 0:
