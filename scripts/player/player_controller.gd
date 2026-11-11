@@ -51,6 +51,7 @@ var _lean_query: PhysicsRayQueryParameters3D
 @onready var vitals: PlayerVitals = $Vitals
 @onready var weapon_handler: PlayerWeaponHandler = $Head/CameraRig/Camera3D/WeaponHandler
 @onready var thrower: PlayerThrower = $Head/CameraRig/Camera3D/Thrower
+@onready var flashlight: PlayerFlashlight = $Head/CameraRig/Camera3D/Flashlight
 @onready var camera: Camera3D = $Head/CameraRig/Camera3D
 @onready var camera_rig: CameraRig = $Head/CameraRig
 @onready var _collision: CollisionShape3D = $CollisionShape3D

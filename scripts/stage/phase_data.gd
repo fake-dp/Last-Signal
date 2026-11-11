@@ -2,7 +2,7 @@ class_name PhaseData
 extends Resource
 ## 국면 하나의 정의. 맵 씬의 Phases/<id> (PhaseAnchor) 와 짝을 이룬다.
 
-enum Kind { HOLD, SEARCH, PUSH, ESCORT, STEALTH, EXTRACT }
+enum Kind { HOLD, SEARCH, PUSH, ESCORT, STEALTH, EXTRACT, BOSS }
 
 ## 맵 씬에서 이 국면의 PhaseAnchor 노드 이름.
 @export var id: StringName = &""
@@ -28,6 +28,6 @@ enum Kind { HOLD, SEARCH, PUSH, ESCORT, STEALTH, EXTRACT }
 
 @export_group("무전")
 @export var radio_on_start: Array[RadioLine] = []
-## 국면 도중의 사건: STEALTH 발각, EXTRACT 시간 종료.
+## 국면 도중의 사건: STEALTH 발각, EXTRACT 시간 종료, BOSS 단계 변화.
 @export var radio_on_event: Array[RadioLine] = []
 @export var radio_on_complete: Array[RadioLine] = []

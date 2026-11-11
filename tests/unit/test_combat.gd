@@ -59,3 +59,19 @@ func test_hitbox_without_health_is_harmless() -> void:
 	var hitbox: Hitbox = Hitbox.new()
 	add_child_autofree(hitbox)
 	assert_false(hitbox.apply_hit(_damage(10.0)))
+
+
+func test_hitbox_damage_multiplier_scales_damage() -> void:
+	var armor: Hitbox = Hitbox.new()
+	armor.health = health
+	armor.damage_multiplier = 0.2
+	add_child_autofree(armor)
+	armor.apply_hit(_damage(50.0))
+	assert_almost_eq(health.current_health, 90.0, 0.001, "방어구: 20%만")
+	var weak: Hitbox = Hitbox.new()
+	weak.health = health
+	weak.damage_multiplier = 1.5
+	add_child_autofree(weak)
+	weak.apply_hit(_damage(20.0))
+	assert_almost_eq(health.current_health, 60.0, 0.001, "약점: 1.5배")
+

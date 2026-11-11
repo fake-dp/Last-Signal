@@ -24,6 +24,9 @@ content_margin_right = 20.0
 content_margin_bottom = 8.0
 bg_color = Color(0, 0, 0, 0.5)
 
+[sub_resource type="StyleBoxFlat" id="Style_boss_fill"]
+bg_color = Color(1, 0.45, 0.1, 0.95)
+
 [sub_resource type="StyleBoxFlat" id="Style_bar_bg"]
 bg_color = Color(0, 0, 0, 0.45)
 
@@ -219,6 +222,37 @@ layout_mode = 2
 theme_override_colors/font_color = Color(0.92, 0.94, 0.94, 0.7)
 theme_override_font_sizes/font_size = 18
 horizontal_alignment = 1
+
+[node name="BossPanel" type="VBoxContainer" parent="Root"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -360.0
+offset_top = 118.0
+offset_right = 360.0
+offset_bottom = 160.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_constants/separation = 4
+
+[node name="BossName" type="Label" parent="Root/BossPanel"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.45, 0.1, 1)
+theme_override_fonts/font = ExtResource("5_bold")
+theme_override_font_sizes/font_size = 20
+horizontal_alignment = 1
+
+[node name="BossBar" type="ProgressBar" parent="Root/BossPanel"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 6)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/background = SubResource("Style_bar_bg")
+theme_override_styles/fill = SubResource("Style_boss_fill")
+show_percentage = false
 
 [node name="Announcement" type="Label" parent="Root"]
 unique_name_in_owner = true

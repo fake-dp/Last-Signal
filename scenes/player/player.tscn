@@ -6,6 +6,7 @@
 [ext_resource type="Script" path="res://scripts/player/camera_rig.gd" id="4_rig"]
 [ext_resource type="Script" path="res://scripts/player/player_weapon_handler.gd" id="5_handler"]
 [ext_resource type="Script" path="res://scripts/player/player_thrower.gd" id="10_thrower"]
+[ext_resource type="Script" path="res://scripts/player/player_flashlight.gd" id="11_flash"]
 [ext_resource type="Script" path="res://scripts/combat/health_component.gd" id="7_health"]
 [ext_resource type="Script" path="res://scripts/player/player_vitals.gd" id="8_vitals"]
 [ext_resource type="Script" path="res://scripts/player/player_interactor.gd" id="9_interact"]
@@ -39,6 +40,11 @@ player = NodePath("../../../..")
 
 [node name="Interactor" type="RayCast3D" parent="Head/CameraRig/Camera3D" node_paths=PackedStringArray("player")]
 script = ExtResource("9_interact")
+player = NodePath("../../../..")
+
+[node name="Flashlight" type="SpotLight3D" parent="Head/CameraRig/Camera3D" node_paths=PackedStringArray("player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.12, -0.1, 0)
+script = ExtResource("11_flash")
 player = NodePath("../../../..")
 
 [node name="Thrower" type="Node3D" parent="Head/CameraRig/Camera3D" node_paths=PackedStringArray("player")]

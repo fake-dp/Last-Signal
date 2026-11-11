@@ -1,0 +1,118 @@
+[gd_resource type="Resource" script_class="StageData" format=3]
+
+[ext_resource type="Script" path="res://scripts/stage/phase_data.gd" id="1_lj0st"]
+[ext_resource type="Script" path="res://scripts/stage/radio_line.gd" id="2_gylas"]
+[ext_resource type="Resource" path="res://data/stages/ch1_2_push_waves.tres" id="3_sh3ei"]
+[ext_resource type="Resource" path="res://data/stages/ch1_2_search_waves.tres" id="4_g7lee"]
+[ext_resource type="Resource" path="res://data/stages/ch1_2_hold_waves.tres" id="5_ivt0a"]
+[ext_resource type="Resource" path="res://data/stages/ch1_2_escort_waves.tres" id="6_qaib5"]
+[ext_resource type="Script" path="res://scripts/stage/stage_data.gd" id="7_0y5xp"]
+
+[sub_resource type="Resource" id="Resource_0jqx1"]
+script = ExtResource("2_gylas")
+speaker = "시그널"
+text = "휴게소다. 근처에 버스 한 대가 서 있다 — 연료만 있으면 움직인다."
+
+[sub_resource type="Resource" id="Resource_bxd2k"]
+script = ExtResource("2_gylas")
+speaker = "시그널"
+text = "도심은 끝났다. 고속도로를 타고 북쪽으로 빠져나가야 한다."
+
+[sub_resource type="Resource" id="Resource_j5v2d"]
+script = ExtResource("2_gylas")
+speaker = "시그널"
+text = "부풀어 오른 놈이 보이면 가까이 두지 마라. 터지면서 독을 뿌린다."
+
+[sub_resource type="Resource" id="Resource_sld13"]
+script = ExtResource("1_lj0st")
+id = &"push"
+kind = 2
+objective = "멈춰 선 차들 사이로 북쪽 휴게소까지 가라"
+start_delay = 4.0
+wave_set = ExtResource("3_sh3ei")
+loop_waves = true
+radio_on_start = Array[ExtResource("2_gylas")]([SubResource("Resource_bxd2k"), SubResource("Resource_j5v2d")])
+radio_on_complete = Array[ExtResource("2_gylas")]([SubResource("Resource_0jqx1")])
+
+[sub_resource type="Resource" id="Resource_bbwft"]
+script = ExtResource("2_gylas")
+speaker = "시그널"
+text = "연료 확보. 버스로 가라."
+
+[sub_resource type="Resource" id="Resource_gwy71"]
+script = ExtResource("2_gylas")
+speaker = "시그널"
+text = "연료통 세 개. 휴게소 건물 뒤와 트럭 주변을 뒤져라."
+
+[sub_resource type="Resource" id="Resource_oywki"]
+script = ExtResource("1_lj0st")
+id = &"search"
+kind = 1
+objective = "버스에 넣을 연료통을 찾아라"
+start_delay = 5.0
+wave_set = ExtResource("4_g7lee")
+loop_waves = true
+radio_on_start = Array[ExtResource("2_gylas")]([SubResource("Resource_gwy71")])
+radio_on_complete = Array[ExtResource("2_gylas")]([SubResource("Resource_bbwft")])
+
+[sub_resource type="Resource" id="Resource_g7atv"]
+script = ExtResource("2_gylas")
+speaker = "시그널"
+text = "급유 완료. 시동이 걸렸다."
+
+[sub_resource type="Resource" id="Resource_kysud"]
+script = ExtResource("2_gylas")
+speaker = "시그널"
+text = "급유에 시간이 걸린다. 그동안 버스 주변을 지켜라."
+
+[sub_resource type="Resource" id="Resource_i32h1"]
+script = ExtResource("2_gylas")
+speaker = "시그널"
+text = "상자에서 보급을 챙겨라."
+
+[sub_resource type="Resource" id="Resource_quiqy"]
+script = ExtResource("1_lj0st")
+id = &"hold"
+objective = "연료를 넣는 동안 버스를 지켜라"
+start_delay = 15.0
+wave_set = ExtResource("5_ivt0a")
+radio_on_start = Array[ExtResource("2_gylas")]([SubResource("Resource_kysud"), SubResource("Resource_i32h1")])
+radio_on_complete = Array[ExtResource("2_gylas")]([SubResource("Resource_g7atv")])
+
+[sub_resource type="Resource" id="Resource_1y2x2"]
+script = ExtResource("2_gylas")
+speaker = "시그널"
+text = "차단선 통과. 생존자들은 무사하다. 넌 다음 목적지로 간다 — 병원이다."
+
+[sub_resource type="Resource" id="Resource_je3xn"]
+script = ExtResource("2_gylas")
+speaker = "시그널"
+text = "버스는 느리다. 곁에 붙어서 앞길을 치워라. 놈들이 붙으면 버스가 멈춘다."
+
+[sub_resource type="Resource" id="Resource_8lpd7"]
+script = ExtResource("1_lj0st")
+id = &"escort"
+kind = 3
+objective = "버스가 차단선을 빠져나갈 때까지 호위하라"
+start_delay = 8.0
+wave_set = ExtResource("6_qaib5")
+loop_waves = true
+escort_target_ratio = 0.5
+radio_on_start = Array[ExtResource("2_gylas")]([SubResource("Resource_je3xn")])
+radio_on_complete = Array[ExtResource("2_gylas")]([SubResource("Resource_1y2x2")])
+
+[resource]
+script = ExtResource("7_0y5xp")
+id = "1-2"
+title = "정체된 고속도로"
+location = "노스게이트 북부 순환도로"
+briefing = "도심을 빠져나가는 길은 멈춰 선 차들로 막혀 있다.
+
+시그널이 찾은 유일한 탈출 수단은 휴게소에 버려진 버스 한 대. 연료를 구해 생존자들을 태우고 차단선을 넘겨라.
+
+새 위협: 블로터 — 가까이서 터지며 독가스를 남긴다. 멀리서 처치하라."
+phases = Array[ExtResource("1_lj0st")]([SubResource("Resource_sld13"), SubResource("Resource_oywki"), SubResource("Resource_quiqy"), SubResource("Resource_8lpd7")])
+scene_path = "res://scenes/stages/ch1_2/ch1_2.tscn"
+clear_credits = 350
+clear_parts = 3
+parts_per_pickup = 1

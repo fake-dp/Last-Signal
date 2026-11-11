@@ -26,6 +26,8 @@ static func create(kind: PhaseData.Kind) -> PhaseRunner:
 			return PhaseEscort.new()
 		PhaseData.Kind.STEALTH:
 			return PhaseStealth.new()
+		PhaseData.Kind.BOSS:
+			return PhaseBoss.new()
 		_:
 			return PhaseExtract.new()
 

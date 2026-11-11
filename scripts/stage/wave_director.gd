@@ -7,6 +7,9 @@ extends Node
 
 enum State { IDLE, WAITING, ACTIVE, DONE, STOPPED }
 
+## 웨이브 묶음 없이 증원만 올 때의 동시 활성 상한.
+const DEFAULT_MAX_ACTIVE: int = 30
+
 @export var pool: EnemyPool
 
 var wave_set: WaveSetData
@@ -36,6 +39,7 @@ func _ready() -> void:
 	_sight_query = PhysicsRayQueryParameters3D.new()
 	_sight_query.collision_mask = PhysicsLayers.WORLD | PhysicsLayers.GATE
 	EventBus.enemy_died.connect(_on_enemy_died)
+	EventBus.reinforcements_requested.connect(_on_reinforcements_requested)
 
 
 ## 웨이브 묶음과 생성 지점을 받아 시작한다.
@@ -163,6 +167,28 @@ func is_visible_to_player(point: Vector3) -> bool:
 		if space.intersect_ray(_sight_query).is_empty():
 			return true
 	return false
+
+
+## 스크리머·보스가 부른 증원. 웨이브가 진행 중이면 그 웨이브의 적으로 센다(다 잡아야 끝난다).
+func _on_reinforcements_requested(source: Node3D, enemy_scene: PackedScene, count: int) -> void:
+	if _player == null:
+		_player = get_tree().get_first_node_in_group(&"player") as PlayerController
+	var limit: int = wave_set.max_active_enemies if wave_set != null else DEFAULT_MAX_ACTIVE
+	for i: int in count:
+		if get_tree().get_nodes_in_group(Enemy.ACTIVE_GROUP).size() >= limit:
+			break
+		var at: Vector3 = source.global_position
+		var point: SpawnPoint = pick_spawn_point(&"") if wave_set != null and not _spawn_points.is_empty() else null
+		if point != null:
+			at = point.global_position
+		else:
+			# 생성 지점이 없으면 부른 적 주변에 내놓는다.
+			at += Vector3(rng.randf_range(-2.5, 2.5), 0.1, rng.randf_range(-2.5, 2.5))
+		var enemy: Enemy = pool.spawn(enemy_scene, at, _player)
+		if state == State.ACTIVE:
+			_alive[enemy] = true
+	if state == State.ACTIVE:
+		EventBus.enemies_remaining_changed.emit(remaining_count())
 
 
 func _on_enemy_died(enemy: Node, _info: DamageInfo) -> void:

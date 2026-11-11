@@ -66,6 +66,7 @@ func begin_stage(from_phase: int = 0) -> void:
 	if phase_index >= 0:
 		return
 	player.input_locked = false
+	player.flashlight.set_on(stage_data.dark)
 	for i: int in from_phase:
 		(phases_root.get_node(NodePath(String(stage_data.phases[i].id))) as PhaseAnchor).open_gates()
 	_start_phase(from_phase)

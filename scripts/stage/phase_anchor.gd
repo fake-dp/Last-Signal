@@ -11,6 +11,8 @@ var sentry_points: Array[SentryPoint] = []
 var goal_zone: GoalZone = null
 var escort: EscortUnit = null
 var checkpoint: Marker3D = null
+## 이 국면이 시작되면 켜지는 조명("PhaseLights" 노드 아래).
+var phase_lights: Array[Light3D] = []
 
 var _resettable: Array[Node] = []
 
@@ -30,6 +32,8 @@ func checkpoint_yaw() -> float:
 func open_gates() -> void:
 	for gate: PhaseGate in gates:
 		gate.open()
+	for light: Light3D in phase_lights:
+		light.visible = true
 
 
 ## 체크포인트로 돌아갈 때: 목표물·보급 상자·호위 대상을 국면 시작 상태로.
@@ -54,6 +58,9 @@ func _collect(node: Node) -> void:
 			escort = child
 		elif child is Marker3D and child.name == &"Checkpoint":
 			checkpoint = child
+		elif child is Light3D and node.name == &"PhaseLights":
+			phase_lights.append(child)
+			(child as Light3D).visible = false
 		if child.has_method(&"reset_phase_state"):
 			_resettable.append(child)
 		_collect(child)

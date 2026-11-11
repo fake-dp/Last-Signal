@@ -36,6 +36,15 @@ signal enemy_died(enemy: Node, info: DamageInfo)
 ## 대기 중이던 적이 플레이어를 발견했다 (잠입 국면).
 signal enemy_alerted(enemy: Node)
 
+## 바닥에 위험 구역(독가스 등)을 남긴다. HazardPool 이 처리한다.
+signal hazard_requested(data: HazardData, position: Vector3)
+## 적(스크리머·보스)이 증원을 부른다. WaveDirector 가 생성한다.
+signal reinforcements_requested(source: Node3D, enemy_scene: PackedScene, count: int)
+## 보스 체력·단계. 보스가 죽으면 boss_defeated.
+signal boss_health_changed(boss_name: String, current: float, maximum: float)
+signal boss_phase_changed(phase: int)
+signal boss_defeated
+
 # --- 사격장 / 스테이지 ---
 signal target_destroyed(target: Node)
 ## index 는 1부터.

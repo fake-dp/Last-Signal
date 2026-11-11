@@ -115,6 +115,10 @@ func test_clear_shop_retry_loop() -> void:
 	PlayerProfile.credits = maxi(PlayerProfile.credits, 2000)
 	var before: int = PlayerProfile.credits
 	var armory: Armory = await _open_armory()
+	assert_eq(armory.selected_stage.id, "1-2", "다음 스테이지가 열리고 선택된다")
+	assert_false(armory._stage_buttons["1-2"].disabled)
+	assert_true(armory._stage_buttons["1-3"].disabled, "그다음은 아직 잠겨 있다")
+	armory.select_stage(PlayerProfile.CATALOG.stage("1-1"))
 	assert_string_contains(armory._stage_info.text, "클리어 1회")
 	armory.select_weapon(&"r12_shotgun")
 	assert_false(armory._buy_button.disabled, "1-1을 깼으니 산탄총이 풀린다")

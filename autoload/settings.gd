@@ -10,7 +10,7 @@ const REBINDABLE: Dictionary[StringName, String] = {
 	&"lean_left": "왼쪽 기울이기", &"lean_right": "오른쪽 기울이기",
 	&"fire": "사격", &"aim": "조준", &"reload": "재장전", &"interact": "상호작용",
 	&"weapon_1": "주무기", &"weapon_2": "보조무기",
-	&"grenade": "수류탄", &"throw_secondary": "보조 투척",
+	&"grenade": "수류탄", &"throw_secondary": "보조 투척", &"flashlight": "손전등",
 }
 const FOV_MIN: float = 70.0
 const FOV_MAX: float = 110.0

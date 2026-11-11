@@ -17,6 +17,12 @@ extends Resource
 ## 방탄판 한 장이 막아주는 피해량.
 @export var armor_plate_health: float = 0.0
 
+@export_group("손전등")
+@export var flashlight_range: float = 0.0
+@export var flashlight_energy: float = 0.0
+## 빛의 원뿔 각도(도).
+@export var flashlight_angle: float = 0.0
+
 @export_group("상호작용")
 ## 상호작용 가능한 거리(m).
 @export var interact_range: float = 0.0

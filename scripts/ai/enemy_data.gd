@@ -9,6 +9,8 @@ extends Resource
 ## 그레이박스 모형 색.
 @export var color: Color = Color.GRAY
 @export var hit_color: Color = Color.WHITE
+## 이름이 Armor / Tumor 로 시작하는 모형 조각의 색(방어구·약점).
+@export var accent_color: Color = Color.BLACK
 ## 처치 시 크레딧.
 @export var credit_reward: int = 0
 
@@ -48,6 +50,33 @@ extends Resource
 @export var attack_lean_angle: float = 0.0
 ## 공격 뒤 다시 움직이기까지(초).
 @export var attack_recovery: float = 0.0
+
+## 공격 순간 목표 쪽으로 튀어 나가는 속도(m/s). 0이면 제자리에서 휘두른다.
+@export var attack_lunge_speed: float = 0.0
+## 이 거리보다 가까이는 다가가지 않는다(스크리머). 0이면 끝까지 붙는다.
+@export var keep_distance: float = 0.0
+
+@export_group("자폭 (블로터)")
+## true 면 공격이 휘두르기 대신 자폭이다.
+@export var explodes: bool = false
+## 죽을 때도 터진다.
+@export var explodes_on_death: bool = false
+@export var explosion_radius: float = 0.0
+@export var explosion_damage: float = 0.0
+@export var explosion_edge_damage: float = 0.0
+## 터질 때 부풀어 오르는 배율(위협 신호).
+@export var swell_scale: float = 1.0
+## 터진 자리에 남기는 위험 구역. 없으면 남기지 않는다.
+@export var hazard: HazardData
+
+@export_group("비명 (스크리머)")
+## 비어 있지 않으면 비명으로 이 적을 불러온다.
+@export var scream_scene: PackedScene
+@export var scream_count: int = 0
+## 이 거리 안에서 목표가 보이면 비명을 지른다(m).
+@export var scream_range: float = 0.0
+@export var scream_windup: float = 0.0
+@export var scream_cooldown: float = 0.0
 
 @export_group("피격 반응")
 ## 한 번에 이 이상 피해를 받거나 머리를 맞으면 휘청인다.

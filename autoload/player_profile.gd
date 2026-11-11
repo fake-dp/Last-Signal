@@ -189,12 +189,17 @@ func build_weapon_data(id: StringName) -> WeaponData:
 
 # ---------- 특성 ----------
 
-func perk_slots() -> int:
+## 열린 장 수. 1장은 처음부터, 그 뒤는 장 보스를 깰 때마다.
+func chapters_unlocked() -> int:
 	var chapter: int = 1
 	for stage: StageData in CATALOG.stages:
-		if is_stage_unlocked(stage):
-			chapter = maxi(chapter, stage.chapter)
-	return mini(chapter * CATALOG.perk_slots_per_chapter, CATALOG.max_perk_slots)
+		if stage.unlocks_chapter > 0 and cleared.has(stage.id):
+			chapter = maxi(chapter, stage.unlocks_chapter)
+	return chapter
+
+
+func perk_slots() -> int:
+	return mini(chapters_unlocked() * CATALOG.perk_slots_per_chapter, CATALOG.max_perk_slots)
 
 
 func buy_perk(id: StringName) -> bool:

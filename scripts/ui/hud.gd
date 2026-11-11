@@ -21,6 +21,9 @@ var _announcement_tween: Tween
 @onready var _reserve: Label = %Reserve
 @onready var _reload: Label = %Reload
 @onready var _throwables: Label = %Throwables
+@onready var _boss_panel: Control = %BossPanel
+@onready var _boss_name: Label = %BossName
+@onready var _boss_bar: ProgressBar = %BossBar
 @onready var _health_value: Label = %HealthValue
 @onready var _health_bar: ProgressBar = %HealthBar
 @onready var _objective: Label = %Objective
@@ -50,6 +53,10 @@ func _ready() -> void:
 	EventBus.weapon_reload_started.connect(_on_reload_started)
 	EventBus.weapon_reload_finished.connect(_on_reload_finished)
 	EventBus.throwables_changed.connect(_on_throwables_changed)
+	_boss_panel.visible = false
+	EventBus.boss_health_changed.connect(_on_boss_health_changed)
+	EventBus.boss_defeated.connect(_on_boss_gone)
+	EventBus.checkpoint_restored.connect(_on_checkpoint_restored)
 	EventBus.player_health_changed.connect(_on_health_changed)
 
 
@@ -63,6 +70,21 @@ func _on_ammo_changed(in_magazine: int, in_reserve: int) -> void:
 	_reserve.text = "/ %d" % in_reserve
 	var low: bool = _magazine_size > 0 and float(in_magazine) / float(_magazine_size) <= low_ammo_ratio
 	_magazine.add_theme_color_override(&"font_color", accent_color if low else text_color)
+
+
+func _on_boss_health_changed(boss_name: String, current: float, maximum: float) -> void:
+	_boss_panel.visible = current > 0.0
+	_boss_name.text = boss_name
+	_boss_bar.max_value = maximum
+	_boss_bar.value = current
+
+
+func _on_boss_gone() -> void:
+	_boss_panel.visible = false
+
+
+func _on_checkpoint_restored(_phase_index: int) -> void:
+	_boss_panel.visible = false
 
 
 func _on_throwables_changed(primary_name: String, primary_count: int, secondary_name: String, secondary_count: int) -> void:

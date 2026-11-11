@@ -1,0 +1,59 @@
+[gd_resource type="Resource" script_class="WaveSetData" format=3]
+
+[ext_resource type="Script" path="res://scripts/stage/wave_set_data.gd" id="1_ltin3"]
+[ext_resource type="Script" path="res://scripts/stage/wave_data.gd" id="2_l5dn4"]
+[ext_resource type="Script" path="res://scripts/stage/wave_entry.gd" id="3_10wj0"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/infected/walker.tscn" id="4_0bqte"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/infected/runner.tscn" id="5_v1rkd"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/infected/screamer.tscn" id="6_dci80"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/infected/bloater.tscn" id="7_ramqa"]
+
+[sub_resource type="Resource" id="Resource_ltin3"]
+script = ExtResource("3_10wj0")
+enemy_scene = ExtResource("4_0bqte")
+count = 6
+spawn_interval = 1.5
+
+[sub_resource type="Resource" id="Resource_l5dn4"]
+script = ExtResource("3_10wj0")
+enemy_scene = ExtResource("5_v1rkd")
+count = 4
+start_delay = 3.0
+spawn_interval = 1.8
+
+[sub_resource type="Resource" id="Resource_10wj0"]
+script = ExtResource("2_l5dn4")
+entries = Array[ExtResource("3_10wj0")]([SubResource("Resource_ltin3"), SubResource("Resource_l5dn4")])
+
+[sub_resource type="Resource" id="Resource_0bqte"]
+script = ExtResource("3_10wj0")
+enemy_scene = ExtResource("5_v1rkd")
+count = 5
+spawn_interval = 1.5
+
+[sub_resource type="Resource" id="Resource_v1rkd"]
+script = ExtResource("3_10wj0")
+enemy_scene = ExtResource("6_dci80")
+count = 1
+start_delay = 4.0
+spawn_interval = 1.0
+
+[sub_resource type="Resource" id="Resource_dci80"]
+script = ExtResource("3_10wj0")
+enemy_scene = ExtResource("7_ramqa")
+count = 1
+start_delay = 6.0
+spawn_interval = 1.0
+
+[sub_resource type="Resource" id="Resource_ramqa"]
+script = ExtResource("2_l5dn4")
+entries = Array[ExtResource("3_10wj0")]([SubResource("Resource_0bqte"), SubResource("Resource_v1rkd"), SubResource("Resource_dci80")])
+
+[resource]
+script = ExtResource("1_ltin3")
+waves = Array[ExtResource("2_l5dn4")]([SubResource("Resource_10wj0"), SubResource("Resource_ramqa")])
+first_wave_delay = 3.0
+intermission = 6.0
+max_active_enemies = 16
+min_spawn_distance = 9.0
+spawn_retry_interval = 0.5

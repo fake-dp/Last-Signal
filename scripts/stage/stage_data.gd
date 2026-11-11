@@ -12,6 +12,11 @@ extends Resource
 ## 이 스테이지의 맵 씬.
 @export_file("*.tscn") var scene_path: String = ""
 
+## 어두운 스테이지: 손전등을 켠 채로 시작한다.
+@export var dark: bool = false
+## 0보다 크면 이 스테이지를 깼을 때 그 번호의 장이 열린다(장 보스).
+@export var unlocks_chapter: int = 0
+
 @export_group("보상")
 @export var clear_credits: int = 0
 @export var clear_parts: int = 0

@@ -112,11 +112,15 @@ ASSETS_LICENSE.md
   - 구현(`scripts/ai/enemy.gd`): Idle / Chase / Attack / Stagger / Dead. Idle 은 잠입 국면의 보초용(M3) — 시야(거리·각도·가림, 앉으면 거리 감소)로 경계가 차오르고, 총성·피격에는 즉시 반응한다. 병사용 Alert(수색)·분대 전파는 M7.
   - 적은 `EnemyPool`이 씬별로 풀링한다(`activate` / `deactivate`). 새 적 = `EnemyData`(.tres) + 모형 씬.
   - 내비메시는 맵 씬의 `NavigationRegion3D`에 베이크해서 저장한다(정적 충돌체 기준).
+  - 종별 특성은 스크립트를 나누지 않고 `EnemyData`의 값으로 켠다: 자폭(`explodes`, 블로터) · 죽을 때 폭발 · 독가스(`HazardData`) · 비명으로 증원 호출(`scream_*`, 스크리머) · 거리 유지 · 공격 시 돌진(`attack_lunge_speed`, 크롤러). 방어구·약점은 `Hitbox.damage_multiplier`(아머드의 몸통 0.2, 보스의 종양 1.5).
+  - 증원은 `EventBus.reinforcements_requested` → `WaveDirector`가 생성하고, 웨이브 진행 중이면 그 웨이브의 적으로 센다.
 - 감염자: 단순 추적 + 무리. 많은 수를 처리하도록 가볍게 (먼 개체는 AI·애니메이션 갱신 주기 낮춤).
 - 병사: **엄폐 지점(`CoverPoint` 마커)** 선택 → 사격/재장전/측면 이동/수류탄. 분대 단위 역할 분담(제압·측면).
 - 생명체: 종별 특수 이동(벽 타기, 은신, 땅 파기)은 개별 스크립트.
 - 감지: 시야각 + 거리 + 소리(총성 이벤트) 기반. 잠입 국면에서 경계 게이지.
 - 보스: 단계(Phase)별 상태 기계 + 약점 Hitbox.
+  - 브루트(`scripts/ai/brute.gd`, `Enemy` 상속 + `BruteData`): 체력 비율로 단계가 오른다. 0단계 휘두른 뒤 빈틈 → 1단계 돌진(벽·기둥에 부딪히면 기절) → 2단계 광폭화(속도 증가, 증원 호출). `Enemy`의 `_try_ability` / `_process_ability` / `_after_attack` / `_move_speed` 훅을 덮어쓴다.
+  - 보스전 국면은 `PhaseData.Kind.BOSS`(`PhaseBoss`): 맵의 `SentryPoint` 자리에 보스를 내놓고 죽으면 완료. HUD 보스 체력 막대는 `EventBus.boss_health_changed`.
 
 ### 3.6 스테이지 · 국면 · 웨이브
 - `StageData`: 국면 목록. 각 국면 = 종류(HOLD/SEARCH/PUSH/ESCORT/STEALTH/EXTRACT) + 목표 + 웨이브 목록 + 체크포인트 위치.
@@ -124,6 +128,8 @@ ASSETS_LICENSE.md
   - 맵 쪽은 `Phases/<국면 id>` 노드(`PhaseAnchor`) 아래에 그 국면의 것들을 둔다: `Checkpoint`, `SpawnPoint`, `PhaseGate`(국면 시작 시 열리는 문), `GoalZone`, `SearchItem`, `SupplyCrate`, `EscortUnit` + `Path3D`, `SentryPoint`.
   - `StageController`(맵 루트)가 브리핑 → 국면(휴식 → 진행 → 완료) → 결과를 진행한다. 국면 규칙은 `scripts/stage/phases/`의 `PhaseRunner` 6종.
   - 공용 노드(적 풀·웨이브 디렉터·HUD·브리핑·결과 화면)는 `scenes/stages/common/stage_kit.tscn` 하나로 묶었다 → 새 맵 = 지형 + Phases + Player + StageKit.
+  - `PhaseAnchor` 아래 `PhaseLights` 노드의 조명은 그 국면이 시작될 때 켜진다(1-4의 전원 복구).
+  - `StageData.dark`면 손전등을 켠 채 시작하고, `unlocks_chapter`가 있으면 클리어 시 그 장이 열린다.
   - `PhaseGate`는 물리 레이어 `gate`(6)를 쓴다. 내비메시 베이크는 `world`(1)만 읽으므로 문 자리에도 길이 이어진다.
 - `WaveDirector`: 웨이브 정의(적 종류·수·간격·생성 지점 그룹)를 읽어 생성. **플레이어 시야 밖 생성 지점**만 사용. 동시 활성 적 상한 준수.
   - M2 구현: `WaveSetData`(웨이브 목록·상한·최소 거리) → `WaveData` → `WaveEntry`(씬·수·간격·그룹). 생성 지점은 `SpawnPoint`(Marker3D + group). "시야 밖" = 카메라 절두체 밖이거나 벽에 가림. 조건에 맞는 지점이 없으면 가장 먼 지점.

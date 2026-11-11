@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://scripts/ai/enemy_data.gd" id="1"]
+[ext_resource type="Resource" path="res://data/enemies/hazard_bloater_gas.tres" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"bloater"
+display_name = "블로터"
+credit_reward = 12
+max_health = 140.0
+color = Color(0.55, 0.56, 0.3, 1)
+move_speed = 1.4
+acceleration = 6.0
+turn_speed = 3.0
+repath_interval = 0.4
+attack_damage = 0.0
+attack_range = 2.4
+attack_reach = 3.0
+attack_windup = 0.9
+attack_recovery = 0.1
+explodes = true
+explodes_on_death = true
+explosion_radius = 4.5
+explosion_damage = 55.0
+explosion_edge_damage = 15.0
+swell_scale = 1.35
+hazard = ExtResource("2")
+stagger_damage = 60.0
+stagger_time = 0.3
+far_distance = 25.0
+far_repath_multiplier = 3.0
+sight_range = 14.0
+sight_angle = 100.0
+detect_time = 2.5
+detect_close_multiplier = 5.0
+detect_decay = 0.5
+sight_crouch_multiplier = 0.6
+stagger_immunity = 1.2
+flash_time = 0.15
+fall_time = 0.35
+corpse_time = 5.0
+fade_time = 0.6
+hit_color = Color(1, 0.45, 0.1, 1)

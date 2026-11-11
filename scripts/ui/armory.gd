@@ -129,6 +129,8 @@ func refresh() -> void:
 			info += "\n클리어 %d회  ·  최고 기록 %d:%02d" % [int(record["clears"]), best / 60, best % 60]
 		else:
 			info += "\n아직 클리어하지 않음"
+		if PlayerProfile.chapters_unlocked() > selected_stage.chapter:
+			info += "  ·  %d장 해금됨" % PlayerProfile.chapters_unlocked()
 		_stage_info.text = info
 	_deploy_button.disabled = selected_stage == null
 

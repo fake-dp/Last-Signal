@@ -1,0 +1,111 @@
+[gd_resource type="Resource" script_class="StageData" format=3]
+
+[ext_resource type="Script" path="res://scripts/stage/phase_data.gd" id="1_8me5b"]
+[ext_resource type="Script" path="res://scripts/stage/radio_line.gd" id="2_b7ayw"]
+[ext_resource type="Resource" path="res://data/stages/ch1_4_push_waves.tres" id="3_0jppp"]
+[ext_resource type="Resource" path="res://data/stages/ch1_4_hold_waves.tres" id="4_rut6x"]
+[ext_resource type="Resource" path="res://data/stages/ch1_4_track_waves.tres" id="5_2aqse"]
+[ext_resource type="Resource" path="res://data/stages/ch1_4_last_waves.tres" id="6_rv3bg"]
+[ext_resource type="Script" path="res://scripts/stage/stage_data.gd" id="7_cwgw5"]
+
+[sub_resource type="Resource" id="Resource_8me5b"]
+script = ExtResource("2_b7ayw")
+speaker = "시그널"
+text = "역무실이다. 배전반을 올리면 전원이 돌아온다. 소리가 꽤 클 거다."
+
+[sub_resource type="Resource" id="Resource_b7ayw"]
+script = ExtResource("2_b7ayw")
+speaker = "시그널"
+text = "역 전체가 정전이다. 손전등을 써라 — T 키."
+
+[sub_resource type="Resource" id="Resource_0jppp"]
+script = ExtResource("2_b7ayw")
+speaker = "시그널"
+text = "바닥을 기는 놈들이 있다. 발밑을 비춰라."
+
+[sub_resource type="Resource" id="Resource_rut6x"]
+script = ExtResource("1_8me5b")
+id = &"push"
+kind = 2
+objective = "어둠 속 대합실을 지나 승강장으로 가라"
+start_delay = 4.0
+wave_set = ExtResource("3_0jppp")
+loop_waves = true
+radio_on_start = Array[ExtResource("2_b7ayw")]([SubResource("Resource_b7ayw"), SubResource("Resource_0jppp")])
+radio_on_complete = Array[ExtResource("2_b7ayw")]([SubResource("Resource_8me5b")])
+
+[sub_resource type="Resource" id="Resource_2aqse"]
+script = ExtResource("2_b7ayw")
+speaker = "시그널"
+text = "전원 복구. 선로 쪽 조명이 들어왔다."
+
+[sub_resource type="Resource" id="Resource_rv3bg"]
+script = ExtResource("2_b7ayw")
+speaker = "시그널"
+text = "배전반이 예열 중이다. 그동안 버텨라."
+
+[sub_resource type="Resource" id="Resource_cwgw5"]
+script = ExtResource("1_8me5b")
+id = &"hold"
+objective = "전원이 돌아올 때까지 역무실을 지켜라"
+start_delay = 10.0
+wave_set = ExtResource("4_rut6x")
+radio_on_start = Array[ExtResource("2_b7ayw")]([SubResource("Resource_rv3bg")])
+radio_on_complete = Array[ExtResource("2_b7ayw")]([SubResource("Resource_2aqse")])
+
+[sub_resource type="Resource" id="Resource_11xqf"]
+script = ExtResource("2_b7ayw")
+speaker = "시그널"
+text = "다음 역이다. 출구 셔터가 내려와 있다 — 내가 열 때까지 시간을 벌어라."
+
+[sub_resource type="Resource" id="Resource_r4waq"]
+script = ExtResource("2_b7ayw")
+speaker = "시그널"
+text = "선로로 내려가라. 다음 역에서 지상으로 나갈 수 있다."
+
+[sub_resource type="Resource" id="Resource_jjjbr"]
+script = ExtResource("1_8me5b")
+id = &"track"
+kind = 2
+objective = "선로를 따라 다음 역까지 가라"
+start_delay = 6.0
+wave_set = ExtResource("5_2aqse")
+loop_waves = true
+radio_on_start = Array[ExtResource("2_b7ayw")]([SubResource("Resource_r4waq")])
+radio_on_complete = Array[ExtResource("2_b7ayw")]([SubResource("Resource_11xqf")])
+
+[sub_resource type="Resource" id="Resource_stn7s"]
+script = ExtResource("2_b7ayw")
+speaker = "시그널"
+text = "셔터가 열렸다. 올라와라. …터널 벽에 화물 표식이 있었다. 항구 검문소로 가는 물건이다."
+
+[sub_resource type="Resource" id="Resource_8prkj"]
+script = ExtResource("2_b7ayw")
+speaker = "시그널"
+text = "셔터 제어를 가로채는 중이다. 승강장을 지켜라."
+
+[sub_resource type="Resource" id="Resource_ufud2"]
+script = ExtResource("1_8me5b")
+id = &"last"
+objective = "출구 셔터가 열릴 때까지 승강장을 지켜라"
+start_delay = 12.0
+wave_set = ExtResource("6_rv3bg")
+radio_on_start = Array[ExtResource("2_b7ayw")]([SubResource("Resource_8prkj")])
+radio_on_complete = Array[ExtResource("2_b7ayw")]([SubResource("Resource_stn7s")])
+
+[resource]
+script = ExtResource("7_cwgw5")
+id = "1-4"
+title = "지하철역"
+location = "노스게이트 지하철 4호선"
+briefing = "지상 도로는 전부 막혔다. 지하철 터널이 항구 쪽으로 이어진다.
+
+역은 정전 상태다. 손전등(T)에 의지해 역무실까지 가서 전원을 살리고, 선로를 따라 다음 역으로 빠져나가라.
+
+새 위협: 크롤러 — 바닥을 기어 빠르게 접근한다. 어둠 속에서는 발밑을 비춰라."
+phases = Array[ExtResource("1_8me5b")]([SubResource("Resource_rut6x"), SubResource("Resource_cwgw5"), SubResource("Resource_jjjbr"), SubResource("Resource_ufud2")])
+scene_path = "res://scenes/stages/ch1_4/ch1_4.tscn"
+dark = true
+clear_credits = 450
+clear_parts = 4
+parts_per_pickup = 1

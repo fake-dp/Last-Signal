@@ -104,6 +104,21 @@ func wall_with_gap(name: String, x0: float, x1: float, z: float, gap_x0: float, 
 		rect(name + "B", gap_x1, x1, z - thickness * 0.5, z + thickness * 0.5, h, wall())
 
 
+## 천장(또는 위층 바닥) 판. y 는 판의 아랫면 높이.
+func ceiling(name: String, x0: float, x1: float, z0: float, z1: float, y: float, thickness: float = 0.4) -> void:
+	box(name, Vector3((x0 + x1) * 0.5, y + thickness * 0.5, (z0 + z1) * 0.5), Vector3(absf(x1 - x0), thickness, absf(z1 - z0)), wall())
+
+
+## z 방향 경사로: (z_from, y_from) 에서 (z_to, y_to) 로 오른다. 폭은 x0~x1.
+func ramp(name: String, x0: float, x1: float, z_from: float, y_from: float, z_to: float, y_to: float) -> void:
+	var rise: float = y_to - y_from
+	var run: float = z_to - z_from
+	var length: float = sqrt(rise * rise + run * run)
+	var angle: float = rad_to_deg(atan2(-rise, run))
+	box(name, Vector3((x0 + x1) * 0.5, (y_from + y_to) * 0.5 - 0.1, (z_from + z_to) * 0.5),
+			Vector3(absf(x1 - x0), 0.2, length), prop(), Vector3(angle, 0, 0))
+
+
 func bake(tree_root: Node) -> void:
 	var nav := NavigationMesh.new()
 	nav.geometry_parsed_geometry_type = NavigationMesh.PARSED_GEOMETRY_STATIC_COLLIDERS
@@ -120,7 +135,7 @@ func bake(tree_root: Node) -> void:
 
 
 ## 스테이지 루트(StageController) + 환경·조명 + Phases 를 만든다. bake() 뒤에 부른다.
-## mood: "night" = 1장의 밤(달빛·안개), 그 외 = 훈련장용 해질녘.
+## mood: "night" = 1장의 밤(달빛·안개), "dark" = 지하(달빛 없음, 거의 암흑), 그 외 = 훈련장용 해질녘.
 func make_root(name: String, stage_data: Resource, mood: String = "dusk") -> void:
 	scene_root = load("res://scripts/stage/stage_controller.gd").new()
 	scene_root.name = name
@@ -128,12 +143,21 @@ func make_root(name: String, stage_data: Resource, mood: String = "dusk") -> voi
 
 	var we: WorldEnvironment = load("res://scripts/graphics/stage_environment.gd").new()
 	we.name = "WorldEnvironment"
-	we.environment = _night_environment() if mood == "night" else _dusk_environment()
+	if mood == "night":
+		we.environment = _night_environment()
+	elif mood == "dark":
+		we.environment = _dark_environment()
+	else:
+		we.environment = _dusk_environment()
 	scene_root.add_child(we)
 	var sun := DirectionalLight3D.new()
 	sun.shadow_enabled = true
 	sun.directional_shadow_max_distance = 90.0
-	if mood == "night":
+	if mood == "dark":
+		sun.name = "Moon"
+		sun.light_energy = 0.0
+		sun.shadow_enabled = false
+	elif mood == "night":
 		sun.name = "Moon"
 		sun.rotation_degrees = Vector3(-52, 35, 0)
 		sun.light_color = Color(0.62, 0.74, 1.0)
@@ -231,6 +255,21 @@ func _night_environment() -> Environment:
 	return save_resource(env, "res://data/graphics/env_ch1_night.tres")
 
 
+## 지하: 하늘이 없고 주변광이 거의 없다. 손전등과 드문 비상등에 의존한다.
+func _dark_environment() -> Environment:
+	var env: Environment = _night_environment().duplicate()
+	env.background_mode = Environment.BG_COLOR
+	env.background_color = Color(0.0, 0.0, 0.0)
+	env.sky = null
+	env.ambient_light_color = Color(0.22, 0.26, 0.32)
+	env.ambient_light_energy = 0.26
+	env.reflected_light_source = Environment.REFLECTION_SOURCE_DISABLED
+	env.fog_light_color = Color(0.03, 0.04, 0.05)
+	env.fog_density = 0.03
+	env.volumetric_fog_emission = Color(0.008, 0.01, 0.014)
+	return save_resource(env, "res://data/graphics/env_ch1_underground.tres")
+
+
 func _lights_holder() -> Node3D:
 	var holder: Node3D = scene_root.get_node_or_null("Lights")
 	if holder == null:
@@ -288,6 +327,29 @@ func lamp(name: String, pos: Vector3, height: float = 4.5) -> void:
 	pole.mesh = pole_mesh
 	pole.position = Vector3(0, -height * 0.5, 0)
 	light.add_child(pole)
+
+
+## 천장등: 기둥 없이 천장에 붙은 조명(실내).
+func ceiling_light(name: String, pos: Vector3) -> void:
+	var light := _flicker(name, pos, "res://data/graphics/flicker_lamp.tres", false, 0.35)
+	_glow_box(light, Vector3(1.2, 0.08, 0.3), Vector3(0, 0.15, 0), Color(0.85, 0.92, 1.0), 4.0)
+
+
+## 이 국면이 시작될 때 켜지는 천장등(전원 복구 연출).
+func phase_light(anchor: Node3D, name: String, pos: Vector3) -> void:
+	var holder: Node3D = anchor.get_node_or_null("PhaseLights")
+	if holder == null:
+		holder = Node3D.new()
+		holder.name = "PhaseLights"
+		anchor.add_child(holder)
+	var light: OmniLight3D = load("res://scripts/graphics/flicker_light.gd").new()
+	light.name = name
+	light.position = pos
+	light.set("data", load("res://data/graphics/flicker_lamp.tres"))
+	light.omni_attenuation = 1.4
+	light.light_volumetric_fog_energy = 0.35
+	holder.add_child(light)
+	_glow_box(light, Vector3(1.2, 0.08, 0.3), Vector3(0, 0.15, 0), Color(0.85, 0.92, 1.0), 4.0)
 
 
 ## 붉은 비상등(맥동).
@@ -390,7 +452,7 @@ func sentry(anchor: Node3D, pos: Vector3, yaw_deg: float, scene_path: String) ->
 	anchor.add_child(sp)
 
 
-func escort(anchor: Node3D, points: Array) -> void:
+func escort(anchor: Node3D, points: Array, scene_name: String = "escort_survivor.tscn") -> void:
 	var path := Path3D.new()
 	path.name = "EscortPath"
 	var curve := Curve3D.new()
@@ -398,7 +460,7 @@ func escort(anchor: Node3D, points: Array) -> void:
 		curve.add_point(p)
 	path.curve = curve
 	anchor.add_child(path)
-	var unit: Node3D = load(COMMON + "escort_survivor.tscn").instantiate(PackedScene.GEN_EDIT_STATE_INSTANCE)
+	var unit: Node3D = load(COMMON + scene_name).instantiate(PackedScene.GEN_EDIT_STATE_INSTANCE)
 	unit.name = "Escort"
 	unit.position = points[0]
 	anchor.add_child(unit)
