@@ -289,6 +289,7 @@ func _fire_shot() -> void:
 		_muzzle.visible = true
 	var origin: Vector3 = _eye()
 	EventBus.noise_emitted.emit(origin, soldier.weapon_range)
+	AudioManager.play_at(&"enemy_shot", origin)
 	var aim_point: Vector3 = target.global_position + Vector3(0.0, 1.1, 0.0)
 	if soldier.role == SoldierData.Role.SNIPER:
 		# 조준을 시작한 자리에서 충분히 벗어났으면 빗나간다.

@@ -208,6 +208,7 @@ func _outskirts() -> void:
 		"카스텔의 단말기가 가리킨 곳은 노스게이트 북쪽 설산이다. 헬릭스의 연구소가 그 안에 있다.\n\n진입로에는 버려진 수송대와, 연구소에서 빠져나온 실험체가 있다. 눈보라가 시야를 가린다 — 당신에게도, 놈들에게도.\n\n새 위협: 하운드 — 빠르고, 무리 지어 사방에서 들어온다. 산탄총과 연사 화기가 잘 듣는다.",
 		[stealth, push, hold] as Array[PhaseData], 800, 5)
 	stage.enemy_sight_multiplier = 0.6
+	stage.ambience = &"amb_wind"
 
 	_place = func() -> void:
 		var st: Node3D = b.phase("stealth")

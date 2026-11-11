@@ -3,6 +3,13 @@ extends Node
 
 enum Difficulty { NORMAL, HARD, NIGHTMARE }
 
+## 난이도별 규칙(Difficulty 순서).
+const RULES: Array[DifficultyData] = [
+	preload("res://data/difficulty/normal.tres"),
+	preload("res://data/difficulty/hard.tres"),
+	preload("res://data/difficulty/nightmare.tres"),
+]
+
 signal difficulty_changed(difficulty: Difficulty)
 signal stage_changed(chapter: int, stage_id: String)
 
@@ -20,6 +27,11 @@ func set_difficulty(value: Difficulty) -> void:
 	difficulty_changed.emit(difficulty)
 
 
+## 현재 난이도의 규칙.
+func rules() -> DifficultyData:
+	return RULES[difficulty]
+
+
 func set_stage(chapter: int, stage_id: String) -> void:
 	current_chapter = chapter
 	current_stage_id = stage_id
@@ -35,6 +47,6 @@ func to_dict() -> Dictionary:
 
 
 func from_dict(data: Dictionary) -> void:
-	difficulty = int(data.get("difficulty", Difficulty.NORMAL)) as Difficulty
+	difficulty = clampi(int(data.get("difficulty", Difficulty.NORMAL)), 0, RULES.size() - 1) as Difficulty
 	current_chapter = int(data.get("current_chapter", 1))
 	current_stage_id = str(data.get("current_stage_id", ""))

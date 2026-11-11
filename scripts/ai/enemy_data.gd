@@ -11,6 +11,8 @@ extends Resource
 @export var hit_color: Color = Color.WHITE
 ## 이름이 Armor / Tumor 로 시작하는 모형 조각의 색(방어구·약점).
 @export var accent_color: Color = Color.BLACK
+## 소리 묶음: "<이름>_growl / _attack / _death" 를 SoundBank 에서 찾는다(infected · soldier · creature).
+@export var sound_set: StringName = &"infected"
 ## 처치 시 크레딧.
 @export var credit_reward: int = 0
 

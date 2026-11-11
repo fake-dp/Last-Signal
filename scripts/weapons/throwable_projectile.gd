@@ -95,12 +95,13 @@ func _explode() -> void:
 	_collision.set_deferred(&"disabled", true)
 	_body_mesh.visible = false
 	EventBus.noise_emitted.emit(center, data.noise_radius)
+	AudioManager.play_at(data.sound, center)
 	_damage_area(center, data.radius, data.damage, data.edge_damage, true)
 
 	_flash_left = data.flash_time
 	_flash.global_position = center
 	_flash.scale = Vector3.ONE * data.radius
-	_flash.visible = true
+	_flash.visible = not Settings.reduce_flashes
 	if data.burn_duration > 0.0:
 		_burn_left = data.burn_duration
 		_burn_tick = data.burn_tick

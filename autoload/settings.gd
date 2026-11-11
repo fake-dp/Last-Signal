@@ -35,6 +35,31 @@ var master_volume: float = 1.0
 ## 무전 자막 글자 크기.
 var subtitle_size: int = 22
 
+# --- 소리: 버스별 음량(0~1). AudioManager 가 적용한다 ---
+var volume_gunfire: float = 1.0
+var volume_enemies: float = 1.0
+var volume_ambient: float = 0.8
+var volume_music: float = 0.6
+var volume_radio: float = 1.0
+var volume_ui: float = 0.8
+
+# --- 접근성 ---
+## 자막 배경의 불투명도(0 = 없음, 1 = 완전히 가림).
+var subtitle_background: float = 0.5
+## HUD 전체 크기 배율.
+var hud_scale: float = 1.0
+## 조준·앉기를 누르고 있지 않고 한 번 눌러 켜고 끈다.
+var aim_toggle: bool = false
+var crouch_toggle: bool = false
+## 총구 화염·폭발 섬광·깜빡이는 조명을 줄인다.
+var reduce_flashes: bool = false
+## HUD 강조색: ACCENTS 의 번호(색각 보정용).
+var hud_accent: int = 0
+
+## 고를 수 있는 강조색과 이름. 0번이 기본(신호 주황).
+const ACCENTS: Array[Color] = [Color(1.0, 0.45, 0.1), Color(0.2, 0.85, 0.9), Color(1.0, 0.9, 0.25)]
+const ACCENT_NAMES: Array[String] = ["주황", "청록", "노랑"]
+
 # --- 그래픽 (Graphics 오토로드가 적용한다. 기본값 = 중간 프리셋) ---
 ## 고른 프리셋 번호(0 낮음 ~ 3 최고). 개별 옵션을 따로 바꿨으면 -1.
 var gfx_preset: int = 1
@@ -57,6 +82,8 @@ const _KEYS: Array[StringName] = [
 	&"fov", &"head_bob_enabled", &"camera_shake_enabled", &"objective_markers", &"master_volume", &"subtitle_size",
 	&"gfx_preset", &"gfx_shadow_quality", &"gfx_ssao", &"gfx_volumetric_fog", &"gfx_render_scale", &"gfx_fsr",
 	&"gfx_antialiasing", &"gfx_effect_quality", &"gfx_film_grain", &"gfx_fps_limit",
+	&"volume_gunfire", &"volume_enemies", &"volume_ambient", &"volume_music", &"volume_radio", &"volume_ui",
+	&"subtitle_background", &"hud_scale", &"aim_toggle", &"crouch_toggle", &"reduce_flashes", &"hud_accent",
 ]
 
 
@@ -70,8 +97,17 @@ func set_value(key: StringName, value: Variant) -> void:
 		return
 	if key == &"fov":
 		value = clampf(float(value), FOV_MIN, FOV_MAX)
+	elif key == &"hud_accent":
+		value = clampi(int(value), 0, ACCENTS.size() - 1)
 	set(key, value)
 	changed.emit(key)
+
+
+## 현재 강조색. alpha 를 주면 그 불투명도로.
+func accent_color(alpha: float = 1.0) -> Color:
+	var color: Color = ACCENTS[clampi(hud_accent, 0, ACCENTS.size() - 1)]
+	color.a = alpha
+	return color
 
 
 func save_settings(path: String = save_path) -> bool:

@@ -25,6 +25,8 @@ extends Resource
 @export var radius: float = 0.0
 ## 던진 사람이 받는 피해 배율.
 @export var self_damage_multiplier: float = 0.0
+## 터질 때의 소리 id(SoundBank).
+@export var sound: StringName = &"explosion"
 ## AI가 듣는 소리 크기(m).
 @export var noise_radius: float = 0.0
 

@@ -1,6 +1,9 @@
 [gd_resource type="Resource" script_class="WeaponData" format=3]
 
 [ext_resource type="Script" path="res://scripts/weapons/weapon_data.gd" id="1"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/fire_lmg.wav" id="snd_fire"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/dry_fire.wav" id="snd_dry"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/reload.wav" id="snd_reload"]
 
 [resource]
 script = ExtResource("1")
@@ -53,3 +56,6 @@ viewmodel_sprint_tilt = Vector3(-12, 28, 0)
 viewmodel_pose_speed = 6.0
 muzzle_flash_time = 0.04
 noise_radius = 80.0
+fire_sound = ExtResource("snd_fire")
+dry_fire_sound = ExtResource("snd_dry")
+reload_sound = ExtResource("snd_reload")

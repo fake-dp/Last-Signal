@@ -101,7 +101,7 @@ func _begin_wave() -> void:
 	_entry_left.resize(wave.entries.size())
 	_entry_timer.resize(wave.entries.size())
 	for i: int in wave.entries.size():
-		_entry_left[i] = wave.entries[i].count
+		_entry_left[i] = ceili(wave.entries[i].count * GameState.rules().wave_count_multiplier)
 		_entry_timer[i] = wave.entries[i].start_delay
 	state = State.ACTIVE
 	EventBus.wave_started.emit(wave_index + 1, wave_set.waves.size())

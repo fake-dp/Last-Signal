@@ -19,6 +19,14 @@ var owned_perks: Array[StringName] = []
 var equipped_perks: Array[StringName] = []
 ## 스테이지 id → {"clears": int, "best_time": float}.
 var cleared: Dictionary = {}
+## 스테이지 id → 별 비트(1 클리어, 2 어려움 이상 클리어, 4 도전 과제).
+var stars: Dictionary = {}
+## 주운 수집품 id.
+var lore_found: Array[StringName] = []
+
+const STAR_CLEAR: int = 1
+const STAR_HARD: int = 2
+const STAR_CHALLENGE: int = 4
 
 
 func _ready() -> void:
@@ -40,6 +48,8 @@ func reset() -> void:
 	owned_perks = []
 	equipped_perks = []
 	cleared = {}
+	stars = {}
+	lore_found = []
 	changed.emit()
 
 
@@ -71,6 +81,8 @@ func to_dict() -> Dictionary:
 		"owned_perks": _names(owned_perks),
 		"equipped_perks": _names(equipped_perks),
 		"cleared": cleared,
+		"stars": stars,
+		"lore_found": _names(lore_found),
 	}
 
 
@@ -101,6 +113,16 @@ func from_dict(data: Dictionary) -> void:
 	var stored_cleared: Variant = data.get("cleared", {})
 	if stored_cleared is Dictionary:
 		cleared = stored_cleared
+	var stored_stars: Variant = data.get("stars", {})
+	if stored_stars is Dictionary:
+		for stage_id: Variant in stored_stars:
+			stars[str(stage_id)] = int(stored_stars[stage_id])
+	# 별 기록이 없던 저장 파일: 클리어한 스테이지는 첫 별을 준다.
+	for stage_id: Variant in cleared:
+		stars[str(stage_id)] = int(stars.get(str(stage_id), 0)) | STAR_CLEAR
+	for name: Variant in data.get("lore_found", []):
+		if not lore_found.has(StringName(str(name))):
+			lore_found.append(StringName(str(name)))
 	for name: Variant in data.get("equipped_perks", []):
 		var id: StringName = StringName(str(name))
 		if owned_perks.has(id) and equipped_perks.size() < perk_slots():
@@ -184,6 +206,9 @@ func build_weapon_data(id: StringName) -> WeaponData:
 		data.reload_time_empty *= perk.reload_time_multiplier
 		data.reserve_ammo_start = roundi(data.reserve_ammo_start * perk.reserve_ammo_multiplier)
 		data.reserve_ammo_max = roundi(data.reserve_ammo_max * perk.reserve_ammo_multiplier)
+	var ammo: float = GameState.rules().ammo_multiplier
+	data.reserve_ammo_start = roundi(data.reserve_ammo_start * ammo)
+	data.reserve_ammo_max = roundi(data.reserve_ammo_max * ammo)
 	return data
 
 
@@ -269,8 +294,50 @@ func is_stage_cleared(stage_id: String) -> bool:
 	return cleared.has(stage_id)
 
 
-## 클리어 보상을 지급하고 기록한 뒤 저장한다.
+func star_mask(stage_id: String) -> int:
+	return int(stars.get(stage_id, 0))
+
+
+## 그 스테이지에서 딴 별 수(0~3).
+func star_count(stage_id: String) -> int:
+	var mask: int = star_mask(stage_id)
+	return (mask & 1) + ((mask >> 1) & 1) + ((mask >> 2) & 1)
+
+
+func total_stars() -> int:
+	var total: int = 0
+	for stage_id: String in stars:
+		total += star_count(stage_id)
+	return total
+
+
+func has_lore(id: StringName) -> bool:
+	return lore_found.has(id)
+
+
+## 수집품을 기록하고 바로 저장한다. 새로 얻었으면 true.
+func collect_lore(id: StringName) -> bool:
+	if lore_found.has(id):
+		return false
+	lore_found.append(id)
+	changed.emit()
+	save()
+	return true
+
+
+## 클리어 보상을 지급하고 기록한 뒤 저장한다. 별(클리어 · 어려움 이상 · 도전 과제)도 여기서 매긴다.
 func record_clear(stage_id: String, stats: StageStats) -> void:
+	var earned: int = STAR_CLEAR
+	if GameState.difficulty >= GameState.Difficulty.HARD:
+		earned |= STAR_HARD
+	var extra: StageExtraData = CATALOG.extra(stage_id)
+	if extra != null and extra.challenge_met(stats):
+		earned |= STAR_CHALLENGE
+	var before: int = star_count(stage_id)
+	stars[stage_id] = star_mask(stage_id) | earned
+	stats.stars = star_mask(stage_id)
+	stats.new_stars = star_count(stage_id) - before
+	stats.parts += stats.new_stars * CATALOG.parts_per_star
 	credits += stats.credits
 	parts += stats.parts
 	var record: Dictionary = cleared.get(stage_id, {"clears": 0, "best_time": 0.0})

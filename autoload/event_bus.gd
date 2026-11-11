@@ -69,6 +69,8 @@ signal objective_marker_changed(active: bool, position: Vector3)
 signal search_item_collected(item: Node)
 ## 맵에서 부품 상자를 주웠다.
 signal parts_collected(amount: int)
+## 수집품(문서·녹음)을 주웠다.
+signal collectible_found(collectible: CollectibleData)
 signal checkpoint_restored(phase_index: int)
 signal stage_completed(stats: StageStats)
 ## 사망·호위 실패 등. reason 은 표시용 문구.

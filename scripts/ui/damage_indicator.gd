@@ -15,6 +15,8 @@ var _times: PackedFloat32Array = PackedFloat32Array()
 
 
 func _ready() -> void:
+	color = Settings.accent_color(color.a)
+	Settings.changed.connect(_on_accent_setting_changed)
 	set_process(false)
 	EventBus.player_damaged.connect(_on_player_damaged)
 
@@ -62,3 +64,9 @@ func _on_player_damaged(info: DamageInfo) -> void:
 	_times.append(duration)
 	set_process(true)
 	queue_redraw()
+
+
+func _on_accent_setting_changed(key: StringName) -> void:
+	if key == &"hud_accent":
+		color = Settings.accent_color(color.a)
+		queue_redraw()

@@ -17,6 +17,8 @@ var _text_timer: float = 0.0
 
 
 func _ready() -> void:
+	color = Settings.accent_color(color.a)
+	Settings.changed.connect(_on_accent_setting_changed)
 	visible = false
 	EventBus.objective_marker_changed.connect(_on_marker_changed)
 
@@ -59,3 +61,9 @@ func _on_marker_changed(active: bool, target: Vector3) -> void:
 	_active = active
 	_target = target
 	_text_timer = 0.0
+
+
+func _on_accent_setting_changed(key: StringName) -> void:
+	if key == &"hud_accent":
+		color = Settings.accent_color(color.a)
+		queue_redraw()

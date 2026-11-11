@@ -63,5 +63,4 @@ func _process(delta: float) -> void:
 	if not _queue.is_empty():
 		_current = _queue.pop_front()
 		_timer = duration_of(_current)
-		AudioManager.play_2d(static_sound, AudioManager.BUS_RADIO)
 		EventBus.radio_line_changed.emit(_current.speaker, _current.text)

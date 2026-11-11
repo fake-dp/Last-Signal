@@ -164,6 +164,19 @@ ASSETS_LICENSE.md
 - 무전: 오토로드 `Radio`가 `RadioLine`(화자·대사·시간)을 줄 세워 자막으로 띄운다. 국면 시작·사건·완료 때 `PhaseData`의 대사를 재생.
 - 결과 기록: `StageStats`(시간·처치·헤드샷·명중률·재시도).
 
+### 3.6.1 난이도 · 별 · 수집품 (M9)
+- 난이도: `GameState.RULES`(= `data/difficulty/{normal,hard,nightmare}.tres`, `DifficultyData`) 중 현재 것을 `GameState.rules()`로 읽는다. 적용 지점 — 적 체력(`Enemy.activate`), 받는 피해(`PlayerController.take_damage`), 예비 탄약(`PlayerProfile.build_weapon_data`), 웨이브 적 수(`WaveDirector._begin_wave`), 자동 회복(`PlayerVitals`), 체크포인트 횟수(`StageController.retries_left`), 클리어 크레딧.
+- 별·도전 과제·수집품은 맵 생성기와 따로 `data/story/stage_extras.tres`(`StageExtraSet` → `StageExtraData` → `CollectibleData`)에 둔다. `tools/gen_stage_extras.py`가 글과 도전 과제를 담고, 수집품 위치는 스테이지 씬의 생성 지점에서 고른다.
+- 별은 `PlayerProfile.record_clear`가 매긴다(비트: 1 클리어, 2 어려움 이상, 4 도전 과제). 수집품은 `StageController`가 맵에 `LorePickup`으로 놓고, 주우면 `PlayerProfile.collect_lore`가 바로 저장한다.
+
+### 3.6.2 소리 (M9)
+- 음원: `tools/gen_audio.py`가 `assets/audio/{sfx,ambient,music}/*.wav`와 `data/audio/sound_bank.tres`(`SoundBank` → `SoundEntry`: 음원들 · 버스 · 음량 · 음높이 흔들림 · 3D 거리)를 함께 만든다.
+- 재생: `AudioManager.play(id)` / `play_at(id, 위치)`. 풀링된 재생기 2D 12개 · 3D 24개.
+- 사건 → 소리는 `AudioManager`가 `EventBus`를 듣고 낸다(착탄 · 명중 · 적 사망/발각 · 줍기 · 목표 완료 · 클리어/실패 · 무전 · 보스). 위치가 필요한 것만 그 자리에서 직접 부른다(적의 공격·울음, 병사 총성, 폭발, 환경 위험, 발소리).
+- 적의 소리는 `EnemyData.sound_set`(infected / soldier / creature) + `_growl` / `_attack` / `_death`.
+- 환경음·음악: `AudioManager.enter_stage(stage)`(스테이지) / `enter_menu(음악)`(타이틀·정비·엔딩). 환경음은 `StageData.ambience` → 없으면 어두운 스테이지는 실내음, 그 외는 장별 기본값. 실내 환경음이면 총성·적 버스의 잔향을 켠다. 음악은 평소·전투 두 줄을 함께 돌리고 `combat`(웨이브 진행 또는 보스 생존)에 따라 섞는다.
+- 음량: 설정의 `volume_*`이 버스 6개에 그대로 들어간다. 무전 중 음악 덕킹은 재생기 음량에서 처리한다.
+
 ### 3.7 저장
 - `user://save.json`: 장·스테이지 진행, 별, 수집품, 크레딧·부품, 무기·강화, 설정.
 - 저장 버전 필드 포함(이후 구조 변경 대비).
@@ -171,6 +184,7 @@ ASSETS_LICENSE.md
 - 별·수집품은 M9.
 
 ### 3.8 설정 · 입력
+- M9: 설정 화면은 두 쪽(① 조작·그래픽·키 ② 소리·접근성). 접근성 옵션은 `Settings`의 `subtitle_background` · `hud_scale` · `hud_accent` · `aim_toggle` · `crouch_toggle` · `reduce_flashes`이고, 각 시스템이 `Settings.changed`를 듣고 적용한다. 시작 화면은 `scenes/ui/title.tscn`.
 - InputMap 액션 기반, 키 변경 UI, 게임패드 지원.
   - M4 구현: 설정 화면(`SettingsMenu`)은 정비 화면과 일시정지 메뉴에서 연다. 감도·조준 감도·시야각·흔들림·목표 마커·자막 크기·음량 + 키보드/마우스 키 변경(게임패드 배치는 고정). 닫을 때 저장.
   - 메뉴 화면(정비·일시정지·설정)은 `MenuBuilder` + `scenes/ui/menu_theme.tres`로 코드에서 조립한다. 게임패드로도 포커스 이동·선택 가능.

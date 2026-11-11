@@ -1,6 +1,6 @@
 class_name EndingScreen
 extends Control
-## 엔딩: 검은 화면에 글을 한 장씩 띄운다. 마지막 장(제목 + 제작 정보)에서 Enter 를 누르면 정비 화면으로.
+## 엔딩: 검은 화면에 글을 한 장씩 띄운다(타이틀 음악이 깔린다). 마지막 장(제목 + 제작 정보)에서 Enter 를 누르면 정비 화면으로.
 
 const ARMORY_SCENE: String = "res://scenes/ui/armory.tscn"
 
@@ -54,6 +54,7 @@ func _ready() -> void:
 	add_child(_hint)
 
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	AudioManager.enter_menu(AudioManager.BANK.music_title)
 	show_page(0)
 
 

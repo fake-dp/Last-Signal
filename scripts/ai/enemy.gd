@@ -33,6 +33,7 @@ var _target_radius: float = 0.0
 var _sight_query: PhysicsRayQueryParameters3D
 var _exploded: bool = false
 var _scream_cooldown: float = 0.0
+var _growl_timer: float = 0.0
 
 @onready var health: HealthComponent = $HealthComponent
 @onready var _agent: NavigationAgent3D = $NavigationAgent3D
@@ -76,7 +77,7 @@ func activate(spawn_position: Vector3, new_target: Node3D, idle: bool = false, f
 	_visual.rotation = Vector3.ZERO
 	_visual.scale = Vector3.ONE
 	_material.albedo_color = data.color
-	health.setup(data.max_health)
+	health.setup(data.max_health * GameState.rules().enemy_health_multiplier)
 	collision_layer = _body_layer
 	collision_mask = _body_mask
 	_set_hitboxes_enabled(true)
@@ -84,6 +85,7 @@ func activate(spawn_position: Vector3, new_target: Node3D, idle: bool = false, f
 	_stagger_immunity = 0.0
 	_exploded = false
 	_scream_cooldown = data.scream_cooldown * 0.3
+	_growl_timer = randf_range(0.5, AudioManager.BANK.growl_interval_max)
 	visible = true
 	state = State.IDLE if idle else State.CHASE
 	add_to_group(ACTIVE_GROUP)
@@ -123,7 +125,7 @@ func revive(health_ratio: float) -> void:
 		_death_tween.kill()
 	_visual.rotation = Vector3.ZERO
 	_visual.scale = Vector3.ONE
-	health.set_health(data.max_health * health_ratio)
+	health.set_health(health.max_health * health_ratio)
 	collision_layer = _body_layer
 	collision_mask = _body_mask
 	_set_hitboxes_enabled(true)
@@ -150,6 +152,7 @@ func _physics_process(delta: float) -> void:
 			_process_idle(delta)
 		State.CHASE:
 			desired = _process_chase(delta)
+			_update_growl(delta)
 		State.ATTACK:
 			_process_attack(delta)
 		State.STAGGER:
@@ -167,6 +170,17 @@ func _physics_process(delta: float) -> void:
 	if not is_on_floor():
 		velocity.y -= _gravity * delta
 	move_and_slide()
+
+
+## 쫓아오는 동안 가끔 울음소리를 낸다(가까이 있을 때만) — 소리로 방향을 알 수 있게.
+func _update_growl(delta: float) -> void:
+	_growl_timer -= delta
+	if _growl_timer > 0.0:
+		return
+	var bank: SoundBank = AudioManager.BANK
+	_growl_timer = randf_range(bank.growl_interval_min, bank.growl_interval_max)
+	if is_instance_valid(target) and global_position.distance_to(target.global_position) <= bank.growl_max_distance:
+		AudioManager.play_at(StringName("%s_growl" % data.sound_set), global_position)
 
 
 func _process_idle(delta: float) -> void:
@@ -330,6 +344,7 @@ func _explode() -> void:
 	_exploded = true
 	var center: Vector3 = global_position
 	EventBus.noise_emitted.emit(center, data.explosion_radius * 4.0)
+	AudioManager.play_at(&"explosion", center)
 	AreaDamage.explode(self, center, data.explosion_radius, data.explosion_damage, data.explosion_edge_damage, self, true, self)
 	if data.hazard != null:
 		EventBus.hazard_requested.emit(data.hazard, center)
@@ -341,6 +356,7 @@ func _explode() -> void:
 
 
 func _strike(to_target: Vector3) -> void:
+	AudioManager.play_at(StringName("%s_attack" % data.sound_set), global_position)
 	var info: DamageInfo = DamageInfo.new()
 	info.amount = data.attack_damage
 	info.direction = to_target.normalized()

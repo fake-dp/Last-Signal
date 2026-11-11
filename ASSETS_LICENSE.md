@@ -10,6 +10,11 @@
 |---|---|---|---|---|
 | GUT 9.7.1 (테스트 프레임워크) | https://github.com/bitwes/Gut | Tom "Butch" Wesley | MIT (`addons/gut/LICENSE.md`) | `addons/gut/` |
 
+## 직접 만든 에셋
+| 이름 | 만든 방법 | 라이선스 | 위치 |
+|---|---|---|---|
+| 효과음 · 환경음 · 음악 48개 | `tools/gen_audio.py`가 파형을 계산해 합성(외부 음원·샘플 사용 없음) | 프로젝트 자체 저작물 | `assets/audio/` |
+
 ## 내려받은 에셋 (tools/fetch_assets.py)
 
 <!-- fetch_assets:begin (자동 생성 — 직접 고치지 말 것) -->

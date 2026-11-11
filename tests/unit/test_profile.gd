@@ -142,7 +142,7 @@ func test_perk_effects() -> void:
 func test_record_clear_grants_rewards_and_keeps_best_time() -> void:
 	_clear_stage(700, 4)
 	assert_eq(PlayerProfile.credits, 700)
-	assert_eq(PlayerProfile.parts, 4)
+	assert_eq(PlayerProfile.parts, 4 + PlayerProfile.CATALOG.parts_per_star, "첫 클리어의 별 하나만큼 부품이 더 들어온다")
 	assert_true(PlayerProfile.is_stage_cleared("1-1"))
 	var slower: StageStats = StageStats.new()
 	slower.time = 900.0

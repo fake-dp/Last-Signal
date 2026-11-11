@@ -10,6 +10,12 @@ extends Resource
 ## 플레이 순서대로의 스테이지.
 @export var stages: Array[StageData] = []
 
+## 스테이지별 도전 과제와 수집품.
+@export var extra_set: StageExtraSet
+## 수집품 하나를 주울 때의 크레딧, 별 하나를 새로 딸 때의 부품.
+@export var credits_per_collectible: int = 0
+@export var parts_per_star: int = 0
+
 @export_group("시작 상태")
 @export var starting_credits: int = 0
 @export var starting_parts: int = 0
@@ -32,6 +38,21 @@ func perk(id: StringName) -> PerkData:
 		if data.id == id:
 			return data
 	return null
+
+
+func extra(stage_id: String) -> StageExtraData:
+	for data: StageExtraData in extra_set.extras:
+		if data.stage_id == stage_id:
+			return data
+	return null
+
+
+## 전체 수집품 수.
+func collectible_count() -> int:
+	var count: int = 0
+	for data: StageExtraData in extra_set.extras:
+		count += data.collectibles.size()
+	return count
 
 
 func stage(id: String) -> StageData:

@@ -17,6 +17,10 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
+	if Settings.reduce_flashes:
+		# 접근성: 깜빡이지 않고 평균 밝기로 고정한다.
+		light_energy = data.energy
+		return
 	_time += delta * data.flicker_speed
 	var wave: float = sin(_time + _phase)
 	if data.irregular:

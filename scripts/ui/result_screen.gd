@@ -26,21 +26,35 @@ func open_success(stage: StageData, stats: StageStats) -> void:
 	_title.text = "임무 완료"
 	_title.add_theme_color_override(&"font_color", text_color)
 	_subtitle.text = "%s  %s" % [stage.id, stage.title]
-	_stats.text = "소요 시간\n처치\n헤드샷 처치\n명중률\n재시도\n\n획득 크레딧\n획득 부품"
-	_values.text = "%s\n%d\n%d\n%d%%\n%d\n\n%d\n%d" % [
+	var extra: StageExtraData = PlayerProfile.CATALOG.extra(stage.id)
+	var challenge: String = extra.challenge_text if extra != null else "도전 과제"
+	_stats.text = "소요 시간\n처치\n헤드샷 처치\n명중률\n재시도\n\n획득 크레딧\n획득 부품\n\n난이도\n클리어\n어려움 이상으로 클리어\n%s" % challenge
+	_values.text = "%s\n%d\n%d\n%d%%\n%d\n\n%d\n%d\n\n%s\n%s\n%s\n%s" % [
 		stats.time_text(), stats.kills, stats.headshot_kills, roundi(stats.accuracy() * 100.0), stats.deaths,
-		stats.credits, stats.parts]
-	_hint.text = "Enter  정비로"
+		stats.credits, stats.parts, GameState.rules().display_name,
+		_star_text(stats.stars, PlayerProfile.STAR_CLEAR), _star_text(stats.stars, PlayerProfile.STAR_HARD),
+		_star_text(stats.stars, PlayerProfile.STAR_CHALLENGE)]
+	_hint.text = "Enter  엔딩으로" if stage.is_finale else "Enter  정비로"
 	_show()
 
 
-func open_failure(reason: String) -> void:
+func _star_text(mask: int, bit: int) -> String:
+	return "달성" if mask & bit != 0 else "—"
+
+
+## retries_left: 이 국면에서 남은 체크포인트 횟수(-1 = 제한 없음, 0 = 처음부터 다시).
+func open_failure(reason: String, retries_left: int = -1) -> void:
 	_title.text = reason
 	_title.add_theme_color_override(&"font_color", accent_color)
 	_subtitle.text = "임무 실패"
 	_stats.text = ""
 	_values.text = ""
-	_hint.text = "Enter  체크포인트에서 다시 시작"
+	if retries_left == 0:
+		_hint.text = "Enter  스테이지 처음부터 다시 시작"
+	elif retries_left > 0:
+		_hint.text = "Enter  체크포인트에서 다시 시작  (남은 횟수 %d)" % retries_left
+	else:
+		_hint.text = "Enter  체크포인트에서 다시 시작"
 	_show()
 
 

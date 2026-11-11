@@ -15,6 +15,11 @@ extends CanvasLayer
 
 var _magazine_size: int = 0
 var _announcement_tween: Tween
+var _subtitle_style: StyleBoxFlat
+var _last_health: Vector2 = Vector2(1.0, 1.0)
+var _last_ammo: Vector2i = Vector2i.ZERO
+
+@onready var _root: Control = $Root
 
 @onready var _weapon_name: Label = %WeaponName
 @onready var _magazine: Label = %Magazine
@@ -46,6 +51,16 @@ func _ready() -> void:
 	EventBus.radio_line_changed.connect(_on_radio_line_changed)
 	Settings.changed.connect(_on_settings_changed)
 	_apply_subtitle_size()
+	_subtitle_style = StyleBoxFlat.new()
+	_subtitle_style.content_margin_left = 20.0
+	_subtitle_style.content_margin_right = 20.0
+	_subtitle_style.content_margin_top = 8.0
+	_subtitle_style.content_margin_bottom = 8.0
+	_subtitle.add_theme_stylebox_override(&"panel", _subtitle_style)
+	_apply_subtitle_background()
+	_apply_accent()
+	get_viewport().size_changed.connect(_apply_hud_scale)
+	_apply_hud_scale()
 	EventBus.announcement.connect(_on_announcement)
 	EventBus.interact_prompt_changed.connect(_on_interact_prompt_changed)
 	EventBus.weapon_equipped.connect(_on_weapon_equipped)
@@ -66,6 +81,7 @@ func _on_weapon_equipped(weapon_data: WeaponData) -> void:
 
 
 func _on_ammo_changed(in_magazine: int, in_reserve: int) -> void:
+	_last_ammo = Vector2i(in_magazine, in_reserve)
 	_magazine.text = str(in_magazine)
 	_reserve.text = "/ %d" % in_reserve
 	var low: bool = _magazine_size > 0 and float(in_magazine) / float(_magazine_size) <= low_ammo_ratio
@@ -100,6 +116,7 @@ func _on_reload_finished() -> void:
 
 
 func _on_health_changed(current: float, maximum: float) -> void:
+	_last_health = Vector2(current, maximum)
 	_health_value.text = str(ceili(current))
 	_health_bar.max_value = maximum
 	_health_bar.value = current
@@ -115,8 +132,36 @@ func _on_objective_changed(title: String, detail: String) -> void:
 
 
 func _on_settings_changed(key: StringName) -> void:
-	if key == &"subtitle_size":
-		_apply_subtitle_size()
+	match key:
+		&"subtitle_size":
+			_apply_subtitle_size()
+		&"subtitle_background":
+			_apply_subtitle_background()
+		&"hud_scale":
+			_apply_hud_scale()
+		&"hud_accent":
+			_apply_accent()
+
+
+func _apply_subtitle_background() -> void:
+	_subtitle_style.bg_color = Color(0.0, 0.0, 0.0, clampf(Settings.subtitle_background, 0.0, 1.0))
+
+
+## HUD 전체를 키운다: 화면보다 작은 가상 크기로 배치한 뒤 확대해 화면을 채운다(가장자리 기준 배치가 유지된다).
+func _apply_hud_scale() -> void:
+	var factor: float = clampf(Settings.hud_scale, 1.0, 2.0)
+	_root.set_anchors_preset(Control.PRESET_TOP_LEFT)
+	_root.position = Vector2.ZERO
+	_root.size = Vector2(get_viewport().get_visible_rect().size) / factor
+	_root.scale = Vector2(factor, factor)
+
+
+## 강조색(설정의 색각 보정)을 HUD 의 강조 요소에 적용한다.
+func _apply_accent() -> void:
+	accent_color = Settings.accent_color()
+	_speaker.add_theme_color_override(&"font_color", accent_color)
+	_on_health_changed(_last_health.x, _last_health.y)
+	_on_ammo_changed(_last_ammo.x, _last_ammo.y)
 
 
 func _apply_subtitle_size() -> void:

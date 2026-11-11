@@ -42,6 +42,8 @@ var _slide_direction: Vector3 = Vector3.ZERO
 var _slide_time: float = 0.0
 var _slide_cooldown: float = 0.0
 var _crouch_was_held: bool = false
+var _crouch_latched: bool = false
+var _step_distance: float = 0.0
 var _jump_was_held: bool = false
 var _was_on_floor: bool = true
 var _gravity: float = 0.0
@@ -126,6 +128,7 @@ func teleport(target_position: Vector3, yaw: float = look_yaw) -> void:
 
 ## 피해를 받는다 (방탄판 → 체력). 적의 공격이 호출한다.
 func take_damage(info: DamageInfo) -> bool:
+	info.amount *= GameState.rules().enemy_damage_multiplier
 	return vitals.apply_damage(info)
 
 
@@ -202,6 +205,15 @@ func _physics_process(delta: float) -> void:
 	var jump_pressed: bool = jump_held and not _jump_was_held
 	_crouch_was_held = crouch_held
 	_jump_was_held = jump_held
+	# 앉기 토글(접근성): 한 번 눌러 앉고 다시 눌러 일어선다. 점프·질주하면 풀린다.
+	if Settings.crouch_toggle and controls_active:
+		if crouch_pressed and not (sprint_held and input_dir.y < -0.5):
+			_crouch_latched = not _crouch_latched
+		if jump_pressed or (sprint_held and input_dir.y < -0.5 and not crouch_pressed):
+			_crouch_latched = false
+		crouch_held = _crouch_latched or (crouch_held and is_sprinting)
+	else:
+		_crouch_latched = false
 
 	var on_floor: bool = is_on_floor()
 	var wish_dir: Vector3 = Basis(Vector3.UP, look_yaw) * Vector3(input_dir.x, 0.0, input_dir.y)
@@ -259,6 +271,14 @@ func _physics_process(delta: float) -> void:
 	var on_floor_now: bool = is_on_floor()
 	if on_floor_now and not _was_on_floor and fall_speed > 0.0:
 		landed.emit(fall_speed)
+		if fall_speed >= movement.landing_sound_speed:
+			AudioManager.play(&"land")
+	# 발소리: 바닥에서 일정 거리를 걸을 때마다.
+	if on_floor_now and not is_sliding and movement.footstep_distance > 0.0:
+		_step_distance += horizontal_speed() * delta
+		if _step_distance >= movement.footstep_distance:
+			_step_distance = 0.0
+			AudioManager.play(&"footstep")
 	_was_on_floor = on_floor_now
 
 

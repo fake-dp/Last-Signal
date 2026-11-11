@@ -64,7 +64,7 @@ func _process(delta: float) -> void:
 
 func _on_fired() -> void:
 	_kick = minf(_kick + 1.0, 2.0)
-	if muzzle_flash != null:
+	if muzzle_flash != null and not Settings.reduce_flashes:
 		muzzle_flash.visible = true
 		muzzle_flash.rotation.z = weapon.rng.randf() * TAU
 		_flash_timer = weapon.data.muzzle_flash_time

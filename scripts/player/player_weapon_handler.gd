@@ -14,6 +14,8 @@ var _viewmodels: Array[WeaponViewmodel] = []
 var _pending: int = -1
 var _raising: bool = false
 var _last_aim_blend: float = -1.0
+var _aim_latched: bool = false
+var _aim_was_held: bool = false
 var _held: Dictionary[StringName, bool] = {}
 
 
@@ -111,9 +113,25 @@ func _physics_process(delta: float) -> void:
 	weapon.airborne = not player.is_on_floor()
 	weapon.blocked = player.is_sprinting or is_switching()
 	weapon.set_trigger(active and Input.is_action_pressed(&"fire"))
-	weapon.set_aiming(active and Input.is_action_pressed(&"aim"))
+	weapon.set_aiming(active and _wants_aim())
 	if active and Input.is_action_pressed(&"reload") and not is_switching():
 		weapon.request_reload()
+
+
+## 조준 입력. 설정에 따라 누르고 있는 동안, 또는 한 번 눌러 켜고 끈다.
+func _wants_aim() -> bool:
+	var held: bool = Input.is_action_pressed(&"aim")
+	if not Settings.aim_toggle:
+		_aim_latched = false
+		_aim_was_held = held
+		return held
+	if held and not _aim_was_held:
+		_aim_latched = not _aim_latched
+	_aim_was_held = held
+	# 질주·재장전·교체로 조준이 풀리면 토글도 꺼진다.
+	if player.is_sprinting or is_switching():
+		_aim_latched = false
+	return _aim_latched
 
 
 func _process_switch(delta: float) -> void:

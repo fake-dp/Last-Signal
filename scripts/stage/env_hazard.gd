@@ -81,6 +81,8 @@ func _enter(next: State) -> void:
 		State.ACTIVE:
 			_timer = data.active_time
 			_tick = 0.0
+			if is_inside_tree():
+				AudioManager.play_at(data.sound, global_position)
 			_material.albedo_color = data.active_color
 
 

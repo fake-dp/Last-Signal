@@ -14,6 +14,8 @@ extends Resource
 
 ## 어두운 스테이지: 손전등을 켠 채로 시작한다.
 @export var dark: bool = false
+## 환경음 id(SoundBank). 비어 있으면 장·밝기에 맞는 기본값.
+@export var ambience: StringName = &""
 ## 대기 중인 적의 시야 거리 배율(눈보라 = 1보다 작게).
 @export var enemy_sight_multiplier: float = 1.0
 ## 마지막 스테이지: 결과 화면 뒤에 엔딩으로 넘어간다.

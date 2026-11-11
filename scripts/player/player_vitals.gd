@@ -68,7 +68,7 @@ func _process(delta: float) -> void:
 	if _health == null or not _health.is_alive():
 		return
 	_time_since_damage += delta
-	if GameState.difficulty == GameState.Difficulty.NIGHTMARE:
+	if not GameState.rules().health_regen:
 		return
 	var cap: float = _stats.max_health * _stats.regen_cap_ratio
 	if _time_since_damage >= _stats.regen_delay and _health.current_health < cap:

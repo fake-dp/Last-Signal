@@ -36,6 +36,7 @@
 - 테스트에서 `get_tree().paused = true`인 동안에는 `await`로 프레임을 기다리지 않는다(테스트 러너도 멈춘다).
 - 그레이박스 맵은 `tools/greybox/gen_*.gd`로 만든다 (`godot --headless --path . -s tools/greybox/gen_ch1_1.gd`; 1-2~1-5·보스는 `gen_chapter1.gd`, 2장은 `gen_chapter2.gd`, 3장은 `gen_chapter3.gd`, 뒤에 `-- 1-3`처럼 붙이면 그 스테이지만). 지형·국면 배치·스테이지 데이터를 한 번에 생성하며, 다시 돌리면 씬과 `data/stages/`의 해당 파일을 덮어쓴다.
 - `-s`로 실행하는 스크립트는 컴파일 시점에 오토로드 이름(EventBus 등)을 모른다 → 도구 스크립트에서는 오토로드·오토로드를 쓰는 클래스를 정적으로 참조하지 않는다.
+- 소리는 `python3 tools/gen_audio.py`(음원 합성 + `data/audio/sound_bank.tres`), 도전 과제·수집품은 `python3 tools/gen_stage_extras.py`(`data/story/stage_extras.tres`)로 만든다. 맵을 다시 생성했으면 수집품 위치 때문에 뒤의 것도 다시 돌린다.
 - 3장 실험체·최종 보스의 상자 모형 씬은 `python3 tools/greybox/gen_creature_scenes.py`로 만든다.
 - 적 스크립트에서 플레이어 쪽 클래스(`PlayerFlashlight` 등)를 타입으로 참조하지 않는다(카탈로그를 거치는 순환 참조로 임포트가 깨진다). `target.get(&"flashlight")`처럼 값으로 읽는다.
 - 전체 테스트는 약 7분 걸린다. 도구 호출 제한(10분)에 가까우므로 로그를 파일로 받고, 고치는 동안에는 `-gselect=test_creatures`처럼 일부만 돌린다.

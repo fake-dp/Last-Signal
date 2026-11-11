@@ -98,7 +98,7 @@ func test_clear_shop_retry_loop() -> void:
 	var earned_credits: int = first.stats.credits
 	var earned_parts: int = first.stats.parts
 	assert_gt(earned_credits, first.stage_data.clear_credits, "처치 보상 + 클리어 보상")
-	assert_eq(earned_parts, first.stage_data.clear_parts + first.stage_data.parts_per_pickup)
+	assert_eq(earned_parts, first.stage_data.clear_parts + first.stage_data.parts_per_pickup + first.stats.new_stars * PlayerProfile.CATALOG.parts_per_star)
 	assert_eq(PlayerProfile.credits, earned_credits)
 	assert_eq(PlayerProfile.parts, earned_parts)
 	assert_true(PlayerProfile.is_stage_cleared("1-1"))
@@ -255,13 +255,13 @@ func test_settings_menu_changes_values_and_rebinds() -> void:
 	assert_true(menu.visible)
 	menu._step(&"fov", 5.0, Settings.FOV_MIN, Settings.FOV_MAX)
 	assert_eq(Settings.fov, 95.0)
-	assert_eq(menu._value_labels[&"fov"].text, "95")
+	assert_eq(menu._value_labels[&"fov"][0].text, "95")
 	for i: int in 10:
 		menu._step(&"fov", 5.0, Settings.FOV_MIN, Settings.FOV_MAX)
 	assert_eq(Settings.fov, Settings.FOV_MAX, "한계를 넘지 않는다")
 	menu._toggle(&"head_bob_enabled")
 	assert_false(Settings.head_bob_enabled)
-	assert_eq(menu._toggle_buttons[&"head_bob_enabled"].text, "꺼짐")
+	assert_eq(menu._toggle_buttons[&"head_bob_enabled"][0].text, "꺼짐")
 
 	menu._on_binding_pressed(&"jump")
 	assert_true(menu.is_listening())

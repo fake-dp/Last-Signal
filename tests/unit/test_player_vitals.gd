@@ -63,11 +63,13 @@ func test_lethal_damage_reports_death() -> void:
 
 
 func test_regen_starts_after_delay_and_stops_at_cap() -> void:
+	# 프레임이 한 번 길게 끊겨도 흔들리지 않게 지연을 넉넉히 둔다.
+	stats.regen_delay = 0.8
 	_hit(50.0 + 80.0)
 	assert_almost_eq(health.current_health, 20.0, 0.001)
 	await wait_seconds(0.1)
 	assert_almost_eq(health.current_health, 20.0, 0.001, "지연 시간 전에는 회복하지 않는다")
-	await wait_seconds(0.6)
+	await wait_seconds(1.3)
 	assert_almost_eq(health.current_health, 60.0, 0.001, "최대 체력의 60%까지만 회복")
 
 

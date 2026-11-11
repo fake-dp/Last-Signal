@@ -26,6 +26,13 @@ var _stage_row: HBoxContainer
 var _stage_info: Label
 var _deploy_button: Button
 var _settings: SettingsMenu
+var _archive: LoreArchive
+var _difficulty_button: Button
+var _archive_button: Button
+var _stars: Label
+
+const ENDING_SCENE: String = "res://scenes/ui/ending.tscn"
+const TITLE_SCENE: String = "res://scenes/ui/title.tscn"
 
 
 func _ready() -> void:
@@ -34,6 +41,7 @@ func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	get_tree().paused = false
+	AudioManager.enter_menu(AudioManager.BANK.music_calm)
 	_build()
 	selected_weapon = PlayerProfile.primary_id
 	for stage: StageData in _catalog.stages:
@@ -103,11 +111,27 @@ func deploy() -> void:
 	get_tree().change_scene_to_file(selected_stage.scene_path)
 
 
+## 난이도를 다음 단계로 바꾼다(보통 → 어려움 → 악몽 → 보통). 저장된다.
+func cycle_difficulty() -> void:
+	var next: int = (int(GameState.difficulty) + 1) % GameState.RULES.size()
+	GameState.set_difficulty(next as GameState.Difficulty)
+	PlayerProfile.save()
+	refresh()
+
+
+func open_archive() -> void:
+	_archive.open()
+
+
 # ---------- 화면 갱신 ----------
 
 func refresh() -> void:
 	_credits.text = "크레딧  %d" % PlayerProfile.credits
 	_parts.text = "부품  %d" % PlayerProfile.parts
+	_stars.text = "별  %d / %d" % [PlayerProfile.total_stars(), _catalog.stages.size() * 3]
+	_difficulty_button.text = "난이도  ·  %s" % GameState.rules().display_name
+	_difficulty_button.tooltip_text = GameState.rules().description
+	_archive_button.text = "기록  %d / %d" % [PlayerProfile.lore_found.size(), _catalog.collectible_count()]
 
 	for id: StringName in _weapon_buttons:
 		var data: WeaponData = _catalog.weapon(id)
@@ -152,8 +176,11 @@ func refresh() -> void:
 			info += "\n클리어 %d회  ·  최고 기록 %d:%02d" % [int(record["clears"]), best / 60, best % 60]
 		else:
 			info += "\n아직 클리어하지 않음"
-		if PlayerProfile.chapters_unlocked() > selected_stage.chapter:
-			info += "  ·  %d장 해금됨" % PlayerProfile.chapters_unlocked()
+		info += "  ·  별 %d / 3" % PlayerProfile.star_count(selected_stage.id)
+		var extra: StageExtraData = _catalog.extra(selected_stage.id)
+		if extra != null:
+			var challenge_done: bool = PlayerProfile.star_mask(selected_stage.id) & PlayerProfile.STAR_CHALLENGE != 0
+			info += "  ·  도전: %s%s" % [extra.challenge_text, " (달성)" if challenge_done else ""]
 		_stage_info.text = info
 	_deploy_button.disabled = selected_stage == null
 
@@ -211,6 +238,15 @@ func _build() -> void:
 	var title: Label = MenuBuilder.label("정비", 44, MenuBuilder.TEXT, true)
 	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	header.add_child(title)
+	_difficulty_button = MenuBuilder.button("", cycle_difficulty)
+	_difficulty_button.size_flags_vertical = Control.SIZE_SHRINK_END
+	header.add_child(_difficulty_button)
+	_archive_button = MenuBuilder.button("", open_archive)
+	_archive_button.size_flags_vertical = Control.SIZE_SHRINK_END
+	header.add_child(_archive_button)
+	_stars = MenuBuilder.label("", 24, MenuBuilder.TEXT, true)
+	_stars.size_flags_vertical = Control.SIZE_SHRINK_END
+	header.add_child(_stars)
 	_credits = MenuBuilder.label("", 24, MenuBuilder.ACCENT, true)
 	_credits.size_flags_vertical = Control.SIZE_SHRINK_END
 	header.add_child(_credits)
@@ -245,7 +281,7 @@ func _build() -> void:
 	_stage_info.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	footer.add_child(_stage_info)
 	footer.add_child(MenuBuilder.button("설정", _on_settings_pressed))
-	footer.add_child(MenuBuilder.button("게임 종료", _on_quit_pressed))
+	footer.add_child(MenuBuilder.button("타이틀로", _on_quit_pressed))
 	_deploy_button = MenuBuilder.button("출격", deploy)
 	_deploy_button.custom_minimum_size = Vector2(200.0, 0.0)
 	_deploy_button.add_theme_font_override(&"font", MenuBuilder.BOLD)
@@ -254,6 +290,10 @@ func _build() -> void:
 	_settings = SettingsMenu.new()
 	add_child(_settings)
 	_settings.closed.connect(_deploy_button.grab_focus)
+	_archive = LoreArchive.new()
+	add_child(_archive)
+	_archive.closed.connect(_deploy_button.grab_focus)
+	_archive.ending_requested.connect(_on_ending_requested)
 
 
 ## 선택한 장의 스테이지 버튼을 다시 만든다.
@@ -338,4 +378,10 @@ func _on_settings_pressed() -> void:
 
 func _on_quit_pressed() -> void:
 	PlayerProfile.save()
-	get_tree().quit()
+	if get_tree().current_scene == self:
+		get_tree().change_scene_to_file(TITLE_SCENE)
+
+
+func _on_ending_requested() -> void:
+	if get_tree().current_scene == self:
+		get_tree().change_scene_to_file(ENDING_SCENE)

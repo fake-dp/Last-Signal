@@ -1,11 +1,12 @@
 class_name SettingsMenu
 extends Control
-## 설정 화면: 조작 감도·시야각·화면 흔들림·자막 크기·음량 / 그래픽(프리셋 + 개별 옵션) / 키 변경. 닫을 때 저장한다.
+## 설정 화면. 두 쪽으로 나뉜다: ① 조작 / 그래픽 / 키 변경  ② 소리(버스별 음량) / 접근성. 닫을 때 저장한다.
 
 signal closed
 
-var _value_labels: Dictionary[StringName, Label] = {}
-var _toggle_buttons: Dictionary[StringName, Button] = {}
+## 설정 키 → 그 값을 보여 주는 위젯들(같은 옵션이 두 쪽에 다 나올 수 있다).
+var _value_labels: Dictionary[StringName, Array] = {}
+var _toggle_buttons: Dictionary[StringName, Array] = {}
 var _binding_buttons: Dictionary[StringName, Button] = {}
 ## 키 입력을 기다리는 액션. 없으면 빈 이름.
 var _listening: StringName = &""
@@ -13,6 +14,10 @@ var _formats: Dictionary[StringName, String] = {}
 ## 선택형 옵션: 설정 키 → 고를 수 있는 값들 / 표시 이름들.
 var _choice_values: Dictionary[StringName, Array] = {}
 var _choice_labels: Dictionary[StringName, Array] = {}
+## 현재 쪽(0 = 조작·그래픽·키, 1 = 소리·접근성).
+var page: int = 0
+var _pages: Array[Control] = []
+var _page_button: Button
 
 
 func _ready() -> void:
@@ -37,18 +42,19 @@ func _ready() -> void:
 	var columns: HBoxContainer = MenuBuilder.hbox(48)
 	columns.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	root.add_child(columns)
+	_pages.append(columns)
+	_build_second_page(root)
 
 	var left: VBoxContainer = MenuBuilder.vbox(8)
 	left.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	columns.add_child(left)
-	left.add_child(MenuBuilder.label("조작 · 소리", 18, MenuBuilder.DIM))
+	left.add_child(MenuBuilder.label("조작", 18, MenuBuilder.DIM))
 	_add_stepper(left, "마우스 감도", &"mouse_sensitivity", 0.01, 0.02, 0.5, "%.2f")
 	_add_stepper(left, "조준 중 감도 배율", &"ads_sensitivity_multiplier", 0.05, 0.3, 1.5, "%.2f")
 	_add_stepper(left, "시야각", &"fov", 5.0, Settings.FOV_MIN, Settings.FOV_MAX, "%.0f")
 	_add_toggle(left, "머리 흔들림", &"head_bob_enabled")
 	_add_toggle(left, "화면 흔들림", &"camera_shake_enabled")
 	_add_toggle(left, "목표 위치 표시", &"objective_markers")
-	_add_stepper(left, "자막 크기", &"subtitle_size", 2.0, 16.0, 36.0, "%.0f")
 	_add_stepper(left, "전체 음량", &"master_volume", 0.1, 0.0, 1.0, "%.1f")
 
 	var middle: VBoxContainer = MenuBuilder.vbox(8)
@@ -88,11 +94,60 @@ func _ready() -> void:
 	var footer: HBoxContainer = MenuBuilder.hbox(12)
 	footer.alignment = BoxContainer.ALIGNMENT_END
 	root.add_child(footer)
+	_page_button = MenuBuilder.button("", _on_page_pressed)
+	footer.add_child(_page_button)
 	footer.add_child(MenuBuilder.button("닫기", close))
+	show_page(0)
 
 	Settings.changed.connect(_on_setting_changed)
 	Settings.bindings_changed.connect(_refresh_bindings)
 	_refresh_bindings()
+
+
+## 둘째 쪽: 버스별 음량과 접근성 옵션.
+func _build_second_page(root: Control) -> void:
+	var columns: HBoxContainer = MenuBuilder.hbox(64)
+	columns.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	root.add_child(columns)
+	_pages.append(columns)
+
+	var sound: VBoxContainer = MenuBuilder.vbox(8)
+	sound.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	columns.add_child(sound)
+	sound.add_child(MenuBuilder.label("소리", 18, MenuBuilder.DIM))
+	_add_stepper(sound, "전체 음량", &"master_volume", 0.1, 0.0, 1.0, "%.1f")
+	_add_stepper(sound, "총성 · 폭발", &"volume_gunfire", 0.1, 0.0, 1.0, "%.1f")
+	_add_stepper(sound, "적", &"volume_enemies", 0.1, 0.0, 1.0, "%.1f")
+	_add_stepper(sound, "환경", &"volume_ambient", 0.1, 0.0, 1.0, "%.1f")
+	_add_stepper(sound, "음악", &"volume_music", 0.1, 0.0, 1.0, "%.1f")
+	_add_stepper(sound, "무전", &"volume_radio", 0.1, 0.0, 1.0, "%.1f")
+	_add_stepper(sound, "메뉴 · 알림", &"volume_ui", 0.1, 0.0, 1.0, "%.1f")
+
+	var access: VBoxContainer = MenuBuilder.vbox(8)
+	access.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	columns.add_child(access)
+	access.add_child(MenuBuilder.label("접근성", 18, MenuBuilder.DIM))
+	_add_stepper(access, "자막 크기", &"subtitle_size", 2.0, 16.0, 36.0, "%.0f")
+	_add_stepper(access, "자막 배경 불투명도", &"subtitle_background", 0.1, 0.0, 1.0, "%.1f")
+	_add_stepper(access, "HUD 크기", &"hud_scale", 0.1, 1.0, 1.5, "%.1f")
+	_add_choice(access, "강조색", &"hud_accent", [0, 1, 2], Settings.ACCENT_NAMES)
+	_add_toggle(access, "조준을 눌러서 켜고 끄기", &"aim_toggle")
+	_add_toggle(access, "앉기를 눌러서 켜고 끄기", &"crouch_toggle")
+	_add_toggle(access, "번쩍임 줄이기", &"reduce_flashes")
+	_add_toggle(access, "화면 흔들림", &"camera_shake_enabled")
+	_add_toggle(access, "머리 흔들림", &"head_bob_enabled")
+	columns.add_child(MenuBuilder.spacer())
+
+
+func show_page(index: int) -> void:
+	page = clampi(index, 0, _pages.size() - 1)
+	for i: int in _pages.size():
+		_pages[i].visible = i == page
+	_page_button.text = "소리 · 접근성  ›" if page == 0 else "‹  조작 · 그래픽 · 키"
+
+
+func _on_page_pressed() -> void:
+	show_page(1 - page)
 
 
 func open() -> void:
@@ -146,7 +201,7 @@ func _add_stepper(parent: Control, text: String, key: StringName, step: float, m
 	value_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	row.add_child(value_label)
 	row.add_child(MenuBuilder.button("+", _step.bind(key, step, minimum, maximum)))
-	_value_labels[key] = value_label
+	(_value_labels.get_or_add(key, []) as Array).append(value_label)
 	_formats[key] = format
 	_on_setting_changed(key)
 
@@ -160,7 +215,7 @@ func _add_toggle(parent: Control, text: String, key: StringName) -> void:
 	var toggle: Button = MenuBuilder.button("", _toggle.bind(key))
 	toggle.custom_minimum_size = Vector2(120.0, 0.0)
 	row.add_child(toggle)
-	_toggle_buttons[key] = toggle
+	(_toggle_buttons.get_or_add(key, []) as Array).append(toggle)
 	_on_setting_changed(key)
 
 
@@ -177,7 +232,7 @@ func _add_choice(parent: Control, text: String, key: StringName, values: Array, 
 	value_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	row.add_child(value_label)
 	row.add_child(MenuBuilder.button("›", _cycle.bind(key, 1)))
-	_value_labels[key] = value_label
+	(_value_labels.get_or_add(key, []) as Array).append(value_label)
 	_choice_values[key] = values
 	_choice_labels[key] = labels
 	_on_setting_changed(key)
@@ -214,11 +269,14 @@ func _on_setting_changed(key: StringName) -> void:
 			Settings.set_value(&"gfx_preset", matching)
 	if _choice_values.has(key):
 		var index: int = _choice_values[key].find(Settings.get(key))
-		_value_labels[key].text = str(_choice_labels[key][index]) if index >= 0 else "사용자 지정"
+		for label: Label in _value_labels[key]:
+			label.text = str(_choice_labels[key][index]) if index >= 0 else "사용자 지정"
 	elif _value_labels.has(key):
-		_value_labels[key].text = _formats[key] % float(Settings.get(key))
+		for label: Label in _value_labels[key]:
+			label.text = _formats[key] % float(Settings.get(key))
 	elif _toggle_buttons.has(key):
-		_toggle_buttons[key].text = "켜짐" if bool(Settings.get(key)) else "꺼짐"
+		for toggle: Button in _toggle_buttons[key]:
+			toggle.text = "켜짐" if bool(Settings.get(key)) else "꺼짐"
 
 
 func _on_binding_pressed(action: StringName) -> void:

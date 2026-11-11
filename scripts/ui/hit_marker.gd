@@ -14,6 +14,8 @@ var _time_left: float = 0.0
 
 
 func _ready() -> void:
+	accent_color = Settings.accent_color(accent_color.a)
+	Settings.changed.connect(_on_accent_setting_changed)
 	modulate.a = 0.0
 	set_process(false)
 	EventBus.hit_confirmed.connect(_on_hit_confirmed)
@@ -38,3 +40,9 @@ func _on_hit_confirmed(zone: int, killed: bool) -> void:
 	modulate.a = 1.0
 	queue_redraw()
 	set_process(true)
+
+
+func _on_accent_setting_changed(key: StringName) -> void:
+	if key == &"hud_accent":
+		accent_color = Settings.accent_color(accent_color.a)
+		queue_redraw()

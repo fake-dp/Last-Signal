@@ -145,6 +145,12 @@ func test_every_stage_is_connected() -> void:
 					var path: PackedVector3Array = NavigationServer3D.map_get_path(map, point.global_position, target, true)
 					var reached: bool = path.size() > 1 and path[path.size() - 1].distance_to(target) < 2.0
 					assert_true(reached, "%s/%s: %s → %s 경로가 닿지 않음" % [id, phase.id, point.name, target])
+		# 수집품: 첫 체크포인트에서 걸어서 닿을 수 있어야 한다.
+		var first: PhaseAnchor = stage.get_node("Phases/" + String(stage.stage_data.phases[0].id))
+		for collectible: CollectibleData in PlayerProfile.CATALOG.extra(id).collectibles:
+			var route: PackedVector3Array = NavigationServer3D.map_get_path(map, first.checkpoint_position(), collectible.position, true)
+			var found: bool = route.size() > 1 and route[route.size() - 1].distance_to(collectible.position) < 1.5
+			assert_true(found, "%s 수집품 %s 에 닿지 않음" % [id, collectible.id])
 		stage.free()
 		await wait_physics_frames(2)
 

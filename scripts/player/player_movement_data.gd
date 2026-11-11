@@ -67,3 +67,9 @@ extends Resource
 @export var landing_max_dip: float = 0.0
 @export var landing_stiffness: float = 0.0
 @export var landing_damping: float = 0.0
+
+@export_group("발소리")
+## 이만큼 걸을 때마다 발소리가 난다(m).
+@export var footstep_distance: float = 0.0
+## 이 속도보다 빨리 떨어져 착지하면 착지음이 난다(m/s).
+@export var landing_sound_speed: float = 0.0

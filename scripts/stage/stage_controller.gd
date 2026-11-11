@@ -37,6 +37,12 @@ var _refresh: float = 0.0
 var _last_detail: String = ""
 var _marker_active: bool = false
 var _started_any: bool = false
+## 현재 국면에서 체크포인트로 돌아간 횟수(악몽 난이도의 제한용).
+var _retries_used: int = 0
+## 체크포인트 횟수를 다 써서 스테이지를 처음부터 다시 해야 한다.
+var needs_full_restart: bool = false
+
+const LORE_SCENE: PackedScene = preload("res://scenes/stages/common/lore_pickup.tscn")
 
 
 func _ready() -> void:
@@ -45,6 +51,7 @@ func _ready() -> void:
 	EventBus.weapon_fired.connect(_on_weapon_fired)
 	EventBus.hit_confirmed.connect(_on_hit_confirmed)
 	EventBus.parts_collected.connect(_on_parts_collected)
+	EventBus.collectible_found.connect(_on_collectible_found)
 	_setup.call_deferred()
 
 
@@ -59,6 +66,8 @@ func _setup() -> void:
 	kit.pause_menu.quit_requested.connect(leave_to_armory)
 	GameState.set_stage(stage_data.chapter, stage_data.id)
 	GameState.enemy_sight_multiplier = stage_data.enemy_sight_multiplier
+	_place_collectibles()
+	AudioManager.enter_stage(stage_data)
 	if not autostart:
 		return
 	if skip_briefing:
@@ -111,6 +120,7 @@ func _physics_process(delta: float) -> void:
 
 func _start_phase(index: int) -> void:
 	phase_index = index
+	_retries_used = 0
 	var phase: PhaseData = stage_data.phases[index]
 	_anchor = phases_root.get_node(NodePath(String(phase.id))) as PhaseAnchor
 	_anchor.open_gates()
@@ -152,6 +162,8 @@ func _begin_runner() -> void:
 
 func _complete_phase() -> void:
 	var phase: PhaseData = current_phase()
+	if runner is PhaseStealth and (runner as PhaseStealth).detected:
+		stats.detections += 1
 	runner.end()
 	runner = null
 	_set_marker(false, Vector3.ZERO)
@@ -162,7 +174,7 @@ func _complete_phase() -> void:
 		return
 	state = State.COMPLETE
 	player.input_locked = true
-	stats.credits += stage_data.clear_credits
+	stats.credits = roundi((stats.credits + stage_data.clear_credits) * GameState.rules().reward_multiplier)
 	stats.parts += stage_data.clear_parts
 	PlayerProfile.record_clear(stage_data.id, stats)
 	EventBus.objective_changed.emit("", "")
@@ -183,11 +195,27 @@ func _fail(reason: String) -> void:
 	_set_marker(false, Vector3.ZERO)
 	Radio.clear()
 	EventBus.stage_failed.emit(reason)
-	kit.result.open_failure(reason)
+	needs_full_restart = retries_left() == 0
+	kit.result.open_failure(reason, retries_left())
+
+
+## 이 국면에서 체크포인트로 더 돌아갈 수 있는 횟수. 제한이 없으면 -1.
+func retries_left() -> int:
+	var limit: int = GameState.rules().retries_per_phase
+	return -1 if limit <= 0 else maxi(limit - _retries_used, 0)
+
+
+## 스테이지를 처음부터 다시 한다(체크포인트 횟수를 다 썼을 때).
+func restart_stage() -> void:
+	Radio.clear()
+	get_tree().paused = false
+	if get_tree().current_scene == self:
+		get_tree().reload_current_scene()
 
 
 ## 현재 국면의 시작 상태로 되돌린다.
 func restore_checkpoint() -> void:
+	_retries_used += 1
 	kit.pool.release_all()
 	_anchor.reset_state()
 	player.restore_state(_checkpoint, _checkpoint["position"], _checkpoint["yaw"])
@@ -216,7 +244,10 @@ func _set_marker(active: bool, marker_position: Vector3) -> void:
 
 func _on_result_accepted() -> void:
 	if state == State.FAILED:
-		restore_checkpoint()
+		if needs_full_restart:
+			restart_stage()
+		else:
+			restore_checkpoint()
 	elif state == State.COMPLETE:
 		if stage_data.is_finale:
 			leave_to_ending()
@@ -250,6 +281,10 @@ func _on_restart_requested() -> void:
 	kit.director.stop()
 	stats.deaths += 1
 	Radio.clear()
+	if retries_left() == 0:
+		needs_full_restart = true
+		restart_stage()
+		return
 	restore_checkpoint()
 
 
@@ -260,6 +295,31 @@ func _on_player_died() -> void:
 func _on_parts_collected(amount: int) -> void:
 	stats.parts += amount * stage_data.parts_per_pickup
 	EventBus.announcement.emit("부품 확보")
+
+
+## 아직 줍지 않은 수집품을 맵에 놓는다(위치는 StageExtraData).
+func _place_collectibles() -> void:
+	var extra: StageExtraData = PlayerProfile.CATALOG.extra(stage_data.id)
+	if extra == null:
+		return
+	var holder: Node3D = Node3D.new()
+	holder.name = "Collectibles"
+	add_child(holder)
+	for collectible: CollectibleData in extra.collectibles:
+		if PlayerProfile.has_lore(collectible.id):
+			continue
+		var pickup: LorePickup = LORE_SCENE.instantiate()
+		holder.add_child(pickup)
+		pickup.global_position = collectible.position
+		pickup.setup(collectible)
+
+
+func _on_collectible_found(collectible: CollectibleData) -> void:
+	if not PlayerProfile.collect_lore(collectible.id):
+		return
+	stats.collectibles += 1
+	stats.credits += PlayerProfile.CATALOG.credits_per_collectible
+	EventBus.announcement.emit("%s 확보  ·  %s" % [collectible.kind_name(), collectible.title])
 
 
 func _on_enemy_died(enemy: Node, info: DamageInfo) -> void:

@@ -23,6 +23,7 @@ static func button(text: String, on_pressed: Callable) -> Button:
 	var node: Button = Button.new()
 	node.text = text
 	node.pressed.connect(on_pressed)
+	node.pressed.connect(AudioManager.play.bind(&"ui_click"))
 	return node
 
 
