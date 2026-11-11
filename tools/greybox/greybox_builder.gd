@@ -53,6 +53,16 @@ func dirt() -> Material:
 	return material("dirt", Color(0.33, 0.3, 0.24))
 
 
+## 3장: 눈 덮인 바닥.
+func snow() -> Material:
+	return material("snow", Color(0.86, 0.88, 0.9))
+
+
+## 3장: 연구소 바닥 타일.
+func lab() -> Material:
+	return material("lab", Color(0.7, 0.72, 0.74))
+
+
 func marker() -> Material:
 	return material("marker", Color(0.75, 0.62, 0.2))
 
@@ -141,7 +151,8 @@ func bake(tree_root: Node) -> void:
 
 
 ## 스테이지 루트(StageController) + 환경·조명 + Phases 를 만든다. bake() 뒤에 부른다.
-## mood: "night" = 1장의 밤(달빛·안개), "dark" = 지하(달빛 없음, 거의 암흑), "overcast" = 2장의 흐린 낮, 그 외 = 훈련장용 해질녘.
+## mood: "night" = 1장의 밤(달빛·안개), "dark" = 지하(달빛 없음, 거의 암흑), "overcast" = 2장의 흐린 낮,
+## "snow" = 3장 설산의 눈보라, "lab" = 3장 연구소 실내, 그 외 = 훈련장용 해질녘.
 func make_root(name: String, stage_data: Resource, mood: String = "dusk") -> void:
 	scene_root = load("res://scripts/stage/stage_controller.gd").new()
 	scene_root.name = name
@@ -155,16 +166,26 @@ func make_root(name: String, stage_data: Resource, mood: String = "dusk") -> voi
 		we.environment = _dark_environment()
 	elif mood == "overcast":
 		we.environment = _overcast_environment()
+	elif mood == "snow":
+		we.environment = _snow_environment()
+	elif mood == "lab":
+		we.environment = _lab_environment()
 	else:
 		we.environment = _dusk_environment()
 	scene_root.add_child(we)
 	var sun := DirectionalLight3D.new()
 	sun.shadow_enabled = true
 	sun.directional_shadow_max_distance = 90.0
-	if mood == "dark":
+	if mood == "dark" or mood == "lab":
 		sun.name = "Moon"
 		sun.light_energy = 0.0
 		sun.shadow_enabled = false
+	elif mood == "snow":
+		sun.name = "Sun"
+		sun.rotation_degrees = Vector3(-40, 55, 0)
+		sun.light_color = Color(0.82, 0.88, 0.96)
+		sun.light_energy = 0.45
+		sun.light_volumetric_fog_energy = 0.6
 	elif mood == "overcast":
 		sun.name = "Sun"
 		sun.rotation_degrees = Vector3(-58, 40, 0)
@@ -319,6 +340,39 @@ func _overcast_environment() -> Environment:
 	return save_resource(env, "res://data/graphics/env_ch2_overcast.tres")
 
 
+## 3장 설산: 눈보라. 흰 안개가 짙어 멀리 보이지 않는다.
+func _snow_environment() -> Environment:
+	var env: Environment = _overcast_environment().duplicate()
+	env.ambient_light_color = Color(0.72, 0.78, 0.86)
+	env.ambient_light_energy = 0.85
+	env.fog_light_color = Color(0.74, 0.79, 0.85)
+	env.fog_density = 0.045
+	env.fog_sky_affect = 0.95
+	env.volumetric_fog_density = 0.035
+	env.volumetric_fog_albedo = Color(0.9, 0.93, 0.97)
+	env.volumetric_fog_length = 70.0
+	env.volumetric_fog_emission = Color(0.3, 0.33, 0.37)
+	env.adjustment_saturation = 0.6
+	return save_resource(env, "res://data/graphics/env_ch3_snow.tres")
+
+
+## 3장 연구소 실내: 하늘이 없고, 차가운 청백색 주변광이 옅게 깔린다. 비상등의 붉은빛이 섞인다.
+func _lab_environment() -> Environment:
+	var env: Environment = _night_environment().duplicate()
+	env.background_mode = Environment.BG_COLOR
+	env.background_color = Color(0.0, 0.0, 0.0)
+	env.sky = null
+	env.ambient_light_color = Color(0.56, 0.64, 0.72)
+	env.ambient_light_energy = 0.8
+	env.reflected_light_source = Environment.REFLECTION_SOURCE_DISABLED
+	env.fog_light_color = Color(0.06, 0.08, 0.1)
+	env.fog_density = 0.018
+	env.volumetric_fog_albedo = Color(0.8, 0.88, 0.95)
+	env.volumetric_fog_emission = Color(0.012, 0.016, 0.02)
+	env.adjustment_saturation = 0.8
+	return save_resource(env, "res://data/graphics/env_ch3_lab.tres")
+
+
 ## 지하: 하늘이 없고 주변광이 거의 없다. 손전등과 드문 비상등에 의존한다.
 func _dark_environment() -> Environment:
 	var env: Environment = _night_environment().duplicate()
@@ -437,7 +491,8 @@ func checkpoint(anchor: Node3D, pos: Vector3, yaw_deg: float = 0.0) -> void:
 	anchor.add_child(m)
 
 
-func spawns(anchor: Node3D, group: StringName, points: Array) -> void:
+## exclusive: 이 그룹을 지정한 웨이브만 쓰는 자리(지붕·하이브·벽 뒤).
+func spawns(anchor: Node3D, group: StringName, points: Array, exclusive: bool = false) -> void:
 	var script: Script = load("res://scripts/stage/spawn_point.gd")
 	var holder: Node3D = anchor.get_node_or_null("SpawnPoints")
 	if holder == null:
@@ -451,6 +506,7 @@ func spawns(anchor: Node3D, group: StringName, points: Array) -> void:
 		sp.name = "%s_%d" % [label, i]
 		sp.position = p + Vector3(0, 0.1, 0)
 		sp.set("group", group)
+		sp.set("exclusive", exclusive)
 		holder.add_child(sp)
 		i += 1
 
@@ -520,6 +576,29 @@ func parts(name: String, pos: Vector3) -> void:
 	node.name = name
 	node.position = pos
 	holder.add_child(node)
+
+
+## 환경 위험 구역(증기·누전). pos 는 바닥 중심, size 는 범위(가로·높이·세로), offset 은 주기를 엇갈리게 하는 지연(초).
+func hazard(name: String, pos: Vector3, size: Vector3, data_path: String, offset: float = 0.0) -> void:
+	var holder: Node3D = scene_root.get_node_or_null("Hazards")
+	if holder == null:
+		holder = Node3D.new()
+		holder.name = "Hazards"
+		scene_root.add_child(holder)
+	var node: Node3D = load("res://scripts/stage/env_hazard.gd").new()
+	node.name = name
+	node.position = pos
+	node.set("data", load(data_path))
+	node.set("size", size)
+	node.set("cycle_offset", offset)
+	holder.add_child(node)
+
+
+## 브리처가 뚫고 나오는 약한 벽. 내비메시에 굽지 않으므로 bake() 뒤(_place)에서 부른다.
+func breach_wall(anchor: Node3D, name: String, center: Vector3, size: Vector3) -> void:
+	var body: StaticBody3D = load("res://scripts/stage/breach_wall.gd").new()
+	_static_box(name, center, size, prop(), Vector3.ZERO, body)
+	anchor.add_child(body)
 
 
 func sentry(anchor: Node3D, pos: Vector3, yaw_deg: float, scene_path: String) -> void:

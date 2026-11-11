@@ -35,6 +35,10 @@ static func create(kind: PhaseData.Kind) -> PhaseRunner:
 func begin() -> void:
 	completed = false
 	failed = false
+	if not _owns_sentries():
+		# 맵에 고정 배치된 적(하이브 등)을 내놓는다. 완료 조건에는 들어가지 않는다.
+		for point: SentryPoint in anchor.sentry_points:
+			pool.spawn(point.enemy_scene, point.global_position, player, false, point.global_rotation.y)
 	_on_begin()
 
 
@@ -46,6 +50,11 @@ func tick(delta: float) -> void:
 func end() -> void:
 	director.stop()
 	_on_end()
+
+
+## SentryPoint 를 국면 규칙이 직접 쓰는가(잠입의 보초, 보스전의 보스).
+func _owns_sentries() -> bool:
+	return false
 
 
 ## HUD 목표 아래에 붙는 진행 상황 문구.

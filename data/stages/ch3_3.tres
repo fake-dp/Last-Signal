@@ -1,0 +1,130 @@
+[gd_resource type="Resource" script_class="StageData" format=3]
+
+[ext_resource type="Script" path="res://scripts/stage/phase_data.gd" id="1_f4ops"]
+[ext_resource type="Script" path="res://scripts/stage/radio_line.gd" id="2_41ki3"]
+[ext_resource type="Resource" path="res://data/stages/ch3_3_push_waves.tres" id="3_300qr"]
+[ext_resource type="Resource" path="res://data/stages/ch3_3_search_waves.tres" id="4_mn3ww"]
+[ext_resource type="Resource" path="res://data/stages/ch3_3_hold_waves.tres" id="5_d23y5"]
+[ext_resource type="Resource" path="res://data/stages/ch3_3_extract_waves.tres" id="6_8cm4k"]
+[ext_resource type="Script" path="res://scripts/stage/stage_data.gd" id="7_j0im7"]
+
+[sub_resource type="Resource" id="Resource_f4ops"]
+script = ExtResource("2_41ki3")
+speaker = "시그널"
+text = "보관실이다. …여기 내 기록이 있다. 네가 직접 읽는 게 맞겠다."
+
+[sub_resource type="Resource" id="Resource_41ki3"]
+script = ExtResource("2_41ki3")
+speaker = "시그널"
+text = "사육장이다. 여기서 놈들을 길렀다."
+
+[sub_resource type="Resource" id="Resource_300qr"]
+script = ExtResource("2_41ki3")
+speaker = "시그널"
+text = "스피터를 조심해라 — 목이 부풀면 산성을 뱉는다. 떨어진 자리에 웅덩이가 남는다. 서 있지 마라."
+
+[sub_resource type="Resource" id="Resource_mn3ww"]
+script = ExtResource("2_41ki3")
+speaker = "시그널"
+text = "구석의 살덩어리가 하이브다. 하운드를 계속 낳는다. 총알은 껍질에 막힌다 — 폭발물을 써라."
+
+[sub_resource type="Resource" id="Resource_d23y5"]
+script = ExtResource("1_f4ops")
+id = &"push"
+kind = 2
+objective = "사육 우리를 지나 기록 보관실로 가라"
+start_delay = 4.0
+wave_set = ExtResource("3_300qr")
+loop_waves = true
+radio_on_start = Array[ExtResource("2_41ki3")]([SubResource("Resource_41ki3"), SubResource("Resource_300qr"), SubResource("Resource_mn3ww")])
+radio_on_complete = Array[ExtResource("2_41ki3")]([SubResource("Resource_f4ops")])
+
+[sub_resource type="Resource" id="Resource_8cm4k"]
+script = ExtResource("2_41ki3")
+speaker = "시그널"
+text = "읽었나. 내 이름은 서윤이다. 헬릭스의 연구원이었고, 저것들의 설계에 손을 댔다."
+
+[sub_resource type="Resource" id="Resource_j0im7"]
+script = ExtResource("2_41ki3")
+speaker = "시그널"
+text = "유출은 사고가 아니었다. 크로우가 '실전 자료'가 필요하다며 문을 열었다. 나는 그걸 막지 못했고 — 그래서 너를 불렀다."
+
+[sub_resource type="Resource" id="Resource_057lq"]
+script = ExtResource("2_41ki3")
+speaker = "시그널"
+text = "세 가지다. 실험 일지, 음성 기록, 그리고 신원 카드."
+
+[sub_resource type="Resource" id="Resource_wwpvu"]
+script = ExtResource("1_f4ops")
+id = &"search"
+kind = 1
+objective = "보관실에서 시그널의 기록을 찾아라"
+start_delay = 6.0
+wave_set = ExtResource("4_mn3ww")
+loop_waves = true
+radio_on_start = Array[ExtResource("2_41ki3")]([SubResource("Resource_057lq")])
+radio_on_complete = Array[ExtResource("2_41ki3")]([SubResource("Resource_8cm4k"), SubResource("Resource_j0im7")])
+
+[sub_resource type="Resource" id="Resource_1wi31"]
+script = ExtResource("2_41ki3")
+speaker = "시그널"
+text = "부화장 정리 완료. 승강기를 부른다. 시간이 걸린다."
+
+[sub_resource type="Resource" id="Resource_ws6wa"]
+script = ExtResource("2_41ki3")
+speaker = "시그널"
+text = "승강장으로 가려면 부화장을 지나야 한다. 하이브가 살아 있는 한 끝나지 않는다 — 수류탄을 아끼지 마라."
+
+[sub_resource type="Resource" id="Resource_adg2v"]
+script = ExtResource("1_f4ops")
+id = &"hold"
+objective = "부화장의 하이브를 파괴하고 버텨라"
+start_delay = 14.0
+wave_set = ExtResource("5_d23y5")
+radio_on_start = Array[ExtResource("2_41ki3")]([SubResource("Resource_ws6wa")])
+radio_on_complete = Array[ExtResource("2_41ki3")]([SubResource("Resource_1wi31")])
+
+[sub_resource type="Resource" id="Resource_a1c7w"]
+script = ExtResource("2_41ki3")
+speaker = "시그널"
+text = "탔다. 내려간다 — 냉각 시설이다. 최심부는 그 아래다."
+
+[sub_resource type="Resource" id="Resource_77u1y"]
+script = ExtResource("2_41ki3")
+speaker = "시그널"
+text = "승강기 도착. 타라!"
+
+[sub_resource type="Resource" id="Resource_peeji"]
+script = ExtResource("2_41ki3")
+speaker = "시그널"
+text = "승강기가 올라오는 중이다. 소리를 듣고 전부 몰려온다."
+
+[sub_resource type="Resource" id="Resource_lctcx"]
+script = ExtResource("1_f4ops")
+id = &"extract"
+kind = 5
+objective = "화물 승강기가 올 때까지 버텨라"
+start_delay = 8.0
+wave_set = ExtResource("6_8cm4k")
+loop_waves = true
+duration = 90.0
+radio_on_start = Array[ExtResource("2_41ki3")]([SubResource("Resource_peeji")])
+radio_on_event = Array[ExtResource("2_41ki3")]([SubResource("Resource_77u1y")])
+radio_on_complete = Array[ExtResource("2_41ki3")]([SubResource("Resource_a1c7w")])
+
+[resource]
+script = ExtResource("7_j0im7")
+id = "3-3"
+chapter = 3
+title = "지하 사육장"
+location = "헬릭스 연구소 지하 2층"
+briefing = "승강기는 사육장에서 멈춘다. 실험체를 기르고 늘리던 곳이다.
+
+시그널은 이 층의 보관실에 자신의 기록이 남아 있다고 했다. 찾아서 읽어라. 그다음 부화장을 정리하고 아래로 내려간다.
+
+새 위협: 스피터 — 거리를 두고 산성을 뱉는다. 목이 부풀면 곧 날아온다. 하이브 — 움직이지 않지만 하운드를 계속 낳는다. 폭발물로 부숴라."
+phases = Array[ExtResource("1_f4ops")]([SubResource("Resource_d23y5"), SubResource("Resource_wwpvu"), SubResource("Resource_adg2v"), SubResource("Resource_lctcx")])
+scene_path = "res://scenes/stages/ch3_3/ch3_3.tscn"
+clear_credits = 950
+clear_parts = 6
+parts_per_pickup = 1

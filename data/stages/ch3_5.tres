@@ -1,0 +1,119 @@
+[gd_resource type="Resource" script_class="StageData" format=3]
+
+[ext_resource type="Script" path="res://scripts/stage/phase_data.gd" id="1_uqhy8"]
+[ext_resource type="Script" path="res://scripts/stage/radio_line.gd" id="2_fohan"]
+[ext_resource type="Resource" path="res://data/stages/ch3_5_push_waves.tres" id="3_t6j2i"]
+[ext_resource type="Resource" path="res://data/stages/ch3_5_search_waves.tres" id="4_j2hq5"]
+[ext_resource type="Resource" path="res://data/stages/ch3_5_hold_waves.tres" id="5_8u2gi"]
+[ext_resource type="Resource" path="res://data/stages/ch3_5_stealth_waves.tres" id="6_h3kta"]
+[ext_resource type="Script" path="res://scripts/stage/stage_data.gd" id="7_by6fe"]
+
+[sub_resource type="Resource" id="Resource_uqhy8"]
+script = ExtResource("2_fohan")
+speaker = "시그널"
+text = "통제 구역이다. 크로우가 어디 있는지는 여기 단말기들이 안다."
+
+[sub_resource type="Resource" id="Resource_fohan"]
+script = ExtResource("2_fohan")
+speaker = "시그널"
+text = "심층부다. 여기부터는 놈들이 전부 섞여 있다."
+
+[sub_resource type="Resource" id="Resource_t6j2i"]
+script = ExtResource("2_fohan")
+speaker = "시그널"
+text = "비상등만 살아 있다. 손전등을 켜 둬라."
+
+[sub_resource type="Resource" id="Resource_j2hq5"]
+script = ExtResource("1_uqhy8")
+id = &"push"
+kind = 2
+objective = "붕괴한 실험동을 돌파하라"
+start_delay = 4.0
+wave_set = ExtResource("3_t6j2i")
+loop_waves = true
+radio_on_start = Array[ExtResource("2_fohan")]([SubResource("Resource_fohan"), SubResource("Resource_t6j2i")])
+radio_on_complete = Array[ExtResource("2_fohan")]([SubResource("Resource_uqhy8")])
+
+[sub_resource type="Resource" id="Resource_8u2gi"]
+script = ExtResource("2_fohan")
+speaker = "시그널"
+text = "찾았다. 최심부 관제실 — 방호 캡슐 안이다. 놈은 숨은 게 아니라 구경하고 있다."
+
+[sub_resource type="Resource" id="Resource_h3kta"]
+script = ExtResource("2_fohan")
+speaker = "시그널"
+text = "출입 기록, 전력 배분, 감시 화면. 세 곳을 맞춰 보면 위치가 나온다."
+
+[sub_resource type="Resource" id="Resource_by6fe"]
+script = ExtResource("1_uqhy8")
+id = &"search"
+kind = 1
+objective = "단말기에서 크로우의 위치를 찾아라"
+start_delay = 6.0
+wave_set = ExtResource("4_j2hq5")
+loop_waves = true
+radio_on_start = Array[ExtResource("2_fohan")]([SubResource("Resource_h3kta")])
+radio_on_complete = Array[ExtResource("2_fohan")]([SubResource("Resource_8u2gi")])
+
+[sub_resource type="Resource" id="Resource_bbocp"]
+script = ExtResource("2_fohan")
+speaker = "시그널"
+text = "열렸다. 전실에는 아직 깨어나지 않은 것들이 있다. 깨우지 마라."
+
+[sub_resource type="Resource" id="Resource_mcygf"]
+script = ExtResource("2_fohan")
+speaker = "시그널"
+text = "문은 내 권한으로 연다. 크로우가 눈치채고 남은 것들을 전부 풀었다. 버텨라."
+
+[sub_resource type="Resource" id="Resource_iuo0t"]
+script = ExtResource("1_uqhy8")
+id = &"hold"
+objective = "최심부 문이 열릴 때까지 보관 홀을 지켜라"
+start_delay = 14.0
+wave_set = ExtResource("5_8u2gi")
+radio_on_start = Array[ExtResource("2_fohan")]([SubResource("Resource_mcygf")])
+radio_on_complete = Array[ExtResource("2_fohan")]([SubResource("Resource_bbocp")])
+
+[sub_resource type="Resource" id="Resource_ougun"]
+script = ExtResource("2_fohan")
+speaker = "시그널"
+text = "문 앞이다. …에코. 이 문 너머에서 끝난다."
+
+[sub_resource type="Resource" id="Resource_1blbx"]
+script = ExtResource("2_fohan")
+speaker = "시그널"
+text = "깼다! 싸워서 뚫어라 — 문까지 달려!"
+
+[sub_resource type="Resource" id="Resource_opahn"]
+script = ExtResource("2_fohan")
+speaker = "시그널"
+text = "전실이다. 앉아서, 벽을 따라. 총을 쏘면 전부 깬다."
+
+[sub_resource type="Resource" id="Resource_5cbrg"]
+script = ExtResource("1_uqhy8")
+id = &"stealth"
+kind = 4
+objective = "잠든 실험체를 깨우지 말고 최심부 문까지 가라"
+start_delay = 8.0
+wave_set = ExtResource("6_h3kta")
+radio_on_start = Array[ExtResource("2_fohan")]([SubResource("Resource_opahn")])
+radio_on_event = Array[ExtResource("2_fohan")]([SubResource("Resource_1blbx")])
+radio_on_complete = Array[ExtResource("2_fohan")]([SubResource("Resource_ougun")])
+
+[resource]
+script = ExtResource("7_by6fe")
+id = "3-5"
+chapter = 3
+title = "심층부"
+location = "헬릭스 연구소 지하 4층"
+briefing = "냉각 계통 아래, 연구소의 가장 깊은 층이다. 크로우는 이 어딘가에서 모든 것을 지켜보고 있다.
+
+통제 구역의 단말기에서 그의 위치를 찾고, 최심부로 가는 문을 열어라. 마지막 전실에는 아직 잠든 실험체가 있다 — 깨우지 않고 지나가는 것이 가장 빠르다.
+
+지금까지의 모든 실험체가 함께 나온다."
+phases = Array[ExtResource("1_uqhy8")]([SubResource("Resource_j2hq5"), SubResource("Resource_by6fe"), SubResource("Resource_iuo0t"), SubResource("Resource_5cbrg")])
+scene_path = "res://scenes/stages/ch3_5/ch3_5.tscn"
+dark = true
+clear_credits = 1200
+clear_parts = 7
+parts_per_pickup = 1

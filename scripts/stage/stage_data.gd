@@ -14,6 +14,10 @@ extends Resource
 
 ## 어두운 스테이지: 손전등을 켠 채로 시작한다.
 @export var dark: bool = false
+## 대기 중인 적의 시야 거리 배율(눈보라 = 1보다 작게).
+@export var enemy_sight_multiplier: float = 1.0
+## 마지막 스테이지: 결과 화면 뒤에 엔딩으로 넘어간다.
+@export var is_finale: bool = false
 ## 0보다 크면 이 스테이지를 깼을 때 그 번호의 장이 열린다(장 보스).
 @export var unlocks_chapter: int = 0
 

@@ -99,6 +99,7 @@ ASSETS_LICENSE.md
 - 무기 추가 = `WeaponData`(.tres) + 모형 씬 + `data/economy/catalog.tres`에 등록. 산탄(`pellets`), 한 발씩 장전(`reload_per_round`), 단발/자동, 칸(주/보조), 가격·해금 스테이지까지 데이터로 정한다.
 - 플레이어는 `PlayerWeaponHandler`가 프로필의 장비(주무기·보조무기)를 씬으로 만들어 들고, 교체는 집어넣기 → 꺼내기 시간을 거친다. 강화·특성은 `PlayerProfile.build_weapon_data()`가 사본에 반영한다(원본 .tres는 바뀌지 않음).
 - 투척물: `ThrowableData` + `ThrowableProjectile`(RigidBody, 풀링). 신관 또는 충돌 시 폭발, 벽 뒤는 피해 없음, 던진 사람도 다친다. 불길은 일정 간격으로 범위 피해.
+- 투사체 무기(유탄 발사기): `WeaponData.projectile`에 `ThrowableData`를 넣으면 히트스캔 대신 그 투사체를 쏜다. 던져진 물체는 쏜 사람 아래에 두고 돌려쓴다.
 - 로직(`Weapon`)과 모형(`WeaponViewmodel`)을 분리한다. `Weapon`은 씬 트리 없이 `tick()`만으로 돌아 테스트·적 AI에서 재사용한다.
 - 착탄: 표면 재질 태그 → 데칼·파티클·소리 선택. 데칼은 풀링(최대 개수 제한).
 
@@ -123,11 +124,21 @@ ASSETS_LICENSE.md
   - 드론(`scripts/ai/drone.gd`)은 `Soldier`를 상속해 내비메시 없이 `hover_height`에서 선회한다.
   - 제압 사격·수색 상태는 아직 없다.
 - 생명체: 종별 특수 이동(벽 타기, 은신, 땅 파기)은 개별 스크립트.
+  - 구현(`scripts/ai/creatures/`, 수치는 `CreatureData`): 종마다 `Enemy`를 상속한 작은 스크립트.
+    - `Hound` — `_chase_destination()` 훅을 덮어써 멀리서는 목표 둘레의 한 점(개체마다 다른 각도)으로 간다.
+    - `Stalker` — 재질 투명도로 은신(근접·피격·손전등 빛에서 드러남) + 도약(`_try_ability` / `_process_ability`).
+    - `Spitter` — `keep_distance`로 거리를 두고, `ProjectileLauncher`로 산성(`ThrowableData`)을 포물선으로 던진다.
+    - `Breacher` — 돌진 + 벽 기절. 나타날 때 근처에 `BreachWall`(그룹 `breach_walls`, 내비메시에 굽지 않는 약한 벽)이 있으면 뚫고 나온다.
+    - `Hive` — 이동 처리를 하지 않는다. `reinforce_at_self`로 `WaveDirector`가 증원을 제 옆에 내놓게 한다.
+  - `ProjectileLauncher`(`scripts/ai/projectile_launcher.gd`): 적이 쓰는 투사체 풀. 물리 엔진의 기본 감쇠를 보정해 목표 지점에 떨어지게 던진다.
+  - 플레이어 스크립트(`PlayerFlashlight` 등)를 적 스크립트에서 타입으로 참조하지 않는다 — 카탈로그 → 스테이지 → 적 씬 → 플레이어 → 카탈로그로 순환 참조가 생긴다. `target.get(&"flashlight")`처럼 값으로 읽는다.
 - 감지: 시야각 + 거리 + 소리(총성 이벤트) 기반. 잠입 국면에서 경계 게이지.
 - 보스: 단계(Phase)별 상태 기계 + 약점 Hitbox.
   - 브루트(`scripts/ai/brute.gd`, `Enemy` 상속 + `BruteData`): 체력 비율로 단계가 오른다. 0단계 휘두른 뒤 빈틈 → 1단계 돌진(벽·기둥에 부딪히면 기절) → 2단계 광폭화(속도 증가, 증원 호출). `Enemy`의 `_try_ability` / `_process_ability` / `_after_attack` / `_move_speed` 훅을 덮어쓴다.
   - 카스텔(`scripts/ai/castel.gd`, `Soldier` 상속 + `CastelData`): 단계별로 머리·몸통 중심 `Hitbox` 배율이 바뀌고(`head_multiplier_by_phase`, `core_multiplier_by_phase`) 장갑 모형이 떨어진다. 드론·분대 호출은 `EventBus.reinforcements_requested`.
-  - 보스전 국면은 `PhaseData.Kind.BOSS`(`PhaseBoss`): 맵의 `SentryPoint` 자리에 보스를 내놓고 죽으면 완료. HUD 보스 체력 막대는 `EventBus.boss_health_changed`.
+  - 알파(`scripts/ai/alpha.gd`, `Brute` 상속 + `AlphaData`): 브루트의 단계·돌진·광폭화에 산성 투사체. 죽으면 `boss_defeated` 대신 그룹 `final_target`의 `expose()`를 부른다.
+  - 크로우(`scripts/ai/crow.gd`, `Soldier` 상속): `HealthComponent.invulnerable` + 피해 0의 `ArmorShield` 판정으로 보호되다가 `expose()` 뒤 병사처럼 싸운다. 죽으면 `boss_defeated`.
+  - 보스전 국면은 `PhaseData.Kind.BOSS`(`PhaseBoss`): 맵의 `SentryPoint` 자리에 보스를 내놓고(여럿이면 첫 번째가 보스) `EventBus.boss_defeated`가 오면 완료. HUD 보스 체력 막대는 `EventBus.boss_health_changed`.
 
 ### 3.6 스테이지 · 국면 · 웨이브
 - `StageData`: 국면 목록. 각 국면 = 종류(HOLD/SEARCH/PUSH/ESCORT/STEALTH/EXTRACT) + 목표 + 웨이브 목록 + 체크포인트 위치.
@@ -137,9 +148,14 @@ ASSETS_LICENSE.md
   - 공용 노드(적 풀·웨이브 디렉터·HUD·브리핑·결과 화면)는 `scenes/stages/common/stage_kit.tscn` 하나로 묶었다 → 새 맵 = 지형 + Phases + Player + StageKit.
   - `PhaseAnchor` 아래 `PhaseLights` 노드의 조명은 그 국면이 시작될 때 켜진다(1-4의 전원 복구).
   - `StageData.dark`면 손전등을 켠 채 시작하고, `unlocks_chapter`가 있으면 클리어 시 그 장이 열린다.
+  - `StageData.enemy_sight_multiplier`는 대기 중인 적의 시야 거리에 곱한다(3-1 눈보라). `is_finale`면 결과 화면 뒤에 엔딩(`scenes/ui/ending.tscn`, 글은 `data/story/ending.tres`)으로 넘어간다.
+  - `SentryPoint`는 잠입(보초)·보스전(보스)이 직접 쓰고, 그 밖의 국면에서는 시작할 때 그 자리에 적을 그대로 내놓는다(통로의 하이브 등 — 완료 조건에는 들어가지 않는다).
+  - 환경 위험 `EnvHazard`(`scripts/stage/env_hazard.gd` + `EnvHazardData`): 상자 범위가 대기 → 예고 → 분출을 되풀이하며 범위 안의 플레이어와 적에게 피해를 준다. 맵의 `Hazards` 노드 아래에 둔다.
+  - 약한 벽 `BreachWall`은 국면 노드 아래에 두고(체크포인트 복귀 시 복구) 내비메시에는 굽지 않는다.
   - `PhaseGate`는 물리 레이어 `gate`(6)를 쓴다. 내비메시 베이크는 `world`(1)만 읽으므로 문 자리에도 길이 이어진다.
 - `WaveDirector`: 웨이브 정의(적 종류·수·간격·생성 지점 그룹)를 읽어 생성. **플레이어 시야 밖 생성 지점**만 사용. 동시 활성 적 상한 준수.
   - M2 구현: `WaveSetData`(웨이브 목록·상한·최소 거리) → `WaveData` → `WaveEntry`(씬·수·간격·그룹). 생성 지점은 `SpawnPoint`(Marker3D + group). "시야 밖" = 카메라 절두체 밖이거나 벽에 가림. 조건에 맞는 지점이 없으면 가장 먼 지점.
+  - `SpawnPoint.exclusive`인 지점(지붕 저격 자리, 하이브 자리, 브리처의 벽 뒤)은 그 그룹을 지정한 웨이브 항목만 쓴다.
   - M3의 `StageData`가 방어 국면마다 `WaveSetData`를 참조한다.
 - `ObjectiveTracker`: 국면 목표 진행 → 완료 시 다음 국면. 이벤트는 `EventBus`로.
   - M3에서는 별도 노드 없이 `StageController` + `PhaseRunner`가 맡는다 (`objective_changed`, `objective_marker_changed`, `phase_started/completed`).

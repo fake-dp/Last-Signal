@@ -38,7 +38,7 @@ func test_catalog_weapons_are_complete() -> void:
 		assert_gt(data.magazine_size, 0)
 		assert_gt(data.equip_time, 0.0)
 		slots[data.slot] = true
-	assert_eq(PlayerProfile.CATALOG.weapons.size(), 7)
+	assert_eq(PlayerProfile.CATALOG.weapons.size(), 8)
 	assert_eq(slots.size(), 2, "주무기와 보조무기가 모두 있어야 한다")
 	assert_eq(PlayerProfile.CATALOG.throwables.size(), 2)
 	assert_gte(PlayerProfile.CATALOG.perks.size(), 4)

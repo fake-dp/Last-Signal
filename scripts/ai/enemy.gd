@@ -186,7 +186,7 @@ func _can_see_target() -> bool:
 	var eye: Vector3 = global_position + Vector3(0.0, 1.5, 0.0)
 	var target_point: Vector3 = target.global_position + Vector3(0.0, 1.0, 0.0)
 	var to_target: Vector3 = target_point - eye
-	var sight: float = data.sight_range
+	var sight: float = data.sight_range * GameState.enemy_sight_multiplier
 	if target.get(&"is_crouching") == true:
 		sight *= data.sight_crouch_multiplier
 	if to_target.length() > sight:
@@ -226,7 +226,7 @@ func _process_chase(delta: float) -> Vector3:
 		_repath_timer = data.repath_interval
 		if flat_distance > data.far_distance:
 			_repath_timer *= data.far_repath_multiplier
-		_agent.target_position = target.global_position
+		_agent.target_position = _chase_destination()
 
 	# 내비게이션 맵이 아직 동기화되지 않았으면 기다린다.
 	if NavigationServer3D.map_get_iteration_id(_agent.get_navigation_map()) == 0:
@@ -271,6 +271,11 @@ func _process_attack(delta: float) -> void:
 				_strike(to_target)
 	elif _state_timer <= 0.0:
 		_after_attack()
+
+
+## 추적할 때 향하는 지점. 무리 사냥(하운드)처럼 돌아 들어가는 적이 덮어쓴다.
+func _chase_destination() -> Vector3:
+	return target.global_position
 
 
 ## 공격 동작이 끝났을 때. 보스는 여기서 빈틈(약점 노출)으로 들어간다.

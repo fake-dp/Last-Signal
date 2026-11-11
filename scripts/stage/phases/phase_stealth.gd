@@ -8,6 +8,10 @@ var detected: bool = false
 var _sentries: Array[Enemy] = []
 
 
+func _owns_sentries() -> bool:
+	return true
+
+
 func _on_begin() -> void:
 	detected = false
 	_sentries.clear()

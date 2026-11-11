@@ -8,6 +8,8 @@ signal died(info: DamageInfo)
 
 var max_health: float = 0.0
 var current_health: float = 0.0
+## true 인 동안은 어떤 피해도 받지 않는다(보호막 뒤의 대상).
+var invulnerable: bool = false
 
 
 ## 최대 체력을 정하고 가득 채운다. 수치는 data/ 의 Resource에서 받아 넘긴다.
@@ -33,7 +35,7 @@ func is_alive() -> bool:
 
 ## 피해를 적용한다. 이 피해로 죽었으면 true.
 func apply_damage(info: DamageInfo) -> bool:
-	if not is_alive() or info.amount <= 0.0:
+	if not is_alive() or info.amount <= 0.0 or invulnerable:
 		return false
 	current_health = maxf(current_health - info.amount, 0.0)
 	health_changed.emit(current_health, max_health)

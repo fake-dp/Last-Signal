@@ -10,64 +10,64 @@
 [ext_resource type="PackedScene" path="res://scenes/enemies/soldiers/shield.tscn" id="8_3p8mo"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/soldiers/drone.tscn" id="9_dewq6"]
 
-[sub_resource type="Resource" id="Resource_56ikq"]
+[sub_resource type="Resource" id="Resource_ao4tr"]
 script = ExtResource("3_lxutk")
 enemy_scene = ExtResource("4_8aeup")
 count = 3
 spawn_interval = 2.5
 
-[sub_resource type="Resource" id="Resource_tbxk1"]
+[sub_resource type="Resource" id="Resource_utaht"]
 script = ExtResource("3_lxutk")
 enemy_scene = ExtResource("5_racix")
 count = 2
 start_delay = 2.0
 spawn_interval = 3.0
 
-[sub_resource type="Resource" id="Resource_ubpyf"]
+[sub_resource type="Resource" id="Resource_lxutk"]
 script = ExtResource("3_lxutk")
 enemy_scene = ExtResource("6_ln046")
 count = 1
 start_delay = 4.0
 spawn_interval = 1.0
 
-[sub_resource type="Resource" id="Resource_y1nfr"]
+[sub_resource type="Resource" id="Resource_8aeup"]
 script = ExtResource("2_utaht")
-entries = Array[ExtResource("3_lxutk")]([SubResource("Resource_56ikq"), SubResource("Resource_tbxk1"), SubResource("Resource_ubpyf")])
+entries = Array[ExtResource("3_lxutk")]([SubResource("Resource_ao4tr"), SubResource("Resource_utaht"), SubResource("Resource_lxutk")])
 
-[sub_resource type="Resource" id="Resource_nf55a"]
+[sub_resource type="Resource" id="Resource_racix"]
 script = ExtResource("3_lxutk")
 enemy_scene = ExtResource("4_8aeup")
 count = 3
 spawn_interval = 2.5
 
-[sub_resource type="Resource" id="Resource_hu4tw"]
+[sub_resource type="Resource" id="Resource_ln046"]
 script = ExtResource("3_lxutk")
 enemy_scene = ExtResource("7_6b6j4")
 count = 1
 start_delay = 2.0
 spawn_interval = 1.0
 
-[sub_resource type="Resource" id="Resource_f5o62"]
+[sub_resource type="Resource" id="Resource_6b6j4"]
 script = ExtResource("3_lxutk")
 enemy_scene = ExtResource("8_3p8mo")
 count = 1
 start_delay = 4.0
 spawn_interval = 1.0
 
-[sub_resource type="Resource" id="Resource_uw0wu"]
+[sub_resource type="Resource" id="Resource_3p8mo"]
 script = ExtResource("3_lxutk")
 enemy_scene = ExtResource("9_dewq6")
 count = 2
 start_delay = 6.0
 spawn_interval = 3.0
 
-[sub_resource type="Resource" id="Resource_pmho0"]
+[sub_resource type="Resource" id="Resource_dewq6"]
 script = ExtResource("2_utaht")
-entries = Array[ExtResource("3_lxutk")]([SubResource("Resource_nf55a"), SubResource("Resource_hu4tw"), SubResource("Resource_f5o62"), SubResource("Resource_uw0wu")])
+entries = Array[ExtResource("3_lxutk")]([SubResource("Resource_racix"), SubResource("Resource_ln046"), SubResource("Resource_6b6j4"), SubResource("Resource_3p8mo")])
 
 [resource]
 script = ExtResource("1_ao4tr")
-waves = Array[ExtResource("2_utaht")]([SubResource("Resource_y1nfr"), SubResource("Resource_pmho0")])
+waves = Array[ExtResource("2_utaht")]([SubResource("Resource_8aeup"), SubResource("Resource_dewq6")])
 first_wave_delay = 3.0
 intermission = 11.0
 max_active_enemies = 9

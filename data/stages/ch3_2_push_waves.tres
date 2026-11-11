@@ -1,0 +1,50 @@
+[gd_resource type="Resource" script_class="WaveSetData" format=3]
+
+[ext_resource type="Script" path="res://scripts/stage/wave_set_data.gd" id="1_4n146"]
+[ext_resource type="Script" path="res://scripts/stage/wave_data.gd" id="2_fyk7p"]
+[ext_resource type="Script" path="res://scripts/stage/wave_entry.gd" id="3_5vd8x"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/creatures/stalker.tscn" id="4_dedbj"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/creatures/hound.tscn" id="5_xyhud"]
+
+[sub_resource type="Resource" id="Resource_4n146"]
+script = ExtResource("3_5vd8x")
+enemy_scene = ExtResource("4_dedbj")
+count = 3
+spawn_interval = 3.0
+
+[sub_resource type="Resource" id="Resource_fyk7p"]
+script = ExtResource("3_5vd8x")
+enemy_scene = ExtResource("5_xyhud")
+count = 3
+start_delay = 2.0
+spawn_interval = 1.2
+
+[sub_resource type="Resource" id="Resource_5vd8x"]
+script = ExtResource("2_fyk7p")
+entries = Array[ExtResource("3_5vd8x")]([SubResource("Resource_4n146"), SubResource("Resource_fyk7p")])
+
+[sub_resource type="Resource" id="Resource_dedbj"]
+script = ExtResource("3_5vd8x")
+enemy_scene = ExtResource("4_dedbj")
+count = 2
+spawn_interval = 3.0
+
+[sub_resource type="Resource" id="Resource_xyhud"]
+script = ExtResource("3_5vd8x")
+enemy_scene = ExtResource("5_xyhud")
+count = 5
+start_delay = 3.0
+spawn_interval = 1.0
+
+[sub_resource type="Resource" id="Resource_y67ip"]
+script = ExtResource("2_fyk7p")
+entries = Array[ExtResource("3_5vd8x")]([SubResource("Resource_dedbj"), SubResource("Resource_xyhud")])
+
+[resource]
+script = ExtResource("1_4n146")
+waves = Array[ExtResource("2_fyk7p")]([SubResource("Resource_5vd8x"), SubResource("Resource_y67ip")])
+first_wave_delay = 3.0
+intermission = 9.0
+max_active_enemies = 8
+min_spawn_distance = 9.0
+spawn_retry_interval = 0.5

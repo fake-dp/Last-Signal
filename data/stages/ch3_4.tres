@@ -1,0 +1,94 @@
+[gd_resource type="Resource" script_class="StageData" format=3]
+
+[ext_resource type="Script" path="res://scripts/stage/phase_data.gd" id="1_1dn38"]
+[ext_resource type="Script" path="res://scripts/stage/radio_line.gd" id="2_7ue7n"]
+[ext_resource type="Resource" path="res://data/stages/ch3_4_hold_waves.tres" id="3_qeiis"]
+[ext_resource type="Resource" path="res://data/stages/ch3_4_push_waves.tres" id="4_dcyqm"]
+[ext_resource type="Resource" path="res://data/stages/ch3_4_last_waves.tres" id="5_31t8b"]
+[ext_resource type="Script" path="res://scripts/stage/stage_data.gd" id="6_ew3iw"]
+
+[sub_resource type="Resource" id="Resource_1dn38"]
+script = ExtResource("2_7ue7n")
+speaker = "시그널"
+text = "냉각기 재가동. 배관 통로가 열렸다 — 하지만 증기가 샌다."
+
+[sub_resource type="Resource" id="Resource_7ue7n"]
+script = ExtResource("2_7ue7n")
+speaker = "시그널"
+text = "냉각 시설이다. 냉각기가 멈춰서 아래층 문이 전부 잠겼다. 다시 돌려야 한다."
+
+[sub_resource type="Resource" id="Resource_qeiis"]
+script = ExtResource("2_7ue7n")
+speaker = "시그널"
+text = "바닥이 누전된다. 파랗게 빛나기 시작하면 그 자리에서 나와라. 놈들도 감전된다 — 써먹어라."
+
+[sub_resource type="Resource" id="Resource_dcyqm"]
+script = ExtResource("2_7ue7n")
+speaker = "시그널"
+text = "벽 안쪽에서 소리가 난다. 브리처다. 벽을 뚫고 나와 일직선으로 돌진한다. 옆으로 피하고, 벽에 박혔을 때 등을 쏴라."
+
+[sub_resource type="Resource" id="Resource_31t8b"]
+script = ExtResource("1_1dn38")
+id = &"hold"
+objective = "냉각기를 재가동하는 동안 홀을 지켜라"
+start_delay = 12.0
+wave_set = ExtResource("3_qeiis")
+radio_on_start = Array[ExtResource("2_7ue7n")]([SubResource("Resource_7ue7n"), SubResource("Resource_qeiis"), SubResource("Resource_dcyqm")])
+radio_on_complete = Array[ExtResource("2_7ue7n")]([SubResource("Resource_1dn38")])
+
+[sub_resource type="Resource" id="Resource_ew3iw"]
+script = ExtResource("2_7ue7n")
+speaker = "시그널"
+text = "주 냉각조다. 여기 압력을 빼야 수직 통로가 열린다."
+
+[sub_resource type="Resource" id="Resource_vtrmd"]
+script = ExtResource("2_7ue7n")
+speaker = "시그널"
+text = "증기는 일정한 간격으로 뿜는다. 하얗게 차오르면 곧 터진다 — 멎은 직후에 지나가라."
+
+[sub_resource type="Resource" id="Resource_dvn8w"]
+script = ExtResource("1_1dn38")
+id = &"push"
+kind = 2
+objective = "증기 구역을 지나 주 냉각조로 가라"
+start_delay = 6.0
+wave_set = ExtResource("4_dcyqm")
+loop_waves = true
+radio_on_start = Array[ExtResource("2_7ue7n")]([SubResource("Resource_vtrmd")])
+radio_on_complete = Array[ExtResource("2_7ue7n")]([SubResource("Resource_ew3iw")])
+
+[sub_resource type="Resource" id="Resource_al666"]
+script = ExtResource("2_7ue7n")
+speaker = "시그널"
+text = "통로가 열렸다. 이 아래가 심층부다. 크로우는 거기 있다."
+
+[sub_resource type="Resource" id="Resource_1i2wc"]
+script = ExtResource("2_7ue7n")
+speaker = "시그널"
+text = "밸브를 열었다. 압력이 빠지는 동안 버텨라. 벽 양쪽에 브리처가 있다."
+
+[sub_resource type="Resource" id="Resource_1loii"]
+script = ExtResource("1_1dn38")
+id = &"last"
+objective = "압력이 빠질 때까지 냉각조를 지켜라"
+start_delay = 14.0
+wave_set = ExtResource("5_31t8b")
+radio_on_start = Array[ExtResource("2_7ue7n")]([SubResource("Resource_1i2wc")])
+radio_on_complete = Array[ExtResource("2_7ue7n")]([SubResource("Resource_al666")])
+
+[resource]
+script = ExtResource("6_ew3iw")
+id = "3-4"
+chapter = 3
+title = "냉각 시설"
+location = "헬릭스 연구소 지하 3층"
+briefing = "연구소의 냉각 계통이 멈춰 아래층이 봉쇄됐다. 냉각기를 다시 돌리고 압력을 빼야 내려갈 수 있다.
+
+시설 자체가 위험하다. 바닥은 누전되고 배관에서는 증기가 샌다. 둘 다 예고가 있다 — 빛나기 시작하면 벗어나라. 실험체도 똑같이 다친다.
+
+새 위협: 브리처 — 벽을 뚫고 나와 일직선으로 돌진한다. 앞의 뼈판은 총알을 거의 막는다. 벽에 박혀 멈췄을 때 등의 약점을 노려라."
+phases = Array[ExtResource("1_1dn38")]([SubResource("Resource_31t8b"), SubResource("Resource_dvn8w"), SubResource("Resource_1loii")])
+scene_path = "res://scenes/stages/ch3_4/ch3_4.tscn"
+clear_credits = 1000
+clear_parts = 6
+parts_per_pickup = 1

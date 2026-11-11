@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="WaveSetData" format=3]
+
+[ext_resource type="Script" path="res://scripts/stage/wave_set_data.gd" id="1_xswdm"]
+[ext_resource type="Script" path="res://scripts/stage/wave_data.gd" id="2_3gnw8"]
+[ext_resource type="Script" path="res://scripts/stage/wave_entry.gd" id="3_7hrt4"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/creatures/hound.tscn" id="4_jghuu"]
+
+[sub_resource type="Resource" id="Resource_xswdm"]
+script = ExtResource("3_7hrt4")
+enemy_scene = ExtResource("4_jghuu")
+count = 5
+spawn_interval = 1.0
+
+[sub_resource type="Resource" id="Resource_3gnw8"]
+script = ExtResource("2_3gnw8")
+entries = Array[ExtResource("3_7hrt4")]([SubResource("Resource_xswdm")])
+
+[sub_resource type="Resource" id="Resource_7hrt4"]
+script = ExtResource("3_7hrt4")
+enemy_scene = ExtResource("4_jghuu")
+count = 6
+spawn_interval = 0.9
+
+[sub_resource type="Resource" id="Resource_jghuu"]
+script = ExtResource("2_3gnw8")
+entries = Array[ExtResource("3_7hrt4")]([SubResource("Resource_7hrt4")])
+
+[resource]
+script = ExtResource("1_xswdm")
+waves = Array[ExtResource("2_3gnw8")]([SubResource("Resource_3gnw8"), SubResource("Resource_jghuu")])
+first_wave_delay = 3.0
+intermission = 9.0
+max_active_enemies = 9
+min_spawn_distance = 14.0
+spawn_retry_interval = 0.5

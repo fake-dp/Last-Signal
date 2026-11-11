@@ -1,5 +1,5 @@
 extends GutTest
-## 캠페인 전체(1장 1-1 ~ 1-B, 2장 2-1 ~ 2-B): 모든 스테이지가 기획대로 구성돼 있고, 길이 이어져 있고, 처음부터 끝까지 진행되는지.
+## 캠페인 전체(1장 1-1 ~ 1-B, 2장 2-1 ~ 2-B, 3장 3-1 ~ 3-F): 모든 스테이지가 기획대로 구성돼 있고, 길이 이어져 있고, 처음부터 끝까지 진행되는지.
 ## 시간(대기·웨이브 간격·버티는 시간)만 줄이고 맵·국면·규칙은 실제 그대로 쓴다.
 
 const K: Dictionary = {
@@ -11,6 +11,7 @@ const K: Dictionary = {
 const PLAN: Dictionary = {
 	"1-1": "SHPX", "1-2": "PSHE", "1-3": "HSPX", "1-4": "PHPH", "1-5": "PSHX", "1-B": "B",
 	"2-1": "SHP", "2-2": "TPH", "2-3": "PSHX", "2-4": "PEH", "2-5": "TSPH", "2-B": "B",
+	"3-1": "TPH", "3-2": "SHP", "3-3": "PSHX", "3-4": "HPH", "3-5": "PSHT", "3-F": "TPBX",
 }
 
 
@@ -88,7 +89,8 @@ func test_catalog_lists_stages_in_order() -> void:
 		assert_true(ResourceLoader.exists(stage.scene_path), "씬 없음: %s" % stage.scene_path)
 		assert_ne(stage.briefing, "")
 		assert_gt(stage.clear_credits, 0)
-	assert_eq(ids, ["1-1", "1-2", "1-3", "1-4", "1-5", "1-B", "2-1", "2-2", "2-3", "2-4", "2-5", "2-B"] as Array[String])
+	assert_eq(ids, ["1-1", "1-2", "1-3", "1-4", "1-5", "1-B", "2-1", "2-2", "2-3", "2-4", "2-5", "2-B",
+		"3-1", "3-2", "3-3", "3-4", "3-5", "3-F"] as Array[String])
 
 
 func test_phase_layout_matches_plan() -> void:
@@ -117,6 +119,8 @@ func test_every_enemy_type_appears_in_its_chapter() -> void:
 		assert_eq(seen.get(kind, 0), 1, "1장에 %s 가 나와야 한다" % kind)
 	for kind: String in ["rifleman", "shotgunner", "sniper", "shield", "grenadier", "medic", "drone"]:
 		assert_eq(seen.get(kind, 0), 2, "2장에 %s 가 나와야 한다" % kind)
+	for kind: String in ["hound", "stalker", "spitter", "breacher", "hive"]:
+		assert_eq(seen.get(kind, 0), 3, "3장에 %s 가 나와야 한다" % kind)
 
 
 func test_every_stage_is_connected() -> void:
@@ -177,7 +181,10 @@ func test_stages_unlock_in_order_and_bosses_unlock_chapters() -> void:
 			assert_eq(PlayerProfile.perk_slots(), 2, "장이 열리면 특성 칸이 하나 늘어난다")
 			assert_true(PlayerProfile.is_weapon_unlocked(PlayerProfile.CATALOG.weapon(&"dr7_dmr")))
 			assert_false(PlayerProfile.is_weapon_unlocked(PlayerProfile.CATALOG.weapon(&"lm6_lmg")))
-	assert_eq(PlayerProfile.chapters_unlocked(), 3, "2장 보스를 깨면 3장이 열린다")
+		if stages[i].id == "2-B":
+			assert_eq(PlayerProfile.chapters_unlocked(), 3, "2장 보스를 깨면 3장이 열린다")
+			assert_false(PlayerProfile.is_weapon_unlocked(PlayerProfile.CATALOG.weapon(&"gl3_launcher")))
+	assert_eq(PlayerProfile.chapters_unlocked(), 3, "마지막 스테이지는 새 장을 열지 않는다")
 	assert_eq(PlayerProfile.perk_slots(), 3)
 	for weapon: WeaponData in PlayerProfile.CATALOG.weapons:
 		assert_true(PlayerProfile.is_weapon_unlocked(weapon), "%s 해금" % weapon.id)

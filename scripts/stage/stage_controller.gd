@@ -11,6 +11,8 @@ const OBJECTIVE_REFRESH: float = 0.2
 const RETRY_DELAY: float = 1.5
 ## 정비(상점) 화면.
 const ARMORY_SCENE: String = "res://scenes/ui/armory.tscn"
+## 마지막 스테이지를 깬 뒤의 엔딩 화면.
+const ENDING_SCENE: String = "res://scenes/ui/ending.tscn"
 
 @export var stage_data: StageData
 @export var kit: StageKit
@@ -46,12 +48,17 @@ func _ready() -> void:
 	_setup.call_deferred()
 
 
+func _exit_tree() -> void:
+	GameState.enemy_sight_multiplier = 1.0
+
+
 func _setup() -> void:
 	kit.briefing.accepted.connect(begin_stage.bind(0))
 	kit.result.accepted.connect(_on_result_accepted)
 	kit.pause_menu.restart_requested.connect(_on_restart_requested)
 	kit.pause_menu.quit_requested.connect(leave_to_armory)
 	GameState.set_stage(stage_data.chapter, stage_data.id)
+	GameState.enemy_sight_multiplier = stage_data.enemy_sight_multiplier
 	if not autostart:
 		return
 	if skip_briefing:
@@ -211,7 +218,10 @@ func _on_result_accepted() -> void:
 	if state == State.FAILED:
 		restore_checkpoint()
 	elif state == State.COMPLETE:
-		leave_to_armory()
+		if stage_data.is_finale:
+			leave_to_ending()
+		else:
+			leave_to_armory()
 
 
 ## 정비 화면으로 나간다(진행 중이면 이번 판의 보상은 사라진다).
@@ -220,6 +230,14 @@ func leave_to_armory() -> void:
 	get_tree().paused = false
 	if get_tree().current_scene == self:
 		get_tree().change_scene_to_file(ARMORY_SCENE)
+
+
+## 엔딩 화면으로 넘어간다(마지막 스테이지 클리어).
+func leave_to_ending() -> void:
+	Radio.clear()
+	get_tree().paused = false
+	if get_tree().current_scene == self:
+		get_tree().change_scene_to_file(ENDING_SCENE)
 
 
 ## 일시정지 메뉴의 "체크포인트에서 다시 시작".

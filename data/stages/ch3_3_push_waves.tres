@@ -1,0 +1,50 @@
+[gd_resource type="Resource" script_class="WaveSetData" format=3]
+
+[ext_resource type="Script" path="res://scripts/stage/wave_set_data.gd" id="1_vfu3q"]
+[ext_resource type="Script" path="res://scripts/stage/wave_data.gd" id="2_dveph"]
+[ext_resource type="Script" path="res://scripts/stage/wave_entry.gd" id="3_470op"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/creatures/spitter.tscn" id="4_20ysu"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/creatures/hound.tscn" id="5_0u7rk"]
+
+[sub_resource type="Resource" id="Resource_vfu3q"]
+script = ExtResource("3_470op")
+enemy_scene = ExtResource("4_20ysu")
+count = 2
+spawn_interval = 4.0
+
+[sub_resource type="Resource" id="Resource_dveph"]
+script = ExtResource("3_470op")
+enemy_scene = ExtResource("5_0u7rk")
+count = 3
+start_delay = 2.0
+spawn_interval = 1.2
+
+[sub_resource type="Resource" id="Resource_470op"]
+script = ExtResource("2_dveph")
+entries = Array[ExtResource("3_470op")]([SubResource("Resource_vfu3q"), SubResource("Resource_dveph")])
+
+[sub_resource type="Resource" id="Resource_20ysu"]
+script = ExtResource("3_470op")
+enemy_scene = ExtResource("4_20ysu")
+count = 2
+spawn_interval = 4.0
+
+[sub_resource type="Resource" id="Resource_0u7rk"]
+script = ExtResource("3_470op")
+enemy_scene = ExtResource("5_0u7rk")
+count = 4
+start_delay = 3.0
+spawn_interval = 1.0
+
+[sub_resource type="Resource" id="Resource_3fw5n"]
+script = ExtResource("2_dveph")
+entries = Array[ExtResource("3_470op")]([SubResource("Resource_20ysu"), SubResource("Resource_0u7rk")])
+
+[resource]
+script = ExtResource("1_vfu3q")
+waves = Array[ExtResource("2_dveph")]([SubResource("Resource_470op"), SubResource("Resource_3fw5n")])
+first_wave_delay = 4.0
+intermission = 10.0
+max_active_enemies = 10
+min_spawn_distance = 12.0
+spawn_retry_interval = 0.5

@@ -4,6 +4,8 @@ extends Node3D
 ## 수치는 전부 WeaponData. 입력은 바깥(PlayerWeaponHandler 등)에서 set_trigger/set_aiming/request_reload 로 넣는다.
 ## 씬 트리 밖에서도 tick() 으로 돌릴 수 있다(테스트).
 
+const PROJECTILE_SCENE: PackedScene = preload("res://scenes/weapons/throwable_projectile.tscn")
+
 signal fired
 signal dry_fired
 signal ammo_changed(in_magazine: int, in_reserve: int)
@@ -48,6 +50,7 @@ var _ray_query: PhysicsRayQueryParameters3D
 var _shot_hit: bool = false
 var _shot_zone: Hitbox.Zone = Hitbox.Zone.LIMB
 var _shot_killed: bool = false
+var _projectiles: Array[ThrowableProjectile] = []
 
 
 func _ready() -> void:
@@ -203,8 +206,11 @@ func _fire_shot() -> void:
 		_shot_killed = false
 		_shot_zone = Hitbox.Zone.LIMB
 		EventBus.noise_emitted.emit(aim_source.global_position, data.noise_radius)
-		for i: int in maxi(data.pellets, 1):
-			_cast_shot()
+		if data.projectile != null:
+			_launch_projectile()
+		else:
+			for i: int in maxi(data.pellets, 1):
+				_cast_shot()
 		if _shot_hit:
 			hit_landed.emit(_shot_zone, _shot_killed)
 
@@ -217,6 +223,24 @@ func _fire_shot() -> void:
 
 	AudioManager.play_2d(data.fire_sound, AudioManager.BUS_GUNFIRE)
 	fired.emit()
+
+
+## 투사체 무기: 조준 방향으로 유탄을 쏜다. 던져진 물체는 쏜 사람 아래에 두고 돌려쓴다(무기를 바꿔도 사라지지 않게).
+func _launch_projectile() -> void:
+	var direction: Vector3 = _spread_direction(aim_source.global_transform.basis)
+	var projectile: ThrowableProjectile = null
+	for candidate: ThrowableProjectile in _projectiles:
+		if not candidate.is_active:
+			projectile = candidate
+			break
+	if projectile == null:
+		projectile = PROJECTILE_SCENE.instantiate()
+		projectile.top_level = true
+		var host: Node = shooter if shooter != null else self
+		host.add_child(projectile)
+		_projectiles.append(projectile)
+	var launch_velocity: Vector3 = direction * data.projectile.throw_speed + Vector3.UP * data.projectile.throw_lift
+	projectile.launch(data.projectile, aim_source.global_position + direction * 0.8, launch_velocity, shooter)
 
 
 func _cast_shot() -> void:

@@ -1,0 +1,97 @@
+[gd_resource type="Resource" script_class="StageData" format=3]
+
+[ext_resource type="Script" path="res://scripts/stage/phase_data.gd" id="1_02ckx"]
+[ext_resource type="Script" path="res://scripts/stage/radio_line.gd" id="2_cwrqh"]
+[ext_resource type="Resource" path="res://data/stages/ch3_2_search_waves.tres" id="3_monoc"]
+[ext_resource type="Resource" path="res://data/stages/ch3_2_hold_waves.tres" id="4_7nccm"]
+[ext_resource type="Resource" path="res://data/stages/ch3_2_push_waves.tres" id="5_wb6ob"]
+[ext_resource type="Script" path="res://scripts/stage/stage_data.gd" id="6_xacvb"]
+
+[sub_resource type="Resource" id="Resource_02ckx"]
+script = ExtResource("2_cwrqh")
+speaker = "시그널"
+text = "세 장 다 모였다. 관찰 홀의 단말기에서 승강기 권한을 살릴 수 있다."
+
+[sub_resource type="Resource" id="Resource_cwrqh"]
+script = ExtResource("2_cwrqh")
+speaker = "시그널"
+text = "격리동이다. 전원이 반쯤 나갔다 — 손전등을 켜라."
+
+[sub_resource type="Resource" id="Resource_monoc"]
+script = ExtResource("2_cwrqh")
+speaker = "시그널"
+text = "여기 있던 것들은 거의 보이지 않는다. 스토커. 손전등 빛 안에 들어오면 윤곽이 드러난다. 어둠을 계속 훑어라."
+
+[sub_resource type="Resource" id="Resource_7nccm"]
+script = ExtResource("1_02ckx")
+id = &"search"
+kind = 1
+objective = "격리실에서 출입카드 3장을 찾아라"
+start_delay = 4.0
+wave_set = ExtResource("3_monoc")
+loop_waves = true
+radio_on_start = Array[ExtResource("2_cwrqh")]([SubResource("Resource_cwrqh"), SubResource("Resource_monoc")])
+radio_on_complete = Array[ExtResource("2_cwrqh")]([SubResource("Resource_02ckx")])
+
+[sub_resource type="Resource" id="Resource_wb6ob"]
+script = ExtResource("2_cwrqh")
+speaker = "시그널"
+text = "인증 완료. 통로 끝에 화물 승강기가 있다."
+
+[sub_resource type="Resource" id="Resource_xacvb"]
+script = ExtResource("2_cwrqh")
+speaker = "시그널"
+text = "카드를 꽂아라. 인증에 시간이 걸린다."
+
+[sub_resource type="Resource" id="Resource_3lesq"]
+script = ExtResource("2_cwrqh")
+speaker = "시그널"
+text = "…이 격리동의 잠금 절차는 내가 썼다. 그래서 푸는 법도 안다."
+
+[sub_resource type="Resource" id="Resource_ixvj3"]
+script = ExtResource("1_02ckx")
+id = &"hold"
+objective = "승강기 권한이 살아날 때까지 관찰 홀을 지켜라"
+start_delay = 14.0
+wave_set = ExtResource("4_7nccm")
+radio_on_start = Array[ExtResource("2_cwrqh")]([SubResource("Resource_xacvb"), SubResource("Resource_3lesq")])
+radio_on_complete = Array[ExtResource("2_cwrqh")]([SubResource("Resource_wb6ob")])
+
+[sub_resource type="Resource" id="Resource_sxip8"]
+script = ExtResource("2_cwrqh")
+speaker = "시그널"
+text = "승강기다. 내려간다 — 다음은 사육장이다. 거기에 내 기록이 남아 있을 거다."
+
+[sub_resource type="Resource" id="Resource_kjpwt"]
+script = ExtResource("2_cwrqh")
+speaker = "시그널"
+text = "모퉁이마다 멈춰서 비춰 봐라. 놈들은 네가 등을 보일 때 뛴다."
+
+[sub_resource type="Resource" id="Resource_7vagv"]
+script = ExtResource("1_02ckx")
+id = &"push"
+kind = 2
+objective = "화물 승강기까지 돌파하라"
+start_delay = 6.0
+wave_set = ExtResource("5_wb6ob")
+loop_waves = true
+radio_on_start = Array[ExtResource("2_cwrqh")]([SubResource("Resource_kjpwt")])
+radio_on_complete = Array[ExtResource("2_cwrqh")]([SubResource("Resource_sxip8")])
+
+[resource]
+script = ExtResource("6_xacvb")
+id = "3-2"
+chapter = 3
+title = "격리동"
+location = "헬릭스 연구소 지상 1층"
+briefing = "정문 안쪽은 격리동이다. 실험체를 한 마리씩 가둬 두던 방들이 전부 열려 있다.
+
+승강기를 움직이려면 격리실에 흩어진 출입카드 3장이 필요하다.
+
+새 위협: 스토커 — 거의 투명한 채로 다가와 멀리서 뛰어든다. 가까이 오거나, 총에 맞거나, 손전등(T) 빛에 들어오면 모습이 드러난다."
+phases = Array[ExtResource("1_02ckx")]([SubResource("Resource_7nccm"), SubResource("Resource_ixvj3"), SubResource("Resource_7vagv")])
+scene_path = "res://scenes/stages/ch3_2/ch3_2.tscn"
+dark = true
+clear_credits = 850
+clear_parts = 5
+parts_per_pickup = 1

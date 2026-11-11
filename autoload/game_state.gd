@@ -9,6 +9,8 @@ signal stage_changed(chapter: int, stage_id: String)
 var difficulty: Difficulty = Difficulty.NORMAL
 var current_chapter: int = 1
 var current_stage_id: String = ""
+## 현재 스테이지의 시정(눈보라 등). 대기 중인 적의 시야 거리에 곱한다.
+var enemy_sight_multiplier: float = 1.0
 
 
 func set_difficulty(value: Difficulty) -> void:

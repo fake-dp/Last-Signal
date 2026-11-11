@@ -185,7 +185,7 @@ func test_chapter_tabs_show_that_chapters_stages() -> void:
 	assert_true(armory._stage_buttons["2-2"].disabled)
 	armory.select_stage(PlayerProfile.CATALOG.stage("2-1"))
 	assert_string_contains(armory._stage_info.text, "추락한 헬기")
-	assert_eq(armory._weapon_buttons.size(), 7)
+	assert_eq(armory._weapon_buttons.size(), 8)
 	SaveManager.delete_save(PlayerProfile.save_path)
 
 

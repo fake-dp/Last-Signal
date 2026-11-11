@@ -1,0 +1,50 @@
+[gd_resource type="Resource" script_class="WaveSetData" format=3]
+
+[ext_resource type="Script" path="res://scripts/stage/wave_set_data.gd" id="1_7s2lf"]
+[ext_resource type="Script" path="res://scripts/stage/wave_data.gd" id="2_4chgp"]
+[ext_resource type="Script" path="res://scripts/stage/wave_entry.gd" id="3_jfusi"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/creatures/hound.tscn" id="4_1hd24"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/creatures/spitter.tscn" id="5_oyrld"]
+
+[sub_resource type="Resource" id="Resource_7s2lf"]
+script = ExtResource("3_jfusi")
+enemy_scene = ExtResource("4_1hd24")
+count = 3
+spawn_interval = 1.5
+
+[sub_resource type="Resource" id="Resource_4chgp"]
+script = ExtResource("3_jfusi")
+enemy_scene = ExtResource("5_oyrld")
+count = 1
+start_delay = 4.0
+spawn_interval = 1.0
+
+[sub_resource type="Resource" id="Resource_jfusi"]
+script = ExtResource("2_4chgp")
+entries = Array[ExtResource("3_jfusi")]([SubResource("Resource_7s2lf"), SubResource("Resource_4chgp")])
+
+[sub_resource type="Resource" id="Resource_1hd24"]
+script = ExtResource("3_jfusi")
+enemy_scene = ExtResource("5_oyrld")
+count = 2
+spawn_interval = 5.0
+
+[sub_resource type="Resource" id="Resource_oyrld"]
+script = ExtResource("3_jfusi")
+enemy_scene = ExtResource("4_1hd24")
+count = 2
+start_delay = 3.0
+spawn_interval = 1.5
+
+[sub_resource type="Resource" id="Resource_7po5u"]
+script = ExtResource("2_4chgp")
+entries = Array[ExtResource("3_jfusi")]([SubResource("Resource_1hd24"), SubResource("Resource_oyrld")])
+
+[resource]
+script = ExtResource("1_7s2lf")
+waves = Array[ExtResource("2_4chgp")]([SubResource("Resource_jfusi"), SubResource("Resource_7po5u")])
+first_wave_delay = 10.0
+intermission = 14.0
+max_active_enemies = 6
+min_spawn_distance = 12.0
+spawn_retry_interval = 0.5

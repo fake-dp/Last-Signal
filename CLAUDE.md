@@ -34,8 +34,11 @@
 - 에셋: `python3 tools/fetch_assets.py` (목록은 `tools/assets_manifest.json`). 받은 뒤 임포트하고, 새 텍스처의 `.import`는 VRAM 압축·밉맵을 켠다(기존 것 참고). 클라우드 환경에는 `api.polyhaven.com`, `dl.polyhaven.org`가 허용돼 있어야 한다.
 - 테스트는 `tests/gut_pre_run.gd`가 저장·설정 경로를 테스트용으로 돌린 뒤 시작한다(실제 저장 파일을 건드리지 않음). 프로필을 바꾸는 테스트는 끝에서 `PlayerProfile.reset()`.
 - 테스트에서 `get_tree().paused = true`인 동안에는 `await`로 프레임을 기다리지 않는다(테스트 러너도 멈춘다).
-- 그레이박스 맵은 `tools/greybox/gen_*.gd`로 만든다 (`godot --headless --path . -s tools/greybox/gen_ch1_1.gd`; 1-2~1-5·보스는 `gen_chapter1.gd`, 2장은 `gen_chapter2.gd`, 뒤에 `-- 1-3`처럼 붙이면 그 스테이지만). 지형·국면 배치·스테이지 데이터를 한 번에 생성하며, 다시 돌리면 씬과 `data/stages/`의 해당 파일을 덮어쓴다.
+- 그레이박스 맵은 `tools/greybox/gen_*.gd`로 만든다 (`godot --headless --path . -s tools/greybox/gen_ch1_1.gd`; 1-2~1-5·보스는 `gen_chapter1.gd`, 2장은 `gen_chapter2.gd`, 3장은 `gen_chapter3.gd`, 뒤에 `-- 1-3`처럼 붙이면 그 스테이지만). 지형·국면 배치·스테이지 데이터를 한 번에 생성하며, 다시 돌리면 씬과 `data/stages/`의 해당 파일을 덮어쓴다.
 - `-s`로 실행하는 스크립트는 컴파일 시점에 오토로드 이름(EventBus 등)을 모른다 → 도구 스크립트에서는 오토로드·오토로드를 쓰는 클래스를 정적으로 참조하지 않는다.
+- 3장 실험체·최종 보스의 상자 모형 씬은 `python3 tools/greybox/gen_creature_scenes.py`로 만든다.
+- 적 스크립트에서 플레이어 쪽 클래스(`PlayerFlashlight` 등)를 타입으로 참조하지 않는다(카탈로그를 거치는 순환 참조로 임포트가 깨진다). `target.get(&"flashlight")`처럼 값으로 읽는다.
+- 전체 테스트는 약 7분 걸린다. 도구 호출 제한(10분)에 가까우므로 로그를 파일로 받고, 고치는 동안에는 `-gselect=test_creatures`처럼 일부만 돌린다.
 
 ## 에셋·라이선스
 - CC0 우선. 모든 외부 에셋은 `ASSETS_LICENSE.md`에 출처·라이선스·작성자 기록. 불분명하면 쓰지 않는다.

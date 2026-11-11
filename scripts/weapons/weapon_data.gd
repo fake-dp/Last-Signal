@@ -15,6 +15,8 @@ enum Slot { PRIMARY, SECONDARY }
 @export var automatic: bool = true
 ## 한 발에 나가는 탄 수(산탄총).
 @export var pellets: int = 1
+## 비어 있지 않으면 히트스캔 대신 이 투사체를 쏜다(유탄 발사기). 속도·폭발 수치는 ThrowableData.
+@export var projectile: ThrowableData
 
 @export_group("상점")
 ## 0이면 처음부터 가지고 있다.

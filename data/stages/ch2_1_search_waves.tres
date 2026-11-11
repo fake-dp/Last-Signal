@@ -6,36 +6,36 @@
 [ext_resource type="PackedScene" path="res://scenes/enemies/soldiers/rifleman.tscn" id="4_yim0g"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/soldiers/shotgunner.tscn" id="5_me26y"]
 
-[sub_resource type="Resource" id="Resource_buk2q"]
+[sub_resource type="Resource" id="Resource_12ri3"]
 script = ExtResource("3_v853e")
 enemy_scene = ExtResource("4_yim0g")
 count = 2
 spawn_interval = 4.0
 
-[sub_resource type="Resource" id="Resource_g8dkf"]
+[sub_resource type="Resource" id="Resource_hj0sa"]
 script = ExtResource("2_hj0sa")
-entries = Array[ExtResource("3_v853e")]([SubResource("Resource_buk2q")])
+entries = Array[ExtResource("3_v853e")]([SubResource("Resource_12ri3")])
 
-[sub_resource type="Resource" id="Resource_w6dsu"]
+[sub_resource type="Resource" id="Resource_v853e"]
 script = ExtResource("3_v853e")
 enemy_scene = ExtResource("4_yim0g")
 count = 2
 spawn_interval = 3.0
 
-[sub_resource type="Resource" id="Resource_cpe3w"]
+[sub_resource type="Resource" id="Resource_yim0g"]
 script = ExtResource("3_v853e")
 enemy_scene = ExtResource("5_me26y")
 count = 1
 start_delay = 5.0
 spawn_interval = 1.0
 
-[sub_resource type="Resource" id="Resource_en47m"]
+[sub_resource type="Resource" id="Resource_me26y"]
 script = ExtResource("2_hj0sa")
-entries = Array[ExtResource("3_v853e")]([SubResource("Resource_w6dsu"), SubResource("Resource_cpe3w")])
+entries = Array[ExtResource("3_v853e")]([SubResource("Resource_v853e"), SubResource("Resource_yim0g")])
 
 [resource]
 script = ExtResource("1_12ri3")
-waves = Array[ExtResource("2_hj0sa")]([SubResource("Resource_g8dkf"), SubResource("Resource_en47m")])
+waves = Array[ExtResource("2_hj0sa")]([SubResource("Resource_hj0sa"), SubResource("Resource_me26y")])
 first_wave_delay = 14.0
 intermission = 16.0
 max_active_enemies = 5

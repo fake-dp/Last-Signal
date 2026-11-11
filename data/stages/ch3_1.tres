@@ -1,0 +1,97 @@
+[gd_resource type="Resource" script_class="StageData" format=3]
+
+[ext_resource type="Script" path="res://scripts/stage/phase_data.gd" id="1_sgvox"]
+[ext_resource type="Script" path="res://scripts/stage/radio_line.gd" id="2_klyqf"]
+[ext_resource type="Resource" path="res://data/stages/ch3_1_stealth_waves.tres" id="3_6y32l"]
+[ext_resource type="Resource" path="res://data/stages/ch3_1_push_waves.tres" id="4_5jn5k"]
+[ext_resource type="Resource" path="res://data/stages/ch3_1_hold_waves.tres" id="5_2ve02"]
+[ext_resource type="Script" path="res://scripts/stage/stage_data.gd" id="6_upoje"]
+
+[sub_resource type="Resource" id="Resource_sgvox"]
+script = ExtResource("2_klyqf")
+speaker = "시그널"
+text = "외곽 울타리다. 여기서부터는 숨을 곳이 없다."
+
+[sub_resource type="Resource" id="Resource_klyqf"]
+script = ExtResource("2_klyqf")
+speaker = "시그널"
+text = "들켰다. 무리 전체가 온다 — 등을 벽에 붙여라."
+
+[sub_resource type="Resource" id="Resource_6y32l"]
+script = ExtResource("2_klyqf")
+speaker = "시그널"
+text = "카스텔의 좌표다. 이 능선 너머가 헬릭스 연구소다."
+
+[sub_resource type="Resource" id="Resource_5jn5k"]
+script = ExtResource("2_klyqf")
+speaker = "시그널"
+text = "앞에 있는 건 병사가 아니다. 연구소에서 풀려난 것들이다 — 하운드. 눈보라 속에서는 놈들도 멀리 못 본다. 앉아서 돌아가라."
+
+[sub_resource type="Resource" id="Resource_2ve02"]
+script = ExtResource("1_sgvox")
+id = &"stealth"
+kind = 4
+objective = "눈보라를 틈타 수송대 잔해를 지나가라"
+start_delay = 4.0
+wave_set = ExtResource("3_6y32l")
+radio_on_start = Array[ExtResource("2_klyqf")]([SubResource("Resource_6y32l"), SubResource("Resource_5jn5k")])
+radio_on_event = Array[ExtResource("2_klyqf")]([SubResource("Resource_klyqf")])
+radio_on_complete = Array[ExtResource("2_klyqf")]([SubResource("Resource_sgvox")])
+
+[sub_resource type="Resource" id="Resource_upoje"]
+script = ExtResource("2_klyqf")
+speaker = "시그널"
+text = "정문이다. 잠금은 내가 푼다 — 그동안 마당을 지켜라."
+
+[sub_resource type="Resource" id="Resource_t4nrj"]
+script = ExtResource("2_klyqf")
+speaker = "시그널"
+text = "하운드는 한 마리씩 오지 않는다. 정면의 놈을 쏘는 동안 옆에서 다른 놈이 들어온다. 계속 돌아봐라."
+
+[sub_resource type="Resource" id="Resource_iexky"]
+script = ExtResource("1_sgvox")
+id = &"push"
+kind = 2
+objective = "외곽 초소를 지나 정문까지 돌파하라"
+start_delay = 6.0
+wave_set = ExtResource("4_5jn5k")
+loop_waves = true
+radio_on_start = Array[ExtResource("2_klyqf")]([SubResource("Resource_t4nrj")])
+radio_on_complete = Array[ExtResource("2_klyqf")]([SubResource("Resource_upoje")])
+
+[sub_resource type="Resource" id="Resource_vqkfv"]
+script = ExtResource("2_klyqf")
+speaker = "시그널"
+text = "열렸다. 들어가라. …에코, 이 안의 구조는 내가 잘 안다. 이유는 곧 말하겠다."
+
+[sub_resource type="Resource" id="Resource_cpu1y"]
+script = ExtResource("2_klyqf")
+speaker = "시그널"
+text = "보급을 챙겨라. 이 문은 안에서 잠겼다 — 누군가 일부러 놈들을 밖에 둔 거다."
+
+[sub_resource type="Resource" id="Resource_6cg67"]
+script = ExtResource("1_sgvox")
+id = &"hold"
+objective = "정문 잠금이 풀릴 때까지 마당을 지켜라"
+start_delay = 14.0
+wave_set = ExtResource("5_2ve02")
+radio_on_start = Array[ExtResource("2_klyqf")]([SubResource("Resource_cpu1y")])
+radio_on_complete = Array[ExtResource("2_klyqf")]([SubResource("Resource_vqkfv")])
+
+[resource]
+script = ExtResource("6_upoje")
+id = "3-1"
+chapter = 3
+title = "설산 외곽"
+location = "헬릭스 연구소 진입로"
+briefing = "카스텔의 단말기가 가리킨 곳은 노스게이트 북쪽 설산이다. 헬릭스의 연구소가 그 안에 있다.
+
+진입로에는 버려진 수송대와, 연구소에서 빠져나온 실험체가 있다. 눈보라가 시야를 가린다 — 당신에게도, 놈들에게도.
+
+새 위협: 하운드 — 빠르고, 무리 지어 사방에서 들어온다. 산탄총과 연사 화기가 잘 듣는다."
+phases = Array[ExtResource("1_sgvox")]([SubResource("Resource_2ve02"), SubResource("Resource_iexky"), SubResource("Resource_6cg67")])
+scene_path = "res://scenes/stages/ch3_1/ch3_1.tscn"
+enemy_sight_multiplier = 0.6
+clear_credits = 800
+clear_parts = 5
+parts_per_pickup = 1

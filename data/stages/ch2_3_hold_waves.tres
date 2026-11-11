@@ -8,112 +8,112 @@
 [ext_resource type="PackedScene" path="res://scenes/enemies/soldiers/shield.tscn" id="6_8klsp"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/soldiers/shotgunner.tscn" id="7_g618h"]
 
-[sub_resource type="Resource" id="Resource_3u56y"]
+[sub_resource type="Resource" id="Resource_4bkys"]
 script = ExtResource("3_qao4a")
 enemy_scene = ExtResource("4_vosr2")
 count = 4
 spawn_interval = 2.2
 
-[sub_resource type="Resource" id="Resource_wx240"]
+[sub_resource type="Resource" id="Resource_adnv6"]
 script = ExtResource("3_qao4a")
 enemy_scene = ExtResource("5_rbp40")
 count = 2
 start_delay = 3.0
 spawn_interval = 3.0
 
-[sub_resource type="Resource" id="Resource_pymtb"]
+[sub_resource type="Resource" id="Resource_qao4a"]
 script = ExtResource("2_adnv6")
-entries = Array[ExtResource("3_qao4a")]([SubResource("Resource_3u56y"), SubResource("Resource_wx240")])
+entries = Array[ExtResource("3_qao4a")]([SubResource("Resource_4bkys"), SubResource("Resource_adnv6")])
 
-[sub_resource type="Resource" id="Resource_2vcja"]
+[sub_resource type="Resource" id="Resource_vosr2"]
 script = ExtResource("3_qao4a")
 enemy_scene = ExtResource("4_vosr2")
 count = 4
 spawn_interval = 2.0
 
-[sub_resource type="Resource" id="Resource_0ibur"]
+[sub_resource type="Resource" id="Resource_rbp40"]
 script = ExtResource("3_qao4a")
 enemy_scene = ExtResource("6_8klsp")
 count = 2
 start_delay = 3.0
 spawn_interval = 4.0
 
-[sub_resource type="Resource" id="Resource_ka3bl"]
+[sub_resource type="Resource" id="Resource_8klsp"]
 script = ExtResource("3_qao4a")
 enemy_scene = ExtResource("5_rbp40")
 count = 3
 start_delay = 6.0
 spawn_interval = 2.5
 
-[sub_resource type="Resource" id="Resource_nbhad"]
+[sub_resource type="Resource" id="Resource_g618h"]
 script = ExtResource("2_adnv6")
-entries = Array[ExtResource("3_qao4a")]([SubResource("Resource_2vcja"), SubResource("Resource_0ibur"), SubResource("Resource_ka3bl")])
+entries = Array[ExtResource("3_qao4a")]([SubResource("Resource_vosr2"), SubResource("Resource_rbp40"), SubResource("Resource_8klsp")])
 
-[sub_resource type="Resource" id="Resource_p8ulf"]
+[sub_resource type="Resource" id="Resource_3u56y"]
 script = ExtResource("3_qao4a")
 enemy_scene = ExtResource("4_vosr2")
 count = 5
 spawn_interval = 1.8
 
-[sub_resource type="Resource" id="Resource_w8qns"]
+[sub_resource type="Resource" id="Resource_wx240"]
 script = ExtResource("3_qao4a")
 enemy_scene = ExtResource("7_g618h")
 count = 3
 start_delay = 3.0
 spawn_interval = 2.5
 
-[sub_resource type="Resource" id="Resource_ebjxd"]
+[sub_resource type="Resource" id="Resource_pymtb"]
 script = ExtResource("3_qao4a")
 enemy_scene = ExtResource("6_8klsp")
 count = 2
 start_delay = 5.0
 spawn_interval = 4.0
 
-[sub_resource type="Resource" id="Resource_ofth8"]
+[sub_resource type="Resource" id="Resource_2vcja"]
 script = ExtResource("3_qao4a")
 enemy_scene = ExtResource("5_rbp40")
 count = 3
 start_delay = 8.0
 spawn_interval = 2.5
 
-[sub_resource type="Resource" id="Resource_8ihb4"]
+[sub_resource type="Resource" id="Resource_0ibur"]
 script = ExtResource("2_adnv6")
-entries = Array[ExtResource("3_qao4a")]([SubResource("Resource_p8ulf"), SubResource("Resource_w8qns"), SubResource("Resource_ebjxd"), SubResource("Resource_ofth8")])
+entries = Array[ExtResource("3_qao4a")]([SubResource("Resource_3u56y"), SubResource("Resource_wx240"), SubResource("Resource_pymtb"), SubResource("Resource_2vcja")])
 
-[sub_resource type="Resource" id="Resource_chhbq"]
+[sub_resource type="Resource" id="Resource_ka3bl"]
 script = ExtResource("3_qao4a")
 enemy_scene = ExtResource("4_vosr2")
 count = 6
 spawn_interval = 1.6
 
-[sub_resource type="Resource" id="Resource_v2xqv"]
+[sub_resource type="Resource" id="Resource_nbhad"]
 script = ExtResource("3_qao4a")
 enemy_scene = ExtResource("6_8klsp")
 count = 3
 start_delay = 3.0
 spawn_interval = 3.0
 
-[sub_resource type="Resource" id="Resource_eltib"]
+[sub_resource type="Resource" id="Resource_p8ulf"]
 script = ExtResource("3_qao4a")
 enemy_scene = ExtResource("7_g618h")
 count = 3
 start_delay = 5.0
 spawn_interval = 2.0
 
-[sub_resource type="Resource" id="Resource_bi4x3"]
+[sub_resource type="Resource" id="Resource_w8qns"]
 script = ExtResource("3_qao4a")
 enemy_scene = ExtResource("5_rbp40")
 count = 4
 start_delay = 7.0
 spawn_interval = 2.0
 
-[sub_resource type="Resource" id="Resource_ecgfe"]
+[sub_resource type="Resource" id="Resource_ebjxd"]
 script = ExtResource("2_adnv6")
-entries = Array[ExtResource("3_qao4a")]([SubResource("Resource_chhbq"), SubResource("Resource_v2xqv"), SubResource("Resource_eltib"), SubResource("Resource_bi4x3")])
+entries = Array[ExtResource("3_qao4a")]([SubResource("Resource_ka3bl"), SubResource("Resource_nbhad"), SubResource("Resource_p8ulf"), SubResource("Resource_w8qns")])
 
 [resource]
 script = ExtResource("1_4bkys")
-waves = Array[ExtResource("2_adnv6")]([SubResource("Resource_pymtb"), SubResource("Resource_nbhad"), SubResource("Resource_8ihb4"), SubResource("Resource_ecgfe")])
+waves = Array[ExtResource("2_adnv6")]([SubResource("Resource_qao4a"), SubResource("Resource_g618h"), SubResource("Resource_0ibur"), SubResource("Resource_ebjxd")])
 first_wave_delay = 6.0
 intermission = 15.0
 max_active_enemies = 14

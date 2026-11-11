@@ -140,7 +140,7 @@ func pick_spawn_point(group: StringName) -> SpawnPoint:
 	var farthest_distance: float = -1.0
 	var origin: Vector3 = _player.global_position if _player != null else Vector3.ZERO
 	for point: SpawnPoint in _spawn_points:
-		if group != &"" and point.group != group:
+		if point.group != group and (group != &"" or point.exclusive):
 			continue
 		var distance: float = origin.distance_to(point.global_position)
 		if distance > farthest_distance:
@@ -179,9 +179,14 @@ func _on_reinforcements_requested(source: Node3D, enemy_scene: PackedScene, coun
 		if get_tree().get_nodes_in_group(Enemy.ACTIVE_GROUP).size() >= limit:
 			break
 		var at: Vector3 = source.global_position
-		var point: SpawnPoint = pick_spawn_point(&"") if wave_set != null and not _spawn_points.is_empty() else null
+		# 하이브처럼 제 몸에서 낳는 적은 생성 지점을 쓰지 않는다.
+		var at_source: bool = source.get(&"reinforce_at_self") == true
+		var point: SpawnPoint = pick_spawn_point(&"") if wave_set != null and not _spawn_points.is_empty() and not at_source else null
 		if point != null:
 			at = point.global_position
+		elif at_source:
+			# 몸에 겹치지 않게 둘레에 내놓는다.
+			at += Vector3.RIGHT.rotated(Vector3.UP, rng.randf() * TAU) * rng.randf_range(2.2, 3.0) + Vector3(0.0, 0.1, 0.0)
 		else:
 			# 생성 지점이 없으면 부른 적 주변에 내놓는다.
 			at += Vector3(rng.randf_range(-2.5, 2.5), 0.1, rng.randf_range(-2.5, 2.5))

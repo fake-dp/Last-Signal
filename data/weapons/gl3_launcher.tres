@@ -1,0 +1,59 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3]
+
+[ext_resource type="Script" path="res://scripts/weapons/weapon_data.gd" id="1"]
+[ext_resource type="Resource" path="res://data/throwables/launcher_grenade.tres" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"gl3_launcher"
+display_name = "GL-3 유탄 발사기"
+category = "발사기"
+scene_path = "res://scenes/weapons/gl3_launcher.tscn"
+automatic = false
+pellets = 1
+projectile = ExtResource("2")
+price = 3200
+unlock_stage = "3-1"
+damage = 260.0
+max_range = 60.0
+falloff_start = 8.0
+falloff_end = 25.0
+falloff_min_multiplier = 0.25
+fire_rate_rpm = 50.0
+magazine_size = 4
+reserve_ammo_start = 12
+reserve_ammo_max = 16
+reload_time = 0.9
+reload_time_empty = 1.2
+reload_per_round = true
+equip_time = 0.7
+holster_time = 0.3
+recoil_pattern = PackedVector2Array(0.1, 5.0)
+recoil_random = Vector2(0.5, 0.4)
+recoil_ads_multiplier = 0.85
+recoil_snappiness = 22.0
+recoil_recovery_delay = 0.2
+recoil_recovery_speed = 5.0
+recoil_pattern_reset_time = 0.5
+spread_hip = 1.5
+spread_ads = 0.3
+spread_move_penalty = 0.8
+spread_air_penalty = 2.0
+ads_time = 0.24
+ads_fov_multiplier = 0.85
+ads_move_multiplier = 0.65
+viewmodel_hip_position = Vector3(0.17, -0.19, -0.62)
+viewmodel_ads_position = Vector3(0, -0.098, -0.45)
+viewmodel_kick_back = 0.09
+viewmodel_kick_pitch = 7.0
+viewmodel_kick_return = 16.0
+viewmodel_sway_amount = 0.0015
+viewmodel_sway_limit = 0.03
+viewmodel_sway_return = 9.0
+viewmodel_reload_drop = 0.16
+viewmodel_reload_tilt = 25.0
+viewmodel_sprint_offset = Vector3(-0.06, -0.05, 0.04)
+viewmodel_sprint_tilt = Vector3(-12, 28, 0)
+viewmodel_pose_speed = 6.0
+muzzle_flash_time = 0.04
+noise_radius = 40.0
