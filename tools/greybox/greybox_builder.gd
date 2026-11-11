@@ -48,6 +48,11 @@ func prop() -> Material:
 	return material("prop", Color(0.58, 0.58, 0.56))
 
 
+## 숲·시골의 흙바닥.
+func dirt() -> Material:
+	return material("dirt", Color(0.33, 0.3, 0.24))
+
+
 func marker() -> Material:
 	return material("marker", Color(0.75, 0.62, 0.2))
 
@@ -92,8 +97,9 @@ func rect(name: String, x0: float, x1: float, z0: float, z1: float, h: float, m:
 	box(name, Vector3((x0 + x1) * 0.5, h * 0.5, (z0 + z1) * 0.5), Vector3(absf(x1 - x0), h, absf(z1 - z0)), m)
 
 
-func floor_slab(x0: float, x1: float, z0: float, z1: float) -> void:
-	box("Ground", Vector3((x0 + x1) * 0.5, -0.5, (z0 + z1) * 0.5), Vector3(absf(x1 - x0), 1.0, absf(z1 - z0)), ground())
+func floor_slab(x0: float, x1: float, z0: float, z1: float, surface: Material = null) -> void:
+	box("Ground", Vector3((x0 + x1) * 0.5, -0.5, (z0 + z1) * 0.5), Vector3(absf(x1 - x0), 1.0, absf(z1 - z0)),
+			surface if surface != null else ground())
 
 
 ## z 위치에 x0~x1 을 가로지르는 벽을 세우되, gap_x0~gap_x1 은 비운다(문 자리).
@@ -135,7 +141,7 @@ func bake(tree_root: Node) -> void:
 
 
 ## 스테이지 루트(StageController) + 환경·조명 + Phases 를 만든다. bake() 뒤에 부른다.
-## mood: "night" = 1장의 밤(달빛·안개), "dark" = 지하(달빛 없음, 거의 암흑), 그 외 = 훈련장용 해질녘.
+## mood: "night" = 1장의 밤(달빛·안개), "dark" = 지하(달빛 없음, 거의 암흑), "overcast" = 2장의 흐린 낮, 그 외 = 훈련장용 해질녘.
 func make_root(name: String, stage_data: Resource, mood: String = "dusk") -> void:
 	scene_root = load("res://scripts/stage/stage_controller.gd").new()
 	scene_root.name = name
@@ -147,6 +153,8 @@ func make_root(name: String, stage_data: Resource, mood: String = "dusk") -> voi
 		we.environment = _night_environment()
 	elif mood == "dark":
 		we.environment = _dark_environment()
+	elif mood == "overcast":
+		we.environment = _overcast_environment()
 	else:
 		we.environment = _dusk_environment()
 	scene_root.add_child(we)
@@ -157,6 +165,12 @@ func make_root(name: String, stage_data: Resource, mood: String = "dusk") -> voi
 		sun.name = "Moon"
 		sun.light_energy = 0.0
 		sun.shadow_enabled = false
+	elif mood == "overcast":
+		sun.name = "Sun"
+		sun.rotation_degrees = Vector3(-58, 40, 0)
+		sun.light_color = Color(0.86, 0.88, 0.84)
+		sun.light_energy = 0.7
+		sun.light_volumetric_fog_energy = 0.4
 	elif mood == "night":
 		sun.name = "Moon"
 		sun.rotation_degrees = Vector3(-52, 35, 0)
@@ -253,6 +267,56 @@ func _night_environment() -> Environment:
 	env.adjustment_contrast = 1.1
 	env.adjustment_saturation = 0.88
 	return save_resource(env, "res://data/graphics/env_ch1_night.tres")
+
+
+## 2장: 흐린 숲과 시골. 올리브·회색의 낮은 채도, 옅은 안개.
+func _overcast_environment() -> Environment:
+	var env := Environment.new()
+	env.background_mode = Environment.BG_SKY
+	var sky := Sky.new()
+	var hdri_path: String = "res://assets/hdri/overcast_soil_puresky_2k.hdr"
+	if ResourceLoader.exists(hdri_path):
+		var panorama := PanoramaSkyMaterial.new()
+		panorama.panorama = load(hdri_path)
+		panorama.energy_multiplier = 0.55
+		sky.sky_material = panorama
+	else:
+		var sky_mat := ProceduralSkyMaterial.new()
+		sky_mat.sky_top_color = Color(0.5, 0.53, 0.55)
+		sky_mat.sky_horizon_color = Color(0.62, 0.64, 0.62)
+		sky_mat.ground_bottom_color = Color(0.2, 0.22, 0.2)
+		sky_mat.ground_horizon_color = Color(0.62, 0.64, 0.62)
+		sky.sky_material = sky_mat
+	env.sky = sky
+	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+	env.ambient_light_color = Color(0.62, 0.66, 0.62)
+	env.ambient_light_energy = 0.75
+	env.reflected_light_source = Environment.REFLECTION_SOURCE_SKY
+	env.tonemap_mode = Environment.TONE_MAPPER_AGX
+	env.tonemap_exposure = 1.0
+	env.ssao_enabled = true
+	env.ssao_radius = 1.5
+	env.ssao_intensity = 2.5
+	env.glow_enabled = true
+	env.glow_intensity = 0.4
+	env.glow_bloom = 0.02
+	env.glow_hdr_threshold = 1.8
+	env.fog_enabled = true
+	env.fog_light_color = Color(0.5, 0.54, 0.52)
+	env.fog_density = 0.011
+	env.fog_sky_affect = 0.3
+	env.volumetric_fog_enabled = true
+	env.volumetric_fog_density = 0.012
+	env.volumetric_fog_albedo = Color(0.8, 0.84, 0.8)
+	env.volumetric_fog_anisotropy = 0.3
+	env.volumetric_fog_length = 110.0
+	env.volumetric_fog_ambient_inject = 0.0
+	env.volumetric_fog_emission = Color(0.14, 0.16, 0.15)
+	env.volumetric_fog_emission_energy = 1.0
+	env.adjustment_enabled = true
+	env.adjustment_contrast = 1.06
+	env.adjustment_saturation = 0.72
+	return save_resource(env, "res://data/graphics/env_ch2_overcast.tres")
 
 
 ## 지하: 하늘이 없고 주변광이 거의 없다. 손전등과 드문 비상등에 의존한다.
@@ -428,6 +492,21 @@ func crate(anchor: Node3D, pos: Vector3, data_path: String, reopen: bool) -> voi
 	var node := _instance(anchor, "supply_crate.tscn", "SupplyCrate", Vector3(pos.x, 0.8, pos.z))
 	node.set("data", load(data_path))
 	node.set("reopen_on_wave_cleared", reopen)
+
+
+## 병사가 쓸 엄폐 지점. 낮은 벽·차량·나무의 "적 쪽"이 아니라 병사가 설 자리에 찍는다.
+func covers(points: Array) -> void:
+	var holder: Node3D = scene_root.get_node_or_null("CoverPoints")
+	if holder == null:
+		holder = Node3D.new()
+		holder.name = "CoverPoints"
+		scene_root.add_child(holder)
+	var script: Script = load("res://scripts/ai/cover_point.gd")
+	for p: Vector3 in points:
+		var marker_node: Marker3D = script.new()
+		marker_node.name = "Cover_%d" % holder.get_child_count()
+		marker_node.position = p + Vector3(0, 0.1, 0)
+		holder.add_child(marker_node)
 
 
 ## 바닥에 부품 상자를 놓는다(국면과 무관, 한 번만 주울 수 있다).

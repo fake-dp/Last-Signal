@@ -108,18 +108,22 @@ func _explode() -> void:
 		_fire.visible = true
 
 
-## 반경 안의 적과 던진 사람에게 피해를 준다. 벽 뒤는 맞지 않는다.
+## 반경 안의 적과 플레이어에게 피해를 준다. 던진 사람은 배율만큼만 받는다. 벽 뒤는 맞지 않는다.
 func _damage_area(center: Vector3, radius: float, center_damage: float, edge_damage: float, check_walls: bool) -> void:
-	for node: Node in get_tree().get_nodes_in_group(Enemy.ACTIVE_GROUP):
-		var enemy: Enemy = node
-		var amount: float = _damage_at(center, enemy.global_position + Vector3(0.0, 1.0, 0.0), radius, center_damage, edge_damage, check_walls)
-		if amount > 0.0:
-			var info: DamageInfo = _make_info(center, enemy.global_position, amount)
-			enemy.health.apply_damage(info)
-	if is_instance_valid(_thrower) and _thrower.has_method(&"take_damage"):
-		var amount: float = _damage_at(center, _thrower.global_position + Vector3(0.0, 1.0, 0.0), radius, center_damage, edge_damage, check_walls)
-		if amount > 0.0:
-			_thrower.call(&"take_damage", _make_info(center, _thrower.global_position, amount * data.self_damage_multiplier))
+	var targets: Array[Node] = get_tree().get_nodes_in_group(Enemy.ACTIVE_GROUP)
+	targets.append_array(get_tree().get_nodes_in_group(&"player"))
+	for node: Node in targets:
+		var body: Node3D = node
+		var amount: float = _damage_at(center, body.global_position + Vector3(0.0, 1.0, 0.0), radius, center_damage, edge_damage, check_walls)
+		if amount <= 0.0:
+			continue
+		if body == _thrower:
+			amount *= data.self_damage_multiplier
+		var info: DamageInfo = _make_info(center, body.global_position, amount)
+		if body is Enemy:
+			(body as Enemy).health.apply_damage(info)
+		elif body.has_method(&"take_damage"):
+			body.call(&"take_damage", info)
 
 
 func _damage_at(center: Vector3, point: Vector3, radius: float, center_damage: float, edge_damage: float, check_walls: bool) -> float:

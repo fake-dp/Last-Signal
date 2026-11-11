@@ -1,0 +1,126 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/weapons/weapon.gd" id="1_weapon"]
+[ext_resource type="Resource" path="res://data/weapons/lm6_lmg.tres" id="2_data"]
+[ext_resource type="Script" path="res://scripts/weapons/weapon_viewmodel.gd" id="3_view"]
+
+[sub_resource type="StandardMaterial3D" id="Mat_gun"]
+albedo_color = Color(0.16, 0.17, 0.18, 1)
+roughness = 0.7
+
+[sub_resource type="StandardMaterial3D" id="Mat_flash"]
+shading_mode = 0
+albedo_color = Color(1, 0.8, 0.45, 1)
+
+[sub_resource type="SphereMesh" id="Mesh_flash"]
+material = SubResource("Mat_flash")
+radius = 0.035
+height = 0.07
+radial_segments = 8
+rings = 4
+
+[sub_resource type="BoxMesh" id="Mesh_Body"]
+material = SubResource("Mat_gun")
+size = Vector3(0.06, 0.1, 0.52)
+
+[sub_resource type="BoxMesh" id="Mesh_Barrel"]
+material = SubResource("Mat_gun")
+size = Vector3(0.03, 0.03, 0.36)
+
+[sub_resource type="BoxMesh" id="Mesh_AmmoBox"]
+material = SubResource("Mat_gun")
+size = Vector3(0.12, 0.12, 0.14)
+
+[sub_resource type="BoxMesh" id="Mesh_Grip"]
+material = SubResource("Mat_gun")
+size = Vector3(0.032, 0.09, 0.04)
+
+[sub_resource type="BoxMesh" id="Mesh_Stock"]
+material = SubResource("Mat_gun")
+size = Vector3(0.045, 0.08, 0.24)
+
+[sub_resource type="BoxMesh" id="Mesh_Bipod"]
+material = SubResource("Mat_gun")
+size = Vector3(0.02, 0.12, 0.02)
+
+[sub_resource type="BoxMesh" id="Mesh_RearSightLeft"]
+material = SubResource("Mat_gun")
+size = Vector3(0.006, 0.028, 0.012)
+
+[sub_resource type="BoxMesh" id="Mesh_RearSightRight"]
+material = SubResource("Mat_gun")
+size = Vector3(0.006, 0.028, 0.012)
+
+[sub_resource type="BoxMesh" id="Mesh_FrontSight"]
+material = SubResource("Mat_gun")
+size = Vector3(0.004, 0.03, 0.008)
+
+[node name="LM6Lmg" type="Node3D"]
+script = ExtResource("1_weapon")
+data = ExtResource("2_data")
+
+[node name="Viewmodel" type="Node3D" parent="." node_paths=PackedStringArray("weapon", "muzzle_flash")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.17, -0.2, -0.62)
+script = ExtResource("3_view")
+weapon = NodePath("..")
+muzzle_flash = NodePath("Muzzle/MuzzleFlash")
+
+[node name="Body" type="MeshInstance3D" parent="Viewmodel"]
+transform = Transform3D(1, 0, 0, 0, 1.0000, -0.0000, 0, 0.0000, 1.0000, 0, 0.04, -0.03)
+cast_shadow = 0
+mesh = SubResource("Mesh_Body")
+
+[node name="Barrel" type="MeshInstance3D" parent="Viewmodel"]
+transform = Transform3D(1, 0, 0, 0, 1.0000, -0.0000, 0, 0.0000, 1.0000, 0, 0.05, -0.46)
+cast_shadow = 0
+mesh = SubResource("Mesh_Barrel")
+
+[node name="AmmoBox" type="MeshInstance3D" parent="Viewmodel"]
+transform = Transform3D(1, 0, 0, 0, 1.0000, -0.0000, 0, 0.0000, 1.0000, -0.03, -0.07, -0.08)
+cast_shadow = 0
+mesh = SubResource("Mesh_AmmoBox")
+
+[node name="Grip" type="MeshInstance3D" parent="Viewmodel"]
+transform = Transform3D(1, 0, 0, 0, 0.9397, 0.3420, 0, -0.3420, 0.9397, 0, -0.05, 0.1)
+cast_shadow = 0
+mesh = SubResource("Mesh_Grip")
+
+[node name="Stock" type="MeshInstance3D" parent="Viewmodel"]
+transform = Transform3D(1, 0, 0, 0, 1.0000, -0.0000, 0, 0.0000, 1.0000, 0, 0.02, 0.33)
+cast_shadow = 0
+mesh = SubResource("Mesh_Stock")
+
+[node name="Bipod" type="MeshInstance3D" parent="Viewmodel"]
+transform = Transform3D(1, 0, 0, 0, 0.9397, -0.3420, 0, 0.3420, 0.9397, 0, -0.04, -0.5)
+cast_shadow = 0
+mesh = SubResource("Mesh_Bipod")
+
+[node name="RearSightLeft" type="MeshInstance3D" parent="Viewmodel"]
+transform = Transform3D(1, 0, 0, 0, 1.0000, -0.0000, 0, 0.0000, 1.0000, -0.009, 0.094, 0.12)
+cast_shadow = 0
+mesh = SubResource("Mesh_RearSightLeft")
+
+[node name="RearSightRight" type="MeshInstance3D" parent="Viewmodel"]
+transform = Transform3D(1, 0, 0, 0, 1.0000, -0.0000, 0, 0.0000, 1.0000, 0.009, 0.094, 0.12)
+cast_shadow = 0
+mesh = SubResource("Mesh_RearSightRight")
+
+[node name="FrontSight" type="MeshInstance3D" parent="Viewmodel"]
+transform = Transform3D(1, 0, 0, 0, 1.0000, -0.0000, 0, 0.0000, 1.0000, 0, 0.093, -0.3)
+cast_shadow = 0
+mesh = SubResource("Mesh_FrontSight")
+
+[node name="Muzzle" type="Marker3D" parent="Viewmodel"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, -0.65)
+
+[node name="MuzzleFlash" type="Node3D" parent="Viewmodel/Muzzle"]
+visible = false
+
+[node name="Mesh" type="MeshInstance3D" parent="Viewmodel/Muzzle/MuzzleFlash"]
+cast_shadow = 0
+mesh = SubResource("Mesh_flash")
+
+[node name="Light" type="OmniLight3D" parent="Viewmodel/Muzzle/MuzzleFlash"]
+light_color = Color(1, 0.75, 0.4, 1)
+light_energy = 2.0
+omni_range = 6.0

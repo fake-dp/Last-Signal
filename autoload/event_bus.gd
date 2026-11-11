@@ -33,6 +33,8 @@ signal noise_emitted(position: Vector3, loudness: float)
 
 # --- 적 ---
 signal enemy_died(enemy: Node, info: DamageInfo)
+## 쓰러졌던 적이 되살아났다(위생병).
+signal enemy_revived(enemy: Node)
 ## 대기 중이던 적이 플레이어를 발견했다 (잠입 국면).
 signal enemy_alerted(enemy: Node)
 

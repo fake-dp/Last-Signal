@@ -1,0 +1,122 @@
+[gd_resource type="Resource" script_class="WaveSetData" format=3]
+
+[ext_resource type="Script" path="res://scripts/stage/wave_set_data.gd" id="1_gk3n1"]
+[ext_resource type="Script" path="res://scripts/stage/wave_data.gd" id="2_bekmo"]
+[ext_resource type="Script" path="res://scripts/stage/wave_entry.gd" id="3_dom54"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/soldiers/rifleman.tscn" id="4_nhhoo"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/soldiers/grenadier.tscn" id="5_8jopm"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/soldiers/shotgunner.tscn" id="6_ttk2w"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/soldiers/shield.tscn" id="7_brjvy"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/soldiers/drone.tscn" id="8_3qb75"]
+
+[sub_resource type="Resource" id="Resource_n52ue"]
+script = ExtResource("3_dom54")
+enemy_scene = ExtResource("4_nhhoo")
+count = 4
+spawn_interval = 2.0
+
+[sub_resource type="Resource" id="Resource_5xi1u"]
+script = ExtResource("3_dom54")
+enemy_scene = ExtResource("5_8jopm")
+count = 2
+start_delay = 3.0
+spawn_interval = 4.0
+
+[sub_resource type="Resource" id="Resource_rg18r"]
+script = ExtResource("2_bekmo")
+entries = Array[ExtResource("3_dom54")]([SubResource("Resource_n52ue"), SubResource("Resource_5xi1u")])
+
+[sub_resource type="Resource" id="Resource_2em5f"]
+script = ExtResource("3_dom54")
+enemy_scene = ExtResource("4_nhhoo")
+count = 5
+spawn_interval = 1.8
+
+[sub_resource type="Resource" id="Resource_p6hg8"]
+script = ExtResource("3_dom54")
+enemy_scene = ExtResource("6_ttk2w")
+count = 2
+start_delay = 3.0
+spawn_interval = 3.0
+
+[sub_resource type="Resource" id="Resource_afkaj"]
+script = ExtResource("3_dom54")
+enemy_scene = ExtResource("5_8jopm")
+count = 2
+start_delay = 5.0
+spawn_interval = 3.0
+
+[sub_resource type="Resource" id="Resource_c75bv"]
+script = ExtResource("2_bekmo")
+entries = Array[ExtResource("3_dom54")]([SubResource("Resource_2em5f"), SubResource("Resource_p6hg8"), SubResource("Resource_afkaj")])
+
+[sub_resource type="Resource" id="Resource_bkpkm"]
+script = ExtResource("3_dom54")
+enemy_scene = ExtResource("4_nhhoo")
+count = 5
+spawn_interval = 1.8
+
+[sub_resource type="Resource" id="Resource_3kh6m"]
+script = ExtResource("3_dom54")
+enemy_scene = ExtResource("7_brjvy")
+count = 2
+start_delay = 2.0
+spawn_interval = 4.0
+
+[sub_resource type="Resource" id="Resource_elu8m"]
+script = ExtResource("3_dom54")
+enemy_scene = ExtResource("5_8jopm")
+count = 3
+start_delay = 5.0
+spawn_interval = 3.0
+
+[sub_resource type="Resource" id="Resource_1wr6g"]
+script = ExtResource("3_dom54")
+enemy_scene = ExtResource("8_3qb75")
+count = 2
+start_delay = 8.0
+spawn_interval = 3.0
+
+[sub_resource type="Resource" id="Resource_ye4pd"]
+script = ExtResource("2_bekmo")
+entries = Array[ExtResource("3_dom54")]([SubResource("Resource_bkpkm"), SubResource("Resource_3kh6m"), SubResource("Resource_elu8m"), SubResource("Resource_1wr6g")])
+
+[sub_resource type="Resource" id="Resource_f5lmn"]
+script = ExtResource("3_dom54")
+enemy_scene = ExtResource("4_nhhoo")
+count = 6
+spawn_interval = 1.6
+
+[sub_resource type="Resource" id="Resource_nx53f"]
+script = ExtResource("3_dom54")
+enemy_scene = ExtResource("6_ttk2w")
+count = 3
+start_delay = 3.0
+spawn_interval = 2.5
+
+[sub_resource type="Resource" id="Resource_mwwm2"]
+script = ExtResource("3_dom54")
+enemy_scene = ExtResource("5_8jopm")
+count = 3
+start_delay = 5.0
+spawn_interval = 2.5
+
+[sub_resource type="Resource" id="Resource_c7w20"]
+script = ExtResource("3_dom54")
+enemy_scene = ExtResource("8_3qb75")
+count = 3
+start_delay = 7.0
+spawn_interval = 2.5
+
+[sub_resource type="Resource" id="Resource_dfma8"]
+script = ExtResource("2_bekmo")
+entries = Array[ExtResource("3_dom54")]([SubResource("Resource_f5lmn"), SubResource("Resource_nx53f"), SubResource("Resource_mwwm2"), SubResource("Resource_c7w20")])
+
+[resource]
+script = ExtResource("1_gk3n1")
+waves = Array[ExtResource("2_bekmo")]([SubResource("Resource_rg18r"), SubResource("Resource_c75bv"), SubResource("Resource_ye4pd"), SubResource("Resource_dfma8")])
+first_wave_delay = 6.0
+intermission = 15.0
+max_active_enemies = 14
+min_spawn_distance = 14.0
+spawn_retry_interval = 0.5

@@ -40,6 +40,7 @@ func _ready() -> void:
 	_sight_query.collision_mask = PhysicsLayers.WORLD | PhysicsLayers.GATE
 	EventBus.enemy_died.connect(_on_enemy_died)
 	EventBus.reinforcements_requested.connect(_on_reinforcements_requested)
+	EventBus.enemy_revived.connect(_on_enemy_revived)
 
 
 ## 웨이브 묶음과 생성 지점을 받아 시작한다.
@@ -189,6 +190,14 @@ func _on_reinforcements_requested(source: Node3D, enemy_scene: PackedScene, coun
 			_alive[enemy] = true
 	if state == State.ACTIVE:
 		EventBus.enemies_remaining_changed.emit(remaining_count())
+
+
+## 되살아난 적은 다시 이번 웨이브의 적으로 센다.
+func _on_enemy_revived(enemy: Node) -> void:
+	if state != State.ACTIVE:
+		return
+	_alive[enemy as Enemy] = true
+	EventBus.enemies_remaining_changed.emit(remaining_count())
 
 
 func _on_enemy_died(enemy: Node, _info: DamageInfo) -> void:

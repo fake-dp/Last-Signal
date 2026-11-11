@@ -1,0 +1,121 @@
+[gd_resource type="Resource" script_class="WaveSetData" format=3]
+
+[ext_resource type="Script" path="res://scripts/stage/wave_set_data.gd" id="1_4bkys"]
+[ext_resource type="Script" path="res://scripts/stage/wave_data.gd" id="2_adnv6"]
+[ext_resource type="Script" path="res://scripts/stage/wave_entry.gd" id="3_qao4a"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/soldiers/rifleman.tscn" id="4_vosr2"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/soldiers/drone.tscn" id="5_rbp40"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/soldiers/shield.tscn" id="6_8klsp"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/soldiers/shotgunner.tscn" id="7_g618h"]
+
+[sub_resource type="Resource" id="Resource_3u56y"]
+script = ExtResource("3_qao4a")
+enemy_scene = ExtResource("4_vosr2")
+count = 4
+spawn_interval = 2.2
+
+[sub_resource type="Resource" id="Resource_wx240"]
+script = ExtResource("3_qao4a")
+enemy_scene = ExtResource("5_rbp40")
+count = 2
+start_delay = 3.0
+spawn_interval = 3.0
+
+[sub_resource type="Resource" id="Resource_pymtb"]
+script = ExtResource("2_adnv6")
+entries = Array[ExtResource("3_qao4a")]([SubResource("Resource_3u56y"), SubResource("Resource_wx240")])
+
+[sub_resource type="Resource" id="Resource_2vcja"]
+script = ExtResource("3_qao4a")
+enemy_scene = ExtResource("4_vosr2")
+count = 4
+spawn_interval = 2.0
+
+[sub_resource type="Resource" id="Resource_0ibur"]
+script = ExtResource("3_qao4a")
+enemy_scene = ExtResource("6_8klsp")
+count = 2
+start_delay = 3.0
+spawn_interval = 4.0
+
+[sub_resource type="Resource" id="Resource_ka3bl"]
+script = ExtResource("3_qao4a")
+enemy_scene = ExtResource("5_rbp40")
+count = 3
+start_delay = 6.0
+spawn_interval = 2.5
+
+[sub_resource type="Resource" id="Resource_nbhad"]
+script = ExtResource("2_adnv6")
+entries = Array[ExtResource("3_qao4a")]([SubResource("Resource_2vcja"), SubResource("Resource_0ibur"), SubResource("Resource_ka3bl")])
+
+[sub_resource type="Resource" id="Resource_p8ulf"]
+script = ExtResource("3_qao4a")
+enemy_scene = ExtResource("4_vosr2")
+count = 5
+spawn_interval = 1.8
+
+[sub_resource type="Resource" id="Resource_w8qns"]
+script = ExtResource("3_qao4a")
+enemy_scene = ExtResource("7_g618h")
+count = 3
+start_delay = 3.0
+spawn_interval = 2.5
+
+[sub_resource type="Resource" id="Resource_ebjxd"]
+script = ExtResource("3_qao4a")
+enemy_scene = ExtResource("6_8klsp")
+count = 2
+start_delay = 5.0
+spawn_interval = 4.0
+
+[sub_resource type="Resource" id="Resource_ofth8"]
+script = ExtResource("3_qao4a")
+enemy_scene = ExtResource("5_rbp40")
+count = 3
+start_delay = 8.0
+spawn_interval = 2.5
+
+[sub_resource type="Resource" id="Resource_8ihb4"]
+script = ExtResource("2_adnv6")
+entries = Array[ExtResource("3_qao4a")]([SubResource("Resource_p8ulf"), SubResource("Resource_w8qns"), SubResource("Resource_ebjxd"), SubResource("Resource_ofth8")])
+
+[sub_resource type="Resource" id="Resource_chhbq"]
+script = ExtResource("3_qao4a")
+enemy_scene = ExtResource("4_vosr2")
+count = 6
+spawn_interval = 1.6
+
+[sub_resource type="Resource" id="Resource_v2xqv"]
+script = ExtResource("3_qao4a")
+enemy_scene = ExtResource("6_8klsp")
+count = 3
+start_delay = 3.0
+spawn_interval = 3.0
+
+[sub_resource type="Resource" id="Resource_eltib"]
+script = ExtResource("3_qao4a")
+enemy_scene = ExtResource("7_g618h")
+count = 3
+start_delay = 5.0
+spawn_interval = 2.0
+
+[sub_resource type="Resource" id="Resource_bi4x3"]
+script = ExtResource("3_qao4a")
+enemy_scene = ExtResource("5_rbp40")
+count = 4
+start_delay = 7.0
+spawn_interval = 2.0
+
+[sub_resource type="Resource" id="Resource_ecgfe"]
+script = ExtResource("2_adnv6")
+entries = Array[ExtResource("3_qao4a")]([SubResource("Resource_chhbq"), SubResource("Resource_v2xqv"), SubResource("Resource_eltib"), SubResource("Resource_bi4x3")])
+
+[resource]
+script = ExtResource("1_4bkys")
+waves = Array[ExtResource("2_adnv6")]([SubResource("Resource_pymtb"), SubResource("Resource_nbhad"), SubResource("Resource_8ihb4"), SubResource("Resource_ecgfe")])
+first_wave_delay = 6.0
+intermission = 15.0
+max_active_enemies = 14
+min_spawn_distance = 14.0
+spawn_retry_interval = 0.5

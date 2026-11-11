@@ -1,0 +1,59 @@
+[gd_resource type="Resource" script_class="WaveSetData" format=3]
+
+[ext_resource type="Script" path="res://scripts/stage/wave_set_data.gd" id="1_f1q4v"]
+[ext_resource type="Script" path="res://scripts/stage/wave_data.gd" id="2_cml33"]
+[ext_resource type="Script" path="res://scripts/stage/wave_entry.gd" id="3_k6vu5"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/soldiers/rifleman.tscn" id="4_au1gu"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/soldiers/medic.tscn" id="5_qtj2n"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/soldiers/shield.tscn" id="6_jwcc1"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/soldiers/grenadier.tscn" id="7_5n8op"]
+
+[sub_resource type="Resource" id="Resource_ic5j0"]
+script = ExtResource("3_k6vu5")
+enemy_scene = ExtResource("4_au1gu")
+count = 3
+spawn_interval = 3.0
+
+[sub_resource type="Resource" id="Resource_ow6y8"]
+script = ExtResource("3_k6vu5")
+enemy_scene = ExtResource("5_qtj2n")
+count = 1
+start_delay = 3.0
+spawn_interval = 1.0
+
+[sub_resource type="Resource" id="Resource_cck3j"]
+script = ExtResource("2_cml33")
+entries = Array[ExtResource("3_k6vu5")]([SubResource("Resource_ic5j0"), SubResource("Resource_ow6y8")])
+
+[sub_resource type="Resource" id="Resource_b37ps"]
+script = ExtResource("3_k6vu5")
+enemy_scene = ExtResource("6_jwcc1")
+count = 1
+spawn_interval = 1.0
+
+[sub_resource type="Resource" id="Resource_01tw0"]
+script = ExtResource("3_k6vu5")
+enemy_scene = ExtResource("4_au1gu")
+count = 2
+start_delay = 2.0
+spawn_interval = 3.0
+
+[sub_resource type="Resource" id="Resource_t83nj"]
+script = ExtResource("3_k6vu5")
+enemy_scene = ExtResource("7_5n8op")
+count = 1
+start_delay = 5.0
+spawn_interval = 1.0
+
+[sub_resource type="Resource" id="Resource_e7iox"]
+script = ExtResource("2_cml33")
+entries = Array[ExtResource("3_k6vu5")]([SubResource("Resource_b37ps"), SubResource("Resource_01tw0"), SubResource("Resource_t83nj")])
+
+[resource]
+script = ExtResource("1_f1q4v")
+waves = Array[ExtResource("2_cml33")]([SubResource("Resource_cck3j"), SubResource("Resource_e7iox")])
+first_wave_delay = 8.0
+intermission = 13.0
+max_active_enemies = 7
+min_spawn_distance = 14.0
+spawn_retry_interval = 0.5

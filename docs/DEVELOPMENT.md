@@ -116,10 +116,17 @@ ASSETS_LICENSE.md
   - 증원은 `EventBus.reinforcements_requested` → `WaveDirector`가 생성하고, 웨이브 진행 중이면 그 웨이브의 적으로 센다.
 - 감염자: 단순 추적 + 무리. 많은 수를 처리하도록 가볍게 (먼 개체는 AI·애니메이션 갱신 주기 낮춤).
 - 병사: **엄폐 지점(`CoverPoint` 마커)** 선택 → 사격/재장전/측면 이동/수류탄. 분대 단위 역할 분담(제압·측면).
+  - 구현(`scripts/ai/soldier.gd`, `Enemy` 상속 + `SoldierData`): `_process_chase`를 덮어써 전술 상태(MOVE / HIDE / AIM / FIRE / RELOAD / REVIVE)를 돈다. 역할(`SoldierData.Role`: 소총·돌격·저격·방패·유탄·위생·드론·중화기)에 따라 쓰는 값이 달라진다.
+  - `CoverPoint`(`scripts/ai/cover_point.gd`, 그룹 `cover_points`)는 맵 생성기가 엄폐물 양쪽에 놓는다. 병사는 "목표에게서 가려짐 + 교전 거리 안 + 비어 있음(`claimed_by`)"인 자리를 고르고, 일부(`flank_ratio`)는 측면 자리를 고른다.
+  - 사격은 히트스캔(퍼짐 + 목표 이동 속도에 따른 추가 퍼짐). 저격수는 조준 시작 위치에서 `dodge_distance` 이상 벗어나면 빗나간다.
+  - 분대 경계는 `EventBus.enemy_alerted` → `alert_radius` 안의 병사. 위생병의 되살리기는 `Enemy.revive()` → `EventBus.enemy_revived` → `WaveDirector`가 생존 목록에 다시 넣는다.
+  - 드론(`scripts/ai/drone.gd`)은 `Soldier`를 상속해 내비메시 없이 `hover_height`에서 선회한다.
+  - 제압 사격·수색 상태는 아직 없다.
 - 생명체: 종별 특수 이동(벽 타기, 은신, 땅 파기)은 개별 스크립트.
 - 감지: 시야각 + 거리 + 소리(총성 이벤트) 기반. 잠입 국면에서 경계 게이지.
 - 보스: 단계(Phase)별 상태 기계 + 약점 Hitbox.
   - 브루트(`scripts/ai/brute.gd`, `Enemy` 상속 + `BruteData`): 체력 비율로 단계가 오른다. 0단계 휘두른 뒤 빈틈 → 1단계 돌진(벽·기둥에 부딪히면 기절) → 2단계 광폭화(속도 증가, 증원 호출). `Enemy`의 `_try_ability` / `_process_ability` / `_after_attack` / `_move_speed` 훅을 덮어쓴다.
+  - 카스텔(`scripts/ai/castel.gd`, `Soldier` 상속 + `CastelData`): 단계별로 머리·몸통 중심 `Hitbox` 배율이 바뀌고(`head_multiplier_by_phase`, `core_multiplier_by_phase`) 장갑 모형이 떨어진다. 드론·분대 호출은 `EventBus.reinforcements_requested`.
   - 보스전 국면은 `PhaseData.Kind.BOSS`(`PhaseBoss`): 맵의 `SentryPoint` 자리에 보스를 내놓고 죽으면 완료. HUD 보스 체력 막대는 `EventBus.boss_health_changed`.
 
 ### 3.6 스테이지 · 국면 · 웨이브

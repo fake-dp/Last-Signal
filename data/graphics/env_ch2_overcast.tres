@@ -1,0 +1,39 @@
+[gd_resource type="Environment" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/hdri/overcast_soil_puresky_2k.hdr" id="1_6bkus"]
+
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_6bkus"]
+panorama = ExtResource("1_6bkus")
+energy_multiplier = 0.55
+
+[sub_resource type="Sky" id="Sky_ya6kf"]
+sky_material = SubResource("PanoramaSkyMaterial_6bkus")
+
+[resource]
+background_mode = 2
+sky = SubResource("Sky_ya6kf")
+ambient_light_source = 2
+ambient_light_color = Color(0.62, 0.66, 0.62, 1)
+ambient_light_energy = 0.75
+reflected_light_source = 2
+tonemap_mode = 4
+ssao_enabled = true
+ssao_radius = 1.5
+ssao_intensity = 2.5
+glow_enabled = true
+glow_intensity = 0.4
+glow_bloom = 0.02
+glow_hdr_threshold = 1.8
+fog_enabled = true
+fog_light_color = Color(0.5, 0.54, 0.52, 1)
+fog_density = 0.011
+fog_sky_affect = 0.3
+volumetric_fog_enabled = true
+volumetric_fog_density = 0.012
+volumetric_fog_albedo = Color(0.8, 0.84, 0.8, 1)
+volumetric_fog_emission = Color(0.14, 0.16, 0.15, 1)
+volumetric_fog_anisotropy = 0.3
+volumetric_fog_length = 110.0
+adjustment_enabled = true
+adjustment_contrast = 1.06
+adjustment_saturation = 0.72

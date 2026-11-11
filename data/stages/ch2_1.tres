@@ -1,0 +1,91 @@
+[gd_resource type="Resource" script_class="StageData" format=3]
+
+[ext_resource type="Script" path="res://scripts/stage/phase_data.gd" id="1_rdkch"]
+[ext_resource type="Script" path="res://scripts/stage/radio_line.gd" id="2_s15hj"]
+[ext_resource type="Resource" path="res://data/stages/ch2_1_search_waves.tres" id="3_65yxv"]
+[ext_resource type="Resource" path="res://data/stages/ch2_1_hold_waves.tres" id="4_00rm3"]
+[ext_resource type="Resource" path="res://data/stages/ch2_1_push_waves.tres" id="5_5q4th"]
+[ext_resource type="Script" path="res://scripts/stage/stage_data.gd" id="6_vxa55"]
+
+[sub_resource type="Resource" id="Resource_b6g4n"]
+script = ExtResource("2_s15hj")
+speaker = "시그널"
+text = "기록 확보. …수색대가 온다. 헬기 잔해 북쪽 능선에서 맞아라."
+
+[sub_resource type="Resource" id="Resource_0f3an"]
+script = ExtResource("2_s15hj")
+speaker = "시그널"
+text = "보트가 너를 내려준 곳에서 북쪽. 어젯밤 아이언베일 헬기 한 대가 이 숲에 떨어졌다."
+
+[sub_resource type="Resource" id="Resource_dr55n"]
+script = ExtResource("2_s15hj")
+speaker = "시그널"
+text = "놈들은 감염자와 다르다. 엄폐하고, 옆으로 돌고, 수류탄을 던진다. 한자리에 오래 있지 마라."
+
+[sub_resource type="Resource" id="Resource_wlkax"]
+script = ExtResource("1_rdkch")
+id = &"search"
+kind = 1
+objective = "추락 지점에서 블랙박스를 회수하라"
+start_delay = 4.0
+wave_set = ExtResource("3_65yxv")
+loop_waves = true
+radio_on_start = Array[ExtResource("2_s15hj")]([SubResource("Resource_0f3an"), SubResource("Resource_dr55n")])
+radio_on_complete = Array[ExtResource("2_s15hj")]([SubResource("Resource_b6g4n")])
+
+[sub_resource type="Resource" id="Resource_3gi1q"]
+script = ExtResource("2_s15hj")
+speaker = "시그널"
+text = "수색대 격퇴. 북쪽 임도에 놈들의 트럭이 있다 — 그걸 타고 나간다."
+
+[sub_resource type="Resource" id="Resource_lrtk0"]
+script = ExtResource("2_s15hj")
+speaker = "시그널"
+text = "능선 문을 열었다. 보급을 챙기고 자리를 잡아라."
+
+[sub_resource type="Resource" id="Resource_wjbci"]
+script = ExtResource("1_rdkch")
+id = &"hold"
+objective = "수색대를 막아내라"
+start_delay = 14.0
+wave_set = ExtResource("4_00rm3")
+radio_on_start = Array[ExtResource("2_s15hj")]([SubResource("Resource_lrtk0")])
+radio_on_complete = Array[ExtResource("2_s15hj")]([SubResource("Resource_3gi1q")])
+
+[sub_resource type="Resource" id="Resource_tnw1s"]
+script = ExtResource("2_s15hj")
+speaker = "시그널"
+text = "트럭 확보. 블랙박스에는 좌표가 하나 있다 — 이 아래 마을이다."
+
+[sub_resource type="Resource" id="Resource_al3i1"]
+script = ExtResource("2_s15hj")
+speaker = "시그널"
+text = "북쪽으로. 나무를 엄폐물로 써라."
+
+[sub_resource type="Resource" id="Resource_pcqbb"]
+script = ExtResource("1_rdkch")
+id = &"push"
+kind = 2
+objective = "임도의 트럭까지 돌파하라"
+start_delay = 8.0
+wave_set = ExtResource("5_5q4th")
+loop_waves = true
+radio_on_start = Array[ExtResource("2_s15hj")]([SubResource("Resource_al3i1")])
+radio_on_complete = Array[ExtResource("2_s15hj")]([SubResource("Resource_tnw1s")])
+
+[resource]
+script = ExtResource("6_vxa55")
+id = "2-1"
+chapter = 2
+title = "추락한 헬기"
+location = "노스게이트 북부 산림"
+briefing = "증거를 들고 도시를 빠져나온 지 하루. 아이언베일은 감염이 아니라 당신을 쫓기 시작했다.
+
+숲에 추락한 그들의 헬기에 지휘 계통을 알 수 있는 기록이 남아 있다. 수색대보다 먼저 회수하라.
+
+새 위협: 아이언베일 병력 — 소총수는 엄폐하며 쏘고 일부는 측면으로 돈다. 산탄병은 곧장 달려든다. 한자리에 머물면 수류탄이 날아온다."
+phases = Array[ExtResource("1_rdkch")]([SubResource("Resource_wlkax"), SubResource("Resource_wjbci"), SubResource("Resource_pcqbb")])
+scene_path = "res://scenes/stages/ch2_1/ch2_1.tscn"
+clear_credits = 600
+clear_parts = 5
+parts_per_pickup = 1

@@ -21,6 +21,8 @@
 | Concrete Tile Facade (`concrete_tile_facade`, 2k) | https://polyhaven.com/a/concrete_tile_facade | Charlotte Baglioni | CC0 1.0 | `assets/textures/concrete_tile_facade/` |
 | Dirty Concrete (`dirty_concrete`, 2k) | https://polyhaven.com/a/dirty_concrete | Rob Tuytel | CC0 1.0 | `assets/textures/dirty_concrete/` |
 | Corrugated Iron (`corrugated_iron`, 2k) | https://polyhaven.com/a/corrugated_iron | Jenelle van Heerden, Dimitrios Savva | CC0 1.0 | `assets/textures/corrugated_iron/` |
+| Brown Mud Leaves 01 (`brown_mud_leaves_01`, 2k) | https://polyhaven.com/a/brown_mud_leaves_01 | Rob Tuytel | CC0 1.0 | `assets/textures/brown_mud_leaves_01/` |
 | Moonless Golf (`moonless_golf`, 2k) | https://polyhaven.com/a/moonless_golf | Greg Zaal | CC0 1.0 | `assets/hdri/` |
+| Overcast Soil (Pure Sky) (`overcast_soil_puresky`, 2k) | https://polyhaven.com/a/overcast_soil_puresky | Jarod Guest, Sergej Majboroda | CC0 1.0 | `assets/hdri/` |
 
 <!-- fetch_assets:end -->

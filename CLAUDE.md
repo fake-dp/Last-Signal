@@ -34,7 +34,7 @@
 - 에셋: `python3 tools/fetch_assets.py` (목록은 `tools/assets_manifest.json`). 받은 뒤 임포트하고, 새 텍스처의 `.import`는 VRAM 압축·밉맵을 켠다(기존 것 참고). 클라우드 환경에는 `api.polyhaven.com`, `dl.polyhaven.org`가 허용돼 있어야 한다.
 - 테스트는 `tests/gut_pre_run.gd`가 저장·설정 경로를 테스트용으로 돌린 뒤 시작한다(실제 저장 파일을 건드리지 않음). 프로필을 바꾸는 테스트는 끝에서 `PlayerProfile.reset()`.
 - 테스트에서 `get_tree().paused = true`인 동안에는 `await`로 프레임을 기다리지 않는다(테스트 러너도 멈춘다).
-- 그레이박스 맵은 `tools/greybox/gen_*.gd`로 만든다 (`godot --headless --path . -s tools/greybox/gen_ch1_1.gd`; 1-2~1-5·보스는 `gen_chapter1.gd`, 뒤에 `-- 1-3`처럼 붙이면 그 스테이지만). 지형·국면 배치·스테이지 데이터를 한 번에 생성하며, 다시 돌리면 씬과 `data/stages/`의 해당 파일을 덮어쓴다.
+- 그레이박스 맵은 `tools/greybox/gen_*.gd`로 만든다 (`godot --headless --path . -s tools/greybox/gen_ch1_1.gd`; 1-2~1-5·보스는 `gen_chapter1.gd`, 2장은 `gen_chapter2.gd`, 뒤에 `-- 1-3`처럼 붙이면 그 스테이지만). 지형·국면 배치·스테이지 데이터를 한 번에 생성하며, 다시 돌리면 씬과 `data/stages/`의 해당 파일을 덮어쓴다.
 - `-s`로 실행하는 스크립트는 컴파일 시점에 오토로드 이름(EventBus 등)을 모른다 → 도구 스크립트에서는 오토로드·오토로드를 쓰는 클래스를 정적으로 참조하지 않는다.
 
 ## 에셋·라이선스

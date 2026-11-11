@@ -1,0 +1,96 @@
+[gd_resource type="Resource" script_class="StageData" format=3]
+
+[ext_resource type="Script" path="res://scripts/stage/phase_data.gd" id="1_q3nbl"]
+[ext_resource type="Script" path="res://scripts/stage/radio_line.gd" id="2_3o1xk"]
+[ext_resource type="Resource" path="res://data/stages/ch2_2_stealth_waves.tres" id="3_0jouq"]
+[ext_resource type="Resource" path="res://data/stages/ch2_2_push_waves.tres" id="4_rbxj0"]
+[ext_resource type="Resource" path="res://data/stages/ch2_2_hold_waves.tres" id="5_01u6o"]
+[ext_resource type="Script" path="res://scripts/stage/stage_data.gd" id="6_ch0d4"]
+
+[sub_resource type="Resource" id="Resource_8l0yj"]
+script = ExtResource("2_3o1xk")
+speaker = "시그널"
+text = "안쪽 담장까지 왔다. 여기서부터는 집마다 놈들이 있다."
+
+[sub_resource type="Resource" id="Resource_8i5p7"]
+script = ExtResource("2_3o1xk")
+speaker = "시그널"
+text = "들켰다. 증원이 온다 — 싸워서 뚫어라."
+
+[sub_resource type="Resource" id="Resource_01mjb"]
+script = ExtResource("2_3o1xk")
+speaker = "시그널"
+text = "좌표의 마을은 아이언베일이 점령했다. 주민은 보이지 않는다."
+
+[sub_resource type="Resource" id="Resource_1m8gl"]
+script = ExtResource("2_3o1xk")
+speaker = "시그널"
+text = "보초가 섰다. 앉아서, 뒷골목으로, 시야 뒤로 돌아라. 총을 쏘면 마을 전체가 안다."
+
+[sub_resource type="Resource" id="Resource_72vus"]
+script = ExtResource("1_q3nbl")
+id = &"stealth"
+kind = 4
+objective = "들키지 않고 마을 안쪽으로 들어가라"
+start_delay = 4.0
+wave_set = ExtResource("3_0jouq")
+radio_on_start = Array[ExtResource("2_3o1xk")]([SubResource("Resource_01mjb"), SubResource("Resource_1m8gl")])
+radio_on_event = Array[ExtResource("2_3o1xk")]([SubResource("Resource_8i5p7")])
+radio_on_complete = Array[ExtResource("2_3o1xk")]([SubResource("Resource_8l0yj")])
+
+[sub_resource type="Resource" id="Resource_55txo"]
+script = ExtResource("2_3o1xk")
+speaker = "시그널"
+text = "광장이다. 예배당 지하에 놈들의 통신 장비가 있다. 내가 긁어내는 동안 버텨라."
+
+[sub_resource type="Resource" id="Resource_fikm2"]
+script = ExtResource("2_3o1xk")
+speaker = "시그널"
+text = "지붕을 봐라. 붉은 조준선이 보이면 저격수다 — 선이 너를 따라오는 동안 움직여라. 멈추면 맞는다."
+
+[sub_resource type="Resource" id="Resource_ql3bb"]
+script = ExtResource("1_q3nbl")
+id = &"push"
+kind = 2
+objective = "가옥을 소탕하며 광장까지 가라"
+start_delay = 6.0
+wave_set = ExtResource("4_rbxj0")
+loop_waves = true
+radio_on_start = Array[ExtResource("2_3o1xk")]([SubResource("Resource_fikm2")])
+radio_on_complete = Array[ExtResource("2_3o1xk")]([SubResource("Resource_55txo")])
+
+[sub_resource type="Resource" id="Resource_3nmv6"]
+script = ExtResource("2_3o1xk")
+speaker = "시그널"
+text = "다 빼냈다. 명령은 전부 한 곳에서 나왔다 — 산 위의 통신 기지다."
+
+[sub_resource type="Resource" id="Resource_sxc7p"]
+script = ExtResource("2_3o1xk")
+speaker = "시그널"
+text = "보급을 챙겨라. 사방의 집에서 나온다."
+
+[sub_resource type="Resource" id="Resource_weeaj"]
+script = ExtResource("1_q3nbl")
+id = &"hold"
+objective = "통신 기록을 빼내는 동안 광장을 지켜라"
+start_delay = 14.0
+wave_set = ExtResource("5_01u6o")
+radio_on_start = Array[ExtResource("2_3o1xk")]([SubResource("Resource_sxc7p")])
+radio_on_complete = Array[ExtResource("2_3o1xk")]([SubResource("Resource_3nmv6")])
+
+[resource]
+script = ExtResource("6_ch0d4")
+id = "2-2"
+chapter = 2
+title = "점령된 마을"
+location = "그레이포드 마을"
+briefing = "블랙박스의 좌표는 숲 아래 작은 마을을 가리킨다. 아이언베일이 주민을 내보내고 중계 거점으로 쓰고 있다.
+
+보초를 피해 안쪽으로 들어가라. 들켜도 임무는 계속되지만 증원이 온다.
+
+새 위협: 저격수 — 지붕 위에서 붉은 조준선으로 겨눈 뒤 쏜다. 조준선이 따라오는 동안 계속 움직이거나 벽 뒤로 들어가라."
+phases = Array[ExtResource("1_q3nbl")]([SubResource("Resource_72vus"), SubResource("Resource_ql3bb"), SubResource("Resource_weeaj")])
+scene_path = "res://scenes/stages/ch2_2/ch2_2.tscn"
+clear_credits = 700
+clear_parts = 5
+parts_per_pickup = 1

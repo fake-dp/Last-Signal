@@ -166,6 +166,29 @@ func test_clear_shop_retry_loop() -> void:
 	assert_gt(PlayerProfile.credits, credits_after_shop, "다시 깨면 또 번다")
 
 
+func test_chapter_tabs_show_that_chapters_stages() -> void:
+	var stats: StageStats = StageStats.new()
+	var armory: Armory = await _open_armory()
+	assert_true(armory._chapter_buttons[2].disabled, "2장은 1장 보스를 깨야 열린다")
+	armory.select_chapter(2)
+	assert_eq(armory.selected_chapter, 1, "잠긴 장은 고를 수 없다")
+	assert_true(armory._stage_buttons.has("1-B"))
+	assert_false(armory._stage_buttons.has("2-1"))
+	for id: String in ["1-1", "1-2", "1-3", "1-4", "1-5", "1-B"]:
+		PlayerProfile.record_clear(id, stats)
+	assert_false(armory._chapter_buttons[2].disabled)
+	armory.select_chapter(2)
+	assert_eq(armory.selected_chapter, 2)
+	assert_true(armory._stage_buttons.has("2-1"))
+	assert_false(armory._stage_buttons.has("1-1"), "선택한 장의 스테이지만 보인다")
+	assert_false(armory._stage_buttons["2-1"].disabled)
+	assert_true(armory._stage_buttons["2-2"].disabled)
+	armory.select_stage(PlayerProfile.CATALOG.stage("2-1"))
+	assert_string_contains(armory._stage_info.text, "추락한 헬기")
+	assert_eq(armory._weapon_buttons.size(), 7)
+	SaveManager.delete_save(PlayerProfile.save_path)
+
+
 func test_failed_run_gives_nothing() -> void:
 	var stage: StageController = CH1_1_SCENE.instantiate()
 	stage.autostart = false

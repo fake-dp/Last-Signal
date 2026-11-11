@@ -1,14 +1,16 @@
 extends GutTest
-## 1장 전체(1-1 ~ 1-5, 보스): 모든 스테이지가 기획대로 구성돼 있고, 길이 이어져 있고, 처음부터 끝까지 진행되는지.
+## 캠페인 전체(1장 1-1 ~ 1-B, 2장 2-1 ~ 2-B): 모든 스테이지가 기획대로 구성돼 있고, 길이 이어져 있고, 처음부터 끝까지 진행되는지.
 ## 시간(대기·웨이브 간격·버티는 시간)만 줄이고 맵·국면·규칙은 실제 그대로 쓴다.
 
 const K: Dictionary = {
 	"H": PhaseData.Kind.HOLD, "S": PhaseData.Kind.SEARCH, "P": PhaseData.Kind.PUSH,
 	"E": PhaseData.Kind.ESCORT, "X": PhaseData.Kind.EXTRACT, "B": PhaseData.Kind.BOSS,
+	"T": PhaseData.Kind.STEALTH,
 }
 ## PLANNING §3.2 의 국면 구성.
 const PLAN: Dictionary = {
 	"1-1": "SHPX", "1-2": "PSHE", "1-3": "HSPX", "1-4": "PHPH", "1-5": "PSHX", "1-B": "B",
+	"2-1": "SHP", "2-2": "TPH", "2-3": "PSHX", "2-4": "PEH", "2-5": "TSPH", "2-B": "B",
 }
 
 
@@ -78,15 +80,15 @@ func _play_through(stage: StageController, seconds: float = 60.0) -> void:
 			anchor.escort.data.threat_radius = 0.0
 
 
-func test_catalog_lists_chapter_one_in_order() -> void:
+func test_catalog_lists_stages_in_order() -> void:
 	var ids: Array[String] = []
 	for stage: StageData in PlayerProfile.CATALOG.stages:
 		ids.append(stage.id)
-		assert_eq(stage.chapter, 1)
+		assert_eq(stage.chapter, int(stage.id.left(1)))
 		assert_true(ResourceLoader.exists(stage.scene_path), "씬 없음: %s" % stage.scene_path)
 		assert_ne(stage.briefing, "")
 		assert_gt(stage.clear_credits, 0)
-	assert_eq(ids, ["1-1", "1-2", "1-3", "1-4", "1-5", "1-B"] as Array[String])
+	assert_eq(ids, ["1-1", "1-2", "1-3", "1-4", "1-5", "1-B", "2-1", "2-2", "2-3", "2-4", "2-5", "2-B"] as Array[String])
 
 
 func test_phase_layout_matches_plan() -> void:
@@ -100,7 +102,7 @@ func test_phase_layout_matches_plan() -> void:
 		assert_eq(layout, PLAN[id], "%s 국면 구성" % id)
 
 
-func test_all_six_infected_types_appear_in_chapter() -> void:
+func test_every_enemy_type_appears_in_its_chapter() -> void:
 	var seen: Dictionary = {}
 	for stage: StageData in PlayerProfile.CATALOG.stages:
 		for phase: PhaseData in stage.phases:
@@ -108,9 +110,13 @@ func test_all_six_infected_types_appear_in_chapter() -> void:
 				continue
 			for wave: WaveData in phase.wave_set.waves:
 				for entry: WaveEntry in wave.entries:
-					seen[entry.enemy_scene.resource_path.get_file().get_basename()] = stage.id
+					var kind: String = entry.enemy_scene.resource_path.get_file().get_basename()
+					if not seen.has(kind):
+						seen[kind] = stage.chapter
 	for kind: String in ["walker", "runner", "bloater", "screamer", "crawler", "armored"]:
-		assert_true(seen.has(kind), "1장에 %s 가 나와야 한다" % kind)
+		assert_eq(seen.get(kind, 0), 1, "1장에 %s 가 나와야 한다" % kind)
+	for kind: String in ["rifleman", "shotgunner", "sniper", "shield", "grenadier", "medic", "drone"]:
+		assert_eq(seen.get(kind, 0), 2, "2장에 %s 가 나와야 한다" % kind)
 
 
 func test_every_stage_is_connected() -> void:
@@ -129,6 +135,8 @@ func test_every_stage_is_connected() -> void:
 				targets.append(item.global_position - Vector3(0.0, 0.8, 0.0))
 			assert_gt(anchor.spawn_points.size(), 0, "%s/%s 생성 지점" % [id, phase.id])
 			for point: SpawnPoint in anchor.spawn_points:
+				if point.group == &"roof":
+					continue  # 지붕 위 저격수 자리: 내려오지 않는다
 				for target: Vector3 in targets:
 					var path: PackedVector3Array = NavigationServer3D.map_get_path(map, point.global_position, target, true)
 					var reached: bool = path.size() > 1 and path[path.size() - 1].distance_to(target) < 2.0
@@ -153,7 +161,7 @@ func test_every_stage_plays_from_start_to_finish() -> void:
 		await wait_physics_frames(3)
 
 
-func test_stages_unlock_in_order_and_boss_unlocks_chapter_two() -> void:
+func test_stages_unlock_in_order_and_bosses_unlock_chapters() -> void:
 	var stages: Array[StageData] = PlayerProfile.CATALOG.stages
 	assert_true(PlayerProfile.is_stage_unlocked(stages[0]))
 	assert_false(PlayerProfile.is_stage_unlocked(stages[1]))
@@ -164,8 +172,15 @@ func test_stages_unlock_in_order_and_boss_unlocks_chapter_two() -> void:
 		if i + 1 < stages.size():
 			assert_false(PlayerProfile.is_stage_unlocked(stages[i + 1]))
 		PlayerProfile.record_clear(stages[i].id, stats)
-	assert_eq(PlayerProfile.chapters_unlocked(), 2, "보스를 깨면 2장이 열린다")
-	assert_eq(PlayerProfile.perk_slots(), 2, "장이 열리면 특성 칸이 하나 늘어난다")
+		if stages[i].id == "1-B":
+			assert_eq(PlayerProfile.chapters_unlocked(), 2, "1장 보스를 깨면 2장이 열린다")
+			assert_eq(PlayerProfile.perk_slots(), 2, "장이 열리면 특성 칸이 하나 늘어난다")
+			assert_true(PlayerProfile.is_weapon_unlocked(PlayerProfile.CATALOG.weapon(&"dr7_dmr")))
+			assert_false(PlayerProfile.is_weapon_unlocked(PlayerProfile.CATALOG.weapon(&"lm6_lmg")))
+	assert_eq(PlayerProfile.chapters_unlocked(), 3, "2장 보스를 깨면 3장이 열린다")
+	assert_eq(PlayerProfile.perk_slots(), 3)
+	for weapon: WeaponData in PlayerProfile.CATALOG.weapons:
+		assert_true(PlayerProfile.is_weapon_unlocked(weapon), "%s 해금" % weapon.id)
 	assert_true(PlayerProfile.is_weapon_unlocked(PlayerProfile.CATALOG.weapon(&"vk4_rifle")), "1-2 클리어로 돌격소총 해금")
 	SaveManager.delete_save(PlayerProfile.save_path)
 

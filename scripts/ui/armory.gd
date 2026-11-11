@@ -5,6 +5,7 @@ extends Control
 
 var selected_weapon: StringName = &""
 var selected_stage: StageData = null
+var selected_chapter: int = 1
 
 var _catalog: ArmoryCatalog
 var _credits: Label
@@ -20,6 +21,8 @@ var _upgrade_buttons: Dictionary[StringName, Button] = {}
 var _perk_caption: Label
 var _perk_buttons: Dictionary[StringName, Button] = {}
 var _stage_buttons: Dictionary[String, Button] = {}
+var _chapter_buttons: Dictionary[int, Button] = {}
+var _stage_row: HBoxContainer
 var _stage_info: Label
 var _deploy_button: Button
 var _settings: SettingsMenu
@@ -36,6 +39,9 @@ func _ready() -> void:
 	for stage: StageData in _catalog.stages:
 		if PlayerProfile.is_stage_unlocked(stage):
 			selected_stage = stage
+	if selected_stage != null:
+		selected_chapter = selected_stage.chapter
+	_rebuild_stage_buttons()
 	PlayerProfile.changed.connect(refresh)
 	refresh()
 	_deploy_button.grab_focus()
@@ -75,6 +81,18 @@ func use_perk(id: StringName) -> void:
 func select_stage(stage: StageData) -> void:
 	if PlayerProfile.is_stage_unlocked(stage):
 		selected_stage = stage
+		if stage.chapter != selected_chapter:
+			selected_chapter = stage.chapter
+			_rebuild_stage_buttons()
+	refresh()
+
+
+## 장을 바꾼다(그 장의 스테이지 버튼이 나온다).
+func select_chapter(chapter: int) -> void:
+	if chapter > PlayerProfile.chapters_unlocked():
+		return
+	selected_chapter = chapter
+	_rebuild_stage_buttons()
 	refresh()
 
 
@@ -100,7 +118,7 @@ func refresh() -> void:
 			state = "보유"
 		elif not PlayerProfile.is_weapon_unlocked(data):
 			state = "%s 클리어 시 해금" % data.unlock_stage
-		_weapon_buttons[id].text = "%s\n%s  ·  %s" % [data.display_name, data.category, state]
+		_weapon_buttons[id].text = "%s   ·   %s" % [data.display_name, state]
 		_weapon_buttons[id].set_pressed_no_signal(id == selected_weapon)
 
 	_refresh_detail()
@@ -117,7 +135,12 @@ func refresh() -> void:
 		_perk_buttons[id].set_pressed_no_signal(PlayerProfile.equipped_perks.has(id))
 		_perk_buttons[id].disabled = not PlayerProfile.owned_perks.has(id) and PlayerProfile.credits < perk.price
 
+	for chapter: int in _chapter_buttons:
+		_chapter_buttons[chapter].disabled = chapter > PlayerProfile.chapters_unlocked()
+		_chapter_buttons[chapter].set_pressed_no_signal(chapter == selected_chapter)
 	for stage: StageData in _catalog.stages:
+		if not _stage_buttons.has(stage.id):
+			continue
 		var stage_button: Button = _stage_buttons[stage.id]
 		stage_button.disabled = not PlayerProfile.is_stage_unlocked(stage)
 		stage_button.set_pressed_no_signal(stage == selected_stage)
@@ -206,11 +229,18 @@ func _build() -> void:
 	root.add_child(MenuBuilder.rule())
 	var footer: HBoxContainer = MenuBuilder.hbox(14)
 	root.add_child(footer)
+	var chapters: Array[int] = []
 	for stage: StageData in _catalog.stages:
-		var stage_button: Button = MenuBuilder.button(stage.id, select_stage.bind(stage))
-		stage_button.toggle_mode = true
-		footer.add_child(stage_button)
-		_stage_buttons[stage.id] = stage_button
+		if not chapters.has(stage.chapter):
+			chapters.append(stage.chapter)
+	for chapter: int in chapters:
+		var chapter_button: Button = MenuBuilder.button("%d장" % chapter, select_chapter.bind(chapter))
+		chapter_button.toggle_mode = true
+		footer.add_child(chapter_button)
+		_chapter_buttons[chapter] = chapter_button
+	footer.add_child(MenuBuilder.spacer(10.0, 0.0))
+	_stage_row = MenuBuilder.hbox(8)
+	footer.add_child(_stage_row)
 	_stage_info = MenuBuilder.label("", 18, MenuBuilder.DIM)
 	_stage_info.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	footer.add_child(_stage_info)
@@ -224,6 +254,21 @@ func _build() -> void:
 	_settings = SettingsMenu.new()
 	add_child(_settings)
 	_settings.closed.connect(_deploy_button.grab_focus)
+
+
+## 선택한 장의 스테이지 버튼을 다시 만든다.
+func _rebuild_stage_buttons() -> void:
+	for child: Node in _stage_row.get_children():
+		_stage_row.remove_child(child)
+		child.queue_free()
+	_stage_buttons.clear()
+	for stage: StageData in _catalog.stages:
+		if stage.chapter != selected_chapter:
+			continue
+		var stage_button: Button = MenuBuilder.button(stage.id, select_stage.bind(stage))
+		stage_button.toggle_mode = true
+		_stage_row.add_child(stage_button)
+		_stage_buttons[stage.id] = stage_button
 
 
 func _build_weapon_list(parent: Control) -> void:

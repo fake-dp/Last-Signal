@@ -1,0 +1,64 @@
+[gd_resource type="Resource" script_class="StageData" format=3]
+
+[ext_resource type="Script" path="res://scripts/stage/phase_data.gd" id="1_paiq7"]
+[ext_resource type="Script" path="res://scripts/stage/radio_line.gd" id="2_rjl4p"]
+[ext_resource type="Resource" path="res://data/stages/ch2_b_boss_waves.tres" id="3_ele7a"]
+[ext_resource type="Script" path="res://scripts/stage/stage_data.gd" id="4_30mmk"]
+
+[sub_resource type="Resource" id="Resource_8ejhf"]
+script = ExtResource("2_rjl4p")
+speaker = "시그널"
+text = "끝났다. 그의 단말기에 좌표가 있다 — 설산 위, 헬릭스 연구소. …에코. 거기 가면 내가 누군지 알게 될 거다."
+
+[sub_resource type="Resource" id="Resource_tnigv"]
+script = ExtResource("2_rjl4p")
+speaker = "시그널"
+text = "헬멧이 깨졌다! 머리를 노려라. 드론이 뜬다 — 하늘도 봐라."
+
+[sub_resource type="Resource" id="Resource_7qnrh"]
+script = ExtResource("2_rjl4p")
+speaker = "시그널"
+text = "카스텔 대령. 헬릭스 연구소의 경비 책임자이자 유출을 덮은 자다."
+
+[sub_resource type="Resource" id="Resource_0xl71"]
+script = ExtResource("2_rjl4p")
+speaker = "시그널"
+text = "중장갑이다. 처음에는 어디를 쏴도 거의 안 박힌다. 계속 때리면 헬멧이 먼저 깨진다 — 그때부터 머리가 약점이다."
+
+[sub_resource type="Resource" id="Resource_rnrxm"]
+script = ExtResource("2_rjl4p")
+speaker = "시그널"
+text = "미니건은 돌기 시작한 뒤에 쏜다. 그 사이에 엄폐물 뒤로 들어가라."
+
+[sub_resource type="Resource" id="Resource_qf3os"]
+script = ExtResource("1_paiq7")
+id = &"boss"
+kind = 6
+objective = "카스텔 대령을 쓰러뜨려라"
+start_delay = 8.0
+wave_set = ExtResource("3_ele7a")
+loop_waves = true
+radio_on_start = Array[ExtResource("2_rjl4p")]([SubResource("Resource_7qnrh"), SubResource("Resource_0xl71"), SubResource("Resource_rnrxm")])
+radio_on_event = Array[ExtResource("2_rjl4p")]([SubResource("Resource_tnigv")])
+radio_on_complete = Array[ExtResource("2_rjl4p")]([SubResource("Resource_8ejhf")])
+
+[resource]
+script = ExtResource("4_30mmk")
+id = "2-B"
+chapter = 2
+title = "카스텔 대령"
+location = "전진기지 격납고"
+briefing = "격납고 문이 열리고 카스텔 대령이 직접 나온다. 중장갑에 미니건.
+
+· 장갑: 처음에는 모든 부위가 거의 피해를 받지 않는다
+· 체력이 줄면 헬멧이 깨져 머리가 약점이 되고, 드론을 부른다
+· 더 줄면 흉갑이 깨져 가슴의 코어가 드러나고, 병력을 부르며 수류탄을 던진다
+· 미니건은 예열 후 길게 쏜다 — 예열 동안 엄폐물 뒤로
+
+보급 상자는 증원을 처리할 때마다 다시 열린다."
+phases = Array[ExtResource("1_paiq7")]([SubResource("Resource_qf3os")])
+scene_path = "res://scenes/stages/ch2_b/ch2_b.tscn"
+unlocks_chapter = 3
+clear_credits = 1500
+clear_parts = 10
+parts_per_pickup = 1

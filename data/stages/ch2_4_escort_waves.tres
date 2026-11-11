@@ -1,0 +1,58 @@
+[gd_resource type="Resource" script_class="WaveSetData" format=3]
+
+[ext_resource type="Script" path="res://scripts/stage/wave_set_data.gd" id="1_4ywow"]
+[ext_resource type="Script" path="res://scripts/stage/wave_data.gd" id="2_r4ykf"]
+[ext_resource type="Script" path="res://scripts/stage/wave_entry.gd" id="3_oxqwm"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/soldiers/rifleman.tscn" id="4_k176w"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/soldiers/grenadier.tscn" id="5_itr5t"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/soldiers/shotgunner.tscn" id="6_e5iil"]
+
+[sub_resource type="Resource" id="Resource_obppl"]
+script = ExtResource("3_oxqwm")
+enemy_scene = ExtResource("4_k176w")
+count = 4
+spawn_interval = 2.2
+
+[sub_resource type="Resource" id="Resource_fs0l0"]
+script = ExtResource("3_oxqwm")
+enemy_scene = ExtResource("5_itr5t")
+count = 1
+start_delay = 3.0
+spawn_interval = 1.0
+
+[sub_resource type="Resource" id="Resource_m8wcd"]
+script = ExtResource("2_r4ykf")
+entries = Array[ExtResource("3_oxqwm")]([SubResource("Resource_obppl"), SubResource("Resource_fs0l0")])
+
+[sub_resource type="Resource" id="Resource_onkfg"]
+script = ExtResource("3_oxqwm")
+enemy_scene = ExtResource("4_k176w")
+count = 3
+spawn_interval = 2.2
+
+[sub_resource type="Resource" id="Resource_gi7qa"]
+script = ExtResource("3_oxqwm")
+enemy_scene = ExtResource("6_e5iil")
+count = 2
+start_delay = 2.0
+spawn_interval = 2.5
+
+[sub_resource type="Resource" id="Resource_44n04"]
+script = ExtResource("3_oxqwm")
+enemy_scene = ExtResource("5_itr5t")
+count = 2
+start_delay = 5.0
+spawn_interval = 4.0
+
+[sub_resource type="Resource" id="Resource_srvx0"]
+script = ExtResource("2_r4ykf")
+entries = Array[ExtResource("3_oxqwm")]([SubResource("Resource_onkfg"), SubResource("Resource_gi7qa"), SubResource("Resource_44n04")])
+
+[resource]
+script = ExtResource("1_4ywow")
+waves = Array[ExtResource("2_r4ykf")]([SubResource("Resource_m8wcd"), SubResource("Resource_srvx0")])
+first_wave_delay = 3.0
+intermission = 9.0
+max_active_enemies = 10
+min_spawn_distance = 14.0
+spawn_retry_interval = 0.5

@@ -1,0 +1,118 @@
+[gd_resource type="Resource" script_class="StageData" format=3]
+
+[ext_resource type="Script" path="res://scripts/stage/phase_data.gd" id="1_gx2xw"]
+[ext_resource type="Script" path="res://scripts/stage/radio_line.gd" id="2_aopji"]
+[ext_resource type="Resource" path="res://data/stages/ch2_5_stealth_waves.tres" id="3_ul24v"]
+[ext_resource type="Resource" path="res://data/stages/ch2_5_search_waves.tres" id="4_lvpa7"]
+[ext_resource type="Resource" path="res://data/stages/ch2_5_push_waves.tres" id="5_qosci"]
+[ext_resource type="Resource" path="res://data/stages/ch2_5_hold_waves.tres" id="6_u0sk5"]
+[ext_resource type="Script" path="res://scripts/stage/stage_data.gd" id="7_kuvey"]
+
+[sub_resource type="Resource" id="Resource_7or8w"]
+script = ExtResource("2_aopji")
+speaker = "시그널"
+text = "담장이다. 지휘소 안에서 카스텔의 위치를 찾아라."
+
+[sub_resource type="Resource" id="Resource_r5e2d"]
+script = ExtResource("2_aopji")
+speaker = "시그널"
+text = "들켰다. 기지 전체가 깨어난다."
+
+[sub_resource type="Resource" id="Resource_kh00g"]
+script = ExtResource("2_aopji")
+speaker = "시그널"
+text = "전진기지다. 카스텔이 여기 있다. 일단 조용히 들어가라."
+
+[sub_resource type="Resource" id="Resource_2oc7c"]
+script = ExtResource("2_aopji")
+speaker = "시그널"
+text = "위생병이 섞여 있다. 쓰러뜨린 놈을 되살린다 — 싸우게 되면 위생병부터 잡아라."
+
+[sub_resource type="Resource" id="Resource_drwhf"]
+script = ExtResource("1_gx2xw")
+id = &"stealth"
+kind = 4
+objective = "들키지 않고 지휘 구역 담장까지 가라"
+start_delay = 4.0
+wave_set = ExtResource("3_ul24v")
+radio_on_start = Array[ExtResource("2_aopji")]([SubResource("Resource_kh00g"), SubResource("Resource_2oc7c")])
+radio_on_event = Array[ExtResource("2_aopji")]([SubResource("Resource_r5e2d")])
+radio_on_complete = Array[ExtResource("2_aopji")]([SubResource("Resource_7or8w")])
+
+[sub_resource type="Resource" id="Resource_q5rca"]
+script = ExtResource("2_aopji")
+speaker = "시그널"
+text = "북쪽 격납고다. 카스텔은 거기서 헬기를 기다리고 있다. 정비소를 뚫고 가라."
+
+[sub_resource type="Resource" id="Resource_ft7hj"]
+script = ExtResource("2_aopji")
+speaker = "시그널"
+text = "작전 지도, 당직 일지, 무전 암호표. 셋을 맞추면 그가 어디 있는지 나온다."
+
+[sub_resource type="Resource" id="Resource_05g05"]
+script = ExtResource("1_gx2xw")
+id = &"search"
+kind = 1
+objective = "지휘소에서 대령의 위치를 찾아라"
+start_delay = 6.0
+wave_set = ExtResource("4_lvpa7")
+loop_waves = true
+radio_on_start = Array[ExtResource("2_aopji")]([SubResource("Resource_ft7hj")])
+radio_on_complete = Array[ExtResource("2_aopji")]([SubResource("Resource_q5rca")])
+
+[sub_resource type="Resource" id="Resource_s0u72"]
+script = ExtResource("2_aopji")
+speaker = "시그널"
+text = "격납고 마당이다. 놈들이 대령이 뜰 때까지 널 묶어두려 한다."
+
+[sub_resource type="Resource" id="Resource_k4026"]
+script = ExtResource("2_aopji")
+speaker = "시그널"
+text = "차량 사이로. 온갖 병과가 다 나온다."
+
+[sub_resource type="Resource" id="Resource_cm6w3"]
+script = ExtResource("1_gx2xw")
+id = &"push"
+kind = 2
+objective = "정비소를 돌파해 격납고 마당으로 가라"
+start_delay = 6.0
+wave_set = ExtResource("5_qosci")
+loop_waves = true
+radio_on_start = Array[ExtResource("2_aopji")]([SubResource("Resource_k4026")])
+radio_on_complete = Array[ExtResource("2_aopji")]([SubResource("Resource_s0u72")])
+
+[sub_resource type="Resource" id="Resource_ruyn0"]
+script = ExtResource("2_aopji")
+speaker = "시그널"
+text = "조용해졌다. 격납고 문이 열린다. …그가 직접 나온다."
+
+[sub_resource type="Resource" id="Resource_0o6ab"]
+script = ExtResource("2_aopji")
+speaker = "시그널"
+text = "보급을 챙겨라. 이게 기지의 마지막 방어선이다."
+
+[sub_resource type="Resource" id="Resource_0o5mj"]
+script = ExtResource("1_gx2xw")
+id = &"hold"
+objective = "격납고 마당에서 버텨라"
+start_delay = 14.0
+wave_set = ExtResource("6_u0sk5")
+radio_on_start = Array[ExtResource("2_aopji")]([SubResource("Resource_0o6ab")])
+radio_on_complete = Array[ExtResource("2_aopji")]([SubResource("Resource_ruyn0")])
+
+[resource]
+script = ExtResource("7_kuvey")
+id = "2-5"
+chapter = 2
+title = "아이언베일 전진기지"
+location = "베일 고원 전진기지"
+briefing = "열차의 운행표가 가리킨 곳. 아이언베일의 현장 지휘부이자 카스텔 대령의 거처다.
+
+조용히 들어가 그의 위치를 확인하고, 기지를 뚫고 격납고까지 가라.
+
+새 위협: 위생병 — 쓰러진 병사를 되살린다. 교전이 시작되면 가장 먼저 처치하라. 이 기지에는 지금까지 만난 모든 병과가 있다."
+phases = Array[ExtResource("1_gx2xw")]([SubResource("Resource_drwhf"), SubResource("Resource_05g05"), SubResource("Resource_cm6w3"), SubResource("Resource_0o5mj")])
+scene_path = "res://scenes/stages/ch2_5/ch2_5.tscn"
+clear_credits = 900
+clear_parts = 7
+parts_per_pickup = 1

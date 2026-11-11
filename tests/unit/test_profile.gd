@@ -38,10 +38,29 @@ func test_catalog_weapons_are_complete() -> void:
 		assert_gt(data.magazine_size, 0)
 		assert_gt(data.equip_time, 0.0)
 		slots[data.slot] = true
-	assert_eq(PlayerProfile.CATALOG.weapons.size(), 4)
+	assert_eq(PlayerProfile.CATALOG.weapons.size(), 7)
 	assert_eq(slots.size(), 2, "주무기와 보조무기가 모두 있어야 한다")
 	assert_eq(PlayerProfile.CATALOG.throwables.size(), 2)
 	assert_gte(PlayerProfile.CATALOG.perks.size(), 4)
+
+
+func test_chapter_two_weapons_have_distinct_roles() -> void:
+	var dmr: WeaponData = PlayerProfile.CATALOG.weapon(&"dr7_dmr")
+	var sniper: WeaponData = PlayerProfile.CATALOG.weapon(&"sv9_sniper")
+	var lmg: WeaponData = PlayerProfile.CATALOG.weapon(&"lm6_lmg")
+	var rifle: WeaponData = PlayerProfile.CATALOG.weapon(&"vk4_rifle")
+	assert_false(dmr.automatic, "지정사수소총은 반자동")
+	assert_gt(dmr.damage, rifle.damage * 1.8)
+	assert_lt(dmr.ads_fov_multiplier, rifle.ads_fov_multiplier, "더 확대된다")
+	assert_gte(sniper.damage, 150.0, "저격소총은 일격")
+	assert_lt(sniper.fire_rate_rpm, 60.0, "볼트액션: 느린 연사")
+	assert_lt(sniper.ads_fov_multiplier, dmr.ads_fov_multiplier)
+	assert_gte(lmg.magazine_size, 100, "경기관총은 대용량 탄창")
+	assert_true(lmg.automatic)
+	assert_gt(lmg.reload_time, rifle.reload_time * 2.0, "재장전이 길다")
+	assert_eq(dmr.unlock_stage, "1-B")
+	assert_eq(sniper.unlock_stage, "2-1")
+	assert_eq(lmg.unlock_stage, "2-3")
 
 
 func test_locked_weapon_cannot_be_bought_until_stage_cleared() -> void:

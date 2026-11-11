@@ -110,6 +110,29 @@ func is_alive() -> bool:
 	return state != State.INACTIVE and state != State.DEAD
 
 
+## 쓰러져 있고 아직 사라지지 않았다(위생병이 되살릴 수 있다).
+func can_be_revived() -> bool:
+	return state == State.DEAD and visible
+
+
+## 쓰러진 자리에서 되살아난다.
+func revive(health_ratio: float) -> void:
+	if not can_be_revived():
+		return
+	if _death_tween != null:
+		_death_tween.kill()
+	_visual.rotation = Vector3.ZERO
+	_visual.scale = Vector3.ONE
+	health.set_health(data.max_health * health_ratio)
+	collision_layer = _body_layer
+	collision_mask = _body_mask
+	_set_hitboxes_enabled(true)
+	_exploded = false
+	state = State.CHASE
+	add_to_group(ACTIVE_GROUP)
+	EventBus.enemy_revived.emit(self)
+
+
 ## 대기 상태에서 목표를 알아챈다.
 func alert() -> void:
 	if state != State.IDLE:
