@@ -219,6 +219,19 @@ func crate(anchor: Node3D, pos: Vector3, data_path: String, reopen: bool) -> voi
 	node.set("reopen_on_wave_cleared", reopen)
 
 
+## 바닥에 부품 상자를 놓는다(국면과 무관, 한 번만 주울 수 있다).
+func parts(name: String, pos: Vector3) -> void:
+	var holder: Node3D = scene_root.get_node_or_null("Pickups")
+	if holder == null:
+		holder = Node3D.new()
+		holder.name = "Pickups"
+		scene_root.add_child(holder)
+	var node: Node3D = load(COMMON + "parts_pickup.tscn").instantiate(PackedScene.GEN_EDIT_STATE_INSTANCE)
+	node.name = name
+	node.position = pos
+	holder.add_child(node)
+
+
 func sentry(anchor: Node3D, pos: Vector3, yaw_deg: float, scene_path: String) -> void:
 	var sp: Marker3D = load("res://scripts/stage/sentry_point.gd").new()
 	sp.name = "Sentry_%d" % anchor.get_child_count()

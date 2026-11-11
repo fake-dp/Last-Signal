@@ -26,10 +26,11 @@ func open_success(stage: StageData, stats: StageStats) -> void:
 	_title.text = "임무 완료"
 	_title.add_theme_color_override(&"font_color", text_color)
 	_subtitle.text = "%s  %s" % [stage.id, stage.title]
-	_stats.text = "소요 시간\n처치\n헤드샷 처치\n명중률\n재시도"
-	_values.text = "%s\n%d\n%d\n%d%%\n%d" % [
-		stats.time_text(), stats.kills, stats.headshot_kills, roundi(stats.accuracy() * 100.0), stats.deaths]
-	_hint.text = "Enter  다시 하기"
+	_stats.text = "소요 시간\n처치\n헤드샷 처치\n명중률\n재시도\n\n획득 크레딧\n획득 부품"
+	_values.text = "%s\n%d\n%d\n%d%%\n%d\n\n%d\n%d" % [
+		stats.time_text(), stats.kills, stats.headshot_kills, roundi(stats.accuracy() * 100.0), stats.deaths,
+		stats.credits, stats.parts]
+	_hint.text = "Enter  정비로"
 	_show()
 
 

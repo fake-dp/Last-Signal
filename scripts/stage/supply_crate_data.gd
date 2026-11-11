@@ -6,3 +6,5 @@ extends Resource
 @export var refill_ammo: bool = true
 ## 주는 방탄판 장수.
 @export var armor_plates: int = 0
+## 투척물을 시작 개수까지 채운다.
+@export var refill_throwables: bool = false

@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="6_hud"]
 [ext_resource type="PackedScene" path="res://scenes/ui/briefing_screen.tscn" id="7_briefing"]
 [ext_resource type="PackedScene" path="res://scenes/ui/result_screen.tscn" id="8_result"]
+[ext_resource type="Script" path="res://scripts/ui/pause_menu.gd" id="9_pause"]
 
 [node name="StageKit" type="Node"]
 script = ExtResource("1_kit")
@@ -28,3 +29,6 @@ data = ExtResource("5_impact_data")
 [node name="BriefingScreen" parent="." instance=ExtResource("7_briefing")]
 
 [node name="ResultScreen" parent="." instance=ExtResource("8_result")]
+
+[node name="PauseMenu" type="CanvasLayer" parent="."]
+script = ExtResource("9_pause")

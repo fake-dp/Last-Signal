@@ -13,6 +13,6 @@ Godot 4 · Windows / macOS.
 
 1. Godot **4.7.2 stable** 설치 (리눅스/맥: `tools/setup_godot.sh`, Windows: 공식 사이트에서 같은 버전).
 2. `git lfs pull` (폰트 등 `assets/` 파일).
-3. Godot 에디터로 `project.godot`을 열고 F5 — 지금은 1-1 그레이박스(`scenes/stages/ch1_1/`)가 뜬다. 다른 맵은 씬을 열어 F6: 방어 훈련 `greybox_defense/`, 호위·잠입 훈련 `phase_sandbox/`, 사격장 `shooting_range/`.
+3. Godot 에디터로 `project.godot`을 열고 F5 — 정비 화면(상점)이 뜨고, "출격"으로 1-1 그레이박스에 들어간다. 다른 맵은 씬을 열어 F6: 방어 훈련 `greybox_defense/`, 호위·잠입 훈련 `phase_sandbox/`, 사격장 `shooting_range/`.
 
 검사: `tools/run_tests.sh` (헤드리스 임포트 + 테스트).

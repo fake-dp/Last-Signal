@@ -19,6 +19,8 @@ var reserve_ammo: int = 0
 var is_reloading: bool = false
 ## 0 = 지향, 1 = 완전 조준.
 var ads_blend: float = 0.0
+## 0 = 집어넣음, 1 = 꺼내 든 상태. 무기 교체 중에는 바깥(PlayerWeaponHandler)에서 움직인다.
+var equip_blend: float = 1.0
 ## 현재 카메라 반동 오프셋(도). x = 오른쪽, y = 위쪽.
 var recoil_offset: Vector2 = Vector2.ZERO
 var rng: RandomNumberGenerator = RandomNumberGenerator.new()
@@ -43,6 +45,9 @@ var _shot_index: int = 0
 var _time_since_shot: float = INF
 var _recoil_target: Vector2 = Vector2.ZERO
 var _ray_query: PhysicsRayQueryParameters3D
+var _shot_hit: bool = false
+var _shot_zone: Hitbox.Zone = Hitbox.Zone.LIMB
+var _shot_killed: bool = false
 
 
 func _ready() -> void:
@@ -117,6 +122,12 @@ func set_ammo(in_magazine: int, in_reserve: int) -> void:
 		reload_finished.emit()
 
 
+## 진행 중인 재장전을 취소한다(무기 교체).
+func cancel_reload() -> void:
+	if is_reloading:
+		_end_reload()
+
+
 func add_reserve_ammo(amount: int) -> int:
 	var added: int = clampi(amount, 0, data.reserve_ammo_max - reserve_ammo)
 	if added > 0:
@@ -143,9 +154,13 @@ func tick_logic(delta: float) -> void:
 		_shot_index = 0
 
 	if is_reloading:
-		_reload_timer -= delta
-		if _reload_timer <= 0.0:
-			_finish_reload()
+		# 한 발씩 넣는 총은 쏘려고 하면 장전을 끊는다.
+		if data.reload_per_round and _trigger_fresh and ammo_in_magazine > 0:
+			_end_reload()
+		else:
+			_reload_timer -= delta
+			if _reload_timer <= 0.0:
+				_finish_reload()
 
 	_cooldown -= delta
 	var wants_fire: bool = _trigger_held and (data.automatic or _trigger_fresh) and not blocked and not is_reloading
@@ -184,7 +199,14 @@ func _fire_shot() -> void:
 	ammo_changed.emit(ammo_in_magazine, reserve_ammo)
 
 	if aim_source != null and aim_source.is_inside_tree():
-		_cast_shot()
+		_shot_hit = false
+		_shot_killed = false
+		_shot_zone = Hitbox.Zone.LIMB
+		EventBus.noise_emitted.emit(aim_source.global_position, data.noise_radius)
+		for i: int in maxi(data.pellets, 1):
+			_cast_shot()
+		if _shot_hit:
+			hit_landed.emit(_shot_zone, _shot_killed)
 
 	var kick: Vector2 = data.recoil_at(_shot_index)
 	kick.x += rng.randf_range(-data.recoil_random.x, data.recoil_random.x)
@@ -200,7 +222,6 @@ func _fire_shot() -> void:
 func _cast_shot() -> void:
 	var origin: Vector3 = aim_source.global_position
 	var direction: Vector3 = _spread_direction(aim_source.global_transform.basis)
-	EventBus.noise_emitted.emit(origin, data.noise_radius)
 
 	if _ray_query == null:
 		_ray_query = PhysicsRayQueryParameters3D.new()
@@ -231,7 +252,11 @@ func _cast_shot() -> void:
 		info.direction = direction
 		info.source = shooter
 		var killed: bool = hitbox.apply_hit(info)
-		hit_landed.emit(hitbox.zone, killed)
+		# 산탄처럼 여러 탄이 맞아도 한 발로 센다. 가장 좋은 부위(머리 우선)를 알린다.
+		_shot_hit = true
+		_shot_killed = _shot_killed or killed
+		if _zone_rank(hitbox.zone) < _zone_rank(_shot_zone):
+			_shot_zone = hitbox.zone
 	elif collider is Node and (collider as Node).has_meta(&"surface"):
 		surface = (collider as Node).get_meta(&"surface")
 
@@ -249,10 +274,28 @@ func _spread_direction(aim_basis: Basis) -> Vector3:
 	return (aim_basis * local).normalized()
 
 
+func _zone_rank(zone: Hitbox.Zone) -> int:
+	match zone:
+		Hitbox.Zone.HEAD:
+			return 0
+		Hitbox.Zone.BODY:
+			return 1
+		_:
+			return 2
+
+
 func _finish_reload() -> void:
-	var moved: int = mini(data.magazine_size - ammo_in_magazine, reserve_ammo)
+	var wanted: int = 1 if data.reload_per_round else data.magazine_size
+	var moved: int = mini(mini(wanted, data.magazine_size - ammo_in_magazine), reserve_ammo)
 	ammo_in_magazine += moved
 	reserve_ammo -= moved
-	is_reloading = false
 	ammo_changed.emit(ammo_in_magazine, reserve_ammo)
+	if data.reload_per_round and ammo_in_magazine < data.magazine_size and reserve_ammo > 0:
+		_reload_timer = data.reload_time
+		return
+	_end_reload()
+
+
+func _end_reload() -> void:
+	is_reloading = false
 	reload_finished.emit()

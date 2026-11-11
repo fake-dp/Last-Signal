@@ -3,10 +3,22 @@ extends Node
 ## 설정 메뉴 UI는 M4에서 붙인다. 여기 기본값은 게임 수치가 아니라 사용자 환경 기본값이다.
 
 const DEFAULT_PATH: String = "user://settings.cfg"
+## 설정 메뉴에서 키를 바꿀 수 있는 액션과 표시 이름(순서대로).
+const REBINDABLE: Dictionary[StringName, String] = {
+	&"move_forward": "앞으로", &"move_back": "뒤로", &"move_left": "왼쪽", &"move_right": "오른쪽",
+	&"jump": "점프", &"sprint": "질주", &"crouch": "앉기 / 슬라이딩",
+	&"lean_left": "왼쪽 기울이기", &"lean_right": "오른쪽 기울이기",
+	&"fire": "사격", &"aim": "조준", &"reload": "재장전", &"interact": "상호작용",
+	&"weapon_1": "주무기", &"weapon_2": "보조무기",
+	&"grenade": "수류탄", &"throw_secondary": "보조 투척",
+}
 const FOV_MIN: float = 70.0
 const FOV_MAX: float = 110.0
 
 signal changed(key: StringName)
+signal bindings_changed
+
+var save_path: String = DEFAULT_PATH
 
 ## 마우스 1픽셀 이동당 회전 각도(도).
 var mouse_sensitivity: float = 0.1
@@ -20,10 +32,14 @@ var camera_shake_enabled: bool = true
 ## 목표 위치 표시(화면 마커).
 var objective_markers: bool = true
 var master_volume: float = 1.0
+## 무전 자막 글자 크기.
+var subtitle_size: int = 22
+## 바꾼 키: 액션 → {"type": "key"|"mouse", "code": int}. 없는 액션은 기본 키.
+var bindings: Dictionary = {}
 
 const _KEYS: Array[StringName] = [
 	&"mouse_sensitivity", &"ads_sensitivity_multiplier", &"gamepad_look_speed",
-	&"fov", &"head_bob_enabled", &"camera_shake_enabled", &"objective_markers", &"master_volume",
+	&"fov", &"head_bob_enabled", &"camera_shake_enabled", &"objective_markers", &"master_volume", &"subtitle_size",
 ]
 
 
@@ -41,18 +57,95 @@ func set_value(key: StringName, value: Variant) -> void:
 	changed.emit(key)
 
 
-func save_settings(path: String = DEFAULT_PATH) -> bool:
+func save_settings(path: String = save_path) -> bool:
 	var config: ConfigFile = ConfigFile.new()
 	for key: StringName in _KEYS:
 		config.set_value("settings", key, get(key))
+	for action: StringName in bindings:
+		config.set_value("input", action, bindings[action])
 	return config.save(path) == OK
 
 
-func load_settings(path: String = DEFAULT_PATH) -> bool:
+func load_settings(path: String = save_path) -> bool:
 	var config: ConfigFile = ConfigFile.new()
 	if config.load(path) != OK:
 		return false
 	for key: StringName in _KEYS:
 		if config.has_section_key("settings", key):
 			set_value(key, config.get_value("settings", key))
+	if config.has_section("input"):
+		for action: String in config.get_section_keys("input"):
+			var stored: Variant = config.get_value("input", action)
+			if stored is Dictionary and REBINDABLE.has(StringName(action)):
+				_apply_binding(StringName(action), stored)
+	bindings_changed.emit()
 	return true
+
+
+## 액션의 키보드·마우스 입력을 event 하나로 바꾼다(게임패드 입력은 그대로). 키·마우스 버튼만 받는다.
+func rebind(action: StringName, event: InputEvent) -> bool:
+	var stored: Dictionary = {}
+	if event is InputEventKey:
+		var key_event: InputEventKey = event
+		var code: int = key_event.physical_keycode if key_event.physical_keycode != 0 else key_event.keycode
+		stored = {"type": "key", "code": code}
+	elif event is InputEventMouseButton:
+		stored = {"type": "mouse", "code": (event as InputEventMouseButton).button_index}
+	else:
+		return false
+	_apply_binding(action, stored)
+	bindings_changed.emit()
+	return true
+
+
+## 모든 키를 프로젝트 기본값으로 되돌린다.
+func reset_bindings() -> void:
+	bindings.clear()
+	InputMap.load_from_project_settings()
+	bindings_changed.emit()
+
+
+## 액션에 걸린 키보드·마우스 입력의 표시 이름.
+func binding_text(action: StringName) -> String:
+	for event: InputEvent in InputMap.action_get_events(action):
+		if event is InputEventKey:
+			var key_event: InputEventKey = event
+			var code: int = key_event.physical_keycode if key_event.physical_keycode != 0 else key_event.keycode
+			return OS.get_keycode_string(code)
+		if event is InputEventMouseButton:
+			match (event as InputEventMouseButton).button_index:
+				MOUSE_BUTTON_LEFT:
+					return "마우스 왼쪽"
+				MOUSE_BUTTON_RIGHT:
+					return "마우스 오른쪽"
+				MOUSE_BUTTON_MIDDLE:
+					return "마우스 가운데"
+				MOUSE_BUTTON_WHEEL_UP:
+					return "휠 위로"
+				MOUSE_BUTTON_WHEEL_DOWN:
+					return "휠 아래로"
+				_:
+					return "마우스 버튼 %d" % (event as InputEventMouseButton).button_index
+	return "—"
+
+
+func _apply_binding(action: StringName, stored: Dictionary) -> void:
+	if not InputMap.has_action(action):
+		return
+	var replacement: InputEvent = null
+	if stored.get("type") == "key":
+		var key_event: InputEventKey = InputEventKey.new()
+		key_event.physical_keycode = int(stored.get("code", 0)) as Key
+		replacement = key_event
+	elif stored.get("type") == "mouse":
+		var mouse_event: InputEventMouseButton = InputEventMouseButton.new()
+		mouse_event.button_index = int(stored.get("code", 0)) as MouseButton
+		replacement = mouse_event
+	if replacement == null:
+		return
+	replacement.device = -1
+	for event: InputEvent in InputMap.action_get_events(action):
+		if event is InputEventKey or event is InputEventMouseButton:
+			InputMap.action_erase_event(action, event)
+	InputMap.action_add_event(action, replacement)
+	bindings[action] = stored

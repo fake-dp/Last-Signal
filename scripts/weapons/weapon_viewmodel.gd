@@ -43,6 +43,8 @@ func _process(delta: float) -> void:
 	var pose: Vector3 = data.viewmodel_hip_position.lerp(data.viewmodel_ads_position, aim)
 	pose += data.viewmodel_sprint_offset * _sprint_blend
 	pose.y -= data.viewmodel_reload_drop * _reload_blend
+	# 꺼내는/집어넣는 중에는 화면 아래로 내려간다.
+	pose.y -= data.viewmodel_reload_drop * 2.5 * (1.0 - weapon.equip_blend)
 	pose.z += data.viewmodel_kick_back * _kick
 	pose.x += _sway.x * hip_weight
 	pose.y -= _sway.y * hip_weight
@@ -51,6 +53,7 @@ func _process(delta: float) -> void:
 	var tilt: Vector3 = data.viewmodel_sprint_tilt * _sprint_blend
 	tilt.x += data.viewmodel_kick_pitch * _kick
 	tilt.z += data.viewmodel_reload_tilt * _reload_blend
+	tilt.x -= data.viewmodel_reload_tilt * (1.0 - weapon.equip_blend)
 	rotation_degrees = tilt
 
 	if _flash_timer > 0.0:

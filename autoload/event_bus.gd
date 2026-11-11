@@ -20,6 +20,9 @@ signal weapon_reload_started(duration: float)
 signal weapon_reload_finished
 signal weapon_aim_changed(blend: float)
 
+## 투척물 개수가 바뀌었다 (HUD).
+signal throwables_changed(primary_name: String, primary_count: int, secondary_name: String, secondary_count: int)
+
 # --- 전투 ---
 ## 플레이어의 사격이 Hitbox에 명중했을 때. zone은 Hitbox.Zone 값.
 signal hit_confirmed(zone: int, killed: bool)
@@ -53,6 +56,8 @@ signal objective_changed(title: String, detail: String)
 ## 목표 위치 표시. active 가 false 면 숨긴다.
 signal objective_marker_changed(active: bool, position: Vector3)
 signal search_item_collected(item: Node)
+## 맵에서 부품 상자를 주웠다.
+signal parts_collected(amount: int)
 signal checkpoint_restored(phase_index: int)
 signal stage_completed(stats: StageStats)
 ## 사망·호위 실패 등. reason 은 표시용 문구.

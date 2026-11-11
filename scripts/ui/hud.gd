@@ -20,6 +20,7 @@ var _announcement_tween: Tween
 @onready var _magazine: Label = %Magazine
 @onready var _reserve: Label = %Reserve
 @onready var _reload: Label = %Reload
+@onready var _throwables: Label = %Throwables
 @onready var _health_value: Label = %HealthValue
 @onready var _health_bar: ProgressBar = %HealthBar
 @onready var _objective: Label = %Objective
@@ -40,12 +41,15 @@ func _ready() -> void:
 	_interact.visible = false
 	EventBus.objective_changed.connect(_on_objective_changed)
 	EventBus.radio_line_changed.connect(_on_radio_line_changed)
+	Settings.changed.connect(_on_settings_changed)
+	_apply_subtitle_size()
 	EventBus.announcement.connect(_on_announcement)
 	EventBus.interact_prompt_changed.connect(_on_interact_prompt_changed)
 	EventBus.weapon_equipped.connect(_on_weapon_equipped)
 	EventBus.weapon_ammo_changed.connect(_on_ammo_changed)
 	EventBus.weapon_reload_started.connect(_on_reload_started)
 	EventBus.weapon_reload_finished.connect(_on_reload_finished)
+	EventBus.throwables_changed.connect(_on_throwables_changed)
 	EventBus.player_health_changed.connect(_on_health_changed)
 
 
@@ -59,6 +63,10 @@ func _on_ammo_changed(in_magazine: int, in_reserve: int) -> void:
 	_reserve.text = "/ %d" % in_reserve
 	var low: bool = _magazine_size > 0 and float(in_magazine) / float(_magazine_size) <= low_ammo_ratio
 	_magazine.add_theme_color_override(&"font_color", accent_color if low else text_color)
+
+
+func _on_throwables_changed(primary_name: String, primary_count: int, secondary_name: String, secondary_count: int) -> void:
+	_throwables.text = "%s %d   ·   %s %d" % [primary_name, primary_count, secondary_name, secondary_count]
 
 
 func _on_reload_started(_duration: float) -> void:
@@ -82,6 +90,16 @@ func _on_objective_changed(title: String, detail: String) -> void:
 	_objective.visible = title != ""
 	_objective_detail.text = detail
 	_objective_detail.visible = detail != ""
+
+
+func _on_settings_changed(key: StringName) -> void:
+	if key == &"subtitle_size":
+		_apply_subtitle_size()
+
+
+func _apply_subtitle_size() -> void:
+	_speaker.add_theme_font_size_override(&"font_size", Settings.subtitle_size)
+	_line.add_theme_font_size_override(&"font_size", Settings.subtitle_size)
 
 
 func _on_radio_line_changed(speaker: String, text: String) -> void:

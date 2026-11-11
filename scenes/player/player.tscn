@@ -5,7 +5,7 @@
 [ext_resource type="Resource" path="res://data/player/stats.tres" id="3_stats"]
 [ext_resource type="Script" path="res://scripts/player/camera_rig.gd" id="4_rig"]
 [ext_resource type="Script" path="res://scripts/player/player_weapon_handler.gd" id="5_handler"]
-[ext_resource type="PackedScene" path="res://scenes/weapons/vk4_rifle.tscn" id="6_rifle"]
+[ext_resource type="Script" path="res://scripts/player/player_thrower.gd" id="10_thrower"]
 [ext_resource type="Script" path="res://scripts/combat/health_component.gd" id="7_health"]
 [ext_resource type="Script" path="res://scripts/player/player_vitals.gd" id="8_vitals"]
 [ext_resource type="Script" path="res://scripts/player/player_interactor.gd" id="9_interact"]
@@ -41,7 +41,9 @@ player = NodePath("../../../..")
 script = ExtResource("9_interact")
 player = NodePath("../../../..")
 
-[node name="VK4Rifle" parent="Head/CameraRig/Camera3D/WeaponHandler" instance=ExtResource("6_rifle")]
+[node name="Thrower" type="Node3D" parent="Head/CameraRig/Camera3D" node_paths=PackedStringArray("player")]
+script = ExtResource("10_thrower")
+player = NodePath("../../../..")
 
 [node name="HealthComponent" type="Node" parent="."]
 script = ExtResource("7_health")

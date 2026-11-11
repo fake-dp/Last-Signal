@@ -193,3 +193,63 @@ func test_spread_direction_stays_inside_cone() -> void:
 	for i: int in 200:
 		var direction: Vector3 = weapon._spread_direction(Basis.IDENTITY)
 		assert_lte(direction.angle_to(Vector3.FORWARD), limit)
+
+
+func test_pellets_use_one_round_per_shot() -> void:
+	weapon.data.pellets = 8
+	weapon.data.automatic = false
+	watch_signals(weapon)
+	weapon.set_trigger(true)
+	weapon.tick(STEP)
+	assert_eq(weapon.ammo_in_magazine, 9)
+	assert_signal_emit_count(weapon, "fired", 1)
+
+
+func test_per_round_reload_loads_one_at_a_time() -> void:
+	weapon.data.reload_per_round = true
+	weapon.data.reload_time = 0.5
+	weapon.data.reload_time_empty = 0.8
+	weapon.ammo_in_magazine = 0
+	weapon.reserve_ammo = 3
+	watch_signals(weapon)
+	weapon.request_reload()
+	_run(0.7)
+	assert_eq(weapon.ammo_in_magazine, 0, "빈 상태의 첫 발은 더 오래 걸린다")
+	_run(0.2)
+	assert_eq(weapon.ammo_in_magazine, 1)
+	assert_true(weapon.is_reloading)
+	_run(0.5)
+	assert_eq(weapon.ammo_in_magazine, 2)
+	_run(0.6)
+	assert_eq(weapon.ammo_in_magazine, 3)
+	assert_false(weapon.is_reloading, "예비탄이 떨어지면 끝난다")
+	assert_eq(weapon.reserve_ammo, 0)
+	assert_signal_emit_count(weapon, "reload_finished", 1)
+
+
+func test_per_round_reload_can_be_interrupted_by_firing() -> void:
+	weapon.data.reload_per_round = true
+	weapon.data.automatic = false
+	weapon.data.reload_time = 0.5
+	weapon.ammo_in_magazine = 2
+	weapon.request_reload()
+	_run(0.6)
+	assert_eq(weapon.ammo_in_magazine, 3)
+	weapon.set_trigger(true)
+	weapon.tick(STEP)
+	assert_false(weapon.is_reloading, "쏘려고 하면 장전을 끊는다")
+	weapon.set_trigger(false)
+	weapon.tick(STEP)
+	weapon.set_trigger(true)
+	weapon.tick(STEP)
+	assert_eq(weapon.ammo_in_magazine, 2)
+
+
+func test_cancel_reload_keeps_ammo() -> void:
+	weapon.ammo_in_magazine = 4
+	weapon.request_reload()
+	_run(0.3)
+	weapon.cancel_reload()
+	assert_false(weapon.is_reloading)
+	assert_eq(weapon.ammo_in_magazine, 4)
+

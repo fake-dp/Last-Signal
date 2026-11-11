@@ -25,6 +25,10 @@ func _build() -> void:
 	var stage: Resource = b.save_resource(_stage_data(b), "res://data/stages/ch1_1.tres")
 	b.make_root("Ch1_1", stage)
 	_phases(b)
+	# 부품 상자: 길에서 조금 벗어난 곳
+	b.parts("PartsCourtyard", Vector3(33, 0, 44))
+	b.parts("PartsPlaza", Vector3(-33, 0, -40))
+	b.parts("PartsLot", Vector3(33, 0, -85))
 	b.add_player_and_kit(Vector3(0, 0, 44))
 	b.save("res://scenes/stages/ch1_1/ch1_1.tscn")
 
@@ -236,4 +240,8 @@ func _stage_data(b: RefCounted) -> StageData:
 	stage.location = "노스게이트 · 리버사이드 아파트 단지"
 	stage.briefing = "노스게이트 전역에서 원인 불명의 폭력 사태가 보고되고 있다. 통신망은 대부분 끊겼다.\n\n휴가 중이던 당신은 총성에 잠을 깼다. 단지는 이미 아수라장이고, 낡은 군용 주파수에서 누군가 당신의 호출부호를 부르고 있다.\n\n목소리를 따라 단지를 빠져나가라."
 	stage.phases = [search, hold, push, extract] as Array[PhaseData]
+	stage.scene_path = "res://scenes/stages/ch1_1/ch1_1.tscn"
+	stage.clear_credits = 300
+	stage.clear_parts = 3
+	stage.parts_per_pickup = 1
 	return stage

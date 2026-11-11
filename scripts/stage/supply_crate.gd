@@ -35,6 +35,8 @@ func interact(player: PlayerController) -> void:
 		gave = weapon.add_reserve_ammo(weapon.data.reserve_ammo_max) > 0 or gave
 	if data.armor_plates > 0:
 		gave = player.vitals.add_armor_plates(data.armor_plates) > 0 or gave
+	if data.refill_throwables:
+		gave = player.thrower.refill() or gave
 	if gave:
 		_set_open(false)
 

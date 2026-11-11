@@ -13,6 +13,8 @@ signal looked(delta_degrees: Vector2)
 
 @export var movement: PlayerMovementData
 @export var stats: PlayerStatsData
+## 비어 있지 않으면 프로필의 장비 대신 이 무기 id 들을 든다(사격장·테스트). 순서대로 1번, 2번, …
+@export var loadout_override: Array[StringName] = []
 
 ## 시점 방향(라디안).
 var look_yaw: float = 0.0
@@ -20,17 +22,16 @@ var look_pitch: float = 0.0
 var is_sprinting: bool = false
 var is_crouching: bool = false
 var is_sliding: bool = false
-## 조작 가능 여부: 마우스가 잡혀 있고, 잠겨 있지 않고, 살아 있을 때.
+## 조작 가능 여부: 잠겨 있지 않고 살아 있을 때.
 var controls_active: bool:
 	get:
-		return _mouse_active and not input_locked and health != null and health.is_alive()
-## 브리핑·결과 화면 동안 스테이지가 조작을 잠근다.
+		return not input_locked and health != null and health.is_alive()
+## 브리핑·결과·일시정지 화면 동안 조작을 잠근다.
 var input_locked: bool = false
 ## 조준 정도(0~1)와 그에 따른 이동 속도 배율. 무기 쪽에서 넣어준다.
 var aim_blend: float = 0.0
 var aim_move_multiplier: float = 1.0
 
-var _mouse_active: bool = true
 var _capsule: CapsuleShape3D
 var _current_height: float = 0.0
 var _visual_height: float = 0.0
@@ -49,6 +50,7 @@ var _lean_query: PhysicsRayQueryParameters3D
 @onready var health: HealthComponent = $HealthComponent
 @onready var vitals: PlayerVitals = $Vitals
 @onready var weapon_handler: PlayerWeaponHandler = $Head/CameraRig/Camera3D/WeaponHandler
+@onready var thrower: PlayerThrower = $Head/CameraRig/Camera3D/Thrower
 @onready var camera: Camera3D = $Head/CameraRig/Camera3D
 @onready var camera_rig: CameraRig = $Head/CameraRig
 @onready var _collision: CollisionShape3D = $CollisionShape3D
@@ -57,6 +59,9 @@ var _lean_query: PhysicsRayQueryParameters3D
 
 
 func _ready() -> void:
+	# 장착한 특성을 반영한 수치(사본)를 쓴다.
+	stats = PlayerProfile.build_player_stats(stats)
+	movement = PlayerProfile.build_player_movement(movement)
 	_gravity = float(ProjectSettings.get_setting("physics/3d/default_gravity")) * movement.gravity_scale
 
 	_capsule = CapsuleShape3D.new()
@@ -92,18 +97,11 @@ func _ready() -> void:
 	vitals.setup(stats, health)
 	# HUD 등 다른 노드의 _ready 가 끝난 뒤에 한 번 더 알린다.
 	_broadcast_state.call_deferred()
-	_set_mouse_active(true)
+	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed(&"pause"):
-		_set_mouse_active(not _mouse_active)
-		get_viewport().set_input_as_handled()
-	elif not _mouse_active:
-		if event is InputEventMouseButton and (event as InputEventMouseButton).pressed:
-			_set_mouse_active(true)
-			get_viewport().set_input_as_handled()
-	elif controls_active and event is InputEventMouseMotion:
+	if controls_active and event is InputEventMouseMotion:
 		var motion: InputEventMouseMotion = event
 		apply_look(motion.relative * Settings.mouse_sensitivity * _aim_sensitivity())
 
@@ -130,15 +128,17 @@ func take_damage(info: DamageInfo) -> bool:
 	return vitals.apply_damage(info)
 
 
-## 체크포인트용 상태 스냅샷(체력·방탄판·탄약).
+## 체크포인트용 상태 스냅샷(체력·방탄판·모든 무기의 탄약·투척물).
 func capture_state() -> Dictionary:
-	var weapon: Weapon = current_weapon()
+	var ammo: Array[Vector2i] = []
+	for held: Weapon in weapon_handler.weapons:
+		ammo.append(Vector2i(held.ammo_in_magazine, held.reserve_ammo))
 	return {
 		"health": health.current_health,
 		"armor_plates": vitals.armor_plates,
 		"top_plate_health": vitals.top_plate_health,
-		"magazine": weapon.ammo_in_magazine if weapon != null else 0,
-		"reserve": weapon.reserve_ammo if weapon != null else 0,
+		"ammo": ammo,
+		"throwables": thrower.counts.duplicate(),
 	}
 
 
@@ -146,9 +146,10 @@ func capture_state() -> Dictionary:
 func restore_state(state: Dictionary, spawn_position: Vector3, yaw: float) -> void:
 	health.set_health(float(state["health"]))
 	vitals.restore(int(state["armor_plates"]), float(state["top_plate_health"]))
-	var weapon: Weapon = current_weapon()
-	if weapon != null:
-		weapon.set_ammo(int(state["magazine"]), int(state["reserve"]))
+	var ammo: Array[Vector2i] = state["ammo"]
+	for i: int in mini(ammo.size(), weapon_handler.weapons.size()):
+		weapon_handler.weapons[i].set_ammo(ammo[i].x, ammo[i].y)
+	thrower.set_counts(state["throwables"])
 	is_sliding = false
 	look_pitch = 0.0
 	teleport(spawn_position, yaw)
@@ -325,11 +326,6 @@ func _update_head(delta: float) -> void:
 
 func _aim_sensitivity() -> float:
 	return lerpf(1.0, Settings.ads_sensitivity_multiplier, aim_blend)
-
-
-func _set_mouse_active(active: bool) -> void:
-	_mouse_active = active
-	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED if active else Input.MOUSE_MODE_VISIBLE
 
 
 func _on_health_changed(current: float, maximum: float) -> void:

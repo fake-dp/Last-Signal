@@ -8,6 +8,9 @@ var headshot_kills: int = 0
 var shots_fired: int = 0
 var shots_hit: int = 0
 var deaths: int = 0
+## 이번 판에서 번 크레딧·부품 (클리어해야 지급된다).
+var credits: int = 0
+var parts: int = 0
 
 
 func accuracy() -> float:

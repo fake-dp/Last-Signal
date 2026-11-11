@@ -9,6 +9,8 @@ extends Resource
 ## 그레이박스 모형 색.
 @export var color: Color = Color.GRAY
 @export var hit_color: Color = Color.WHITE
+## 처치 시 크레딧.
+@export var credit_reward: int = 0
 
 @export_group("이동")
 @export var move_speed: float = 0.0

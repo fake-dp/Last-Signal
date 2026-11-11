@@ -2,10 +2,25 @@ class_name WeaponData
 extends Resource
 ## 무기 한 종의 모든 수치. data/weapons/*.tres 로 저장한다.
 
+enum Slot { PRIMARY, SECONDARY }
+
 @export_group("기본")
 @export var id: StringName = &""
 @export var display_name: String = ""
+## 상점에 보이는 분류 이름(예: 기관단총).
+@export var category: String = ""
+@export var slot: Slot = Slot.PRIMARY
+## 이 무기의 씬(뷰모델 포함) 경로.
+@export_file("*.tscn") var scene_path: String = ""
 @export var automatic: bool = true
+## 한 발에 나가는 탄 수(산탄총).
+@export var pellets: int = 1
+
+@export_group("상점")
+## 0이면 처음부터 가지고 있다.
+@export var price: int = 0
+## 이 스테이지를 클리어해야 상점에 풀린다. 비우면 처음부터.
+@export var unlock_stage: String = ""
 
 @export_group("데미지")
 @export var damage: float = 0.0
@@ -30,6 +45,11 @@ extends Resource
 @export var reload_time: float = 0.0
 ## 빈 탄창 재장전 시간(초). 더 길다.
 @export var reload_time_empty: float = 0.0
+## 한 발씩 넣는 방식(산탄총). reload_time 은 한 발당 시간, reload_time_empty 는 빈 상태에서 첫 발 시간.
+@export var reload_per_round: bool = false
+## 꺼내는 / 집어넣는 시간(초).
+@export var equip_time: float = 0.0
+@export var holster_time: float = 0.0
 
 @export_group("반동")
 ## 발당 카메라 반동(도). x = 좌우(+가 오른쪽), y = 위쪽. 연사하면 순서대로 진행하고 끝에서는 마지막 값을 반복한다.

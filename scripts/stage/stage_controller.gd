@@ -9,6 +9,8 @@ enum State { BRIEFING, INTERMISSION, PLAYING, FAILED, COMPLETE }
 const OBJECTIVE_REFRESH: float = 0.2
 ## 체크포인트로 돌아온 뒤 적이 다시 나오기 전 여유(초).
 const RETRY_DELAY: float = 1.5
+## 정비(상점) 화면.
+const ARMORY_SCENE: String = "res://scenes/ui/armory.tscn"
 
 @export var stage_data: StageData
 @export var kit: StageKit
@@ -40,12 +42,15 @@ func _ready() -> void:
 	EventBus.enemy_died.connect(_on_enemy_died)
 	EventBus.weapon_fired.connect(_on_weapon_fired)
 	EventBus.hit_confirmed.connect(_on_hit_confirmed)
+	EventBus.parts_collected.connect(_on_parts_collected)
 	_setup.call_deferred()
 
 
 func _setup() -> void:
 	kit.briefing.accepted.connect(begin_stage.bind(0))
 	kit.result.accepted.connect(_on_result_accepted)
+	kit.pause_menu.restart_requested.connect(_on_restart_requested)
+	kit.pause_menu.quit_requested.connect(leave_to_armory)
 	GameState.set_stage(stage_data.chapter, stage_data.id)
 	if not autostart:
 		return
@@ -149,6 +154,9 @@ func _complete_phase() -> void:
 		return
 	state = State.COMPLETE
 	player.input_locked = true
+	stats.credits += stage_data.clear_credits
+	stats.parts += stage_data.clear_parts
+	PlayerProfile.record_clear(stage_data.id, stats)
 	EventBus.objective_changed.emit("", "")
 	EventBus.stage_completed.emit(stats)
 	kit.result.open_success(stage_data, stats)
@@ -201,19 +209,45 @@ func _set_marker(active: bool, marker_position: Vector3) -> void:
 func _on_result_accepted() -> void:
 	if state == State.FAILED:
 		restore_checkpoint()
-	elif state == State.COMPLETE and get_tree().current_scene == self:
-		Radio.clear()
-		get_tree().reload_current_scene()
+	elif state == State.COMPLETE:
+		leave_to_armory()
+
+
+## 정비 화면으로 나간다(진행 중이면 이번 판의 보상은 사라진다).
+func leave_to_armory() -> void:
+	Radio.clear()
+	get_tree().paused = false
+	if get_tree().current_scene == self:
+		get_tree().change_scene_to_file(ARMORY_SCENE)
+
+
+## 일시정지 메뉴의 "체크포인트에서 다시 시작".
+func _on_restart_requested() -> void:
+	if state != State.PLAYING and state != State.INTERMISSION:
+		return
+	if runner != null:
+		runner.end()
+		runner = null
+	kit.director.stop()
+	stats.deaths += 1
+	Radio.clear()
+	restore_checkpoint()
 
 
 func _on_player_died() -> void:
 	_fail("사망")
 
 
-func _on_enemy_died(_enemy: Node, info: DamageInfo) -> void:
+func _on_parts_collected(amount: int) -> void:
+	stats.parts += amount * stage_data.parts_per_pickup
+	EventBus.announcement.emit("부품 확보")
+
+
+func _on_enemy_died(enemy: Node, info: DamageInfo) -> void:
 	if info.source != player:
 		return
 	stats.kills += 1
+	stats.credits += (enemy as Enemy).data.credit_reward
 	if info.zone == Hitbox.Zone.HEAD:
 		stats.headshot_kills += 1
 

@@ -15,6 +15,7 @@
 [ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="13_p3h5p"]
 [ext_resource type="Script" path="res://scripts/ui/hud.gd" id="14_inrgx"]
 [ext_resource type="PackedScene" path="res://scenes/stages/shooting_range/range_help.tscn" id="15_ohhfa"]
+[ext_resource type="Script" path="res://scripts/ui/pause_menu.gd" id="99_pause"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_5oimf"]
 sky_top_color = Color(0.2, 0.27, 0.38, 1)
@@ -376,6 +377,7 @@ material = SubResource("StandardMaterial3D_muwwf")
 
 [node name="Player" parent="." unique_id=623146457 instance=ExtResource("7_su622")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 2)
+loadout_override = Array[StringName]([&"vk4_rifle", &"k7_pistol", &"vs5_smg", &"r12_shotgun"])
 
 [node name="ImpactPool" type="Node3D" parent="." unique_id=107421514]
 script = ExtResource("11_7e6da")
@@ -384,3 +386,6 @@ data = ExtResource("12_3nvww")
 [node name="Hud" parent="." unique_id=1176329966 instance=ExtResource("13_p3h5p")]
 
 [node name="RangeHelp" parent="." unique_id=600623432 instance=ExtResource("15_ohhfa")]
+
+[node name="PauseMenu" type="CanvasLayer" parent="."]
+script = ExtResource("99_pause")

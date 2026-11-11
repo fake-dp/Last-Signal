@@ -32,6 +32,7 @@ autoload/                 # 전역 싱글톤
   event_bus.gd            # 전역 시그널
   audio_manager.gd        # 버스·풀링된 3D 사운드
   radio.gd                # 무전 자막 큐
+  player_profile.gd       # 영구 진행: 크레딧·부품, 보유 무기·강화, 장비, 특성, 클리어 기록
   settings.gd             # 그래픽/입력/오디오 설정
 scenes/
   player/                 # 플레이어, 1인칭 카메라, 뷰모델
@@ -41,6 +42,7 @@ scenes/
   ui/                     # 메뉴, HUD, 브리핑, 결과, 상점
 scripts/
   player/ weapons/ combat/ ai/ stage/ ui/ util/   # combat = 피해 흐름(Hitbox·HealthComponent·DamageInfo)
+  economy/                # 상점 목록·강화 규칙·특성·투척물 데이터 클래스
 data/                     # Resource(.tres) — 수치는 전부 여기
   weapons/*.tres          # WeaponData
   enemies/*.tres          # EnemyData
@@ -48,6 +50,8 @@ data/                     # Resource(.tres) — 수치는 전부 여기
   difficulty/*.tres
   player/*.tres           # PlayerMovementData, PlayerStatsData
   targets/ effects/       # 사격장 표적, 착탄 자국 풀
+  economy/catalog.tres    # ArmoryCatalog: 무기·특성·투척물·스테이지 목록과 시작 상태
+  perks/ throwables/      # PerkData, ThrowableData
 assets/                   # 게임에 들어가는 최적화된 에셋 (LFS)
   textures/ models/ characters/ weapons/ audio/ fonts/
 assets_src/               # 원본·고해상도 (gitignore, 다운로드 스크립트로 받음)
@@ -86,6 +90,9 @@ ASSETS_LICENSE.md
 - 반동: 패턴 + 랜덤 소량, 카메라 킥 + 뷰모델 킥 분리, 연사 중단 시 복귀.
 - 뷰모델: 별도 렌더 레이어 + FOV 고정(벽 뚫림 방지). 재장전·교체·흔들림은 **절차 애니메이션(Tween/스프링)** 으로 시작.
   - M1 그레이박스는 카메라 자식 메시로 단순 구현(벽 뚫림·FOV 왜곡 있음). 레이어 분리·FOV 고정은 실제 모델이 들어오는 M5에서 적용.
+- 무기 추가 = `WeaponData`(.tres) + 모형 씬 + `data/economy/catalog.tres`에 등록. 산탄(`pellets`), 한 발씩 장전(`reload_per_round`), 단발/자동, 칸(주/보조), 가격·해금 스테이지까지 데이터로 정한다.
+- 플레이어는 `PlayerWeaponHandler`가 프로필의 장비(주무기·보조무기)를 씬으로 만들어 들고, 교체는 집어넣기 → 꺼내기 시간을 거친다. 강화·특성은 `PlayerProfile.build_weapon_data()`가 사본에 반영한다(원본 .tres는 바뀌지 않음).
+- 투척물: `ThrowableData` + `ThrowableProjectile`(RigidBody, 풀링). 신관 또는 충돌 시 폭발, 벽 뒤는 피해 없음, 던진 사람도 다친다. 불길은 일정 간격으로 범위 피해.
 - 로직(`Weapon`)과 모형(`WeaponViewmodel`)을 분리한다. `Weapon`은 씬 트리 없이 `tick()`만으로 돌아 테스트·적 AI에서 재사용한다.
 - 착탄: 표면 재질 태그 → 데칼·파티클·소리 선택. 데칼은 풀링(최대 개수 제한).
 
@@ -125,9 +132,13 @@ ASSETS_LICENSE.md
 ### 3.7 저장
 - `user://save.json`: 장·스테이지 진행, 별, 수집품, 크레딧·부품, 무기·강화, 설정.
 - 저장 버전 필드 포함(이후 구조 변경 대비).
+- M4 구현: `SaveManager`는 파일 입출력만, 내용은 오토로드 `PlayerProfile`이 `"profile"` 키 아래에 담는다(크레딧·부품·보유 무기·강화 단계·장비·특성·클리어 기록). 게임을 켜면 자동으로 읽고, 스테이지 클리어와 상점에서의 모든 변경마다 저장한다. 설정은 따로 `user://settings.cfg`(키 변경 포함).
+- 별·수집품은 M9.
 
 ### 3.8 설정 · 입력
 - InputMap 액션 기반, 키 변경 UI, 게임패드 지원.
+  - M4 구현: 설정 화면(`SettingsMenu`)은 정비 화면과 일시정지 메뉴에서 연다. 감도·조준 감도·시야각·흔들림·목표 마커·자막 크기·음량 + 키보드/마우스 키 변경(게임패드 배치는 고정). 닫을 때 저장.
+  - 메뉴 화면(정비·일시정지·설정)은 `MenuBuilder` + `scenes/ui/menu_theme.tres`로 코드에서 조립한다. 게임패드로도 포커스 이동·선택 가능.
 - 그래픽 프리셋: 낮음/중간/높음/최고 + 개별 옵션(그림자, SSAO, 볼류메트릭 안개, 해상도 배율, FSR 업스케일, FPS 제한).
 
 ---
