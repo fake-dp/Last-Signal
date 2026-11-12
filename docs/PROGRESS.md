@@ -4,6 +4,44 @@
 
 ---
 
+## 다듬기 ③ — 맵 소품 (2026-11-12)
+
+### 한 일
+- **Poly Haven의 CC0 3D 모델 9종**을 받아 넣었다(1K 텍스처, 합계 약 19MB, `ASSETS_LICENSE.md`에 기록): 덮개 씌운 차, 콘크리트 방호벽, 바위, 나무 상자, 군용 상자, 철제 책상, 벤치, 침대, 철제 선반.
+  - `tools/fetch_assets.py`가 `"type": "model"`을 받을 수 있게 됐다(glTF + 딸린 파일).
+- **나무**는 무료 모델이 너무 무거워(한 그루 30만~780만 폴리곤) 코드로 만든 침엽수를 쓴다(`scenes/props/pine_tree.tscn`, 설산용 `pine_tree_snow.tscn`). 그루마다 굵기와 방향이 조금씩 다르다.
+- **맵의 상자를 소품으로 바꿨다.** 맵 생성기(`greybox_builder.gd`)가 저장하기 전에 상자의 이름을 보고 모형으로 갈아 끼운다.
+  | 상자 이름 | 소품 | 방식 |
+  |---|---|---|
+  | Tree · Pine | 침엽수 | 높이에 맞춰 키움 |
+  | Wreck · LotCar · PlazaCar · PatrolCar · Car | 덮개 씌운 차 | 상자에 맞춤 |
+  | …Barrier · RoadBlock · Barricade · Fence(낮은 것) | 콘크리트 방호벽 | 길이만큼 이어 놓음 |
+  | Rock · Rubble | 바위 | 상자에 맞춤 |
+  | …Crate · SupplyStack | 나무 상자 | 쌓아서 채움 |
+  | SupplyTable · Table_… · …Desk · Reception · …Console | 철제 책상 | 맞춤 / 이어 놓음 |
+  | Bench / Bed · Gurney / Shelf · ServerRack | 벤치 / 침대 / 선반 | 맞춤 / 이어 놓음 |
+  - **충돌과 길 찾기는 상자 그대로**다. 보이는 것만 바뀌므로 엄폐·이동·적의 경로는 이전과 같다.
+  - 18개 스테이지 + 훈련 맵을 전부 다시 생성했다. 스테이지당 3~116개, 합계 370여 개.
+- 테스트 270개(이전 265 + 소품 5).
+
+### 확인 방법
+- `tools/run_tests.sh` → **270/270 통과**. `tests/integration/test_props.gd`: 숲의 나무·바위, 소품으로 바뀐 상자의 충돌 유지, 소품이 충돌 상자와 같은 크기·위치인지, 이름이 비슷한 높은 벽은 건드리지 않는지, 모델의 라이선스 기록.
+- 스크린샷: `artifacts/props_forest.png`(2-1), `props_highway.png`(1-2), `props_arena.png`(2-B)
+
+### 솔직한 상태
+- 가장 달라진 곳은 2-1 숲(기둥 95개 → 나무), 1장의 차량, 곳곳의 방호벽이다.
+- **건물·벽·컨테이너·트럭·열차·탱크·기둥은 여전히 상자다.** 맞는 CC0 모델이 Poly Haven에 없다(건물·차량이 거의 없다).
+- 소품을 상자 크기에 맞춰 늘였기 때문에 비율이 어색한 것이 있다(차를 조금 넓히거나, 책상을 탁자 높이로 누르는 식).
+- 모든 차가 같은 "덮개 씌운 차" 하나다. 모든 바위·상자도 한 가지씩이다.
+- 방호벽 모델은 조각당 4만 폴리곤이다. 한 화면에 많이 보이면 부담이 될 수 있다(Godot의 자동 LOD에 맡겼다) — **그래픽 성능은 여전히 실제 기기에서 재야 한다.**
+- 라이트맵 베이크는 이전처럼 사람이 에디터에서 해야 한다.
+
+### 맵을 다시 만들 때
+- `tools/greybox/gen_*.gd`를 돌리면 소품도 함께 들어간다. 규칙은 `greybox_builder.gd`의 `PROP_RULES`.
+- 새 소품: `tools/assets_manifest.json`에 `"type": "model"`로 추가 → `python3 tools/fetch_assets.py` → 임포트 → `PROP_RULES`에 한 줄.
+
+---
+
 ## 다듬기 ② — 총기 모형 · 이펙트 (2026-11-12)
 
 ### 한 일

@@ -12,6 +12,27 @@ var region: NavigationRegion3D
 var geometry: Node3D
 var phases: Node3D
 var _materials: Dictionary = {}
+## make_root 에 준 분위기 이름(소품을 고를 때 쓴다 — 눈 덮인 나무 등).
+var mood_name: String = ""
+var _prop_bounds: Dictionary = {}
+
+const MODELS: String = "res://assets/models/"
+## 상자 이름(정규식) → 소품. 위에서부터 처음 맞는 규칙을 쓴다.
+##   모형: assets/models/<id>/<id>_1k.gltf, 또는 "pine"(scenes/props 의 나무)
+##   방식: "fit" = 상자에 맞춰 늘인다 / "grid" = 상자를 같은 소품 여러 개로 채운다 / "tree" = 높이에 맞춰 키운다
+##   max_height: 상자가 이보다 높으면 건드리지 않는다(같은 이름의 높은 벽을 걸러낸다).
+const PROP_RULES: Array = [
+	["^(Tree|Pine)", "pine", "tree", 99.0],
+	["(Wreck|LotCar|PlazaCar|PatrolCar|^Car[A-Z])", "covered_car", "fit", 1.9],
+	["(Barrier|RoadBlock|Barricade|^Fence\\d)", "concrete_road_barrier_02", "grid", 1.5],
+	["^(Rock|Rubble)", "rock_09", "fit", 3.0],
+	["(Crate|SupplyStack)", "wooden_crate_02", "grid", 3.0],
+	["^(SupplyTable|RoofSupplyTable|Table_)", "metal_office_desk", "fit", 1.2],
+	["(Desk|Reception|Console)", "metal_office_desk", "grid", 1.4],
+	["^Bench", "painted_wooden_bench", "grid", 1.2],
+	["(Bed|Gurney)", "vintage_day_bed", "fit", 1.2],
+	["(Shelf|ServerRack)", "steel_frame_shelves_01", "grid", 3.5],
+]
 
 
 const MATERIALS: String = "res://assets/materials/"
@@ -154,6 +175,7 @@ func bake(tree_root: Node) -> void:
 ## mood: "night" = 1장의 밤(달빛·안개), "dark" = 지하(달빛 없음, 거의 암흑), "overcast" = 2장의 흐린 낮,
 ## "snow" = 3장 설산의 눈보라, "lab" = 3장 연구소 실내, 그 외 = 훈련장용 해질녘.
 func make_root(name: String, stage_data: Resource, mood: String = "dusk") -> void:
+	mood_name = mood
 	scene_root = load("res://scripts/stage/stage_controller.gd").new()
 	scene_root.name = name
 	scene_root.set("stage_data", stage_data)
@@ -636,10 +658,103 @@ func add_player_and_kit(pos: Vector3) -> void:
 
 
 func save(path: String) -> void:
+	dress_props()
 	_own(scene_root)
 	var packed := PackedScene.new()
 	var pack_error: int = packed.pack(scene_root)
 	print("save %s: pack=%d save=%d" % [path, pack_error, ResourceSaver.save(packed, path)])
+
+
+# ---------- 소품 ----------
+
+## 지형의 상자 중 이름이 규칙에 맞는 것을 실제 모형으로 바꾼다(충돌·길 찾기는 상자 그대로, 보이는 것만).
+func dress_props() -> void:
+	var dressed: int = 0
+	for child: Node in geometry.get_children():
+		var body: StaticBody3D = child as StaticBody3D
+		var mesh: MeshInstance3D = body.get_node_or_null("Mesh") as MeshInstance3D if body != null else null
+		if mesh == null or not (mesh.mesh is BoxMesh):
+			continue
+		var size: Vector3 = (mesh.mesh as BoxMesh).size
+		for rule: Array in PROP_RULES:
+			var pattern := RegEx.new()
+			pattern.compile(rule[0])
+			if pattern.search(String(body.name)) == null:
+				continue
+			if size.y <= float(rule[3]) and _dress(body, size, rule[1], rule[2]):
+				body.remove_child(mesh)
+				mesh.free()
+				dressed += 1
+			break
+	print("props: ", dressed)
+
+
+func _dress(body: StaticBody3D, size: Vector3, model: String, mode: String) -> bool:
+	if mode == "tree":
+		var tree: Node3D = load("res://scenes/props/pine_tree%s.tscn" % ("_snow" if mood_name == "snow" else "")).instantiate(PackedScene.GEN_EDIT_STATE_INSTANCE)
+		tree.name = "Prop"
+		# 나무마다 조금씩 다르게: 이름으로 정한 각도와 굵기.
+		var seed_value: int = hash(String(body.name))
+		var girth: float = size.y * (0.9 + (seed_value % 5) * 0.06)
+		tree.transform = Transform3D(Basis(Vector3.UP, (seed_value % 628) * 0.01).scaled(Vector3(girth, size.y, girth)), Vector3(0.0, -size.y * 0.5, 0.0))
+		body.add_child(tree)
+		return true
+	var path: String = "%s%s/%s_1k.gltf" % [MODELS, model, model]
+	if not ResourceLoader.exists(path):
+		return false
+	var scene: PackedScene = load(path)
+	var bounds: AABB = _bounds_of(path, scene)
+	# 모형의 긴 가로축을 상자의 긴 가로축에 맞춘다(필요하면 90도 돌린다).
+	var turn: bool = (bounds.size.x >= bounds.size.z) != (size.x >= size.z)
+	var model_size: Vector3 = Vector3(bounds.size.z, bounds.size.y, bounds.size.x) if turn else bounds.size
+	var count: Vector3i = Vector3i.ONE
+	if mode == "grid":
+		# 깊이(짧은 가로축)에 맞춘 배율로 몇 개가 들어가는지 세고, 남는 틈은 조금씩 늘여 메운다.
+		var long_is_x: bool = size.x >= size.z
+		var unit: float = (size.z / model_size.z) if long_is_x else (size.x / model_size.x)
+		var along: int = maxi(1, roundi((size.x if long_is_x else size.z) / ((model_size.x if long_is_x else model_size.z) * unit)))
+		var up: int = maxi(1, roundi(size.y / (model_size.y * unit)))
+		count = Vector3i(along if long_is_x else 1, up, 1 if long_is_x else along)
+	var cell: Vector3 = Vector3(size.x / count.x, size.y / count.y, size.z / count.z)
+	var scale: Vector3 = Vector3(cell.x / model_size.x, cell.y / model_size.y, cell.z / model_size.z)
+	var rotation: Basis = Basis(Vector3.UP, PI * 0.5) if turn else Basis.IDENTITY
+	# 돌린 뒤의 축 기준 배율을 모형 자체 축으로 되돌린다.
+	var local_scale: Vector3 = Vector3(scale.z, scale.y, scale.x) if turn else scale
+	var basis: Basis = rotation * Basis.from_scale(local_scale)
+	var center: Vector3 = bounds.position + bounds.size * 0.5
+	var index: int = 0
+	for ix: int in count.x:
+		for iy: int in count.y:
+			for iz: int in count.z:
+				var at: Vector3 = Vector3((ix + 0.5) * cell.x, (iy + 0.5) * cell.y, (iz + 0.5) * cell.z) - size * 0.5
+				var prop: Node3D = scene.instantiate(PackedScene.GEN_EDIT_STATE_INSTANCE)
+				prop.name = "Prop" if index == 0 else "Prop%d" % index
+				prop.transform = Transform3D(basis, at - basis * center)
+				body.add_child(prop)
+				index += 1
+	return true
+
+
+## 모형 전체를 감싸는 상자(모형 좌표). 한 번만 잰다.
+func _bounds_of(path: String, scene: PackedScene) -> AABB:
+	if not _prop_bounds.has(path):
+		var probe: Node = scene.instantiate()
+		var found: Array = [AABB(), false]
+		_merge_bounds(probe, Transform3D.IDENTITY, found)
+		probe.free()
+		_prop_bounds[path] = found[0]
+	return _prop_bounds[path]
+
+
+func _merge_bounds(node: Node, xform: Transform3D, found: Array) -> void:
+	if node is Node3D:
+		xform = xform * (node as Node3D).transform
+	if node is MeshInstance3D:
+		var box: AABB = xform * (node as MeshInstance3D).get_aabb()
+		found[0] = (found[0] as AABB).merge(box) if found[1] else box
+		found[1] = true
+	for child: Node in node.get_children():
+		_merge_bounds(child, xform, found)
 
 
 func _own(node: Node) -> void:

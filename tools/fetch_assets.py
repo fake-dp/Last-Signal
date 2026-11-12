@@ -79,10 +79,16 @@ def texture_dir(asset: dict) -> Path:
     return ROOT / "assets" / "textures" / asset["id"]
 
 
+def model_dir(asset: dict) -> Path:
+    return ROOT / "assets" / "models" / asset["id"]
+
+
 def expected_files(asset: dict) -> list[Path]:
     """이 에셋이 assets/ 에 남기는 파일 목록."""
     if asset["type"] == "hdri":
         return [ROOT / "assets" / "hdri" / f"{asset['id']}_{asset['resolution']}.hdr"]
+    if asset["type"] == "model":
+        return [model_dir(asset) / f"{asset['id']}_{asset['resolution']}.gltf"]
     suffixes = [s for _, s in (POLYHAVEN_MAPS if asset["source"] == "polyhaven" else AMBIENTCG_MAPS)]
     return [texture_dir(asset) / f"{asset['id']}_{suffix}_{asset['resolution']}.jpg" for suffix in suffixes]
 
@@ -93,7 +99,13 @@ def fetch_polyhaven(asset: dict, force: bool, source_quality: bool) -> dict:
     asset_id, resolution = asset["id"], asset["resolution"]
     info = http_json(f"{POLYHAVEN_API}/info/{asset_id}")
     files = http_json(f"{POLYHAVEN_API}/files/{asset_id}")
-    if asset["type"] == "hdri":
+    if asset["type"] == "model":
+        # glTF 본체 + 딸린 파일(.bin, textures/*.jpg)을 같은 폴더 구조로 받는다.
+        entry = files["gltf"][resolution]["gltf"]
+        download(entry["url"], expected_files(asset)[0], entry.get("md5"), force)
+        for relative, extra in entry.get("include", {}).items():
+            download(extra["url"], model_dir(asset) / relative, extra.get("md5"), force)
+    elif asset["type"] == "hdri":
         entry = files["hdri"][resolution]["hdr"]
         download(entry["url"], expected_files(asset)[0], entry.get("md5"), force)
         if source_quality:

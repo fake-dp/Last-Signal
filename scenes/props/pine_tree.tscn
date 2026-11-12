@@ -1,0 +1,63 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="Mat_bark"]
+albedo_color = Color(0.2, 0.15, 0.11, 1)
+roughness = 0.95
+
+[sub_resource type="StandardMaterial3D" id="Mat_needles"]
+albedo_color = Color(0.11, 0.2, 0.13, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="Mat_top"]
+albedo_color = Color(0.13, 0.23, 0.15, 1)
+roughness = 0.9
+
+[sub_resource type="CylinderMesh" id="Mesh_trunk"]
+material = SubResource("Mat_bark")
+top_radius = 0.022
+bottom_radius = 0.04
+height = 1.0
+radial_segments = 8
+rings = 1
+
+[sub_resource type="CylinderMesh" id="Mesh_low"]
+material = SubResource("Mat_needles")
+top_radius = 0.03
+bottom_radius = 0.27
+height = 0.36
+radial_segments = 9
+rings = 1
+
+[sub_resource type="CylinderMesh" id="Mesh_mid"]
+material = SubResource("Mat_needles")
+top_radius = 0.02
+bottom_radius = 0.21
+height = 0.32
+radial_segments = 9
+rings = 1
+
+[sub_resource type="CylinderMesh" id="Mesh_high"]
+material = SubResource("Mat_top")
+top_radius = 0.0
+bottom_radius = 0.14
+height = 0.3
+radial_segments = 9
+rings = 1
+
+[node name="PineTree" type="Node3D"]
+
+[node name="Trunk" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+mesh = SubResource("Mesh_trunk")
+
+[node name="CanopyLow" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.44, 0)
+mesh = SubResource("Mesh_low")
+
+[node name="CanopyMid" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.66, 0)
+mesh = SubResource("Mesh_mid")
+
+[node name="CanopyHigh" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.86, 0)
+mesh = SubResource("Mesh_high")

@@ -1,0 +1,94 @@
+extends GutTest
+## 다듬기 ③: 맵의 상자를 실제 소품 모형(차 · 방호벽 · 바위 · 상자 · 책상 · 나무)으로 바꾼 결과.
+
+
+func _open(path: String) -> StageController:
+	var stage: StageController = (load(path) as PackedScene).instantiate()
+	stage.autostart = false
+	add_child_autofree(stage)
+	await wait_physics_frames(3)
+	return stage
+
+
+func _props_named(stage: Node, prefix: String) -> Array[Node3D]:
+	var found: Array[Node3D] = []
+	for body: Node in stage.get_node("Navigation/Geometry").get_children():
+		if String(body.name).begins_with(prefix) and body.has_node("Prop"):
+			found.append(body.get_node("Prop"))
+	return found
+
+
+func after_each() -> void:
+	Radio.clear()
+	PlayerProfile.reset()
+
+
+func test_forest_is_full_of_trees_and_rocks() -> void:
+	var forest: StageController = await _open("res://scenes/stages/ch2_1/ch2_1.tscn")
+	var trees: Array[Node3D] = _props_named(forest, "Tree")
+	assert_gt(trees.size(), 80)
+	assert_eq(trees[0].scene_file_path, "res://scenes/props/pine_tree.tscn")
+	var heights: Dictionary = {}
+	for tree: Node3D in trees:
+		heights[snappedf(tree.transform.basis.x.length(), 0.01)] = true
+	assert_gt(heights.size(), 2, "나무마다 굵기가 조금씩 다르다")
+	var rocks: Array[Node3D] = _props_named(forest, "Rock")
+	assert_gt(rocks.size(), 10)
+	assert_string_contains(rocks[0].scene_file_path, "rock_09")
+
+
+func test_dressed_boxes_keep_collision_but_lose_the_box_mesh() -> void:
+	var city: StageController = await _open("res://scenes/stages/ch1_1/ch1_1.tscn")
+	var car: Node = city.get_node("Navigation/Geometry/PlazaCarWest")
+	assert_not_null(car.get_node_or_null("CollisionShape3D"), "충돌은 그대로")
+	assert_null(car.get_node_or_null("Mesh"), "상자 모형은 없앤다")
+	assert_string_contains((car.get_node("Prop") as Node3D).scene_file_path, "covered_car")
+	# 벽 · 바닥 · 건물은 그대로 상자다.
+	for name: String in ["Ground", "WallWest", "ApartmentSW", "Fountain"]:
+		var body: Node = city.get_node("Navigation/Geometry/" + name)
+		assert_not_null(body.get_node_or_null("Mesh"), name)
+		assert_null(body.get_node_or_null("Prop"), name)
+
+
+func test_props_fill_their_box() -> void:
+	var arena: StageController = await _open("res://scenes/stages/ch2_b/ch2_b.tscn")
+	var barrier: StaticBody3D = arena.get_node("Navigation/Geometry/ArenaBarrier0")
+	var box: Vector3 = ((barrier.get_node("CollisionShape3D") as CollisionShape3D).shape as BoxShape3D).size
+	var pieces: int = 0
+	var total: AABB = AABB()
+	for child: Node in barrier.get_children():
+		if not String(child.name).begins_with("Prop"):
+			continue
+		for mesh: Node in child.find_children("*", "MeshInstance3D", true, false):
+			var bounds: AABB = (child as Node3D).transform * ((mesh as MeshInstance3D).transform * (mesh as MeshInstance3D).get_aabb())
+			total = bounds if pieces == 0 else total.merge(bounds)
+			pieces += 1
+	assert_gt(pieces, 1, "긴 방호벽은 여러 개를 이어 놓는다")
+	for axis: int in 3:
+		assert_almost_eq(total.size[axis], box[axis], 0.12, "소품이 충돌 상자와 같은 크기 (축 %d)" % axis)
+		assert_almost_eq(total.get_center()[axis], 0.0, 0.08, "가운데 정렬 (축 %d)" % axis)
+
+
+func test_tall_walls_with_matching_names_are_left_alone() -> void:
+	var outskirts: StageController = await _open("res://scenes/stages/ch3_1/ch3_1.tscn")
+	# "FenceAB…" 는 4m 높이의 벽이다 — 낮은 방호벽 규칙에 걸리면 안 된다.
+	var wall: Node = outskirts.get_node("Navigation/Geometry/FenceABA")
+	assert_not_null(wall.get_node_or_null("Mesh"))
+	assert_null(wall.get_node_or_null("Prop"))
+	var pines: Array[Node3D] = _props_named(outskirts, "Pine")
+	assert_eq(pines.size(), 6)
+	assert_eq(pines[0].scene_file_path, "res://scenes/props/pine_tree_snow.tscn", "설산의 나무는 눈 덮인 것")
+
+
+func test_prop_models_are_recorded_in_the_license_file() -> void:
+	var manifest: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://tools/assets_manifest.json"))
+	var licenses: String = FileAccess.get_file_as_string("res://ASSETS_LICENSE.md")
+	var models: int = 0
+	for asset: Dictionary in manifest["assets"]:
+		if asset["type"] != "model":
+			continue
+		models += 1
+		var id: String = asset["id"]
+		assert_true(ResourceLoader.exists("res://assets/models/%s/%s_1k.gltf" % [id, id]), id)
+		assert_string_contains(licenses, "`%s`" % id)
+	assert_gte(models, 9)

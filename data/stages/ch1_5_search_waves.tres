@@ -9,50 +9,50 @@
 [ext_resource type="PackedScene" path="res://scenes/enemies/infected/crawler.tscn" id="7_u41jx"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/infected/screamer.tscn" id="8_qx7yg"]
 
-[sub_resource type="Resource" id="Resource_f7qta"]
+[sub_resource type="Resource" id="Resource_7jdtr"]
 script = ExtResource("3_2fpo4")
 enemy_scene = ExtResource("4_aq11o")
 count = 4
 spawn_interval = 3.0
 
-[sub_resource type="Resource" id="Resource_5lb2v"]
+[sub_resource type="Resource" id="Resource_jidq8"]
 script = ExtResource("3_2fpo4")
 enemy_scene = ExtResource("5_8ttcd")
 count = 2
 start_delay = 4.0
 spawn_interval = 4.0
 
-[sub_resource type="Resource" id="Resource_nlf1s"]
+[sub_resource type="Resource" id="Resource_2fpo4"]
 script = ExtResource("2_jidq8")
-entries = Array[ExtResource("3_2fpo4")]([SubResource("Resource_f7qta"), SubResource("Resource_5lb2v")])
+entries = Array[ExtResource("3_2fpo4")]([SubResource("Resource_7jdtr"), SubResource("Resource_jidq8")])
 
-[sub_resource type="Resource" id="Resource_2pvkq"]
+[sub_resource type="Resource" id="Resource_aq11o"]
 script = ExtResource("3_2fpo4")
 enemy_scene = ExtResource("6_3b2mj")
 count = 3
 spawn_interval = 2.0
 
-[sub_resource type="Resource" id="Resource_j6l3q"]
+[sub_resource type="Resource" id="Resource_8ttcd"]
 script = ExtResource("3_2fpo4")
 enemy_scene = ExtResource("7_u41jx")
 count = 4
 start_delay = 2.0
 spawn_interval = 2.0
 
-[sub_resource type="Resource" id="Resource_b4h4d"]
+[sub_resource type="Resource" id="Resource_3b2mj"]
 script = ExtResource("3_2fpo4")
 enemy_scene = ExtResource("8_qx7yg")
 count = 1
 start_delay = 6.0
 spawn_interval = 1.0
 
-[sub_resource type="Resource" id="Resource_cc2kd"]
+[sub_resource type="Resource" id="Resource_u41jx"]
 script = ExtResource("2_jidq8")
-entries = Array[ExtResource("3_2fpo4")]([SubResource("Resource_2pvkq"), SubResource("Resource_j6l3q"), SubResource("Resource_b4h4d")])
+entries = Array[ExtResource("3_2fpo4")]([SubResource("Resource_aq11o"), SubResource("Resource_8ttcd"), SubResource("Resource_3b2mj")])
 
 [resource]
 script = ExtResource("1_7jdtr")
-waves = Array[ExtResource("2_jidq8")]([SubResource("Resource_nlf1s"), SubResource("Resource_cc2kd")])
+waves = Array[ExtResource("2_jidq8")]([SubResource("Resource_2fpo4"), SubResource("Resource_u41jx")])
 first_wave_delay = 8.0
 intermission = 11.0
 max_active_enemies = 10

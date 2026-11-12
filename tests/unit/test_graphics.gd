@@ -98,6 +98,9 @@ func test_manifest_assets_exist_and_are_licensed() -> void:
 		if asset["type"] == "hdri":
 			assert_true(ResourceLoader.exists("res://assets/hdri/%s_%s.hdr" % [id, asset["resolution"]]), id)
 			continue
+		if asset["type"] == "model":
+			assert_true(ResourceLoader.exists("res://assets/models/%s/%s_%s.gltf" % [id, id, asset["resolution"]]), id)
+			continue
 		for suffix: String in ["diff", "nor_gl", "arm"]:
 			var path: String = "res://assets/textures/%s/%s_%s_%s.jpg" % [id, id, suffix, asset["resolution"]]
 			assert_true(ResourceLoader.exists(path), path)
