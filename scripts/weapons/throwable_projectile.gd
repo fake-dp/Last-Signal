@@ -15,6 +15,11 @@ var _burn_left: float = 0.0
 var _burn_tick: float = 0.0
 var _flash_left: float = 0.0
 var _sight_query: PhysicsRayQueryParameters3D
+var _explosion_fx: FxBurst
+var _burn_fx: FxBurst
+
+const EXPLOSION_FX: PackedScene = preload("res://scenes/effects/explosion.tscn")
+const BURN_FX: PackedScene = preload("res://scenes/effects/flames.tscn")
 
 @onready var _body_mesh: MeshInstance3D = $BodyMesh
 @onready var _flash: MeshInstance3D = $Flash
@@ -30,6 +35,12 @@ func _ready() -> void:
 	_sight_query.collision_mask = PhysicsLayers.WORLD | PhysicsLayers.GATE
 	_flash.top_level = true
 	_fire.top_level = true
+	_explosion_fx = EXPLOSION_FX.instantiate()
+	_explosion_fx.top_level = true
+	add_child(_explosion_fx)
+	_burn_fx = BURN_FX.instantiate()
+	_burn_fx.top_level = true
+	add_child(_burn_fx)
 	_set_idle()
 
 
@@ -76,6 +87,7 @@ func _physics_process(delta: float) -> void:
 			_damage_area(_fire.global_position, data.burn_radius, data.burn_damage, data.burn_damage, false)
 		if _burn_left <= 0.0:
 			_fire.visible = false
+			_burn_fx.set_flowing(false)
 	if _flash_left <= 0.0 and _burn_left <= 0.0:
 		_set_idle()
 		finished.emit(self)
@@ -102,11 +114,16 @@ func _explode() -> void:
 	_flash.global_position = center
 	_flash.scale = Vector3.ONE * data.radius
 	_flash.visible = not Settings.reduce_flashes
+	_explosion_fx.tint(data.effect_color)
+	_explosion_fx.play(center)
 	if data.burn_duration > 0.0:
 		_burn_left = data.burn_duration
 		_burn_tick = data.burn_tick
 		_fire.global_transform = Transform3D(Basis.IDENTITY.scaled(Vector3(data.burn_radius, 1.0, data.burn_radius)), center)
 		_fire.visible = true
+		_burn_fx.global_transform = Transform3D(Basis.IDENTITY.scaled(Vector3(data.burn_radius, 1.0, data.burn_radius)), center)
+		_burn_fx.tint(data.effect_color)
+		_burn_fx.set_flowing(true)
 
 
 ## 반경 안의 적과 플레이어에게 피해를 준다. 던진 사람은 배율만큼만 받는다. 벽 뒤는 맞지 않는다.
@@ -156,5 +173,7 @@ func _set_idle() -> void:
 	_body_mesh.visible = false
 	_flash.visible = false
 	_fire.visible = false
+	if _burn_fx != null:
+		_burn_fx.set_flowing(false)
 	_collision.set_deferred(&"disabled", true)
 	set_physics_process(false)

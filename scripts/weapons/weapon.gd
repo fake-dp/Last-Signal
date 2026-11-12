@@ -13,6 +13,8 @@ signal reload_started(duration: float)
 signal reload_finished
 ## 사격이 Hitbox에 맞았다.
 signal hit_landed(zone: Hitbox.Zone, killed: bool)
+## 탄 한 발이 날아간 끝점(착탄점, 아무것도 안 맞았으면 사거리 끝) — 예광용.
+signal shot_traced(to: Vector3)
 
 @export var data: WeaponData
 
@@ -259,8 +261,10 @@ func _cast_shot() -> void:
 
 	var hit: Dictionary = aim_source.get_world_3d().direct_space_state.intersect_ray(_ray_query)
 	if hit.is_empty():
+		shot_traced.emit(_ray_query.to)
 		return
 	var hit_position: Vector3 = hit["position"]
+	shot_traced.emit(hit_position)
 	var hit_normal: Vector3 = hit["normal"]
 	var collider: Object = hit["collider"]
 	var surface: StringName = &"default"

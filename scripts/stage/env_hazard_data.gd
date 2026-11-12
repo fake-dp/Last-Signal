@@ -14,6 +14,8 @@ extends Resource
 @export var hurts_enemies: bool = true
 ## 켜질 때의 소리 id(SoundBank).
 @export var sound: StringName = &""
+## 켜져 있는 동안 나오는 파티클(FxBurst 씬).
+@export var effect: PackedScene
 @export_group("표시")
 @export var idle_color: Color = Color(1, 1, 1, 0.0)
 @export var warn_color: Color = Color(1, 1, 1, 0.2)

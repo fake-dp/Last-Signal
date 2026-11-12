@@ -28,6 +28,10 @@ signal throwables_changed(primary_name: String, primary_count: int, secondary_na
 signal hit_confirmed(zone: int, killed: bool)
 ## 탄이 표면에 맞았을 때 (착탄 이펙트용). surface는 표면 재질 태그.
 signal bullet_impact(position: Vector3, normal: Vector3, surface: StringName)
+## 탄피가 튀어나온다(EffectsPool). at 은 배출구의 위치·방향, direction 은 날아가는 방향.
+signal casing_ejected(at: Transform3D, direction: Vector3)
+## 총알이 지나간 자리(예광). 총구에서 착탄점까지.
+signal tracer_fired(from: Vector3, to: Vector3)
 ## 총성 등 AI가 들을 수 있는 소리 (M2 감지에서 사용).
 signal noise_emitted(position: Vector3, loudness: float)
 

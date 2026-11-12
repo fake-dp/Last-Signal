@@ -102,6 +102,8 @@ ASSETS_LICENSE.md
 - 투사체 무기(유탄 발사기): `WeaponData.projectile`에 `ThrowableData`를 넣으면 히트스캔 대신 그 투사체를 쏜다. 던져진 물체는 쏜 사람 아래에 두고 돌려쓴다.
 - 로직(`Weapon`)과 모형(`WeaponViewmodel`)을 분리한다. `Weapon`은 씬 트리 없이 `tick()`만으로 돌아 테스트·적 AI에서 재사용한다.
 - 착탄: 표면 재질 태그 → 데칼·파티클·소리 선택. 데칼은 풀링(최대 개수 제한).
+- 이펙트(다듬기 ②): `EffectsPool`(StageKit)이 `EventBus.casing_ejected` / `tracer_fired` / `bullet_impact`를 듣고 탄피 · 예광 · 착탄 파편을 풀에서 꺼내 쓴다(수치는 `data/effects/effects.tres`). 뷰모델이 `Weapon.fired` / `shot_traced`를 받아 총구(`Muzzle`)와 배출구(`Eject`) 위치로 이벤트를 낸다. 파티클 묶음은 `FxBurst` 씬(`scenes/effects/`) — 한 번 터지는 것은 `play()`, 계속 나오는 것은 `set_flowing()`. 폭발 · 불길은 `ThrowableProjectile`, 가스는 `AreaHazard`, 증기 · 누전은 `EnvHazardData.effect`.
+- 총기 모형(임시): `tools/greybox/gen_weapon_scenes.py`가 조각(상자 · 원통)과 양팔을 배치한 씬을 만든다.
 
 ### 3.4 피격 · 데미지
 - `Hitbox`(Area3D 또는 본 부착 콜리전) + `HitboxType`(HEAD/BODY/LIMB).

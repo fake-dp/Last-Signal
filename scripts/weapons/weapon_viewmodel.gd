@@ -5,6 +5,8 @@ extends Node3D
 
 @export var weapon: Weapon
 @export var muzzle_flash: Node3D
+## 탄피가 나오는 자리(없으면 탄피를 내보내지 않는다). +X 가 튀어나가는 방향.
+@export var eject_point: Node3D
 
 var _kick: float = 0.0
 var _sway: Vector2 = Vector2.ZERO
@@ -15,6 +17,7 @@ var _flash_timer: float = 0.0
 
 func _ready() -> void:
 	weapon.fired.connect(_on_fired)
+	weapon.shot_traced.connect(_on_shot_traced)
 	if muzzle_flash != null:
 		muzzle_flash.visible = false
 	if weapon.data != null:
@@ -67,4 +70,13 @@ func _on_fired() -> void:
 	if muzzle_flash != null and not Settings.reduce_flashes:
 		muzzle_flash.visible = true
 		muzzle_flash.rotation.z = weapon.rng.randf() * TAU
+		muzzle_flash.scale = Vector3.ONE * weapon.rng.randf_range(0.8, 1.25)
 		_flash_timer = weapon.data.muzzle_flash_time
+	if eject_point != null and weapon.data.ejects_casing and is_visible_in_tree():
+		var out: Vector3 = eject_point.global_transform.basis.x + eject_point.global_transform.basis.y * 0.6
+		EventBus.casing_ejected.emit(eject_point.global_transform, out)
+
+
+func _on_shot_traced(to: Vector3) -> void:
+	if muzzle_flash != null and is_visible_in_tree():
+		EventBus.tracer_fired.emit(muzzle_flash.global_position, to)

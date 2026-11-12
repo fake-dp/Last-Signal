@@ -15,6 +15,7 @@ var state: State = State.IDLE
 var _timer: float = 0.0
 var _tick: float = 0.0
 var _material: StandardMaterial3D
+var _fx: FxBurst
 
 
 func _ready() -> void:
@@ -31,6 +32,11 @@ func _ready() -> void:
 	instance.material_override = _material
 	instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(instance)
+	if data.effect != null:
+		_fx = data.effect.instantiate()
+		add_child(_fx)
+		_fx.position = Vector3(0.0, 0.1, 0.0)
+		_fx.set_box(Vector3(size.x * 0.5, 0.05, size.z * 0.5))
 	EventBus.checkpoint_restored.connect(_on_checkpoint_restored)
 	restart()
 
@@ -71,6 +77,8 @@ func _physics_process(delta: float) -> void:
 
 func _enter(next: State) -> void:
 	state = next
+	if _fx != null:
+		_fx.set_flowing(next == State.ACTIVE)
 	match next:
 		State.IDLE:
 			_timer = data.idle_time

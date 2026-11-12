@@ -12,6 +12,8 @@
 [ext_resource type="PackedScene" path="res://scenes/ui/post_process.tscn" id="10_post"]
 [ext_resource type="Script" path="res://scripts/ui/debug_overlay.gd" id="11_debug"]
 [ext_resource type="Script" path="res://scripts/combat/hazard_pool.gd" id="12_hazard"]
+[ext_resource type="Script" path="res://scripts/effects/effects_pool.gd" id="13_effects"]
+[ext_resource type="Resource" path="res://data/effects/effects.tres" id="14_effects_data"]
 
 [node name="StageKit" type="Node"]
 script = ExtResource("1_kit")
@@ -25,6 +27,10 @@ pool = NodePath("../EnemyPool")
 
 [node name="HazardPool" type="Node3D" parent="."]
 script = ExtResource("12_hazard")
+
+[node name="EffectsPool" type="Node3D" parent="."]
+script = ExtResource("13_effects")
+data = ExtResource("14_effects_data")
 
 [node name="ImpactPool" type="Node3D" parent="."]
 script = ExtResource("4_impact")

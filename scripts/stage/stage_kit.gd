@@ -5,6 +5,7 @@ extends Node
 
 @onready var pool: EnemyPool = $EnemyPool
 @onready var director: WaveDirector = $WaveDirector
+@onready var effects: EffectsPool = $EffectsPool
 @onready var hud: Hud = $Hud
 @onready var briefing: BriefingScreen = $BriefingScreen
 @onready var result: ResultScreen = $ResultScreen

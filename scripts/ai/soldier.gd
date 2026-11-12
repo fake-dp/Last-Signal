@@ -308,6 +308,7 @@ func _fire_shot() -> void:
 	_shot_query.from = origin
 	_shot_query.to = origin + direction * soldier.weapon_range
 	var hit: Dictionary = get_world_3d().direct_space_state.intersect_ray(_shot_query)
+	EventBus.tracer_fired.emit(origin, _shot_query.to if hit.is_empty() else (hit["position"] as Vector3))
 	if hit.is_empty():
 		return
 	if hit["collider"] == target:

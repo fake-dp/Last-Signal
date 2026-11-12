@@ -8,6 +8,9 @@ var _data: HazardData
 var _time_left: float = 0.0
 var _tick: float = 0.0
 var _material: StandardMaterial3D
+var _fx: FxBurst
+
+const GAS_FX: PackedScene = preload("res://scenes/effects/gas.tscn")
 
 @onready var _mesh: MeshInstance3D = $Mesh
 
@@ -17,6 +20,9 @@ func _ready() -> void:
 	_material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	_material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	_mesh.material_override = _material
+	_fx = GAS_FX.instantiate()
+	add_child(_fx)
+	_fx.position = Vector3(0.0, 0.3, 0.0)
 	visible = false
 	set_physics_process(false)
 
@@ -28,6 +34,9 @@ func start(data: HazardData, at: Vector3) -> void:
 	_material.albedo_color = data.color
 	global_position = at
 	_mesh.scale = Vector3(data.radius, 1.0, data.radius)
+	_fx.scale = Vector3(data.radius, 1.0, data.radius)
+	_fx.tint(data.color)
+	_fx.set_flowing(true)
 	is_active = true
 	visible = true
 	set_physics_process(true)
@@ -35,6 +44,8 @@ func start(data: HazardData, at: Vector3) -> void:
 
 func stop() -> void:
 	is_active = false
+	if _fx != null:
+		_fx.set_flowing(false)
 	visible = false
 	set_physics_process(false)
 
