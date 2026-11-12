@@ -38,6 +38,7 @@
 - `-s`로 실행하는 스크립트는 컴파일 시점에 오토로드 이름(EventBus 등)을 모른다 → 도구 스크립트에서는 오토로드·오토로드를 쓰는 클래스를 정적으로 참조하지 않는다.
 - 소리는 `python3 tools/gen_audio.py`(음원 합성 + `data/audio/sound_bank.tres`), 도전 과제·수집품은 `python3 tools/gen_stage_extras.py`(`data/story/stage_extras.tres`)로 만든다. 맵을 다시 생성했으면 수집품 위치 때문에 뒤의 것도 다시 돌린다.
 - 배포 빌드는 `tools/export.sh`(세 플랫폼 내보내기 → 리눅스 빌드로 모든 씬을 여는 점검 → `builds/*.zip`). 결과물은 커밋하지 않는다. itch.io 자료는 `store/`(Godot 이 임포트하지 않게 `.gdignore`가 있다).
+- 적 모형은 상자 조각을 `BodyModel`이 둥글게 다듬고 `BodyAnimator`가 팔다리를 움직인다(수치는 `EnemyData`의 "모형 · 움직임"). 한눈에 보려면 `tools/screenshot.sh res://scenes/dev/enemy_lineup.tscn artifacts/models.png --frames=47`.
 - 3장 실험체·최종 보스의 상자 모형 씬은 `python3 tools/greybox/gen_creature_scenes.py`로 만든다.
 - 적 스크립트에서 플레이어 쪽 클래스(`PlayerFlashlight` 등)를 타입으로 참조하지 않는다(카탈로그를 거치는 순환 참조로 임포트가 깨진다). `target.get(&"flashlight")`처럼 값으로 읽는다.
 - 전체 테스트는 약 7분 걸린다. 도구 호출 제한(10분)에 가까우므로 로그를 파일로 받고, 고치는 동안에는 `-gselect=test_creatures`처럼 일부만 돌린다.

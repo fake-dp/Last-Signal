@@ -34,6 +34,7 @@ var _sight_query: PhysicsRayQueryParameters3D
 var _exploded: bool = false
 var _scream_cooldown: float = 0.0
 var _growl_timer: float = 0.0
+var _animator: BodyAnimator
 
 @onready var health: HealthComponent = $HealthComponent
 @onready var _agent: NavigationAgent3D = $NavigationAgent3D
@@ -52,6 +53,9 @@ func _ready() -> void:
 		if child is MeshInstance3D:
 			var is_accent: bool = child.name.begins_with("Armor") or child.name.begins_with("Tumor")
 			(child as MeshInstance3D).material_override = accent if is_accent else _material
+	if data.dress_model:
+		BodyModel.dress(_visual, data, _material, accent)
+	_animator = BodyAnimator.new(_visual, data)
 	health.damaged.connect(_on_damaged)
 	health.died.connect(_on_died)
 	_sight_query = PhysicsRayQueryParameters3D.new()
@@ -76,6 +80,7 @@ func activate(spawn_position: Vector3, new_target: Node3D, idle: bool = false, f
 	reset_physics_interpolation()
 	_visual.rotation = Vector3.ZERO
 	_visual.scale = Vector3.ONE
+	_animator.reset()
 	_material.albedo_color = data.color
 	health.setup(data.max_health * GameState.rules().enemy_health_multiplier)
 	collision_layer = _body_layer
@@ -162,6 +167,7 @@ func _physics_process(delta: float) -> void:
 		State.ABILITY:
 			desired = _process_ability(delta)
 		State.DEAD:
+			_animator.update(delta, 0.0, false, false)
 			return
 
 	var horizontal: Vector3 = Vector3(velocity.x, 0.0, velocity.z).move_toward(desired, data.acceleration * delta)
@@ -170,6 +176,7 @@ func _physics_process(delta: float) -> void:
 	if not is_on_floor():
 		velocity.y -= _gravity * delta
 	move_and_slide()
+	_animator.update(delta, Vector2(velocity.x, velocity.z).length(), state == State.ATTACK and not _attack_landed, true)
 
 
 ## 쫓아오는 동안 가끔 울음소리를 낸다(가까이 있을 때만) — 소리로 방향을 알 수 있게.

@@ -16,6 +16,23 @@ extends Resource
 ## 처치 시 크레딧.
 @export var credit_reward: int = 0
 
+@export_group("모형 · 움직임")
+## 상자 모형을 코드로 다듬는다(BodyModel). 실제 모델을 넣은 씬은 false.
+@export var dress_model: bool = true
+## 눈의 색. 알파가 0이면 눈을 만들지 않는다.
+@export var eye_color: Color = Color(0, 0, 0, 0)
+## 한 걸음 주기(양발 한 번씩)에 가는 거리(m). 0이면 팔다리가 움직이지 않는다.
+@export var stride_length: float = 0.0
+## 최고 속도로 걸을 때 다리·팔이 흔들리는 각도(도).
+@export var leg_swing: float = 0.0
+@export var arm_swing: float = 0.0
+## 늘어뜨린 팔을 앞으로 들고 있는 각도(도) — 총을 든 자세.
+@export var arm_raise: float = 0.0
+## 공격 동작 때 팔을 더 드는 각도(도).
+@export var attack_arm_raise: float = 0.0
+## 자세가 바뀌는 속도(1/초).
+@export var pose_blend_speed: float = 6.0
+
 @export_group("이동")
 @export var move_speed: float = 0.0
 @export var acceleration: float = 0.0

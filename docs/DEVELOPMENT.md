@@ -132,6 +132,7 @@ ASSETS_LICENSE.md
     - `Hive` — 이동 처리를 하지 않는다. `reinforce_at_self`로 `WaveDirector`가 증원을 제 옆에 내놓게 한다.
   - `ProjectileLauncher`(`scripts/ai/projectile_launcher.gd`): 적이 쓰는 투사체 풀. 물리 엔진의 기본 감쇠를 보정해 목표 지점에 떨어지게 던진다.
   - 플레이어 스크립트(`PlayerFlashlight` 등)를 적 스크립트에서 타입으로 참조하지 않는다 — 카탈로그 → 스테이지 → 적 씬 → 플레이어 → 카탈로그로 순환 참조가 생긴다. `target.get(&"flashlight")`처럼 값으로 읽는다.
+- 모형(임시): 적 씬은 이름 붙은 상자 조각(Head · Torso · Arm* · Leg* · Armor* · Tumor*) + 같은 이름의 Hitbox 로 돼 있다. `Enemy._ready`에서 `BodyModel.dress`가 조각을 둥근 메시로 바꾸고 손·발·눈·헬멧을 붙이며, `BodyAnimator`가 매 틱 팔다리를 관절 기준으로 돌린다. 판정은 자세(든 팔 · 공격)만 따라간다 — 걸음마다 옮기면 물리 비용이 두 배다. `EnemyData.dress_model = false`면 건너뛴다(실제 모델용).
 - 감지: 시야각 + 거리 + 소리(총성 이벤트) 기반. 잠입 국면에서 경계 게이지.
 - 보스: 단계(Phase)별 상태 기계 + 약점 Hitbox.
   - 브루트(`scripts/ai/brute.gd`, `Enemy` 상속 + `BruteData`): 체력 비율로 단계가 오른다. 0단계 휘두른 뒤 빈틈 → 1단계 돌진(벽·기둥에 부딪히면 기절) → 2단계 광폭화(속도 증가, 증원 호출). `Enemy`의 `_try_ability` / `_process_ability` / `_after_attack` / `_move_speed` 훅을 덮어쓴다.
