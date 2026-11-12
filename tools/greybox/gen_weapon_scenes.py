@@ -22,7 +22,8 @@ MATERIALS = {
     "wood": ("Color(0.3, 0.19, 0.11, 1)", 0.0, 0.7),
     "olive": ("Color(0.2, 0.23, 0.16, 1)", 0.0, 0.85),
     "sleeve": ("Color(0.22, 0.25, 0.19, 1)", 0.0, 0.95),
-    "glove": ("Color(0.07, 0.07, 0.075, 1)", 0.0, 0.9),
+    "glove": ("Color(0.46, 0.39, 0.27, 1)", 0.0, 0.85),
+    "glove_pad": ("Color(0.2, 0.19, 0.17, 1)", 0.0, 0.8),
     "red": ("Color(0.55, 0.1, 0.08, 1)", 0.0, 0.7),
 }
 
@@ -97,13 +98,49 @@ class Gun:
                           f"height = {fmt(radius * 2)}", "radial_segments = 10", "rings = 5"])
         self._node(name, mid, xform(IDENTITY, pos))
 
+    def right_hand(self, grip):
+        """손잡이를 쥔 오른손: 손바닥은 손잡이 뒤, 세 손가락은 앞을 감고, 검지는 방아쇠 쪽으로 뻗고, 엄지는 왼쪽에 걸친다."""
+        x, y, z = grip
+        self.box("HandRightPalm", (0.052, 0.082, 0.034), (x + 0.004, y - 0.004, z + 0.03), "glove")
+        self.box("HandRightKnuckles", (0.056, 0.03, 0.03), (x + 0.004, y + 0.03, z + 0.022), "glove_pad")
+        for i in range(3):
+            self.box(f"HandRightFinger{i}", (0.058, 0.019, 0.022), (x + 0.002, y + 0.008 - i * 0.023, z - 0.026), "glove")
+        self.box("HandRightIndex", (0.017, 0.017, 0.066), (x + 0.024, y + 0.036, z - 0.03), "glove")
+        self.box("HandRightThumb", (0.018, 0.02, 0.052), (x - 0.026, y + 0.03, z - 0.004), "glove")
+        wrist = (x + 0.01, y - 0.02, z + 0.06)
+        self.limb("WristRight", (wrist[0], wrist[1], wrist[2] - 0.01), (wrist[0] + 0.012, wrist[1] - 0.018, wrist[2] + 0.03), 0.036, "glove_pad")
+        self.limb("ArmRight", (wrist[0] + 0.012, wrist[1] - 0.02, wrist[2] + 0.035), (x + 0.13, y - 0.2, z + 0.4), 0.043, "sleeve")
+
+    def support_hand(self, support):
+        """총열덮개를 아래에서 받친 왼손: 손바닥이 밑을 받치고 네 손가락이 오른쪽으로 감아 올라온다."""
+        x, y, z = support
+        self.box("HandLeftPalm", (0.062, 0.03, 0.088), (x - 0.004, y - 0.04, z), "glove")
+        for i in range(4):
+            self.box(f"HandLeftFinger{i}", (0.02, 0.056, 0.019), (x + 0.03, y - 0.014, z - 0.033 + i * 0.022), "glove")
+        self.box("HandLeftSide", (0.022, 0.052, 0.086), (x - 0.036, y - 0.02, z), "glove")
+        self.box("HandLeftThumb", (0.02, 0.022, 0.07), (x - 0.036, y + 0.014, z - 0.022), "glove")
+        wrist = (x - 0.02, y - 0.05, z + 0.05)
+        self.limb("WristLeft", wrist, (wrist[0] - 0.02, wrist[1] - 0.012, wrist[2] + 0.035), 0.036, "glove_pad")
+        self.limb("ArmLeft", (wrist[0] - 0.024, wrist[1] - 0.016, wrist[2] + 0.04), (x - 0.27, y - 0.21, z + 0.52), 0.043, "sleeve")
+
+    def wrap_hand(self, grip):
+        """권총: 왼손이 오른손을 감싸 쥔다."""
+        x, y, z = grip
+        self.box("HandLeftPalm", (0.03, 0.08, 0.05), (x - 0.04, y - 0.012, z + 0.012), "glove")
+        for i in range(3):
+            self.box(f"HandLeftFinger{i}", (0.07, 0.018, 0.02), (x - 0.004, y + 0.002 - i * 0.023, z - 0.044), "glove")
+        self.box("HandLeftThumb", (0.018, 0.02, 0.06), (x - 0.03, y + 0.046, z - 0.02), "glove")
+        wrist = (x - 0.05, y - 0.03, z + 0.05)
+        self.limb("WristLeft", wrist, (wrist[0] - 0.02, wrist[1] - 0.014, wrist[2] + 0.03), 0.036, "glove_pad")
+        self.limb("ArmLeft", (wrist[0] - 0.024, wrist[1] - 0.018, wrist[2] + 0.035), (x - 0.26, y - 0.21, z + 0.46), 0.043, "sleeve")
+
     def arms(self, grip, support):
-        """오른손은 손잡이, 왼손은 총열덮개를 쥔다. 팔뚝은 화면 아래 바깥으로 뻗는다."""
-        self.ball("HandRight", 0.034, grip, "glove")
-        self.limb("ArmRight", (grip[0] + 0.02, grip[1] - 0.03, grip[2] + 0.04), (grip[0] + 0.13, grip[1] - 0.2, grip[2] + 0.38), 0.04, "sleeve")
+        """오른손은 손잡이, 왼손은 총열덮개를 쥔다(권총은 support 없이 두 손으로 감싼다). 팔뚝은 화면 아래 바깥으로 뻗는다."""
+        self.right_hand(grip)
         if support is not None:
-            self.ball("HandLeft", 0.034, support, "glove")
-            self.limb("ArmLeft", (support[0] - 0.03, support[1] - 0.03, support[2] + 0.04), (support[0] - 0.26, support[1] - 0.2, support[2] + 0.5), 0.04, "sleeve")
+            self.support_hand(support)
+        else:
+            self.wrap_hand(grip)
 
     def iron_sights(self, sight_y, rear_z, front_z, base_y):
         """가늠자(두 기둥)와 가늠쇠. 윗면이 sight_y 에 온다."""
@@ -188,8 +225,6 @@ def pistol():
     g.box("EjectPort", (0.004, 0.016, 0.04), (0.0155, 0.062, -0.02), "polymer")
     g.iron_sights(sy, 0.06, -0.12, 0.074)
     g.arms((0, -0.02, 0.06), None)
-    g.limb("ArmLeft", (-0.03, -0.06, 0.09), (-0.24, -0.24, 0.5), 0.04, "sleeve")
-    g.ball("HandLeft", 0.034, (-0.012, -0.045, 0.07), "glove")
     g.write(-0.14, (0.03, 0.062, -0.02), 0.7)
 
 

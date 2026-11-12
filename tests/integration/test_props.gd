@@ -150,3 +150,35 @@ func test_containers_are_tinted_and_ribbed_and_tanks_are_round() -> void:
 	assert_null(tank.get_node_or_null("Mesh"))
 	assert_true((tank.get_node("Glass") as MeshInstance3D).mesh is CylinderMesh)
 	assert_not_null(tank.get_node_or_null("Specimen"), "안에 무언가 떠 있다")
+
+
+func test_leftover_boxes_become_models() -> void:
+	# [스테이지, 상자 이름, 있어야 하는 조각, 상자(Mesh)가 남는가]
+	var cases: Array = [
+		["ch2_5/ch2_5", "Tent0", "Roof", false],
+		["ch2_3/ch2_3", "Generator", "Housing", false],
+		["ch2_3/ch2_3", "DishWest", "Dish", false],
+		["ch2_3/ch2_3", "AntennaMast", "Beacon", false],
+		["ch2_1/ch2_1", "HeliBody", "Cockpit", false],
+		["ch2_1/ch2_1", "FallenLog", "Trunk", false],
+		["ch2_2/ch2_2", "Well", "Ring", false],
+		["ch2_2/ch2_2", "CartA", "Wheel00", false],
+		["ch1_1/ch1_1", "Fountain", "Column", true],
+		["ch1_1/ch1_1", "MainGate", "Slats", true],
+		["ch1_4/ch1_4", "Turnstile0", "Bar0", false],
+		["ch3_1/ch3_1", "DriftA0", "Mound", false],
+		["ch3_4/ch3_4", "Chiller0", "FanRing", false],
+		["ch3_4/ch3_4", "PipeValveA", "Wheel", false],
+		["ch3_f/ch3_f", "ContainmentWest", "Window0", false],
+	]
+	var opened: Dictionary = {}
+	for case: Array in cases:
+		if not opened.has(case[0]):
+			opened[case[0]] = await _open("res://scenes/stages/%s.tscn" % case[0])
+		var body: Node = (opened[case[0]] as Node).get_node_or_null("Navigation/Geometry/%s" % case[1])
+		assert_not_null(body, case[1])
+		if body == null:
+			continue
+		assert_not_null(body.get_node_or_null(case[2]), "%s/%s" % [case[1], case[2]])
+		assert_eq(body.get_node_or_null("Mesh") != null, case[3], "%s: 상자" % case[1])
+		assert_not_null(body.get_node_or_null("CollisionShape3D"), "%s: 충돌은 상자 그대로" % case[1])

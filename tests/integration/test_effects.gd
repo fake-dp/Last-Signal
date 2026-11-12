@@ -38,6 +38,9 @@ func test_every_weapon_model_has_its_working_parts_and_lined_up_sights() -> void
 		assert_false(view.muzzle_flash.visible, "%s: 쏘기 전에는 화염이 보이지 않는다" % id)
 		assert_not_null(view.get_node_or_null("ArmRight"), "%s: 오른팔" % id)
 		assert_not_null(view.get_node_or_null("ArmLeft"), "%s: 왼팔" % id)
+		# 손은 손바닥 · 손가락 · 엄지로 총을 쥔다(두 손 모두).
+		for part: String in ["HandRightPalm", "HandRightFinger0", "HandRightIndex", "HandRightThumb", "HandLeftPalm", "HandLeftFinger0", "HandLeftThumb"]:
+			assert_not_null(view.get_node_or_null(part), "%s: %s" % [id, part])
 		assert_gt(view.get_child_count(), 12, "%s: 조각 수" % id)
 		# 조준선(가늠자 윗면 또는 조준경 중심)이 조준 위치와 맞아야 조준했을 때 화면 한가운데에 온다.
 		var sight_line: float = -data.viewmodel_ads_position.y

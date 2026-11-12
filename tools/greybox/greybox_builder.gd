@@ -676,8 +676,30 @@ const CODE_RULES: Array = [
 	["^BusWreck", "bus"],
 	["^(Container|FreightCar|TrainCar)", "container"],
 	["^WaterTower", "tower"],
-	["(FuelTank|^Tank(West|East))", "tank"],
+	["(FuelTank|^Tank(West|East)|^CoolantTank)", "tank"],
 	["^SpecimenTank", "specimen"],
+	["^(Block|LabBlock|EscortBlock|RestStopAwning)", "building"],
+	["^Wreck", "truck"],
+	["Pillar", "pillar"],
+	["(ExitShutter|LiftDoor|VaultDoor|ShaftDoor|HangarDoor|FreightLift|LabGate|MainGate)", "door"],
+	["^Tent", "tent"],
+	["^Generator", "generator"],
+	["^(Chiller|RoofUnit)", "hvac"],
+	["^Dish", "dish"],
+	["Mast$", "mast"],
+	["^HeliBody", "heli"],
+	["^HeliTail", "heli_tail"],
+	["^Turnstile", "turnstile"],
+	["^Fountain", "fountain"],
+	["^Well", "well"],
+	["^Planter", "planter"],
+	["^Containment", "containment"],
+	["^PipeValve", "valve"],
+	["^FallenLog", "log"],
+	["^Drift", "drift"],
+	["Cart", "cart"],
+	["Table$", "table"],
+	["^LoadingDock", "dock"],
 ]
 var _shared: Dictionary = {}
 
@@ -731,6 +753,19 @@ func _dress_with_code(body: StaticBody3D, mesh: MeshInstance3D, size: Vector3) -
 				_drop(body, mesh)
 			"specimen":
 				_specimen(body, size)
+				_drop(body, mesh)
+			"pillar":
+				_pillar(body, size)
+			"door":
+				_door(body, size)
+			"fountain":
+				_fountain(body, size)
+			"planter":
+				_planter(body, size)
+			"dock":
+				_dock(body, size)
+			_:
+				call("_" + String(rule[1]), body, size)
 				_drop(body, mesh)
 		return true
 	return false
@@ -977,6 +1012,341 @@ func _specimen(body: StaticBody3D, size: Vector3) -> void:
 	inside.material = shape
 	var seed_value: int = hash(String(body.name))
 	_part(body, "Specimen", inside, Transform3D(Basis(Vector3.BACK, ((seed_value % 5) - 2) * 0.08), Vector3(0, 0.0, 0)))
+
+# ---- 남은 상자들: 기둥·문·천막·기계·잔해 ----
+
+func _at(x: float, y: float, z: float) -> Transform3D:
+	return Transform3D(Basis.IDENTITY, Vector3(x, y, z))
+
+
+## 긴 쪽(w)과 짧은 쪽(d)으로 적은 치수를 상자의 방향에 맞춘다.
+func _wd(wide_x: bool, w: float, y: float, d: float) -> Vector3:
+	return Vector3(w, y, d) if wide_x else Vector3(d, y, w)
+
+
+## 긴 쪽을 따라 눕힌 원통의 방향.
+func _lying(wide_x: bool) -> Basis:
+	return Basis(Vector3.BACK, PI * 0.5) if wide_x else Basis(Vector3.RIGHT, PI * 0.5)
+
+
+func _ball_mesh(radius: float, m: Material, half: bool = false) -> SphereMesh:
+	var key: String = "ball_%.3f_%s_%s" % [radius, half, m.resource_name]
+	if not _shared.has(key):
+		var mesh := SphereMesh.new()
+		mesh.radius = radius
+		mesh.height = radius if half else radius * 2.0
+		mesh.is_hemisphere = half
+		mesh.radial_segments = 16
+		mesh.rings = 8
+		mesh.material = m
+		_shared[key] = mesh
+	return _shared[key]
+
+
+func _prism(size: Vector3, m: Material) -> PrismMesh:
+	var mesh := PrismMesh.new()
+	mesh.size = size
+	mesh.material = m
+	return mesh
+
+
+func _dark() -> Material:
+	return _paint("trim", Color(0.12, 0.125, 0.135), 0.9)
+
+
+func _steel() -> Material:
+	return _paint("steel", Color(0.5, 0.52, 0.53), 0.45, 0.6)
+
+
+func _hazard() -> Material:
+	return _paint("hazard", Color(0.78, 0.6, 0.1), 0.7)
+
+
+## 기둥: 상자는 그대로, 받침·머리·경고 띠를 두른다.
+func _pillar(body: StaticBody3D, size: Vector3) -> void:
+	var ring := Vector3(size.x + 0.3, 0.4, size.z + 0.3)
+	_part(body, "Base", _box_mesh(ring, _dark()), _at(0, -size.y * 0.5 + 0.2, 0))
+	_part(body, "Capital", _box_mesh(ring, _dark()), _at(0, size.y * 0.5 - 0.2, 0))
+	_part(body, "Stripe", _box_mesh(Vector3(size.x + 0.04, 0.22, size.z + 0.04), _hazard()), _at(0, -size.y * 0.5 + 1.3, 0))
+
+
+## 문·셔터: 상자는 그대로, 문틀 · 가로 골 · 바닥 경고 띠 · 위쪽 표시등.
+func _door(body: StaticBody3D, size: Vector3) -> void:
+	var wide_x: bool = size.x >= size.z
+	var w: float = maxf(size.x, size.z)
+	var d: float = minf(size.x, size.z)
+	_part(body, "Lintel", _box_mesh(_wd(wide_x, w + 0.4, 0.35, d + 0.3), _dark()), _at(0, size.y * 0.5 - 0.1, 0))
+	for side: int in [-1, 1]:
+		var at: Vector3 = _wd(wide_x, side * (w * 0.5 + 0.05), 0, 0)
+		_part(body, "Post%d" % (side + 1), _box_mesh(_wd(wide_x, 0.3, size.y, d + 0.3), _dark()), Transform3D(Basis.IDENTITY, at))
+	var slats: Array = []
+	var lights: Array = []
+	var count: int = int((size.y - 0.9) / 0.4)
+	for face: int in [-1, 1]:
+		for i: int in count:
+			slats.append(Transform3D(Basis.IDENTITY, _wd(wide_x, 0, -size.y * 0.5 + 0.6 + i * 0.4, face * (d * 0.5 + 0.015))))
+		lights.append(Transform3D(Basis.IDENTITY, _wd(wide_x, 0, size.y * 0.5 - 0.1, face * (d * 0.5 + 0.16))))
+		_part(body, "Hazard%d" % (face + 1), _box_mesh(_wd(wide_x, w - 0.3, 0.3, 0.04), _hazard()),
+				Transform3D(Basis.IDENTITY, _wd(wide_x, 0, -size.y * 0.5 + 0.2, face * (d * 0.5 + 0.02))))
+	_many(body, "Slats", _box_mesh(_wd(wide_x, w - 0.3, 0.07, 0.05), _dark()), slats)
+	_many(body, "Lights", _box_mesh(_wd(wide_x, 0.5, 0.12, 0.06), _paint("lamp_red", Color(0.9, 0.12, 0.08), 0.4, 0.0, 2.0)), lights)
+
+
+## 천막: 천 벽 + 박공 지붕 + 어두운 입구.
+func _tent(body: StaticBody3D, size: Vector3) -> void:
+	var wide_x: bool = size.x >= size.z
+	var w: float = maxf(size.x, size.z)
+	var d: float = minf(size.x, size.z)
+	var canvas: Material = _paint("canvas_" + mood_name, Color(0.62, 0.64, 0.62) if mood_name == "snow" else Color(0.3, 0.33, 0.22), 0.95)
+	var wall_h: float = size.y * 0.58
+	_part(body, "Walls", _box_mesh(_wd(wide_x, w * 0.97, wall_h, d * 0.97), canvas), _at(0, -size.y * 0.5 + wall_h * 0.5, 0))
+	# 프리즘의 용마루는 z 방향이다 → 긴 쪽이 x 면 돌린다.
+	var roof_basis: Basis = Basis(Vector3.UP, PI * 0.5) if wide_x else Basis.IDENTITY
+	_part(body, "Roof", _prism(Vector3(d * 1.06, size.y - wall_h, w * 1.02), canvas), Transform3D(roof_basis, Vector3(0, size.y * 0.5 - (size.y - wall_h) * 0.5, 0)))
+	for side: int in [-1, 1]:
+		_part(body, "Flap%d" % (side + 1), _box_mesh(_wd(wide_x, 0.05, wall_h * 0.85, d * 0.3), _dark()),
+				Transform3D(Basis.IDENTITY, _wd(wide_x, side * (w * 0.485 + 0.01), -size.y * 0.5 + wall_h * 0.43, 0)))
+	_part(body, "Ridge", _box_mesh(_wd(wide_x, w * 1.04, 0.08, 0.08), _dark()), _at(0, size.y * 0.5, 0))
+
+
+## 발전기: 받침대 위의 몸통, 옆면 통풍구, 배기관, 조작반.
+func _generator(body: StaticBody3D, size: Vector3) -> void:
+	var wide_x: bool = size.x >= size.z
+	var w: float = maxf(size.x, size.z)
+	var d: float = minf(size.x, size.z)
+	var paint: Material = _paint("machine", Color(0.5, 0.43, 0.15), 0.7, 0.2)
+	_part(body, "Skid", _box_mesh(_wd(wide_x, w, 0.3, d), _dark()), _at(0, -size.y * 0.5 + 0.15, 0))
+	var body_h: float = size.y * 0.74
+	_part(body, "Housing", _box_mesh(_wd(wide_x, w * 0.94, body_h, d * 0.9), paint), _at(0, -size.y * 0.5 + 0.3 + body_h * 0.5, 0))
+	var vents: Array = []
+	for face: int in [-1, 1]:
+		for i: int in int(w * 0.94 / 1.5):
+			vents.append(Transform3D(Basis.IDENTITY, _wd(wide_x, -w * 0.47 + 0.9 + i * 1.5, -size.y * 0.5 + 0.3 + body_h * 0.55, face * (d * 0.45 + 0.01))))
+	_many(body, "Vents", _box_mesh(_wd(wide_x, 1.0, body_h * 0.5, 0.05), _dark()), vents)
+	for i: int in 2:
+		var at: Vector3 = _wd(wide_x, -w * 0.3 + i * 0.7, size.y * 0.5 - 0.15, d * 0.2)
+		_part(body, "Exhaust%d" % i, _cyl_mesh(0.14, size.y * 0.3, _dark()), Transform3D(Basis.IDENTITY, at))
+	_part(body, "Panel", _box_mesh(_wd(wide_x, 0.08, 0.9, 1.2), _dark()), Transform3D(Basis.IDENTITY, _wd(wide_x, w * 0.47 + 0.03, 0.1, 0)))
+	_part(body, "PanelLight", _box_mesh(_wd(wide_x, 0.05, 0.1, 0.3), _paint("lamp_green", Color(0.2, 0.9, 0.35), 0.4, 0.0, 2.0)),
+			Transform3D(Basis.IDENTITY, _wd(wide_x, w * 0.47 + 0.08, 0.35, 0)))
+	_part(body, "FuelTank", _cyl_mesh(d * 0.2, w * 0.3, _steel()), Transform3D(_lying(wide_x), _wd(wide_x, w * 0.25, size.y * 0.5 - d * 0.1, -d * 0.15)))
+
+
+## 냉각기·옥상 실외기: 몸통 + 위쪽 팬 + 옆 그릴.
+func _hvac(body: StaticBody3D, size: Vector3) -> void:
+	var shell: Material = _paint("hvac", Color(0.62, 0.64, 0.64), 0.6, 0.3)
+	_part(body, "Feet", _box_mesh(Vector3(size.x * 0.9, 0.2, size.z * 0.9), _dark()), _at(0, -size.y * 0.5 + 0.1, 0))
+	_part(body, "Shell", _box_mesh(Vector3(size.x * 0.96, size.y - 0.3, size.z * 0.96), shell), _at(0, 0.05, 0))
+	var fan_r: float = minf(size.x, size.z) * 0.36
+	_part(body, "FanRing", _cyl_mesh(fan_r, 0.16, _dark()), _at(0, size.y * 0.5 - 0.06, 0))
+	_part(body, "FanHub", _cyl_mesh(fan_r * 0.25, 0.2, _steel()), _at(0, size.y * 0.5 - 0.03, 0))
+	var grills: Array = []
+	for i: int in int((size.y - 0.8) / 0.22):
+		for face: int in [-1, 1]:
+			grills.append(_at(0, -size.y * 0.5 + 0.5 + i * 0.22, face * (size.z * 0.48 + 0.01)))
+	_many(body, "Grills", _box_mesh(Vector3(size.x * 0.8, 0.08, 0.04), _dark()), grills)
+
+
+## 위성 접시: 받침 + 기둥 + 기울어진 접시 + 급전부.
+func _dish(body: StaticBody3D, size: Vector3) -> void:
+	var r: float = minf(size.x, size.z) * 0.48
+	var white: Material = _paint("dish", Color(0.72, 0.73, 0.72), 0.6, 0.2)
+	_part(body, "Pedestal", _box_mesh(Vector3(size.x * 0.4, size.y * 0.3, size.z * 0.4), _dark()), _at(0, -size.y * 0.35, 0))
+	_part(body, "Mast", _cyl_mesh(0.16, size.y * 0.4, _steel()), _at(0, -size.y * 0.05, 0))
+	var tilt := Basis(Vector3.RIGHT, deg_to_rad(42.0))
+	var center := Vector3(0, size.y * 0.5 - r * 0.62, 0)
+	_part(body, "Dish", _cyl_mesh(r * 0.18, r * 0.42, white, r), Transform3D(tilt, center))
+	_part(body, "Feed", _cyl_mesh(0.04, r * 0.9, _dark()), Transform3D(tilt, center + tilt * Vector3(0, r * 0.5, 0)))
+	_part(body, "FeedHorn", _box_mesh(Vector3(0.18, 0.18, 0.18), _dark()), Transform3D(tilt, center + tilt * Vector3(0, r * 0.95, 0)))
+
+
+## 안테나·송신탑 기둥: 장대 + 가로대 + 꼭대기 경고등.
+func _mast(body: StaticBody3D, size: Vector3) -> void:
+	var thick: float = minf(size.x, size.z)
+	_part(body, "Pole", _cyl_mesh(thick * 0.22, size.y, _steel(), thick * 0.12), _at(0, 0, 0))
+	var bars: Array = []
+	for i: int in 3:
+		var y: float = size.y * (0.1 + i * 0.16)
+		bars.append(_at(0, y, 0))
+		bars.append(Transform3D(Basis(Vector3.UP, PI * 0.5), Vector3(0, y + 0.3, 0)))
+	_many(body, "Bars", _box_mesh(Vector3(thick * (2.6), 0.07, 0.07), _steel()), bars)
+	_part(body, "Beacon", _ball_mesh(0.14, _paint("lamp_red", Color(0.9, 0.12, 0.08), 0.4, 0.0, 2.0)), _at(0, size.y * 0.5 + 0.1, 0))
+
+
+## 추락한 헬기 동체: 몸통 · 조종석 유리 · 엔진 덮개 · 처진 날개 · 착륙대.
+func _heli(body: StaticBody3D, size: Vector3) -> void:
+	var wide_x: bool = size.x >= size.z
+	var w: float = maxf(size.x, size.z)
+	var d: float = minf(size.x, size.z)
+	var hull: Material = _paint("heli", Color(0.2, 0.24, 0.19), 0.75, 0.2)
+	var glass: Material = _paint("glass_dark", Color(0.05, 0.07, 0.09), 0.15, 0.4)
+	_part(body, "Fuselage", _box_mesh(_wd(wide_x, w * 0.62, size.y * 0.62, d * 0.82), hull), Transform3D(Basis.IDENTITY, _wd(wide_x, w * 0.08, 0.0, 0)))
+	_part(body, "Cockpit", _box_mesh(_wd(wide_x, w * 0.2, size.y * 0.5, d * 0.74), glass), Transform3D(Basis.IDENTITY, _wd(wide_x, -w * 0.32, -size.y * 0.05, 0)))
+	_part(body, "Nose", _box_mesh(_wd(wide_x, w * 0.08, size.y * 0.3, d * 0.6), hull), Transform3D(Basis.IDENTITY, _wd(wide_x, -w * 0.45, -size.y * 0.14, 0)))
+	_part(body, "Engine", _box_mesh(_wd(wide_x, w * 0.36, size.y * 0.2, d * 0.5), hull), Transform3D(Basis.IDENTITY, _wd(wide_x, w * 0.1, size.y * 0.38, 0)))
+	_part(body, "RotorMast", _cyl_mesh(0.12, 0.4, _dark()), Transform3D(Basis.IDENTITY, _wd(wide_x, w * 0.05, size.y * 0.5 + 0.1, 0)))
+	var hub: Vector3 = _wd(wide_x, w * 0.05, size.y * 0.5 + 0.28, 0)
+	for i: int in 2:
+		var turn := Basis(Vector3.UP, 0.5 + i * 1.7) * Basis(Vector3.BACK, 0.12 + i * 0.1)
+		_part(body, "Blade%d" % i, _box_mesh(Vector3(w * 0.5, 0.05, 0.32), _dark()), Transform3D(turn, hub + turn * Vector3(w * 0.25, 0, 0)))
+	for side: int in [-1, 1]:
+		_part(body, "Skid%d" % (side + 1), _cyl_mesh(0.06, w * 0.6, _dark()), Transform3D(_lying(wide_x), _wd(wide_x, 0, -size.y * 0.5 + 0.06, side * d * 0.4)))
+		for k: int in [-1, 1]:
+			_part(body, "Strut%d%d" % [side + 1, k + 1], _box_mesh(Vector3(0.07, size.y * 0.2, 0.07), _dark()),
+					Transform3D(Basis.IDENTITY, _wd(wide_x, k * w * 0.18, -size.y * 0.5 + size.y * 0.1, side * d * 0.4)))
+
+
+## 헬기 꼬리: 가늘어지는 붐 + 수직 꼬리날개.
+func _heli_tail(body: StaticBody3D, size: Vector3) -> void:
+	var wide_x: bool = size.x >= size.z
+	var w: float = maxf(size.x, size.z)
+	var d: float = minf(size.x, size.z)
+	var hull: Material = _paint("heli", Color(0.2, 0.24, 0.19), 0.75, 0.2)
+	_part(body, "Boom", _cyl_mesh(d * 0.42, w, hull, d * 0.2), Transform3D(_lying(wide_x), Vector3.ZERO))
+	_part(body, "Fin", _box_mesh(_wd(wide_x, w * 0.16, size.y * 1.3, 0.1), hull), Transform3D(Basis.IDENTITY, _wd(wide_x, -w * 0.42, size.y * 0.35, 0)))
+	_part(body, "TailRotor", _cyl_mesh(size.y * 0.42, 0.04, _dark()), Transform3D(_lying(not wide_x), _wd(wide_x, -w * 0.42, size.y * 0.6, 0.1)))
+
+
+## 개찰구: 양쪽 함 + 가로 막대.
+func _turnstile(body: StaticBody3D, size: Vector3) -> void:
+	var wide_x: bool = size.x >= size.z
+	var w: float = maxf(size.x, size.z)
+	var d: float = minf(size.x, size.z)
+	for side: int in [-1, 1]:
+		_part(body, "Cabinet%d" % (side + 1), _box_mesh(_wd(wide_x, 0.3, size.y, d), _steel()), Transform3D(Basis.IDENTITY, _wd(wide_x, side * (w * 0.5 - 0.15), 0, 0)))
+		_part(body, "Reader%d" % (side + 1), _box_mesh(_wd(wide_x, 0.2, 0.04, d * 0.5), _paint("lamp_red", Color(0.9, 0.12, 0.08), 0.4, 0.0, 2.0)),
+				Transform3D(Basis.IDENTITY, _wd(wide_x, side * (w * 0.5 - 0.15), size.y * 0.5 + 0.02, 0)))
+	for i: int in 3:
+		_part(body, "Bar%d" % i, _cyl_mesh(0.03, w - 0.6, _steel()), Transform3D(_lying(wide_x), Vector3(0, -size.y * 0.5 + 0.35 + i * 0.3, 0)))
+
+
+## 분수: 상자는 수조로 두고 테두리 · 물 · 가운데 기둥과 그릇을 올린다.
+func _fountain(body: StaticBody3D, size: Vector3) -> void:
+	var stone: Material = _paint("stone", Color(0.42, 0.42, 0.4), 0.9)
+	_part(body, "Rim", _box_mesh(Vector3(size.x + 0.25, 0.16, size.z + 0.25), stone), _at(0, size.y * 0.5 - 0.02, 0))
+	_part(body, "Water", _box_mesh(Vector3(size.x - 0.5, 0.05, size.z - 0.5), _paint("water", Color(0.12, 0.2, 0.24), 0.08, 0.3)), _at(0, size.y * 0.5 + 0.065, 0))
+	_part(body, "Column", _cyl_mesh(0.24, 1.3, stone, 0.16), _at(0, size.y * 0.5 + 0.65, 0))
+	_part(body, "Bowl", _cyl_mesh(0.2, 0.28, stone, minf(size.x, size.z) * 0.26), _at(0, size.y * 0.5 + 1.4, 0))
+
+
+## 우물: 돌 테두리 + 기둥 두 개 + 작은 지붕.
+func _well(body: StaticBody3D, size: Vector3) -> void:
+	var r: float = minf(size.x, size.z) * 0.48
+	var stone: Material = _paint("stone", Color(0.42, 0.42, 0.4), 0.9)
+	var wood: Material = _paint("wood", Color(0.3, 0.2, 0.12), 0.9)
+	_part(body, "Ring", _cyl_mesh(r, size.y, stone), _at(0, 0, 0))
+	_part(body, "Hole", _cyl_mesh(r * 0.76, 0.04, _paint("void", Color(0.02, 0.02, 0.025), 1.0)), _at(0, size.y * 0.5 + 0.01, 0))
+	for side: int in [-1, 1]:
+		_part(body, "Post%d" % (side + 1), _box_mesh(Vector3(0.14, 1.7, 0.14), wood), _at(side * r * 0.86, size.y * 0.5 + 0.85, 0))
+	_part(body, "Beam", _cyl_mesh(0.06, r * 1.8, wood), Transform3D(_lying(true), Vector3(0, size.y * 0.5 + 1.35, 0)))
+	_part(body, "Roof", _prism(Vector3(r * 1.7, 0.6, r * 2.3), wood), Transform3D(Basis(Vector3.UP, PI * 0.5), Vector3(0, size.y * 0.5 + 2.0, 0)))
+
+
+## 화단: 상자는 그대로, 흙과 덤불을 올린다.
+func _planter(body: StaticBody3D, size: Vector3) -> void:
+	var wide_x: bool = size.x >= size.z
+	var w: float = maxf(size.x, size.z)
+	var d: float = minf(size.x, size.z)
+	_part(body, "Soil", _box_mesh(_wd(wide_x, w - 0.2, 0.06, d - 0.2), _paint("soil", Color(0.13, 0.1, 0.07), 1.0)), _at(0, size.y * 0.5 + 0.03, 0))
+	var leaf: Material = _paint("shrub_" + mood_name, Color(0.75, 0.78, 0.8) if mood_name == "snow" else Color(0.1, 0.19, 0.08), 0.95)
+	var shrubs: Array = []
+	var count: int = maxi(2, int(w / (d * 0.9)))
+	var seed_value: int = hash(String(body.name))
+	for i: int in count:
+		var scale: float = 0.8 + ((seed_value >> i) % 4) * 0.12
+		shrubs.append(Transform3D(Basis.IDENTITY.scaled(Vector3(scale, scale * 0.85, scale)), _wd(wide_x, -w * 0.5 + (i + 0.5) * w / count, size.y * 0.5 + d * 0.3, 0)))
+	_many(body, "Shrubs", _ball_mesh(d * 0.5, leaf), shrubs)
+
+
+## 격리 캡슐: 어두운 받침 · 뚜껑 사이의 철 몸통, 긴 면에 빛나는 관찰창.
+func _containment(body: StaticBody3D, size: Vector3) -> void:
+	var wide_x: bool = size.x >= size.z
+	var w: float = maxf(size.x, size.z)
+	var d: float = minf(size.x, size.z)
+	_part(body, "Base", _box_mesh(_wd(wide_x, w, 0.3, d), _dark()), _at(0, -size.y * 0.5 + 0.15, 0))
+	_part(body, "Lid", _box_mesh(_wd(wide_x, w, 0.3, d), _dark()), _at(0, size.y * 0.5 - 0.15, 0))
+	_part(body, "Shell", _box_mesh(_wd(wide_x, w * 0.94, size.y - 0.6, d * 0.92), _steel()), _at(0, 0, 0))
+	var glow: Material = _paint("fluid_window", Color(0.25, 0.85, 0.6), 0.2, 0.0, 1.4)
+	for face: int in [-1, 1]:
+		_part(body, "Window%d" % (face + 1), _box_mesh(_wd(wide_x, w * 0.6, size.y * 0.3, 0.04), glow),
+				Transform3D(Basis.IDENTITY, _wd(wide_x, 0, size.y * 0.08, face * (d * 0.46 + 0.01))))
+		_part(body, "Hazard%d" % (face + 1), _box_mesh(_wd(wide_x, w * 0.94, 0.16, 0.03), _hazard()),
+				Transform3D(Basis.IDENTITY, _wd(wide_x, 0, -size.y * 0.5 + 0.5, face * (d * 0.46 + 0.01))))
+
+
+## 배관 밸브: 굵은 관 + 세운 관 + 빨간 손잡이 바퀴.
+func _valve(body: StaticBody3D, size: Vector3) -> void:
+	var red: Material = _paint("valve_red", Color(0.6, 0.1, 0.08), 0.6, 0.3)
+	_part(body, "Pipe", _cyl_mesh(size.y * 0.24, size.x, _steel()), Transform3D(_lying(true), Vector3(0, -size.y * 0.2, 0)))
+	_part(body, "Stem", _cyl_mesh(0.07, size.y * 0.7, _dark()), _at(0, size.y * 0.15, 0))
+	var wheel := TorusMesh.new()
+	wheel.inner_radius = 0.2
+	wheel.outer_radius = 0.28
+	wheel.rings = 16
+	wheel.ring_segments = 8
+	wheel.material = red
+	_part(body, "Wheel", wheel, _at(0, size.y * 0.5 - 0.05, 0))
+	_part(body, "Spoke", _box_mesh(Vector3(0.44, 0.04, 0.05), red), _at(0, size.y * 0.5 - 0.05, 0))
+	for side: int in [-1, 1]:
+		_part(body, "Flange%d" % (side + 1), _cyl_mesh(size.y * 0.32, 0.08, _dark()), Transform3D(_lying(true), Vector3(side * size.x * 0.42, -size.y * 0.2, 0)))
+
+
+## 쓰러진 통나무: 누운 원통 + 밝은 단면 + 부러진 가지.
+func _log(body: StaticBody3D, size: Vector3) -> void:
+	var wide_x: bool = size.x >= size.z
+	var w: float = maxf(size.x, size.z)
+	var r: float = minf(minf(size.x, size.z), size.y) * 0.5
+	var bark: Material = _paint("bark", Color(0.16, 0.11, 0.07), 0.95)
+	_part(body, "Trunk", _cyl_mesh(r, w, bark, r * 0.8), Transform3D(_lying(wide_x), Vector3.ZERO))
+	_part(body, "Cut", _cyl_mesh(r * 0.86, w + 0.02, _paint("heartwood", Color(0.5, 0.38, 0.22), 0.9), r * 0.68), Transform3D(_lying(wide_x), Vector3.ZERO))
+	_part(body, "Branch", _cyl_mesh(r * 0.25, r * 1.6, bark, r * 0.12), Transform3D(Basis(Vector3.BACK if not wide_x else Vector3.RIGHT, 0.6), _wd(wide_x, w * 0.15, r * 0.9, 0)))
+
+
+## 눈 더미: 납작한 반구.
+func _drift(body: StaticBody3D, size: Vector3) -> void:
+	var snow: Material = _paint("snow", Color(0.82, 0.85, 0.88), 0.85)
+	_part(body, "Mound", _ball_mesh(0.5, snow, true), Transform3D(Basis.IDENTITY.scaled(Vector3(size.x * 1.08, size.y * 2.0, size.z * 1.08)), Vector3(0, -size.y * 0.5, 0)))
+
+
+## 수레: 짐칸 · 바퀴 네 개 · 손잡이.
+func _cart(body: StaticBody3D, size: Vector3) -> void:
+	var wide_x: bool = size.x >= size.z
+	var w: float = maxf(size.x, size.z)
+	var d: float = minf(size.x, size.z)
+	var metal_cart: bool = String(body.name).begins_with("Feed")
+	var frame: Material = _steel() if metal_cart else _paint("wood", Color(0.3, 0.2, 0.12), 0.9)
+	var wheel_r: float = size.y * 0.24
+	_part(body, "Bed", _box_mesh(_wd(wide_x, w * 0.82, 0.1, d * 0.86), frame), _at(0, -size.y * 0.5 + wheel_r * 1.7, 0))
+	for face: int in [-1, 1]:
+		_part(body, "Side%d" % (face + 1), _box_mesh(_wd(wide_x, w * 0.82, size.y * 0.42, 0.06), frame),
+				Transform3D(Basis.IDENTITY, _wd(wide_x, 0, size.y * 0.16, face * d * 0.42)))
+		_part(body, "End%d" % (face + 1), _box_mesh(_wd(wide_x, 0.06, size.y * 0.42, d * 0.86), frame),
+				Transform3D(Basis.IDENTITY, _wd(wide_x, face * w * 0.4, size.y * 0.16, 0)))
+		_part(body, "Handle%d" % (face + 1), _cyl_mesh(0.03, w * 0.2, _dark()), Transform3D(_lying(wide_x), _wd(wide_x, w * 0.5 - w * 0.02, size.y * 0.25, face * d * 0.3)))
+		for k: int in [-1, 1]:
+			_part(body, "Wheel%d%d" % [face + 1, k + 1], _cyl_mesh(wheel_r, 0.1, _dark()),
+					Transform3D(_lying(not wide_x), _wd(wide_x, k * w * 0.28, -size.y * 0.5 + wheel_r, face * (d * 0.5 - 0.05))))
+	_part(body, "Load", _box_mesh(_wd(wide_x, w * 0.5, size.y * 0.3, d * 0.6), _paint("sack", Color(0.4, 0.36, 0.27), 0.95)), Transform3D(Basis.IDENTITY, _wd(wide_x, -w * 0.08, size.y * 0.1, 0)))
+
+
+## 작업대: 상판 + 다리 + 선반.
+func _table(body: StaticBody3D, size: Vector3) -> void:
+	_part(body, "Top", _box_mesh(Vector3(size.x, 0.08, size.z), _steel()), _at(0, size.y * 0.5 - 0.04, 0))
+	_part(body, "Shelf", _box_mesh(Vector3(size.x * 0.92, 0.05, size.z * 0.86), _steel()), _at(0, -size.y * 0.2, 0))
+	for sx: int in [-1, 1]:
+		for sz: int in [-1, 1]:
+			_part(body, "Leg%d%d" % [sx + 1, sz + 1], _box_mesh(Vector3(0.08, size.y, 0.08), _dark()), _at(sx * (size.x * 0.5 - 0.06), 0, sz * (size.z * 0.5 - 0.06)))
+	_part(body, "Tray", _box_mesh(Vector3(size.x * 0.3, 0.06, size.z * 0.6), _dark()), _at(-size.x * 0.2, size.y * 0.5 + 0.03, 0))
+
+
+## 하역장: 상자는 그대로, 가장자리 경고 띠와 고무 범퍼.
+func _dock(body: StaticBody3D, size: Vector3) -> void:
+	_part(body, "Edge", _box_mesh(Vector3(size.x + 0.04, 0.14, size.z + 0.04), _hazard()), _at(0, size.y * 0.5 - 0.07, 0))
+	var bumpers: Array = []
+	for i: int in int(size.x / 2.0):
+		for face: int in [-1, 1]:
+			bumpers.append(_at(-size.x * 0.5 + 1.0 + i * 2.0, 0.0, face * (size.z * 0.5 + 0.05)))
+	_many(body, "Bumpers", _box_mesh(Vector3(0.4, size.y * 0.5, 0.1), _dark()), bumpers)
 
 
 func _dress(body: StaticBody3D, size: Vector3, model: String, mode: String) -> bool:

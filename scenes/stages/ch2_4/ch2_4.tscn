@@ -378,59 +378,60 @@ size = Vector3(8, 1.4, 10)
 [sub_resource type="BoxShape3D" id="BoxShape3D_ymiyj"]
 size = Vector3(8, 1.4, 10)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_t5rof"]
-size = Vector3(1.4, 0.8, 0.9)
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_t5rof"]
+resource_name = "hazard"
+albedo_color = Color(0.78, 0.6, 0.1, 1)
+roughness = 0.7
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_f04uj"]
-size = Vector3(1.4, 0.8, 0.9)
+[sub_resource type="BoxMesh" id="BoxMesh_f04uj"]
+material = SubResource("StandardMaterial3D_t5rof")
+size = Vector3(8.04, 0.14, 10.04)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_au2al"]
-size = Vector3(4.5, 1.1, 0.6)
+[sub_resource type="BoxMesh" id="BoxMesh_au2al"]
+material = SubResource("StandardMaterial3D_b3le8")
+size = Vector3(0.4, 0.7, 0.1)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_83r74"]
-size = Vector3(4.5, 1.1, 0.6)
+size = Vector3(1.4, 0.8, 0.9)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_1mb4f"]
-size = Vector3(4.5, 1.1, 0.6)
+size = Vector3(1.4, 0.8, 0.9)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_rstwm"]
 size = Vector3(4.5, 1.1, 0.6)
 
-[sub_resource type="BoxMesh" id="BoxMesh_06bwi"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_06bwi"]
+size = Vector3(4.5, 1.1, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_26ge4"]
+size = Vector3(4.5, 1.1, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_km4f4"]
+size = Vector3(4.5, 1.1, 0.6)
+
+[sub_resource type="BoxMesh" id="BoxMesh_nfvw3"]
 lightmap_size_hint = Vector2i(57, 96)
 material = ExtResource("10_b80ml")
 add_uv2 = true
 size = Vector3(10, 4, 0.6)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_26ge4"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_yvai6"]
 size = Vector3(10, 4, 0.6)
 
-[sub_resource type="Curve3D" id="Curve3D_km4f4"]
+[sub_resource type="Curve3D" id="Curve3D_0t5t4"]
 _data = {
 "points": PackedVector3Array(0, 0, 0, 0, 0, 0, 0, 0, -96, 0, 0, 0, 0, 0, 0, 0, 0, -120, 0, 0, 0, 0, 0, 0, 0, 0, -145, 0, 0, 0, 0, 0, 0, 0, 0, -164),
 "tilts": PackedFloat32Array(0, 0, 0, 0)
 }
 point_count = 4
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nfvw3"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1odrg"]
 shading_mode = 0
 albedo_color = Color(1, 0.12, 0.08, 1)
 
-[sub_resource type="BoxMesh" id="BoxMesh_yvai6"]
-material = SubResource("StandardMaterial3D_nfvw3")
-size = Vector3(0.3, 0.2, 0.3)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0t5t4"]
-shading_mode = 0
-albedo_color = Color(0.85, 0.92, 1, 1)
-
-[sub_resource type="BoxMesh" id="BoxMesh_1odrg"]
-material = SubResource("StandardMaterial3D_0t5t4")
-size = Vector3(0.5, 0.12, 0.3)
-
 [sub_resource type="BoxMesh" id="BoxMesh_ha4tn"]
-material = ExtResource("6_eej3y")
-size = Vector3(0.14, 4.5, 0.14)
+material = SubResource("StandardMaterial3D_1odrg")
+size = Vector3(0.3, 0.2, 0.3)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mmipu"]
 shading_mode = 0
@@ -456,18 +457,30 @@ size = Vector3(0.5, 0.12, 0.3)
 material = ExtResource("6_eej3y")
 size = Vector3(0.14, 4.5, 0.14)
 
-[node name="Ch2_4" type="Node3D" unique_id=1420436367 node_paths=PackedStringArray("kit", "player", "phases_root")]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qwsho"]
+shading_mode = 0
+albedo_color = Color(0.85, 0.92, 1, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_nl5yp"]
+material = SubResource("StandardMaterial3D_qwsho")
+size = Vector3(0.5, 0.12, 0.3)
+
+[sub_resource type="BoxMesh" id="BoxMesh_sjuye"]
+material = ExtResource("6_eej3y")
+size = Vector3(0.14, 4.5, 0.14)
+
+[node name="Ch2_4" type="Node3D" unique_id=695334952 node_paths=PackedStringArray("kit", "player", "phases_root")]
 script = ExtResource("1_diqi2")
 stage_data = ExtResource("2_3ew2r")
 kit = NodePath("StageKit")
 player = NodePath("Player")
 phases_root = NodePath("Phases")
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1739669956]
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=292363139]
 environment = ExtResource("3_aalix")
 script = ExtResource("4_o506k")
 
-[node name="Sun" type="DirectionalLight3D" parent="." unique_id=2107820731]
+[node name="Sun" type="DirectionalLight3D" parent="." unique_id=151602318]
 transform = Transform3D(0.76604444, -0.54511476, 0.34062552, 0, 0.52991927, 0.8480481, -0.6427876, -0.6496425, 0.4059417, 0, 0, 0)
 light_color = Color(0.86, 0.88, 0.84, 1)
 light_energy = 0.7
@@ -475,1282 +488,1291 @@ light_volumetric_fog_energy = 0.4
 shadow_enabled = true
 directional_shadow_max_distance = 90.0
 
-[node name="Navigation" type="NavigationRegion3D" parent="." unique_id=1372738821]
+[node name="Navigation" type="NavigationRegion3D" parent="." unique_id=512623122]
 navigation_mesh = SubResource("NavigationMesh_pt3eq")
 
-[node name="Geometry" type="Node3D" parent="Navigation" unique_id=592100863]
+[node name="Geometry" type="Node3D" parent="Navigation" unique_id=534939576]
 
-[node name="Ground" type="StaticBody3D" parent="Navigation/Geometry" unique_id=828531563]
+[node name="Ground" type="StaticBody3D" parent="Navigation/Geometry" unique_id=263594526]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, -90)
 
-[node name="Mesh" type="MeshInstance3D" parent="Navigation/Geometry/Ground" unique_id=483785497]
+[node name="Mesh" type="MeshInstance3D" parent="Navigation/Geometry/Ground" unique_id=1429905576]
 mesh = SubResource("BoxMesh_7tb46")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Ground" unique_id=1355786249]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Ground" unique_id=1609727728]
 shape = SubResource("BoxShape3D_ndsjy")
 
-[node name="WallWest" type="StaticBody3D" parent="Navigation/Geometry" unique_id=1726676166]
+[node name="WallWest" type="StaticBody3D" parent="Navigation/Geometry" unique_id=1776661023]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.5, 3, -90)
 
-[node name="Mesh" type="MeshInstance3D" parent="Navigation/Geometry/WallWest" unique_id=1300063107]
+[node name="Mesh" type="MeshInstance3D" parent="Navigation/Geometry/WallWest" unique_id=544434934]
 mesh = SubResource("BoxMesh_73y4v")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/WallWest" unique_id=121601789]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/WallWest" unique_id=867936216]
 shape = SubResource("BoxShape3D_wursc")
 
-[node name="WallEast" type="StaticBody3D" parent="Navigation/Geometry" unique_id=1254818290]
+[node name="WallEast" type="StaticBody3D" parent="Navigation/Geometry" unique_id=252980910]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.5, 3, -90)
 
-[node name="Mesh" type="MeshInstance3D" parent="Navigation/Geometry/WallEast" unique_id=1232415075]
+[node name="Mesh" type="MeshInstance3D" parent="Navigation/Geometry/WallEast" unique_id=1024539054]
 mesh = SubResource("BoxMesh_m1bkf")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/WallEast" unique_id=842140958]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/WallEast" unique_id=31007203]
 shape = SubResource("BoxShape3D_iujav")
 
-[node name="WallSouth" type="StaticBody3D" parent="Navigation/Geometry" unique_id=1323634683]
+[node name="WallSouth" type="StaticBody3D" parent="Navigation/Geometry" unique_id=1425105135]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 10.5)
 
-[node name="Mesh" type="MeshInstance3D" parent="Navigation/Geometry/WallSouth" unique_id=1337748391]
+[node name="Mesh" type="MeshInstance3D" parent="Navigation/Geometry/WallSouth" unique_id=903927412]
 mesh = SubResource("BoxMesh_u14wa")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/WallSouth" unique_id=1320494366]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/WallSouth" unique_id=1434372137]
 shape = SubResource("BoxShape3D_w7n0u")
 
-[node name="WallNorth" type="StaticBody3D" parent="Navigation/Geometry" unique_id=1896158883]
+[node name="WallNorth" type="StaticBody3D" parent="Navigation/Geometry" unique_id=350894447]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, -190.5)
 
-[node name="Mesh" type="MeshInstance3D" parent="Navigation/Geometry/WallNorth" unique_id=706511911]
+[node name="Mesh" type="MeshInstance3D" parent="Navigation/Geometry/WallNorth" unique_id=1113391109]
 mesh = SubResource("BoxMesh_43pop")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/WallNorth" unique_id=795034838]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/WallNorth" unique_id=1789532814]
 shape = SubResource("BoxShape3D_qerp1")
 
-[node name="FreightCar0" type="StaticBody3D" parent="Navigation/Geometry" unique_id=293357952]
+[node name="FreightCar0" type="StaticBody3D" parent="Navigation/Geometry" unique_id=1125797892]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 1.7, -14)
 
-[node name="Mesh" type="MeshInstance3D" parent="Navigation/Geometry/FreightCar0" unique_id=369646861]
+[node name="Mesh" type="MeshInstance3D" parent="Navigation/Geometry/FreightCar0" unique_id=1537518329]
 material_override = SubResource("ORMMaterial3D_v40l4")
 mesh = SubResource("BoxMesh_cwlj8")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/FreightCar0" unique_id=600528394]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/FreightCar0" unique_id=2034525988]
 shape = SubResource("BoxShape3D_speyw")
 
-[node name="Ribs" type="MultiMeshInstance3D" parent="Navigation/Geometry/FreightCar0" unique_id=1538949879]
+[node name="Ribs" type="MultiMeshInstance3D" parent="Navigation/Geometry/FreightCar0" unique_id=2008697918]
 script = ExtResource("11_s5f38")
 mesh = SubResource("BoxMesh_vplm3")
 transforms = Array[Transform3D]([Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, -6.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, -6.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, -5.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, -5.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, -5.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, -5.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, -4.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, -4.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, -4.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, -4.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, -3.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, -3.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, -3.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, -3.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, -2.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, -2.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, -2.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, -2.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, -1.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, -1.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, -1.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, -1.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, -0.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, -0.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, -0.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, -0.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, 0.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, 0.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, 0.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, 0.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, 1.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, 1.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, 1.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, 1.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, 2.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, 2.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, 2.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, 2.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, 3.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, 3.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, 3.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, 3.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, 4.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, 4.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, 4.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, 4.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, 5.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, 5.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, 5.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, 5.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, 6.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, 6.25)])
 
-[node name="DoorBars" type="MultiMeshInstance3D" parent="Navigation/Geometry/FreightCar0" unique_id=1298251057]
+[node name="DoorBars" type="MultiMeshInstance3D" parent="Navigation/Geometry/FreightCar0" unique_id=2127970450]
 script = ExtResource("11_s5f38")
 mesh = SubResource("BoxMesh_rscpe")
 transforms = Array[Transform3D]([Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.08, 0, 6.53), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.36, 0, 6.53), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.36, 0, 6.53), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.08, 0, 6.53)])
 
-[node name="Bogie-1" type="MeshInstance3D" parent="Navigation/Geometry/FreightCar0" unique_id=707733868]
+[node name="Bogie-1" type="MeshInstance3D" parent="Navigation/Geometry/FreightCar0" unique_id=1037159423]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.4250001, -4.42)
 mesh = SubResource("BoxMesh_0anjy")
 
-[node name="Bogie1" type="MeshInstance3D" parent="Navigation/Geometry/FreightCar0" unique_id=1741168174]
+[node name="Bogie1" type="MeshInstance3D" parent="Navigation/Geometry/FreightCar0" unique_id=666801285]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.4250001, 4.42)
 mesh = SubResource("BoxMesh_0anjy")
 
-[node name="FreightCar1" type="StaticBody3D" parent="Navigation/Geometry" unique_id=1017354635]
+[node name="FreightCar1" type="StaticBody3D" parent="Navigation/Geometry" unique_id=1675207834]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 1.7, -22)
 
-[node name="Mesh" type="MeshInstance3D" parent="Navigation/Geometry/FreightCar1" unique_id=1933976217]
+[node name="Mesh" type="MeshInstance3D" parent="Navigation/Geometry/FreightCar1" unique_id=529970182]
 material_override = SubResource("ORMMaterial3D_rin1t")
 mesh = SubResource("BoxMesh_3rbf8")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/FreightCar1" unique_id=1655829196]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/FreightCar1" unique_id=1563673767]
 shape = SubResource("BoxShape3D_nd5xo")
 
-[node name="Ribs" type="MultiMeshInstance3D" parent="Navigation/Geometry/FreightCar1" unique_id=957047106]
+[node name="Ribs" type="MultiMeshInstance3D" parent="Navigation/Geometry/FreightCar1" unique_id=1201351331]
 script = ExtResource("11_s5f38")
 mesh = SubResource("BoxMesh_7ye3s")
 transforms = Array[Transform3D]([Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, -6.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, -6.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, -5.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, -5.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, -5.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, -5.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, -4.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, -4.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, -4.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, -4.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, -3.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, -3.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, -3.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, -3.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, -2.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, -2.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, -2.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, -2.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, -1.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, -1.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, -1.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, -1.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, -0.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, -0.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, -0.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, -0.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, 0.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, 0.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, 0.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, 0.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, 1.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, 1.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, 1.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, 1.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, 2.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, 2.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, 2.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, 2.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, 3.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, 3.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, 3.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, 3.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, 4.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, 4.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, 4.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, 4.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, 5.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, 5.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, 5.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, 5.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, 6.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, 6.25)])
 
-[node name="DoorBars" type="MultiMeshInstance3D" parent="Navigation/Geometry/FreightCar1" unique_id=1957529151]
+[node name="DoorBars" type="MultiMeshInstance3D" parent="Navigation/Geometry/FreightCar1" unique_id=509083679]
 script = ExtResource("11_s5f38")
 mesh = SubResource("BoxMesh_rscpe")
 transforms = Array[Transform3D]([Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.08, 0, 6.53), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.36, 0, 6.53), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.36, 0, 6.53), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.08, 0, 6.53)])
 
-[node name="Bogie-1" type="MeshInstance3D" parent="Navigation/Geometry/FreightCar1" unique_id=375857368]
+[node name="Bogie-1" type="MeshInstance3D" parent="Navigation/Geometry/FreightCar1" unique_id=304275359]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.4250001, -4.42)
 mesh = SubResource("BoxMesh_0anjy")
 
-[node name="Bogie1" type="MeshInstance3D" parent="Navigation/Geometry/FreightCar1" unique_id=1263718300]
+[node name="Bogie1" type="MeshInstance3D" parent="Navigation/Geometry/FreightCar1" unique_id=430940506]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.4250001, 4.42)
 mesh = SubResource("BoxMesh_0anjy")
 
-[node name="FreightCar2" type="StaticBody3D" parent="Navigation/Geometry" unique_id=812584729]
+[node name="FreightCar2" type="StaticBody3D" parent="Navigation/Geometry" unique_id=2090011946]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 1.7, -12)
 
-[node name="Mesh" type="MeshInstance3D" parent="Navigation/Geometry/FreightCar2" unique_id=981593743]
+[node name="Mesh" type="MeshInstance3D" parent="Navigation/Geometry/FreightCar2" unique_id=753603888]
 material_override = SubResource("ORMMaterial3D_58ihl")
 mesh = SubResource("BoxMesh_nrx7i")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/FreightCar2" unique_id=1893508369]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/FreightCar2" unique_id=2001505748]
 shape = SubResource("BoxShape3D_4h63c")
 
-[node name="Ribs" type="MultiMeshInstance3D" parent="Navigation/Geometry/FreightCar2" unique_id=344584657]
+[node name="Ribs" type="MultiMeshInstance3D" parent="Navigation/Geometry/FreightCar2" unique_id=866453859]
 script = ExtResource("11_s5f38")
 mesh = SubResource("BoxMesh_gva3s")
 transforms = Array[Transform3D]([Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, -6.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, -6.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, -5.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, -5.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, -5.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, -5.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, -4.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, -4.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, -4.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, -4.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, -3.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, -3.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, -3.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, -3.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, -2.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, -2.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, -2.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, -2.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, -1.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, -1.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, -1.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, -1.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, -0.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, -0.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, -0.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, -0.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, 0.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, 0.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, 0.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, 0.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, 1.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, 1.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, 1.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, 1.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, 2.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, 2.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, 2.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, 2.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, 3.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, 3.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, 3.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, 3.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, 4.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, 4.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, 4.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, 4.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, 5.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, 5.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, 5.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, 5.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, 6.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, 6.25)])
 
-[node name="DoorBars" type="MultiMeshInstance3D" parent="Navigation/Geometry/FreightCar2" unique_id=1762660945]
+[node name="DoorBars" type="MultiMeshInstance3D" parent="Navigation/Geometry/FreightCar2" unique_id=288478999]
 script = ExtResource("11_s5f38")
 mesh = SubResource("BoxMesh_rscpe")
 transforms = Array[Transform3D]([Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.08, 0, 6.53), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.36, 0, 6.53), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.36, 0, 6.53), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.08, 0, 6.53)])
 
-[node name="Bogie-1" type="MeshInstance3D" parent="Navigation/Geometry/FreightCar2" unique_id=1045281567]
+[node name="Bogie-1" type="MeshInstance3D" parent="Navigation/Geometry/FreightCar2" unique_id=694109688]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.4250001, -4.42)
 mesh = SubResource("BoxMesh_0anjy")
 
-[node name="Bogie1" type="MeshInstance3D" parent="Navigation/Geometry/FreightCar2" unique_id=1214249101]
+[node name="Bogie1" type="MeshInstance3D" parent="Navigation/Geometry/FreightCar2" unique_id=1579965017]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.4250001, 4.42)
 mesh = SubResource("BoxMesh_0anjy")
 
-[node name="FreightCar3" type="StaticBody3D" parent="Navigation/Geometry" unique_id=1464271990]
+[node name="FreightCar3" type="StaticBody3D" parent="Navigation/Geometry" unique_id=1037696253]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 1.7, -24)
 
-[node name="Mesh" type="MeshInstance3D" parent="Navigation/Geometry/FreightCar3" unique_id=853229382]
+[node name="Mesh" type="MeshInstance3D" parent="Navigation/Geometry/FreightCar3" unique_id=1370015221]
 material_override = SubResource("ORMMaterial3D_v40l4")
 mesh = SubResource("BoxMesh_uaah7")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/FreightCar3" unique_id=1013747040]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/FreightCar3" unique_id=291973906]
 shape = SubResource("BoxShape3D_26rw4")
 
-[node name="Ribs" type="MultiMeshInstance3D" parent="Navigation/Geometry/FreightCar3" unique_id=539617053]
+[node name="Ribs" type="MultiMeshInstance3D" parent="Navigation/Geometry/FreightCar3" unique_id=700042750]
 script = ExtResource("11_s5f38")
 mesh = SubResource("BoxMesh_vplm3")
 transforms = Array[Transform3D]([Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, -6.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, -6.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, -5.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, -5.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, -5.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, -5.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, -4.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, -4.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, -4.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, -4.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, -3.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, -3.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, -3.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, -3.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, -2.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, -2.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, -2.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, -2.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, -1.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, -1.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, -1.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, -1.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, -0.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, -0.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, -0.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, -0.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, 0.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, 0.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, 0.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, 0.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, 1.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, 1.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, 1.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, 1.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, 2.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, 2.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, 2.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, 2.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, 3.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, 3.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, 3.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, 3.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, 4.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, 4.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, 4.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, 4.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, 5.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, 5.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, 5.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, 5.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, 6.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, 6.25)])
 
-[node name="DoorBars" type="MultiMeshInstance3D" parent="Navigation/Geometry/FreightCar3" unique_id=63104939]
+[node name="DoorBars" type="MultiMeshInstance3D" parent="Navigation/Geometry/FreightCar3" unique_id=203981644]
 script = ExtResource("11_s5f38")
 mesh = SubResource("BoxMesh_rscpe")
 transforms = Array[Transform3D]([Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.08, 0, 6.53), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.36, 0, 6.53), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.36, 0, 6.53), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.08, 0, 6.53)])
 
-[node name="Bogie-1" type="MeshInstance3D" parent="Navigation/Geometry/FreightCar3" unique_id=670132093]
+[node name="Bogie-1" type="MeshInstance3D" parent="Navigation/Geometry/FreightCar3" unique_id=1787424227]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.4250001, -4.42)
 mesh = SubResource("BoxMesh_0anjy")
 
-[node name="Bogie1" type="MeshInstance3D" parent="Navigation/Geometry/FreightCar3" unique_id=1491079074]
+[node name="Bogie1" type="MeshInstance3D" parent="Navigation/Geometry/FreightCar3" unique_id=1383457271]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.4250001, 4.42)
 mesh = SubResource("BoxMesh_0anjy")
 
-[node name="FreightCar4" type="StaticBody3D" parent="Navigation/Geometry" unique_id=1937722749]
+[node name="FreightCar4" type="StaticBody3D" parent="Navigation/Geometry" unique_id=1785024586]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 1.7, -46)
 
-[node name="Mesh" type="MeshInstance3D" parent="Navigation/Geometry/FreightCar4" unique_id=761164262]
+[node name="Mesh" type="MeshInstance3D" parent="Navigation/Geometry/FreightCar4" unique_id=1867996131]
 material_override = SubResource("ORMMaterial3D_rin1t")
 mesh = SubResource("BoxMesh_swy3g")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/FreightCar4" unique_id=904385899]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/FreightCar4" unique_id=595190209]
 shape = SubResource("BoxShape3D_5atdv")
 
-[node name="Ribs" type="MultiMeshInstance3D" parent="Navigation/Geometry/FreightCar4" unique_id=13764475]
+[node name="Ribs" type="MultiMeshInstance3D" parent="Navigation/Geometry/FreightCar4" unique_id=536921003]
 script = ExtResource("11_s5f38")
 mesh = SubResource("BoxMesh_7ye3s")
 transforms = Array[Transform3D]([Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, -6.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, -6.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, -5.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, -5.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, -5.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, -5.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, -4.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, -4.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, -4.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, -4.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, -3.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, -3.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, -3.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, -3.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, -2.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, -2.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, -2.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, -2.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, -1.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, -1.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, -1.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, -1.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, -0.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, -0.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, -0.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, -0.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, 0.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, 0.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, 0.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, 0.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, 1.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, 1.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, 1.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, 1.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, 2.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, 2.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, 2.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, 2.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, 3.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, 3.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, 3.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, 3.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, 4.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, 4.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, 4.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, 4.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, 5.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, 5.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, 5.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, 5.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, 6.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, 6.25)])
 
-[node name="DoorBars" type="MultiMeshInstance3D" parent="Navigation/Geometry/FreightCar4" unique_id=763594363]
+[node name="DoorBars" type="MultiMeshInstance3D" parent="Navigation/Geometry/FreightCar4" unique_id=898379266]
 script = ExtResource("11_s5f38")
 mesh = SubResource("BoxMesh_rscpe")
 transforms = Array[Transform3D]([Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.08, 0, 6.53), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.36, 0, 6.53), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.36, 0, 6.53), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.08, 0, 6.53)])
 
-[node name="Bogie-1" type="MeshInstance3D" parent="Navigation/Geometry/FreightCar4" unique_id=546725231]
+[node name="Bogie-1" type="MeshInstance3D" parent="Navigation/Geometry/FreightCar4" unique_id=248746166]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.4250001, -4.42)
 mesh = SubResource("BoxMesh_0anjy")
 
-[node name="Bogie1" type="MeshInstance3D" parent="Navigation/Geometry/FreightCar4" unique_id=642252568]
+[node name="Bogie1" type="MeshInstance3D" parent="Navigation/Geometry/FreightCar4" unique_id=1591604652]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.4250001, 4.42)
 mesh = SubResource("BoxMesh_0anjy")
 
-[node name="FreightCar5" type="StaticBody3D" parent="Navigation/Geometry" unique_id=1212770345]
+[node name="FreightCar5" type="StaticBody3D" parent="Navigation/Geometry" unique_id=1741640251]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 1.7, -50)
 
-[node name="Mesh" type="MeshInstance3D" parent="Navigation/Geometry/FreightCar5" unique_id=1839708768]
+[node name="Mesh" type="MeshInstance3D" parent="Navigation/Geometry/FreightCar5" unique_id=1630948324]
 material_override = SubResource("ORMMaterial3D_58ihl")
 mesh = SubResource("BoxMesh_2275x")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/FreightCar5" unique_id=587931016]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/FreightCar5" unique_id=2105562898]
 shape = SubResource("BoxShape3D_5281i")
 
-[node name="Ribs" type="MultiMeshInstance3D" parent="Navigation/Geometry/FreightCar5" unique_id=1821386404]
+[node name="Ribs" type="MultiMeshInstance3D" parent="Navigation/Geometry/FreightCar5" unique_id=1109059232]
 script = ExtResource("11_s5f38")
 mesh = SubResource("BoxMesh_gva3s")
 transforms = Array[Transform3D]([Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, -6.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, -6.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, -5.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, -5.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, -5.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, -5.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, -4.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, -4.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, -4.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, -4.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, -3.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, -3.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, -3.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, -3.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, -2.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, -2.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, -2.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, -2.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, -1.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, -1.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, -1.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, -1.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, -0.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, -0.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, -0.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, -0.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, 0.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, 0.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, 0.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, 0.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, 1.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, 1.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, 1.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, 1.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, 2.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, 2.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, 2.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, 2.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, 3.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, 3.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, 3.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, 3.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, 4.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, 4.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, 4.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, 4.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, 5.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, 5.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, 5.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, 5.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, 6.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, 6.25)])
 
-[node name="DoorBars" type="MultiMeshInstance3D" parent="Navigation/Geometry/FreightCar5" unique_id=381930307]
+[node name="DoorBars" type="MultiMeshInstance3D" parent="Navigation/Geometry/FreightCar5" unique_id=1342715213]
 script = ExtResource("11_s5f38")
 mesh = SubResource("BoxMesh_rscpe")
 transforms = Array[Transform3D]([Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.08, 0, 6.53), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.36, 0, 6.53), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.36, 0, 6.53), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.08, 0, 6.53)])
 
-[node name="Bogie-1" type="MeshInstance3D" parent="Navigation/Geometry/FreightCar5" unique_id=1109108567]
+[node name="Bogie-1" type="MeshInstance3D" parent="Navigation/Geometry/FreightCar5" unique_id=742946619]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.4250001, -4.42)
 mesh = SubResource("BoxMesh_0anjy")
 
-[node name="Bogie1" type="MeshInstance3D" parent="Navigation/Geometry/FreightCar5" unique_id=1704478527]
+[node name="Bogie1" type="MeshInstance3D" parent="Navigation/Geometry/FreightCar5" unique_id=2057865327]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.4250001, 4.42)
 mesh = SubResource("BoxMesh_0anjy")
 
-[node name="FreightCar6" type="StaticBody3D" parent="Navigation/Geometry" unique_id=273186824]
+[node name="FreightCar6" type="StaticBody3D" parent="Navigation/Geometry" unique_id=845373781]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 1.7, -44)
 
-[node name="Mesh" type="MeshInstance3D" parent="Navigation/Geometry/FreightCar6" unique_id=534054982]
+[node name="Mesh" type="MeshInstance3D" parent="Navigation/Geometry/FreightCar6" unique_id=360673156]
 material_override = SubResource("ORMMaterial3D_v40l4")
 mesh = SubResource("BoxMesh_xmgsh")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/FreightCar6" unique_id=515861465]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/FreightCar6" unique_id=182588785]
 shape = SubResource("BoxShape3D_7jjln")
 
-[node name="Ribs" type="MultiMeshInstance3D" parent="Navigation/Geometry/FreightCar6" unique_id=1615620435]
+[node name="Ribs" type="MultiMeshInstance3D" parent="Navigation/Geometry/FreightCar6" unique_id=1834733026]
 script = ExtResource("11_s5f38")
 mesh = SubResource("BoxMesh_vplm3")
 transforms = Array[Transform3D]([Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, -6.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, -6.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, -5.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, -5.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, -5.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, -5.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, -4.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, -4.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, -4.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, -4.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, -3.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, -3.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, -3.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, -3.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, -2.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, -2.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, -2.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, -2.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, -1.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, -1.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, -1.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, -1.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, -0.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, -0.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, -0.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, -0.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, 0.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, 0.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, 0.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, 0.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, 1.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, 1.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, 1.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, 1.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, 2.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, 2.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, 2.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, 2.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, 3.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, 3.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, 3.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, 3.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, 4.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, 4.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, 4.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, 4.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, 5.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, 5.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, 5.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, 5.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, 6.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, 6.25)])
 
-[node name="DoorBars" type="MultiMeshInstance3D" parent="Navigation/Geometry/FreightCar6" unique_id=853352630]
+[node name="DoorBars" type="MultiMeshInstance3D" parent="Navigation/Geometry/FreightCar6" unique_id=916951268]
 script = ExtResource("11_s5f38")
 mesh = SubResource("BoxMesh_rscpe")
 transforms = Array[Transform3D]([Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.08, 0, 6.53), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.36, 0, 6.53), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.36, 0, 6.53), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.08, 0, 6.53)])
 
-[node name="Bogie-1" type="MeshInstance3D" parent="Navigation/Geometry/FreightCar6" unique_id=992557830]
+[node name="Bogie-1" type="MeshInstance3D" parent="Navigation/Geometry/FreightCar6" unique_id=2029528005]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.4250001, -4.42)
 mesh = SubResource("BoxMesh_0anjy")
 
-[node name="Bogie1" type="MeshInstance3D" parent="Navigation/Geometry/FreightCar6" unique_id=2001854814]
+[node name="Bogie1" type="MeshInstance3D" parent="Navigation/Geometry/FreightCar6" unique_id=641308595]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.4250001, 4.42)
 mesh = SubResource("BoxMesh_0anjy")
 
-[node name="FreightCar7" type="StaticBody3D" parent="Navigation/Geometry" unique_id=1896090640]
+[node name="FreightCar7" type="StaticBody3D" parent="Navigation/Geometry" unique_id=1795005998]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22, 1.7, -66)
 
-[node name="Mesh" type="MeshInstance3D" parent="Navigation/Geometry/FreightCar7" unique_id=478130585]
+[node name="Mesh" type="MeshInstance3D" parent="Navigation/Geometry/FreightCar7" unique_id=1859931661]
 material_override = SubResource("ORMMaterial3D_rin1t")
 mesh = SubResource("BoxMesh_23y8s")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/FreightCar7" unique_id=91720435]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/FreightCar7" unique_id=2043586348]
 shape = SubResource("BoxShape3D_3dgct")
 
-[node name="Ribs" type="MultiMeshInstance3D" parent="Navigation/Geometry/FreightCar7" unique_id=635436340]
+[node name="Ribs" type="MultiMeshInstance3D" parent="Navigation/Geometry/FreightCar7" unique_id=2074607740]
 script = ExtResource("11_s5f38")
 mesh = SubResource("BoxMesh_7ye3s")
 transforms = Array[Transform3D]([Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, -6.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, -6.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, -5.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, -5.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, -5.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, -5.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, -4.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, -4.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, -4.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, -4.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, -3.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, -3.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, -3.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, -3.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, -2.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, -2.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, -2.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, -2.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, -1.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, -1.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, -1.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, -1.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, -0.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, -0.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, -0.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, -0.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, 0.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, 0.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, 0.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, 0.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, 1.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, 1.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, 1.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, 1.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, 2.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, 2.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, 2.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, 2.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, 3.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, 3.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, 3.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, 3.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, 4.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, 4.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, 4.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, 4.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, 5.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, 5.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, 5.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, 5.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, 6.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, 6.25)])
 
-[node name="DoorBars" type="MultiMeshInstance3D" parent="Navigation/Geometry/FreightCar7" unique_id=1456714880]
+[node name="DoorBars" type="MultiMeshInstance3D" parent="Navigation/Geometry/FreightCar7" unique_id=1343857325]
 script = ExtResource("11_s5f38")
 mesh = SubResource("BoxMesh_rscpe")
 transforms = Array[Transform3D]([Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.08, 0, 6.53), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.36, 0, 6.53), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.36, 0, 6.53), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.08, 0, 6.53)])
 
-[node name="Bogie-1" type="MeshInstance3D" parent="Navigation/Geometry/FreightCar7" unique_id=639599395]
+[node name="Bogie-1" type="MeshInstance3D" parent="Navigation/Geometry/FreightCar7" unique_id=184615663]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.4250001, -4.42)
 mesh = SubResource("BoxMesh_0anjy")
 
-[node name="Bogie1" type="MeshInstance3D" parent="Navigation/Geometry/FreightCar7" unique_id=1344512142]
+[node name="Bogie1" type="MeshInstance3D" parent="Navigation/Geometry/FreightCar7" unique_id=1032637155]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.4250001, 4.42)
 mesh = SubResource("BoxMesh_0anjy")
 
-[node name="FreightCar8" type="StaticBody3D" parent="Navigation/Geometry" unique_id=785654942]
+[node name="FreightCar8" type="StaticBody3D" parent="Navigation/Geometry" unique_id=391070496]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 1.7, -70)
 
-[node name="Mesh" type="MeshInstance3D" parent="Navigation/Geometry/FreightCar8" unique_id=78328361]
+[node name="Mesh" type="MeshInstance3D" parent="Navigation/Geometry/FreightCar8" unique_id=2034681869]
 material_override = SubResource("ORMMaterial3D_58ihl")
 mesh = SubResource("BoxMesh_60jcw")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/FreightCar8" unique_id=496477658]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/FreightCar8" unique_id=1604590941]
 shape = SubResource("BoxShape3D_m6g23")
 
-[node name="Ribs" type="MultiMeshInstance3D" parent="Navigation/Geometry/FreightCar8" unique_id=1492798813]
+[node name="Ribs" type="MultiMeshInstance3D" parent="Navigation/Geometry/FreightCar8" unique_id=677814770]
 script = ExtResource("11_s5f38")
 mesh = SubResource("BoxMesh_gva3s")
 transforms = Array[Transform3D]([Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, -6.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, -6.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, -5.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, -5.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, -5.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, -5.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, -4.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, -4.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, -4.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, -4.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, -3.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, -3.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, -3.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, -3.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, -2.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, -2.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, -2.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, -2.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, -1.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, -1.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, -1.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, -1.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, -0.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, -0.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, -0.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, -0.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, 0.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, 0.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, 0.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, 0.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, 1.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, 1.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, 1.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, 1.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, 2.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, 2.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, 2.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, 2.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, 3.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, 3.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, 3.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, 3.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, 4.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, 4.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, 4.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, 4.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, 5.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, 5.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, 5.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, 5.75), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 0, 6.25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.52, 0, 6.25)])
 
-[node name="DoorBars" type="MultiMeshInstance3D" parent="Navigation/Geometry/FreightCar8" unique_id=549772325]
+[node name="DoorBars" type="MultiMeshInstance3D" parent="Navigation/Geometry/FreightCar8" unique_id=620657687]
 script = ExtResource("11_s5f38")
 mesh = SubResource("BoxMesh_rscpe")
 transforms = Array[Transform3D]([Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.08, 0, 6.53), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.36, 0, 6.53), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.36, 0, 6.53), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.08, 0, 6.53)])
 
-[node name="Bogie-1" type="MeshInstance3D" parent="Navigation/Geometry/FreightCar8" unique_id=321178987]
+[node name="Bogie-1" type="MeshInstance3D" parent="Navigation/Geometry/FreightCar8" unique_id=937943499]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.4250001, -4.42)
 mesh = SubResource("BoxMesh_0anjy")
 
-[node name="Bogie1" type="MeshInstance3D" parent="Navigation/Geometry/FreightCar8" unique_id=1074635177]
+[node name="Bogie1" type="MeshInstance3D" parent="Navigation/Geometry/FreightCar8" unique_id=424336672]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.4250001, 4.42)
 mesh = SubResource("BoxMesh_0anjy")
 
-[node name="YardCrate0" type="StaticBody3D" parent="Navigation/Geometry" unique_id=1380095120]
+[node name="YardCrate0" type="StaticBody3D" parent="Navigation/Geometry" unique_id=1420921585]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 0.55, -34)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/YardCrate0" unique_id=866942933]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/YardCrate0" unique_id=438140317]
 shape = SubResource("BoxShape3D_aj3hu")
 
 [node name="Prop" parent="Navigation/Geometry/YardCrate0" unique_id=1888881245 instance=ExtResource("12_nr6op")]
 transform = Transform3D(-4.9568676e-08, 0, 1.28609, 0, 1.185461, 0, -1.1339991, 0, -5.621678e-08, -0.7497718, -0.53835446, -9.975276e-12)
 
-[node name="Prop1" parent="Navigation/Geometry/YardCrate0" unique_id=1657029464 instance=ExtResource("12_nr6op")]
+[node name="Prop1" parent="Navigation/Geometry/YardCrate0" unique_id=1029508402 instance=ExtResource("12_nr6op")]
 transform = Transform3D(-4.9568676e-08, 0, 1.28609, 0, 1.185461, 0, -1.1339991, 0, -5.621678e-08, -0.7497718, 0.011645585, -9.975276e-12)
 
-[node name="Prop2" parent="Navigation/Geometry/YardCrate0" unique_id=959137445 instance=ExtResource("12_nr6op")]
+[node name="Prop2" parent="Navigation/Geometry/YardCrate0" unique_id=968048712 instance=ExtResource("12_nr6op")]
 transform = Transform3D(-4.9568676e-08, 0, 1.28609, 0, 1.185461, 0, -1.1339991, 0, -5.621678e-08, 0.7502282, -0.53835446, -9.975276e-12)
 
-[node name="Prop3" parent="Navigation/Geometry/YardCrate0" unique_id=1607924338 instance=ExtResource("12_nr6op")]
+[node name="Prop3" parent="Navigation/Geometry/YardCrate0" unique_id=1057975667 instance=ExtResource("12_nr6op")]
 transform = Transform3D(-4.9568676e-08, 0, 1.28609, 0, 1.185461, 0, -1.1339991, 0, -5.621678e-08, 0.7502282, 0.011645585, -9.975276e-12)
 
-[node name="YardCrate1" type="StaticBody3D" parent="Navigation/Geometry" unique_id=78323041]
+[node name="YardCrate1" type="StaticBody3D" parent="Navigation/Geometry" unique_id=1764637360]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0.55, -60)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/YardCrate1" unique_id=195260514]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/YardCrate1" unique_id=2092929738]
 shape = SubResource("BoxShape3D_lnn22")
 
-[node name="Prop" parent="Navigation/Geometry/YardCrate1" unique_id=355737444 instance=ExtResource("12_nr6op")]
+[node name="Prop" parent="Navigation/Geometry/YardCrate1" unique_id=1827848426 instance=ExtResource("12_nr6op")]
 transform = Transform3D(-4.9568676e-08, 0, 1.28609, 0, 1.185461, 0, -1.1339991, 0, -5.621678e-08, -0.7497718, -0.53835446, -9.975276e-12)
 
-[node name="Prop1" parent="Navigation/Geometry/YardCrate1" unique_id=856915857 instance=ExtResource("12_nr6op")]
+[node name="Prop1" parent="Navigation/Geometry/YardCrate1" unique_id=1347255140 instance=ExtResource("12_nr6op")]
 transform = Transform3D(-4.9568676e-08, 0, 1.28609, 0, 1.185461, 0, -1.1339991, 0, -5.621678e-08, -0.7497718, 0.011645585, -9.975276e-12)
 
-[node name="Prop2" parent="Navigation/Geometry/YardCrate1" unique_id=880206985 instance=ExtResource("12_nr6op")]
+[node name="Prop2" parent="Navigation/Geometry/YardCrate1" unique_id=455155535 instance=ExtResource("12_nr6op")]
 transform = Transform3D(-4.9568676e-08, 0, 1.28609, 0, 1.185461, 0, -1.1339991, 0, -5.621678e-08, 0.7502282, -0.53835446, -9.975276e-12)
 
-[node name="Prop3" parent="Navigation/Geometry/YardCrate1" unique_id=1444663504 instance=ExtResource("12_nr6op")]
+[node name="Prop3" parent="Navigation/Geometry/YardCrate1" unique_id=1269249480 instance=ExtResource("12_nr6op")]
 transform = Transform3D(-4.9568676e-08, 0, 1.28609, 0, 1.185461, 0, -1.1339991, 0, -5.621678e-08, 0.7502282, 0.011645585, -9.975276e-12)
 
-[node name="YardCrate2" type="StaticBody3D" parent="Navigation/Geometry" unique_id=1014601969]
+[node name="YardCrate2" type="StaticBody3D" parent="Navigation/Geometry" unique_id=165738301]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, -34)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/YardCrate2" unique_id=198129090]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/YardCrate2" unique_id=411372148]
 shape = SubResource("BoxShape3D_rdtvs")
 
-[node name="Prop" parent="Navigation/Geometry/YardCrate2" unique_id=1981477648 instance=ExtResource("12_nr6op")]
+[node name="Prop" parent="Navigation/Geometry/YardCrate2" unique_id=1543673670 instance=ExtResource("12_nr6op")]
 transform = Transform3D(-4.9568676e-08, 0, 1.28609, 0, 1.185461, 0, -1.1339991, 0, -5.621678e-08, -0.7497718, -0.53835446, -9.975276e-12)
 
-[node name="Prop1" parent="Navigation/Geometry/YardCrate2" unique_id=1529854901 instance=ExtResource("12_nr6op")]
+[node name="Prop1" parent="Navigation/Geometry/YardCrate2" unique_id=576650826 instance=ExtResource("12_nr6op")]
 transform = Transform3D(-4.9568676e-08, 0, 1.28609, 0, 1.185461, 0, -1.1339991, 0, -5.621678e-08, -0.7497718, 0.011645585, -9.975276e-12)
 
-[node name="Prop2" parent="Navigation/Geometry/YardCrate2" unique_id=547703211 instance=ExtResource("12_nr6op")]
+[node name="Prop2" parent="Navigation/Geometry/YardCrate2" unique_id=2044963759 instance=ExtResource("12_nr6op")]
 transform = Transform3D(-4.9568676e-08, 0, 1.28609, 0, 1.185461, 0, -1.1339991, 0, -5.621678e-08, 0.7502282, -0.53835446, -9.975276e-12)
 
-[node name="Prop3" parent="Navigation/Geometry/YardCrate2" unique_id=994432508 instance=ExtResource("12_nr6op")]
+[node name="Prop3" parent="Navigation/Geometry/YardCrate2" unique_id=2103221834 instance=ExtResource("12_nr6op")]
 transform = Transform3D(-4.9568676e-08, 0, 1.28609, 0, 1.185461, 0, -1.1339991, 0, -5.621678e-08, 0.7502282, 0.011645585, -9.975276e-12)
 
-[node name="YardCrate3" type="StaticBody3D" parent="Navigation/Geometry" unique_id=1448586189]
+[node name="YardCrate3" type="StaticBody3D" parent="Navigation/Geometry" unique_id=1691869417]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0.55, -60)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/YardCrate3" unique_id=1665637413]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/YardCrate3" unique_id=933307062]
 shape = SubResource("BoxShape3D_4ymj1")
 
-[node name="Prop" parent="Navigation/Geometry/YardCrate3" unique_id=341710493 instance=ExtResource("12_nr6op")]
+[node name="Prop" parent="Navigation/Geometry/YardCrate3" unique_id=1751636166 instance=ExtResource("12_nr6op")]
 transform = Transform3D(-4.9568676e-08, 0, 1.28609, 0, 1.185461, 0, -1.1339991, 0, -5.621678e-08, -0.7497718, -0.53835446, -9.975276e-12)
 
-[node name="Prop1" parent="Navigation/Geometry/YardCrate3" unique_id=1011168583 instance=ExtResource("12_nr6op")]
+[node name="Prop1" parent="Navigation/Geometry/YardCrate3" unique_id=1710330526 instance=ExtResource("12_nr6op")]
 transform = Transform3D(-4.9568676e-08, 0, 1.28609, 0, 1.185461, 0, -1.1339991, 0, -5.621678e-08, -0.7497718, 0.011645585, -9.975276e-12)
 
-[node name="Prop2" parent="Navigation/Geometry/YardCrate3" unique_id=639397934 instance=ExtResource("12_nr6op")]
+[node name="Prop2" parent="Navigation/Geometry/YardCrate3" unique_id=1175444118 instance=ExtResource("12_nr6op")]
 transform = Transform3D(-4.9568676e-08, 0, 1.28609, 0, 1.185461, 0, -1.1339991, 0, -5.621678e-08, 0.7502282, -0.53835446, -9.975276e-12)
 
-[node name="Prop3" parent="Navigation/Geometry/YardCrate3" unique_id=1439276116 instance=ExtResource("12_nr6op")]
+[node name="Prop3" parent="Navigation/Geometry/YardCrate3" unique_id=7534000 instance=ExtResource("12_nr6op")]
 transform = Transform3D(-4.9568676e-08, 0, 1.28609, 0, 1.185461, 0, -1.1339991, 0, -5.621678e-08, 0.7502282, 0.011645585, -9.975276e-12)
 
-[node name="YardCrate4" type="StaticBody3D" parent="Navigation/Geometry" unique_id=898555041]
+[node name="YardCrate4" type="StaticBody3D" parent="Navigation/Geometry" unique_id=68951793]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0.55, -34)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/YardCrate4" unique_id=599000830]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/YardCrate4" unique_id=800193195]
 shape = SubResource("BoxShape3D_paa43")
 
-[node name="Prop" parent="Navigation/Geometry/YardCrate4" unique_id=981014047 instance=ExtResource("12_nr6op")]
+[node name="Prop" parent="Navigation/Geometry/YardCrate4" unique_id=579991557 instance=ExtResource("12_nr6op")]
 transform = Transform3D(-4.9568676e-08, 0, 1.28609, 0, 1.185461, 0, -1.1339991, 0, -5.621678e-08, -0.7497718, -0.53835446, -9.975276e-12)
 
-[node name="Prop1" parent="Navigation/Geometry/YardCrate4" unique_id=2061912603 instance=ExtResource("12_nr6op")]
+[node name="Prop1" parent="Navigation/Geometry/YardCrate4" unique_id=698267320 instance=ExtResource("12_nr6op")]
 transform = Transform3D(-4.9568676e-08, 0, 1.28609, 0, 1.185461, 0, -1.1339991, 0, -5.621678e-08, -0.7497718, 0.011645585, -9.975276e-12)
 
-[node name="Prop2" parent="Navigation/Geometry/YardCrate4" unique_id=840247737 instance=ExtResource("12_nr6op")]
+[node name="Prop2" parent="Navigation/Geometry/YardCrate4" unique_id=911648061 instance=ExtResource("12_nr6op")]
 transform = Transform3D(-4.9568676e-08, 0, 1.28609, 0, 1.185461, 0, -1.1339991, 0, -5.621678e-08, 0.7502282, -0.53835446, -9.975276e-12)
 
-[node name="Prop3" parent="Navigation/Geometry/YardCrate4" unique_id=1387241621 instance=ExtResource("12_nr6op")]
+[node name="Prop3" parent="Navigation/Geometry/YardCrate4" unique_id=1500375058 instance=ExtResource("12_nr6op")]
 transform = Transform3D(-4.9568676e-08, 0, 1.28609, 0, 1.185461, 0, -1.1339991, 0, -5.621678e-08, 0.7502282, 0.011645585, -9.975276e-12)
 
-[node name="FenceABA" type="StaticBody3D" parent="Navigation/Geometry" unique_id=757696719]
+[node name="FenceABA" type="StaticBody3D" parent="Navigation/Geometry" unique_id=1125925586]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.5, 2, -84)
 
-[node name="Mesh" type="MeshInstance3D" parent="Navigation/Geometry/FenceABA" unique_id=122438662]
+[node name="Mesh" type="MeshInstance3D" parent="Navigation/Geometry/FenceABA" unique_id=519330155]
 mesh = SubResource("BoxMesh_16nnu")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/FenceABA" unique_id=1442905713]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/FenceABA" unique_id=1752906252]
 shape = SubResource("BoxShape3D_a0dig")
 
-[node name="FenceABB" type="StaticBody3D" parent="Navigation/Geometry" unique_id=1996384664]
+[node name="FenceABB" type="StaticBody3D" parent="Navigation/Geometry" unique_id=347113644]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.5, 2, -84)
 
-[node name="Mesh" type="MeshInstance3D" parent="Navigation/Geometry/FenceABB" unique_id=1130706554]
+[node name="Mesh" type="MeshInstance3D" parent="Navigation/Geometry/FenceABB" unique_id=1803022246]
 mesh = SubResource("BoxMesh_onb45")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/FenceABB" unique_id=1202294907]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/FenceABB" unique_id=1813172048]
 shape = SubResource("BoxShape3D_x0lv7")
 
-[node name="TrackBarrier0" type="StaticBody3D" parent="Navigation/Geometry" unique_id=2076106734]
+[node name="TrackBarrier0" type="StaticBody3D" parent="Navigation/Geometry" unique_id=1364556930]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 0.55, -92)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/TrackBarrier0" unique_id=449823753]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/TrackBarrier0" unique_id=1041832868]
 shape = SubResource("BoxShape3D_ngllp")
 
 [node name="Prop" parent="Navigation/Geometry/TrackBarrier0" unique_id=83598866 instance=ExtResource("13_0qkxk")]
 transform = Transform3D(1.4373237, 0, 0, 0, 0.98925054, 0, 0, 0, 1.3570302, -1.1343825, -0.5472356, 0.044752117)
 
-[node name="Prop1" parent="Navigation/Geometry/TrackBarrier0" unique_id=1699396011 instance=ExtResource("13_0qkxk")]
+[node name="Prop1" parent="Navigation/Geometry/TrackBarrier0" unique_id=488631145 instance=ExtResource("13_0qkxk")]
 transform = Transform3D(1.4373237, 0, 0, 0, 0.98925054, 0, 0, 0, 1.3570302, 1.1156175, -0.5472356, 0.044752117)
 
-[node name="TrackBarrier1" type="StaticBody3D" parent="Navigation/Geometry" unique_id=1107247949]
+[node name="TrackBarrier1" type="StaticBody3D" parent="Navigation/Geometry" unique_id=2012941276]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0.55, -103)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/TrackBarrier1" unique_id=954013423]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/TrackBarrier1" unique_id=419447605]
 shape = SubResource("BoxShape3D_uep8j")
 
-[node name="Prop" parent="Navigation/Geometry/TrackBarrier1" unique_id=1425140391 instance=ExtResource("13_0qkxk")]
+[node name="Prop" parent="Navigation/Geometry/TrackBarrier1" unique_id=1169894236 instance=ExtResource("13_0qkxk")]
 transform = Transform3D(1.4373237, 0, 0, 0, 0.98925054, 0, 0, 0, 1.3570302, -1.1343825, -0.5472356, 0.044752117)
 
-[node name="Prop1" parent="Navigation/Geometry/TrackBarrier1" unique_id=1730483560 instance=ExtResource("13_0qkxk")]
+[node name="Prop1" parent="Navigation/Geometry/TrackBarrier1" unique_id=1956253272 instance=ExtResource("13_0qkxk")]
 transform = Transform3D(1.4373237, 0, 0, 0, 0.98925054, 0, 0, 0, 1.3570302, 1.1156175, -0.5472356, 0.044752117)
 
-[node name="TrackBarrier2" type="StaticBody3D" parent="Navigation/Geometry" unique_id=1482053055]
+[node name="TrackBarrier2" type="StaticBody3D" parent="Navigation/Geometry" unique_id=798856416]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 0.55, -114)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/TrackBarrier2" unique_id=1038049235]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/TrackBarrier2" unique_id=906265989]
 shape = SubResource("BoxShape3D_kw4ot")
 
-[node name="Prop" parent="Navigation/Geometry/TrackBarrier2" unique_id=1897711 instance=ExtResource("13_0qkxk")]
+[node name="Prop" parent="Navigation/Geometry/TrackBarrier2" unique_id=1848459995 instance=ExtResource("13_0qkxk")]
 transform = Transform3D(1.4373237, 0, 0, 0, 0.98925054, 0, 0, 0, 1.3570302, -1.1343825, -0.5472356, 0.044752117)
 
-[node name="Prop1" parent="Navigation/Geometry/TrackBarrier2" unique_id=294196847 instance=ExtResource("13_0qkxk")]
+[node name="Prop1" parent="Navigation/Geometry/TrackBarrier2" unique_id=791135241 instance=ExtResource("13_0qkxk")]
 transform = Transform3D(1.4373237, 0, 0, 0, 0.98925054, 0, 0, 0, 1.3570302, 1.1156175, -0.5472356, 0.044752117)
 
-[node name="TrackBarrier3" type="StaticBody3D" parent="Navigation/Geometry" unique_id=393168183]
+[node name="TrackBarrier3" type="StaticBody3D" parent="Navigation/Geometry" unique_id=369190488]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0.55, -125)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/TrackBarrier3" unique_id=1432648125]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/TrackBarrier3" unique_id=808496509]
 shape = SubResource("BoxShape3D_04jjo")
 
-[node name="Prop" parent="Navigation/Geometry/TrackBarrier3" unique_id=425704599 instance=ExtResource("13_0qkxk")]
+[node name="Prop" parent="Navigation/Geometry/TrackBarrier3" unique_id=327256780 instance=ExtResource("13_0qkxk")]
 transform = Transform3D(1.4373237, 0, 0, 0, 0.98925054, 0, 0, 0, 1.3570302, -1.1343825, -0.5472356, 0.044752117)
 
-[node name="Prop1" parent="Navigation/Geometry/TrackBarrier3" unique_id=295395205 instance=ExtResource("13_0qkxk")]
+[node name="Prop1" parent="Navigation/Geometry/TrackBarrier3" unique_id=811988259 instance=ExtResource("13_0qkxk")]
 transform = Transform3D(1.4373237, 0, 0, 0, 0.98925054, 0, 0, 0, 1.3570302, 1.1156175, -0.5472356, 0.044752117)
 
-[node name="TrackBarrier4" type="StaticBody3D" parent="Navigation/Geometry" unique_id=568476059]
+[node name="TrackBarrier4" type="StaticBody3D" parent="Navigation/Geometry" unique_id=1490747094]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 0.55, -136)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/TrackBarrier4" unique_id=907453589]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/TrackBarrier4" unique_id=1449931564]
 shape = SubResource("BoxShape3D_788j3")
 
-[node name="Prop" parent="Navigation/Geometry/TrackBarrier4" unique_id=1300860470 instance=ExtResource("13_0qkxk")]
+[node name="Prop" parent="Navigation/Geometry/TrackBarrier4" unique_id=834017936 instance=ExtResource("13_0qkxk")]
 transform = Transform3D(1.4373237, 0, 0, 0, 0.98925054, 0, 0, 0, 1.3570302, -1.1343825, -0.5472356, 0.044752117)
 
-[node name="Prop1" parent="Navigation/Geometry/TrackBarrier4" unique_id=28266594 instance=ExtResource("13_0qkxk")]
+[node name="Prop1" parent="Navigation/Geometry/TrackBarrier4" unique_id=312289106 instance=ExtResource("13_0qkxk")]
 transform = Transform3D(1.4373237, 0, 0, 0, 0.98925054, 0, 0, 0, 1.3570302, 1.1156175, -0.5472356, 0.044752117)
 
-[node name="TrackBarrier5" type="StaticBody3D" parent="Navigation/Geometry" unique_id=696294886]
+[node name="TrackBarrier5" type="StaticBody3D" parent="Navigation/Geometry" unique_id=1246165529]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0.55, -147)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/TrackBarrier5" unique_id=653656202]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/TrackBarrier5" unique_id=1599133292]
 shape = SubResource("BoxShape3D_ngfbh")
 
-[node name="Prop" parent="Navigation/Geometry/TrackBarrier5" unique_id=242190986 instance=ExtResource("13_0qkxk")]
+[node name="Prop" parent="Navigation/Geometry/TrackBarrier5" unique_id=1212637368 instance=ExtResource("13_0qkxk")]
 transform = Transform3D(1.4373237, 0, 0, 0, 0.98925054, 0, 0, 0, 1.3570302, -1.1343825, -0.5472356, 0.044752117)
 
-[node name="Prop1" parent="Navigation/Geometry/TrackBarrier5" unique_id=1092495943 instance=ExtResource("13_0qkxk")]
+[node name="Prop1" parent="Navigation/Geometry/TrackBarrier5" unique_id=1427990125 instance=ExtResource("13_0qkxk")]
 transform = Transform3D(1.4373237, 0, 0, 0, 0.98925054, 0, 0, 0, 1.3570302, 1.1156175, -0.5472356, 0.044752117)
 
-[node name="TrackBarrier6" type="StaticBody3D" parent="Navigation/Geometry" unique_id=304409867]
+[node name="TrackBarrier6" type="StaticBody3D" parent="Navigation/Geometry" unique_id=884700870]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 0.55, -158)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/TrackBarrier6" unique_id=1510020723]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/TrackBarrier6" unique_id=324127822]
 shape = SubResource("BoxShape3D_xlhpe")
 
-[node name="Prop" parent="Navigation/Geometry/TrackBarrier6" unique_id=572518744 instance=ExtResource("13_0qkxk")]
+[node name="Prop" parent="Navigation/Geometry/TrackBarrier6" unique_id=961460019 instance=ExtResource("13_0qkxk")]
 transform = Transform3D(1.4373237, 0, 0, 0, 0.98925054, 0, 0, 0, 1.3570302, -1.1343825, -0.5472356, 0.044752117)
 
-[node name="Prop1" parent="Navigation/Geometry/TrackBarrier6" unique_id=81288432 instance=ExtResource("13_0qkxk")]
+[node name="Prop1" parent="Navigation/Geometry/TrackBarrier6" unique_id=1914240737 instance=ExtResource("13_0qkxk")]
 transform = Transform3D(1.4373237, 0, 0, 0, 0.98925054, 0, 0, 0, 1.3570302, 1.1156175, -0.5472356, 0.044752117)
 
-[node name="TrackBarrier7" type="StaticBody3D" parent="Navigation/Geometry" unique_id=862674557]
+[node name="TrackBarrier7" type="StaticBody3D" parent="Navigation/Geometry" unique_id=1279716310]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0.55, -169)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/TrackBarrier7" unique_id=388693461]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/TrackBarrier7" unique_id=442548767]
 shape = SubResource("BoxShape3D_idc1m")
 
-[node name="Prop" parent="Navigation/Geometry/TrackBarrier7" unique_id=1521043037 instance=ExtResource("13_0qkxk")]
+[node name="Prop" parent="Navigation/Geometry/TrackBarrier7" unique_id=1899623015 instance=ExtResource("13_0qkxk")]
 transform = Transform3D(1.4373237, 0, 0, 0, 0.98925054, 0, 0, 0, 1.3570302, -1.1343825, -0.5472356, 0.044752117)
 
-[node name="Prop1" parent="Navigation/Geometry/TrackBarrier7" unique_id=1392146937 instance=ExtResource("13_0qkxk")]
+[node name="Prop1" parent="Navigation/Geometry/TrackBarrier7" unique_id=1119461769 instance=ExtResource("13_0qkxk")]
 transform = Transform3D(1.4373237, 0, 0, 0, 0.98925054, 0, 0, 0, 1.3570302, 1.1156175, -0.5472356, 0.044752117)
 
-[node name="SignalHut" type="StaticBody3D" parent="Navigation/Geometry" unique_id=58453731]
+[node name="SignalHut" type="StaticBody3D" parent="Navigation/Geometry" unique_id=980556218]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18, 1.6, -110)
 
-[node name="Mesh" type="MeshInstance3D" parent="Navigation/Geometry/SignalHut" unique_id=1519685384]
+[node name="Mesh" type="MeshInstance3D" parent="Navigation/Geometry/SignalHut" unique_id=1636867289]
 mesh = SubResource("BoxMesh_rhifb")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/SignalHut" unique_id=182323055]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/SignalHut" unique_id=135603470]
 shape = SubResource("BoxShape3D_n1hmb")
 
-[node name="Roof" type="MeshInstance3D" parent="Navigation/Geometry/SignalHut" unique_id=1246095058]
+[node name="Roof" type="MeshInstance3D" parent="Navigation/Geometry/SignalHut" unique_id=876774910]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 0)
 mesh = SubResource("BoxMesh_lsx8v")
 
-[node name="Windows" type="MultiMeshInstance3D" parent="Navigation/Geometry/SignalHut" unique_id=2033591094]
+[node name="Windows" type="MultiMeshInstance3D" parent="Navigation/Geometry/SignalHut" unique_id=818585592]
 script = ExtResource("11_s5f38")
 mesh = SubResource("BoxMesh_rch7b")
 transforms = Array[Transform3D]([Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 2.52, 0.049999975, 0), Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2.52, 0.049999975, 0), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.049999975, 2.52)])
 
-[node name="WindowsLit" type="MultiMeshInstance3D" parent="Navigation/Geometry/SignalHut" unique_id=1250883742]
+[node name="WindowsLit" type="MultiMeshInstance3D" parent="Navigation/Geometry/SignalHut" unique_id=1155480334]
 script = ExtResource("11_s5f38")
 mesh = SubResource("BoxMesh_h6p7l")
 transforms = Array[Transform3D]([Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.049999975, -2.52)])
 
-[node name="WaterTower" type="StaticBody3D" parent="Navigation/Geometry" unique_id=510870464]
+[node name="WaterTower" type="StaticBody3D" parent="Navigation/Geometry" unique_id=790233607]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 4, -128)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/WaterTower" unique_id=2130794597]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/WaterTower" unique_id=1179830916]
 shape = SubResource("BoxShape3D_nottg")
 
-[node name="Tank" type="MeshInstance3D" parent="Navigation/Geometry/WaterTower" unique_id=1349699290]
+[node name="Tank" type="MeshInstance3D" parent="Navigation/Geometry/WaterTower" unique_id=267982432]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.32, 0)
 mesh = SubResource("CylinderMesh_llp5i")
 
-[node name="Band0" type="MeshInstance3D" parent="Navigation/Geometry/WaterTower" unique_id=397846403]
+[node name="Band0" type="MeshInstance3D" parent="Navigation/Geometry/WaterTower" unique_id=69076249]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.312, 0)
 mesh = SubResource("CylinderMesh_1xlxo")
 
-[node name="Band1" type="MeshInstance3D" parent="Navigation/Geometry/WaterTower" unique_id=264788836]
+[node name="Band1" type="MeshInstance3D" parent="Navigation/Geometry/WaterTower" unique_id=1227079063]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.328, 0)
 mesh = SubResource("CylinderMesh_1xlxo")
 
-[node name="Cap" type="MeshInstance3D" parent="Navigation/Geometry/WaterTower" unique_id=1819342532]
+[node name="Cap" type="MeshInstance3D" parent="Navigation/Geometry/WaterTower" unique_id=1306308526]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.15, 0)
 mesh = SubResource("CylinderMesh_wnh2i")
 
-[node name="Leg00" type="MeshInstance3D" parent="Navigation/Geometry/WaterTower" unique_id=1401351531]
+[node name="Leg00" type="MeshInstance3D" parent="Navigation/Geometry/WaterTower" unique_id=1426707695]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.372, -1.68, -1.372)
 mesh = SubResource("BoxMesh_wh017")
 
-[node name="Leg20" type="MeshInstance3D" parent="Navigation/Geometry/WaterTower" unique_id=914189954]
+[node name="Leg20" type="MeshInstance3D" parent="Navigation/Geometry/WaterTower" unique_id=1843714303]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.372, -1.68, -1.372)
 mesh = SubResource("BoxMesh_wh017")
 
-[node name="Leg02" type="MeshInstance3D" parent="Navigation/Geometry/WaterTower" unique_id=636608405]
+[node name="Leg02" type="MeshInstance3D" parent="Navigation/Geometry/WaterTower" unique_id=73293434]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.372, -1.68, 1.372)
 mesh = SubResource("BoxMesh_wh017")
 
-[node name="Leg22" type="MeshInstance3D" parent="Navigation/Geometry/WaterTower" unique_id=1834651686]
+[node name="Leg22" type="MeshInstance3D" parent="Navigation/Geometry/WaterTower" unique_id=877249095]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.372, -1.68, 1.372)
 mesh = SubResource("BoxMesh_wh017")
 
-[node name="LoadingDock" type="StaticBody3D" parent="Navigation/Geometry" unique_id=1102255469]
+[node name="LoadingDock" type="StaticBody3D" parent="Navigation/Geometry" unique_id=522325754]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 0.7, -150)
 
-[node name="Mesh" type="MeshInstance3D" parent="Navigation/Geometry/LoadingDock" unique_id=447159807]
+[node name="Mesh" type="MeshInstance3D" parent="Navigation/Geometry/LoadingDock" unique_id=874491254]
 mesh = SubResource("BoxMesh_6jqnv")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/LoadingDock" unique_id=1163204394]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/LoadingDock" unique_id=1154715225]
 shape = SubResource("BoxShape3D_ymiyj")
 
-[node name="SupplyTable_6_-88" type="StaticBody3D" parent="Navigation/Geometry" unique_id=2080383083]
+[node name="Edge" type="MeshInstance3D" parent="Navigation/Geometry/LoadingDock" unique_id=152911321]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.63, 0)
+mesh = SubResource("BoxMesh_f04uj")
+
+[node name="Bumpers" type="MultiMeshInstance3D" parent="Navigation/Geometry/LoadingDock" unique_id=747353708]
+script = ExtResource("11_s5f38")
+mesh = SubResource("BoxMesh_au2al")
+transforms = Array[Transform3D]([Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, -5.05), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, 5.05), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, -5.05), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, 5.05), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, -5.05), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 5.05), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, -5.05), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, 5.05)])
+
+[node name="SupplyTable_6_-88" type="StaticBody3D" parent="Navigation/Geometry" unique_id=732546660]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0.4, -88)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/SupplyTable_6_-88" unique_id=1716546834]
-shape = SubResource("BoxShape3D_t5rof")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/SupplyTable_6_-88" unique_id=159924104]
+shape = SubResource("BoxShape3D_83r74")
 
 [node name="Prop" parent="Navigation/Geometry/SupplyTable_6_-88" unique_id=2120144953 instance=ExtResource("16_8jsii")]
 transform = Transform3D(0.6999998, 0, 0, 0, 1.015873, 0, 0, 0, 0.9501553, 4.172324e-07, -0.39999998, -0.0042724726)
 
-[node name="SupplyTable_-7_-168" type="StaticBody3D" parent="Navigation/Geometry" unique_id=1416860591]
+[node name="SupplyTable_-7_-168" type="StaticBody3D" parent="Navigation/Geometry" unique_id=63908066]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 0.4, -168)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/SupplyTable_-7_-168" unique_id=298135298]
-shape = SubResource("BoxShape3D_f04uj")
-
-[node name="Prop" parent="Navigation/Geometry/SupplyTable_-7_-168" unique_id=791455221 instance=ExtResource("16_8jsii")]
-transform = Transform3D(0.6999998, 0, 0, 0, 1.015873, 0, 0, 0, 0.9501553, 4.172324e-07, -0.39999998, -0.0042724726)
-
-[node name="EndBarrier0" type="StaticBody3D" parent="Navigation/Geometry" unique_id=1999007074]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 0.55, -172)
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/EndBarrier0" unique_id=2073763359]
-shape = SubResource("BoxShape3D_au2al")
-
-[node name="Prop" parent="Navigation/Geometry/EndBarrier0" unique_id=1051822918 instance=ExtResource("13_0qkxk")]
-transform = Transform3D(1.4373237, 0, 0, 0, 0.98925054, 0, 0, 0, 1.3570302, -1.1343825, -0.5472356, 0.044752117)
-
-[node name="Prop1" parent="Navigation/Geometry/EndBarrier0" unique_id=1456037592 instance=ExtResource("13_0qkxk")]
-transform = Transform3D(1.4373237, 0, 0, 0, 0.98925054, 0, 0, 0, 1.3570302, 1.1156175, -0.5472356, 0.044752117)
-
-[node name="EndBarrier1" type="StaticBody3D" parent="Navigation/Geometry" unique_id=2050600674]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 0.55, -172)
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/EndBarrier1" unique_id=1876894881]
-shape = SubResource("BoxShape3D_83r74")
-
-[node name="Prop" parent="Navigation/Geometry/EndBarrier1" unique_id=1510975897 instance=ExtResource("13_0qkxk")]
-transform = Transform3D(1.4373237, 0, 0, 0, 0.98925054, 0, 0, 0, 1.3570302, -1.1343825, -0.5472356, 0.044752117)
-
-[node name="Prop1" parent="Navigation/Geometry/EndBarrier1" unique_id=321586456 instance=ExtResource("13_0qkxk")]
-transform = Transform3D(1.4373237, 0, 0, 0, 0.98925054, 0, 0, 0, 1.3570302, 1.1156175, -0.5472356, 0.044752117)
-
-[node name="EndBarrier2" type="StaticBody3D" parent="Navigation/Geometry" unique_id=276839940]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0.55, -182)
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/EndBarrier2" unique_id=582293962]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/SupplyTable_-7_-168" unique_id=953363461]
 shape = SubResource("BoxShape3D_1mb4f")
 
-[node name="Prop" parent="Navigation/Geometry/EndBarrier2" unique_id=1713252315 instance=ExtResource("13_0qkxk")]
-transform = Transform3D(1.4373237, 0, 0, 0, 0.98925054, 0, 0, 0, 1.3570302, -1.1343825, -0.5472356, 0.044752117)
+[node name="Prop" parent="Navigation/Geometry/SupplyTable_-7_-168" unique_id=1469133812 instance=ExtResource("16_8jsii")]
+transform = Transform3D(0.6999998, 0, 0, 0, 1.015873, 0, 0, 0, 0.9501553, 4.172324e-07, -0.39999998, -0.0042724726)
 
-[node name="Prop1" parent="Navigation/Geometry/EndBarrier2" unique_id=1946046841 instance=ExtResource("13_0qkxk")]
-transform = Transform3D(1.4373237, 0, 0, 0, 0.98925054, 0, 0, 0, 1.3570302, 1.1156175, -0.5472356, 0.044752117)
+[node name="EndBarrier0" type="StaticBody3D" parent="Navigation/Geometry" unique_id=998375551]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 0.55, -172)
 
-[node name="EndBarrier3" type="StaticBody3D" parent="Navigation/Geometry" unique_id=665003938]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0.55, -182)
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/EndBarrier3" unique_id=1535665104]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/EndBarrier0" unique_id=1325935169]
 shape = SubResource("BoxShape3D_rstwm")
 
-[node name="Prop" parent="Navigation/Geometry/EndBarrier3" unique_id=1850933910 instance=ExtResource("13_0qkxk")]
+[node name="Prop" parent="Navigation/Geometry/EndBarrier0" unique_id=1999174645 instance=ExtResource("13_0qkxk")]
 transform = Transform3D(1.4373237, 0, 0, 0, 0.98925054, 0, 0, 0, 1.3570302, -1.1343825, -0.5472356, 0.044752117)
 
-[node name="Prop1" parent="Navigation/Geometry/EndBarrier3" unique_id=1117523759 instance=ExtResource("13_0qkxk")]
+[node name="Prop1" parent="Navigation/Geometry/EndBarrier0" unique_id=653968843 instance=ExtResource("13_0qkxk")]
 transform = Transform3D(1.4373237, 0, 0, 0, 0.98925054, 0, 0, 0, 1.3570302, 1.1156175, -0.5472356, 0.044752117)
 
-[node name="LightmapGI" type="LightmapGI" parent="." unique_id=1751847379]
+[node name="EndBarrier1" type="StaticBody3D" parent="Navigation/Geometry" unique_id=1403601960]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 0.55, -172)
 
-[node name="Phases" type="Node3D" parent="." unique_id=1395789955]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/EndBarrier1" unique_id=595761572]
+shape = SubResource("BoxShape3D_06bwi")
 
-[node name="push" type="Node3D" parent="Phases" unique_id=692703817]
+[node name="Prop" parent="Navigation/Geometry/EndBarrier1" unique_id=1569457899 instance=ExtResource("13_0qkxk")]
+transform = Transform3D(1.4373237, 0, 0, 0, 0.98925054, 0, 0, 0, 1.3570302, -1.1343825, -0.5472356, 0.044752117)
+
+[node name="Prop1" parent="Navigation/Geometry/EndBarrier1" unique_id=1200365093 instance=ExtResource("13_0qkxk")]
+transform = Transform3D(1.4373237, 0, 0, 0, 0.98925054, 0, 0, 0, 1.3570302, 1.1156175, -0.5472356, 0.044752117)
+
+[node name="EndBarrier2" type="StaticBody3D" parent="Navigation/Geometry" unique_id=108837157]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0.55, -182)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/EndBarrier2" unique_id=1714469]
+shape = SubResource("BoxShape3D_26ge4")
+
+[node name="Prop" parent="Navigation/Geometry/EndBarrier2" unique_id=124526176 instance=ExtResource("13_0qkxk")]
+transform = Transform3D(1.4373237, 0, 0, 0, 0.98925054, 0, 0, 0, 1.3570302, -1.1343825, -0.5472356, 0.044752117)
+
+[node name="Prop1" parent="Navigation/Geometry/EndBarrier2" unique_id=816545979 instance=ExtResource("13_0qkxk")]
+transform = Transform3D(1.4373237, 0, 0, 0, 0.98925054, 0, 0, 0, 1.3570302, 1.1156175, -0.5472356, 0.044752117)
+
+[node name="EndBarrier3" type="StaticBody3D" parent="Navigation/Geometry" unique_id=1202956718]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0.55, -182)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/EndBarrier3" unique_id=275531188]
+shape = SubResource("BoxShape3D_km4f4")
+
+[node name="Prop" parent="Navigation/Geometry/EndBarrier3" unique_id=1648770697 instance=ExtResource("13_0qkxk")]
+transform = Transform3D(1.4373237, 0, 0, 0, 0.98925054, 0, 0, 0, 1.3570302, -1.1343825, -0.5472356, 0.044752117)
+
+[node name="Prop1" parent="Navigation/Geometry/EndBarrier3" unique_id=1046849345 instance=ExtResource("13_0qkxk")]
+transform = Transform3D(1.4373237, 0, 0, 0, 0.98925054, 0, 0, 0, 1.3570302, 1.1156175, -0.5472356, 0.044752117)
+
+[node name="LightmapGI" type="LightmapGI" parent="." unique_id=1572593325]
+
+[node name="Phases" type="Node3D" parent="." unique_id=724444332]
+
+[node name="push" type="Node3D" parent="Phases" unique_id=1443703598]
 script = ExtResource("17_5e3pr")
 
-[node name="Checkpoint" type="Marker3D" parent="Phases/push" unique_id=610698898]
+[node name="Checkpoint" type="Marker3D" parent="Phases/push" unique_id=2020363380]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 6)
 
-[node name="GoalZone" parent="Phases/push" unique_id=911321465 instance=ExtResource("18_634sd")]
+[node name="GoalZone" parent="Phases/push" unique_id=556082964 instance=ExtResource("18_634sd")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -81)
 
-[node name="SpawnPoints" type="Node3D" parent="Phases/push" unique_id=917501451]
+[node name="SpawnPoints" type="Node3D" parent="Phases/push" unique_id=1255600417]
 
-[node name="Any_0" type="Marker3D" parent="Phases/push/SpawnPoints" unique_id=1651310703]
+[node name="Any_0" type="Marker3D" parent="Phases/push/SpawnPoints" unique_id=1753740181]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28, 0.1, -8)
 script = ExtResource("19_e1vsd")
 
-[node name="Any_1" type="Marker3D" parent="Phases/push/SpawnPoints" unique_id=1117684275]
+[node name="Any_1" type="Marker3D" parent="Phases/push/SpawnPoints" unique_id=968669160]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 0.1, -20)
 script = ExtResource("19_e1vsd")
 
-[node name="Any_2" type="Marker3D" parent="Phases/push/SpawnPoints" unique_id=1013356140]
+[node name="Any_2" type="Marker3D" parent="Phases/push/SpawnPoints" unique_id=1544206781]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28, 0.1, -36)
 script = ExtResource("19_e1vsd")
 
-[node name="Any_3" type="Marker3D" parent="Phases/push/SpawnPoints" unique_id=973129798]
+[node name="Any_3" type="Marker3D" parent="Phases/push/SpawnPoints" unique_id=2107812652]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 0.1, -56)
 script = ExtResource("19_e1vsd")
 
-[node name="Any_4" type="Marker3D" parent="Phases/push/SpawnPoints" unique_id=602605104]
+[node name="Any_4" type="Marker3D" parent="Phases/push/SpawnPoints" unique_id=974804699]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28, 0.1, -78)
 script = ExtResource("19_e1vsd")
 
-[node name="Any_5" type="Marker3D" parent="Phases/push/SpawnPoints" unique_id=1996041328]
+[node name="Any_5" type="Marker3D" parent="Phases/push/SpawnPoints" unique_id=1995788668]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 0.1, -80)
 script = ExtResource("19_e1vsd")
 
-[node name="Any_6" type="Marker3D" parent="Phases/push/SpawnPoints" unique_id=532886745]
+[node name="Any_6" type="Marker3D" parent="Phases/push/SpawnPoints" unique_id=131785432]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, -82)
 script = ExtResource("19_e1vsd")
 
-[node name="escort" type="Node3D" parent="Phases" unique_id=249854579]
+[node name="escort" type="Node3D" parent="Phases" unique_id=716141911]
 script = ExtResource("17_5e3pr")
 
-[node name="GateMainline" type="StaticBody3D" parent="Phases/escort" unique_id=1568091378]
+[node name="GateMainline" type="StaticBody3D" parent="Phases/escort" unique_id=401397500]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, -84)
 collision_layer = 32
 collision_mask = 0
 script = ExtResource("20_lpr8f")
 
-[node name="Mesh" type="MeshInstance3D" parent="Phases/escort/GateMainline" unique_id=740418928]
-mesh = SubResource("BoxMesh_06bwi")
+[node name="Mesh" type="MeshInstance3D" parent="Phases/escort/GateMainline" unique_id=147038773]
+mesh = SubResource("BoxMesh_nfvw3")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Phases/escort/GateMainline" unique_id=1730040314]
-shape = SubResource("BoxShape3D_26ge4")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Phases/escort/GateMainline" unique_id=1043820997]
+shape = SubResource("BoxShape3D_yvai6")
 
-[node name="Checkpoint" type="Marker3D" parent="Phases/escort" unique_id=886013001]
+[node name="Checkpoint" type="Marker3D" parent="Phases/escort" unique_id=1425073514]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0.05, -88)
 
-[node name="SupplyCrate" parent="Phases/escort" unique_id=1887753883 instance=ExtResource("21_1t5lv")]
+[node name="SupplyCrate" parent="Phases/escort" unique_id=1188585265 instance=ExtResource("21_1t5lv")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0.8, -88)
 
-[node name="EscortPath" type="Path3D" parent="Phases/escort" unique_id=1406854981]
-curve = SubResource("Curve3D_km4f4")
+[node name="EscortPath" type="Path3D" parent="Phases/escort" unique_id=428683716]
+curve = SubResource("Curve3D_0t5t4")
 
-[node name="Escort" parent="Phases/escort" unique_id=1009881025 node_paths=PackedStringArray("path") instance=ExtResource("22_eaxi3")]
+[node name="Escort" parent="Phases/escort" unique_id=43635391 node_paths=PackedStringArray("path") instance=ExtResource("22_eaxi3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -96)
 path = NodePath("../EscortPath")
 
-[node name="SpawnPoints" type="Node3D" parent="Phases/escort" unique_id=1643602536]
+[node name="SpawnPoints" type="Node3D" parent="Phases/escort" unique_id=1793024520]
 
-[node name="Any_0" type="Marker3D" parent="Phases/escort/SpawnPoints" unique_id=1109324883]
+[node name="Any_0" type="Marker3D" parent="Phases/escort/SpawnPoints" unique_id=629357854]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28, 0.1, -100)
 script = ExtResource("19_e1vsd")
 
-[node name="Any_1" type="Marker3D" parent="Phases/escort/SpawnPoints" unique_id=407882832]
+[node name="Any_1" type="Marker3D" parent="Phases/escort/SpawnPoints" unique_id=1389659240]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 0.1, -112)
 script = ExtResource("19_e1vsd")
 
-[node name="Any_2" type="Marker3D" parent="Phases/escort/SpawnPoints" unique_id=1665970315]
+[node name="Any_2" type="Marker3D" parent="Phases/escort/SpawnPoints" unique_id=23425269]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28, 0.1, -130)
 script = ExtResource("19_e1vsd")
 
-[node name="Any_3" type="Marker3D" parent="Phases/escort/SpawnPoints" unique_id=1736531672]
+[node name="Any_3" type="Marker3D" parent="Phases/escort/SpawnPoints" unique_id=413839776]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 0.1, -146)
 script = ExtResource("19_e1vsd")
 
-[node name="Any_4" type="Marker3D" parent="Phases/escort/SpawnPoints" unique_id=650144044]
+[node name="Any_4" type="Marker3D" parent="Phases/escort/SpawnPoints" unique_id=611699772]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28, 0.1, -160)
 script = ExtResource("19_e1vsd")
 
-[node name="Any_5" type="Marker3D" parent="Phases/escort/SpawnPoints" unique_id=1059322876]
+[node name="Any_5" type="Marker3D" parent="Phases/escort/SpawnPoints" unique_id=404956781]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 0.1, -166)
 script = ExtResource("19_e1vsd")
 
-[node name="Any_6" type="Marker3D" parent="Phases/escort/SpawnPoints" unique_id=1896736977]
+[node name="Any_6" type="Marker3D" parent="Phases/escort/SpawnPoints" unique_id=1028133556]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, -186)
 script = ExtResource("19_e1vsd")
 
-[node name="hold" type="Node3D" parent="Phases" unique_id=1146179683]
+[node name="hold" type="Node3D" parent="Phases" unique_id=2053169286]
 script = ExtResource("17_5e3pr")
 
-[node name="Checkpoint" type="Marker3D" parent="Phases/hold" unique_id=520571695]
+[node name="Checkpoint" type="Marker3D" parent="Phases/hold" unique_id=1025477146]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0.05, -166)
 
-[node name="SupplyCrate" parent="Phases/hold" unique_id=1565344336 instance=ExtResource("21_1t5lv")]
+[node name="SupplyCrate" parent="Phases/hold" unique_id=2140022181 instance=ExtResource("21_1t5lv")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 0.8, -168)
 reopen_on_wave_cleared = true
 
-[node name="SpawnPoints" type="Node3D" parent="Phases/hold" unique_id=740833744]
+[node name="SpawnPoints" type="Node3D" parent="Phases/hold" unique_id=1248956756]
 
-[node name="Any_0" type="Marker3D" parent="Phases/hold/SpawnPoints" unique_id=955929187]
+[node name="Any_0" type="Marker3D" parent="Phases/hold/SpawnPoints" unique_id=1374402305]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28, 0.1, -150)
 script = ExtResource("19_e1vsd")
 
-[node name="Any_1" type="Marker3D" parent="Phases/hold/SpawnPoints" unique_id=237262427]
+[node name="Any_1" type="Marker3D" parent="Phases/hold/SpawnPoints" unique_id=1744541579]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 0.1, -150)
 script = ExtResource("19_e1vsd")
 
-[node name="Any_2" type="Marker3D" parent="Phases/hold/SpawnPoints" unique_id=1149609793]
+[node name="Any_2" type="Marker3D" parent="Phases/hold/SpawnPoints" unique_id=381281906]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28, 0.1, -186)
 script = ExtResource("19_e1vsd")
 
-[node name="Any_3" type="Marker3D" parent="Phases/hold/SpawnPoints" unique_id=530224441]
+[node name="Any_3" type="Marker3D" parent="Phases/hold/SpawnPoints" unique_id=572529339]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 0.1, -186)
 script = ExtResource("19_e1vsd")
 
-[node name="Any_4" type="Marker3D" parent="Phases/hold/SpawnPoints" unique_id=784785039]
+[node name="Any_4" type="Marker3D" parent="Phases/hold/SpawnPoints" unique_id=961724972]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0.1, -188)
 script = ExtResource("19_e1vsd")
 
-[node name="Any_5" type="Marker3D" parent="Phases/hold/SpawnPoints" unique_id=940518540]
+[node name="Any_5" type="Marker3D" parent="Phases/hold/SpawnPoints" unique_id=393651005]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0.1, -188)
 script = ExtResource("19_e1vsd")
 
-[node name="Any_6" type="Marker3D" parent="Phases/hold/SpawnPoints" unique_id=372198642]
+[node name="Any_6" type="Marker3D" parent="Phases/hold/SpawnPoints" unique_id=59277475]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, -130)
 script = ExtResource("19_e1vsd")
 
-[node name="Lights" type="Node3D" parent="." unique_id=301596092]
+[node name="Lights" type="Node3D" parent="." unique_id=565669286]
 
-[node name="SignalRed" type="OmniLight3D" parent="Lights" unique_id=1065376455]
+[node name="SignalRed" type="OmniLight3D" parent="Lights" unique_id=1870834149]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 4, -180)
 light_volumetric_fog_energy = 0.5
 omni_attenuation = 1.4
 script = ExtResource("23_mprm5")
 data = ExtResource("24_08t78")
 
-[node name="Glow" type="MeshInstance3D" parent="Lights/SignalRed" unique_id=1051465369]
+[node name="Glow" type="MeshInstance3D" parent="Lights/SignalRed" unique_id=1175590406]
 cast_shadow = 0
-mesh = SubResource("BoxMesh_yvai6")
+mesh = SubResource("BoxMesh_ha4tn")
 
-[node name="LampYardA" type="OmniLight3D" parent="Lights" unique_id=1013096996]
+[node name="LampYardA" type="OmniLight3D" parent="Lights" unique_id=763775512]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 4.5, -30)
 light_volumetric_fog_energy = 0.35
 omni_attenuation = 1.4
 script = ExtResource("23_mprm5")
 data = ExtResource("25_d50k8")
 
-[node name="Glow" type="MeshInstance3D" parent="Lights/LampYardA" unique_id=1780275064]
+[node name="Glow" type="MeshInstance3D" parent="Lights/LampYardA" unique_id=1944376737]
 cast_shadow = 0
-mesh = SubResource("BoxMesh_1odrg")
+mesh = SubResource("BoxMesh_60p7b")
 
-[node name="Pole" type="MeshInstance3D" parent="Lights/LampYardA" unique_id=671265538]
+[node name="Pole" type="MeshInstance3D" parent="Lights/LampYardA" unique_id=360300470]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.25, 0)
-mesh = SubResource("BoxMesh_ha4tn")
+mesh = SubResource("BoxMesh_62k48")
 
-[node name="LampMainline" type="OmniLight3D" parent="Lights" unique_id=718090878]
+[node name="LampMainline" type="OmniLight3D" parent="Lights" unique_id=159660092]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 4.5, -100)
 light_volumetric_fog_energy = 0.35
 omni_attenuation = 1.4
 script = ExtResource("23_mprm5")
 data = ExtResource("25_d50k8")
 
-[node name="Glow" type="MeshInstance3D" parent="Lights/LampMainline" unique_id=1274790734]
+[node name="Glow" type="MeshInstance3D" parent="Lights/LampMainline" unique_id=1660542161]
 cast_shadow = 0
-mesh = SubResource("BoxMesh_60p7b")
+mesh = SubResource("BoxMesh_qry30")
 
-[node name="Pole" type="MeshInstance3D" parent="Lights/LampMainline" unique_id=1092283220]
+[node name="Pole" type="MeshInstance3D" parent="Lights/LampMainline" unique_id=247787498]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.25, 0)
-mesh = SubResource("BoxMesh_62k48")
+mesh = SubResource("BoxMesh_jjss8")
 
-[node name="LampEnd" type="OmniLight3D" parent="Lights" unique_id=1137881772]
+[node name="LampEnd" type="OmniLight3D" parent="Lights" unique_id=810800669]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 4.5, -160)
 light_volumetric_fog_energy = 0.35
 omni_attenuation = 1.4
 script = ExtResource("23_mprm5")
 data = ExtResource("25_d50k8")
 
-[node name="Glow" type="MeshInstance3D" parent="Lights/LampEnd" unique_id=1086097388]
+[node name="Glow" type="MeshInstance3D" parent="Lights/LampEnd" unique_id=1764713852]
 cast_shadow = 0
-mesh = SubResource("BoxMesh_qry30")
+mesh = SubResource("BoxMesh_nl5yp")
 
-[node name="Pole" type="MeshInstance3D" parent="Lights/LampEnd" unique_id=1932625646]
+[node name="Pole" type="MeshInstance3D" parent="Lights/LampEnd" unique_id=1409745386]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.25, 0)
-mesh = SubResource("BoxMesh_jjss8")
+mesh = SubResource("BoxMesh_sjuye")
 
-[node name="Pickups" type="Node3D" parent="." unique_id=1929034680]
+[node name="Pickups" type="Node3D" parent="." unique_id=153487075]
 
-[node name="PartsCar" parent="Pickups" unique_id=1668629908 instance=ExtResource("26_2lbvb")]
+[node name="PartsCar" parent="Pickups" unique_id=1338934701 instance=ExtResource("26_2lbvb")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27, 0, -40)
 
-[node name="PartsDock" parent="Pickups" unique_id=40110733 instance=ExtResource("26_2lbvb")]
+[node name="PartsDock" parent="Pickups" unique_id=942951561 instance=ExtResource("26_2lbvb")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -27, 0, -150)
 
-[node name="CoverPoints" type="Node3D" parent="." unique_id=121799002]
+[node name="CoverPoints" type="Node3D" parent="." unique_id=1155427506]
 
-[node name="Cover_0" type="Marker3D" parent="CoverPoints" unique_id=1147664391]
+[node name="Cover_0" type="Marker3D" parent="CoverPoints" unique_id=1491997077]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.7, 0.1, -14)
 script = ExtResource("27_o341c")
 
-[node name="Cover_1" type="Marker3D" parent="CoverPoints" unique_id=1636055170]
+[node name="Cover_1" type="Marker3D" parent="CoverPoints" unique_id=1332024465]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.3, 0.1, -14)
 script = ExtResource("27_o341c")
 
-[node name="Cover_2" type="Marker3D" parent="CoverPoints" unique_id=1090739387]
+[node name="Cover_2" type="Marker3D" parent="CoverPoints" unique_id=1900511064]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 0.1, -6.7)
 script = ExtResource("27_o341c")
 
-[node name="Cover_3" type="Marker3D" parent="CoverPoints" unique_id=1852085066]
+[node name="Cover_3" type="Marker3D" parent="CoverPoints" unique_id=1220940629]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 0.1, -21.3)
 script = ExtResource("27_o341c")
 
-[node name="Cover_4" type="Marker3D" parent="CoverPoints" unique_id=264427600]
+[node name="Cover_4" type="Marker3D" parent="CoverPoints" unique_id=1473377192]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.7, 0.1, -22)
 script = ExtResource("27_o341c")
 
-[node name="Cover_5" type="Marker3D" parent="CoverPoints" unique_id=1644916703]
+[node name="Cover_5" type="Marker3D" parent="CoverPoints" unique_id=173190286]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.3, 0.1, -22)
 script = ExtResource("27_o341c")
 
-[node name="Cover_6" type="Marker3D" parent="CoverPoints" unique_id=1432314618]
+[node name="Cover_6" type="Marker3D" parent="CoverPoints" unique_id=812039621]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0.1, -14.7)
 script = ExtResource("27_o341c")
 
-[node name="Cover_7" type="Marker3D" parent="CoverPoints" unique_id=704594623]
+[node name="Cover_7" type="Marker3D" parent="CoverPoints" unique_id=1094106166]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0.1, -29.3)
 script = ExtResource("27_o341c")
 
-[node name="Cover_8" type="Marker3D" parent="CoverPoints" unique_id=505272287]
+[node name="Cover_8" type="Marker3D" parent="CoverPoints" unique_id=1820709276]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.3, 0.1, -12)
 script = ExtResource("27_o341c")
 
-[node name="Cover_9" type="Marker3D" parent="CoverPoints" unique_id=1156695718]
+[node name="Cover_9" type="Marker3D" parent="CoverPoints" unique_id=886538162]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.7, 0.1, -12)
 script = ExtResource("27_o341c")
 
-[node name="Cover_10" type="Marker3D" parent="CoverPoints" unique_id=284264237]
+[node name="Cover_10" type="Marker3D" parent="CoverPoints" unique_id=607301406]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0.1, -4.7)
 script = ExtResource("27_o341c")
 
-[node name="Cover_11" type="Marker3D" parent="CoverPoints" unique_id=625727952]
+[node name="Cover_11" type="Marker3D" parent="CoverPoints" unique_id=1830402169]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0.1, -19.3)
 script = ExtResource("27_o341c")
 
-[node name="Cover_12" type="Marker3D" parent="CoverPoints" unique_id=1625295278]
+[node name="Cover_12" type="Marker3D" parent="CoverPoints" unique_id=707421681]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.3, 0.1, -24)
 script = ExtResource("27_o341c")
 
-[node name="Cover_13" type="Marker3D" parent="CoverPoints" unique_id=1673571930]
+[node name="Cover_13" type="Marker3D" parent="CoverPoints" unique_id=1549906700]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.7, 0.1, -24)
 script = ExtResource("27_o341c")
 
-[node name="Cover_14" type="Marker3D" parent="CoverPoints" unique_id=1553060134]
+[node name="Cover_14" type="Marker3D" parent="CoverPoints" unique_id=313356457]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0.1, -16.7)
 script = ExtResource("27_o341c")
 
-[node name="Cover_15" type="Marker3D" parent="CoverPoints" unique_id=1919889855]
+[node name="Cover_15" type="Marker3D" parent="CoverPoints" unique_id=1612025256]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0.1, -31.3)
 script = ExtResource("27_o341c")
 
-[node name="Cover_16" type="Marker3D" parent="CoverPoints" unique_id=1582257966]
+[node name="Cover_16" type="Marker3D" parent="CoverPoints" unique_id=2063000328]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.7, 0.1, -46)
 script = ExtResource("27_o341c")
 
-[node name="Cover_17" type="Marker3D" parent="CoverPoints" unique_id=237004935]
+[node name="Cover_17" type="Marker3D" parent="CoverPoints" unique_id=1058554365]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.3, 0.1, -46)
 script = ExtResource("27_o341c")
 
-[node name="Cover_18" type="Marker3D" parent="CoverPoints" unique_id=458379859]
+[node name="Cover_18" type="Marker3D" parent="CoverPoints" unique_id=1809051622]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 0.1, -38.7)
 script = ExtResource("27_o341c")
 
-[node name="Cover_19" type="Marker3D" parent="CoverPoints" unique_id=625098875]
+[node name="Cover_19" type="Marker3D" parent="CoverPoints" unique_id=82924465]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 0.1, -53.3)
 script = ExtResource("27_o341c")
 
-[node name="Cover_20" type="Marker3D" parent="CoverPoints" unique_id=1670320277]
+[node name="Cover_20" type="Marker3D" parent="CoverPoints" unique_id=322389950]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.3, 0.1, -50)
 script = ExtResource("27_o341c")
 
-[node name="Cover_21" type="Marker3D" parent="CoverPoints" unique_id=578306392]
+[node name="Cover_21" type="Marker3D" parent="CoverPoints" unique_id=355647235]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.29999995, 0.1, -50)
 script = ExtResource("27_o341c")
 
-[node name="Cover_22" type="Marker3D" parent="CoverPoints" unique_id=1927255830]
+[node name="Cover_22" type="Marker3D" parent="CoverPoints" unique_id=1689100327]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.1, -42.7)
 script = ExtResource("27_o341c")
 
-[node name="Cover_23" type="Marker3D" parent="CoverPoints" unique_id=1599465427]
+[node name="Cover_23" type="Marker3D" parent="CoverPoints" unique_id=1472443724]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.1, -57.3)
 script = ExtResource("27_o341c")
 
-[node name="Cover_24" type="Marker3D" parent="CoverPoints" unique_id=1645518163]
+[node name="Cover_24" type="Marker3D" parent="CoverPoints" unique_id=1150413576]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.3, 0.1, -44)
 script = ExtResource("27_o341c")
 
-[node name="Cover_25" type="Marker3D" parent="CoverPoints" unique_id=2095909114]
+[node name="Cover_25" type="Marker3D" parent="CoverPoints" unique_id=1228782548]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.7, 0.1, -44)
 script = ExtResource("27_o341c")
 
-[node name="Cover_26" type="Marker3D" parent="CoverPoints" unique_id=1509631681]
+[node name="Cover_26" type="Marker3D" parent="CoverPoints" unique_id=1093126098]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 0.1, -36.7)
 script = ExtResource("27_o341c")
 
-[node name="Cover_27" type="Marker3D" parent="CoverPoints" unique_id=1026428770]
+[node name="Cover_27" type="Marker3D" parent="CoverPoints" unique_id=1080582807]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 0.1, -51.3)
 script = ExtResource("27_o341c")
 
-[node name="Cover_28" type="Marker3D" parent="CoverPoints" unique_id=169584768]
+[node name="Cover_28" type="Marker3D" parent="CoverPoints" unique_id=1897222104]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.7, 0.1, -66)
 script = ExtResource("27_o341c")
 
-[node name="Cover_29" type="Marker3D" parent="CoverPoints" unique_id=219739577]
+[node name="Cover_29" type="Marker3D" parent="CoverPoints" unique_id=1206630810]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24.3, 0.1, -66)
 script = ExtResource("27_o341c")
 
-[node name="Cover_30" type="Marker3D" parent="CoverPoints" unique_id=1266098969]
+[node name="Cover_30" type="Marker3D" parent="CoverPoints" unique_id=552187952]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22, 0.1, -58.7)
 script = ExtResource("27_o341c")
 
-[node name="Cover_31" type="Marker3D" parent="CoverPoints" unique_id=1613296105]
+[node name="Cover_31" type="Marker3D" parent="CoverPoints" unique_id=1134395754]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22, 0.1, -73.3)
 script = ExtResource("27_o341c")
 
-[node name="Cover_32" type="Marker3D" parent="CoverPoints" unique_id=237212483]
+[node name="Cover_32" type="Marker3D" parent="CoverPoints" unique_id=700205791]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.3, 0.1, -70)
 script = ExtResource("27_o341c")
 
-[node name="Cover_33" type="Marker3D" parent="CoverPoints" unique_id=1695211579]
+[node name="Cover_33" type="Marker3D" parent="CoverPoints" unique_id=1201157187]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.7, 0.1, -70)
 script = ExtResource("27_o341c")
 
-[node name="Cover_34" type="Marker3D" parent="CoverPoints" unique_id=811165418]
+[node name="Cover_34" type="Marker3D" parent="CoverPoints" unique_id=726296672]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0.1, -62.7)
 script = ExtResource("27_o341c")
 
-[node name="Cover_35" type="Marker3D" parent="CoverPoints" unique_id=747686421]
+[node name="Cover_35" type="Marker3D" parent="CoverPoints" unique_id=1631949741]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0.1, -77.3)
 script = ExtResource("27_o341c")
 
-[node name="Cover_36" type="Marker3D" parent="CoverPoints" unique_id=876294938]
+[node name="Cover_36" type="Marker3D" parent="CoverPoints" unique_id=895665907]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 0.1, -33)
 script = ExtResource("27_o341c")
 
-[node name="Cover_37" type="Marker3D" parent="CoverPoints" unique_id=1518643972]
+[node name="Cover_37" type="Marker3D" parent="CoverPoints" unique_id=872157302]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 0.1, -35)
 script = ExtResource("27_o341c")
 
-[node name="Cover_38" type="Marker3D" parent="CoverPoints" unique_id=1942942894]
+[node name="Cover_38" type="Marker3D" parent="CoverPoints" unique_id=524971103]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0.1, -59)
 script = ExtResource("27_o341c")
 
-[node name="Cover_39" type="Marker3D" parent="CoverPoints" unique_id=520447029]
+[node name="Cover_39" type="Marker3D" parent="CoverPoints" unique_id=960347596]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0.1, -61)
 script = ExtResource("27_o341c")
 
-[node name="Cover_40" type="Marker3D" parent="CoverPoints" unique_id=1266771660]
+[node name="Cover_40" type="Marker3D" parent="CoverPoints" unique_id=1998907845]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, -33)
 script = ExtResource("27_o341c")
 
-[node name="Cover_41" type="Marker3D" parent="CoverPoints" unique_id=2118477970]
+[node name="Cover_41" type="Marker3D" parent="CoverPoints" unique_id=782655504]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, -35)
 script = ExtResource("27_o341c")
 
-[node name="Cover_42" type="Marker3D" parent="CoverPoints" unique_id=420238990]
+[node name="Cover_42" type="Marker3D" parent="CoverPoints" unique_id=392263184]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0.1, -59)
 script = ExtResource("27_o341c")
 
-[node name="Cover_43" type="Marker3D" parent="CoverPoints" unique_id=743555868]
+[node name="Cover_43" type="Marker3D" parent="CoverPoints" unique_id=117800255]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0.1, -61)
 script = ExtResource("27_o341c")
 
-[node name="Cover_44" type="Marker3D" parent="CoverPoints" unique_id=855440764]
+[node name="Cover_44" type="Marker3D" parent="CoverPoints" unique_id=1380090868]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0.1, -33)
 script = ExtResource("27_o341c")
 
-[node name="Cover_45" type="Marker3D" parent="CoverPoints" unique_id=2027368314]
+[node name="Cover_45" type="Marker3D" parent="CoverPoints" unique_id=181759644]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0.1, -35)
 script = ExtResource("27_o341c")
 
-[node name="Cover_46" type="Marker3D" parent="CoverPoints" unique_id=337511704]
+[node name="Cover_46" type="Marker3D" parent="CoverPoints" unique_id=1338535927]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 0.1, -91)
 script = ExtResource("27_o341c")
 
-[node name="Cover_47" type="Marker3D" parent="CoverPoints" unique_id=1729220607]
+[node name="Cover_47" type="Marker3D" parent="CoverPoints" unique_id=2096113168]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 0.1, -93)
 script = ExtResource("27_o341c")
 
-[node name="Cover_48" type="Marker3D" parent="CoverPoints" unique_id=1206505807]
+[node name="Cover_48" type="Marker3D" parent="CoverPoints" unique_id=1033837213]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.65, 0.1, -91)
 script = ExtResource("27_o341c")
 
-[node name="Cover_49" type="Marker3D" parent="CoverPoints" unique_id=359479637]
+[node name="Cover_49" type="Marker3D" parent="CoverPoints" unique_id=204691502]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.35, 0.1, -93)
 script = ExtResource("27_o341c")
 
-[node name="Cover_50" type="Marker3D" parent="CoverPoints" unique_id=820670013]
+[node name="Cover_50" type="Marker3D" parent="CoverPoints" unique_id=1813689667]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0.1, -102)
 script = ExtResource("27_o341c")
 
-[node name="Cover_51" type="Marker3D" parent="CoverPoints" unique_id=264153544]
+[node name="Cover_51" type="Marker3D" parent="CoverPoints" unique_id=672389333]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0.1, -104)
 script = ExtResource("27_o341c")
 
-[node name="Cover_52" type="Marker3D" parent="CoverPoints" unique_id=403150139]
+[node name="Cover_52" type="Marker3D" parent="CoverPoints" unique_id=2001696430]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.35, 0.1, -102)
 script = ExtResource("27_o341c")
 
-[node name="Cover_53" type="Marker3D" parent="CoverPoints" unique_id=1369405864]
+[node name="Cover_53" type="Marker3D" parent="CoverPoints" unique_id=693834609]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.65, 0.1, -104)
 script = ExtResource("27_o341c")
 
-[node name="Cover_54" type="Marker3D" parent="CoverPoints" unique_id=458968661]
+[node name="Cover_54" type="Marker3D" parent="CoverPoints" unique_id=1092549044]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 0.1, -113)
 script = ExtResource("27_o341c")
 
-[node name="Cover_55" type="Marker3D" parent="CoverPoints" unique_id=750851574]
+[node name="Cover_55" type="Marker3D" parent="CoverPoints" unique_id=1756177941]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 0.1, -115)
 script = ExtResource("27_o341c")
 
-[node name="Cover_56" type="Marker3D" parent="CoverPoints" unique_id=2113117606]
+[node name="Cover_56" type="Marker3D" parent="CoverPoints" unique_id=421907993]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.65, 0.1, -113)
 script = ExtResource("27_o341c")
 
-[node name="Cover_57" type="Marker3D" parent="CoverPoints" unique_id=655870956]
+[node name="Cover_57" type="Marker3D" parent="CoverPoints" unique_id=206129096]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.35, 0.1, -115)
 script = ExtResource("27_o341c")
 
-[node name="Cover_58" type="Marker3D" parent="CoverPoints" unique_id=1079063801]
+[node name="Cover_58" type="Marker3D" parent="CoverPoints" unique_id=584868585]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0.1, -124)
 script = ExtResource("27_o341c")
 
-[node name="Cover_59" type="Marker3D" parent="CoverPoints" unique_id=2059418642]
+[node name="Cover_59" type="Marker3D" parent="CoverPoints" unique_id=1996306894]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0.1, -126)
 script = ExtResource("27_o341c")
 
-[node name="Cover_60" type="Marker3D" parent="CoverPoints" unique_id=330295220]
+[node name="Cover_60" type="Marker3D" parent="CoverPoints" unique_id=1002651944]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.35, 0.1, -124)
 script = ExtResource("27_o341c")
 
-[node name="Cover_61" type="Marker3D" parent="CoverPoints" unique_id=1105921486]
+[node name="Cover_61" type="Marker3D" parent="CoverPoints" unique_id=1187925876]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.65, 0.1, -126)
 script = ExtResource("27_o341c")
 
-[node name="Cover_62" type="Marker3D" parent="CoverPoints" unique_id=2117896007]
+[node name="Cover_62" type="Marker3D" parent="CoverPoints" unique_id=502591311]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 0.1, -135)
 script = ExtResource("27_o341c")
 
-[node name="Cover_63" type="Marker3D" parent="CoverPoints" unique_id=1429874786]
+[node name="Cover_63" type="Marker3D" parent="CoverPoints" unique_id=1738443053]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 0.1, -137)
 script = ExtResource("27_o341c")
 
-[node name="Cover_64" type="Marker3D" parent="CoverPoints" unique_id=1026316636]
+[node name="Cover_64" type="Marker3D" parent="CoverPoints" unique_id=301732588]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.65, 0.1, -135)
 script = ExtResource("27_o341c")
 
-[node name="Cover_65" type="Marker3D" parent="CoverPoints" unique_id=1099755135]
+[node name="Cover_65" type="Marker3D" parent="CoverPoints" unique_id=816697112]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.35, 0.1, -137)
 script = ExtResource("27_o341c")
 
-[node name="Cover_66" type="Marker3D" parent="CoverPoints" unique_id=1218980659]
+[node name="Cover_66" type="Marker3D" parent="CoverPoints" unique_id=2343778]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0.1, -146)
 script = ExtResource("27_o341c")
 
-[node name="Cover_67" type="Marker3D" parent="CoverPoints" unique_id=848865212]
+[node name="Cover_67" type="Marker3D" parent="CoverPoints" unique_id=112680887]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0.1, -148)
 script = ExtResource("27_o341c")
 
-[node name="Cover_68" type="Marker3D" parent="CoverPoints" unique_id=1580158434]
+[node name="Cover_68" type="Marker3D" parent="CoverPoints" unique_id=1021999806]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.35, 0.1, -146)
 script = ExtResource("27_o341c")
 
-[node name="Cover_69" type="Marker3D" parent="CoverPoints" unique_id=1710184378]
+[node name="Cover_69" type="Marker3D" parent="CoverPoints" unique_id=1317953682]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.65, 0.1, -148)
 script = ExtResource("27_o341c")
 
-[node name="Cover_70" type="Marker3D" parent="CoverPoints" unique_id=582991111]
+[node name="Cover_70" type="Marker3D" parent="CoverPoints" unique_id=2019129970]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 0.1, -157)
 script = ExtResource("27_o341c")
 
-[node name="Cover_71" type="Marker3D" parent="CoverPoints" unique_id=1843142381]
+[node name="Cover_71" type="Marker3D" parent="CoverPoints" unique_id=2043189916]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 0.1, -159)
 script = ExtResource("27_o341c")
 
-[node name="Cover_72" type="Marker3D" parent="CoverPoints" unique_id=436337542]
+[node name="Cover_72" type="Marker3D" parent="CoverPoints" unique_id=1260235329]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.65, 0.1, -157)
 script = ExtResource("27_o341c")
 
-[node name="Cover_73" type="Marker3D" parent="CoverPoints" unique_id=1992929259]
+[node name="Cover_73" type="Marker3D" parent="CoverPoints" unique_id=2051396730]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.35, 0.1, -159)
 script = ExtResource("27_o341c")
 
-[node name="Cover_74" type="Marker3D" parent="CoverPoints" unique_id=1306509288]
+[node name="Cover_74" type="Marker3D" parent="CoverPoints" unique_id=1075876167]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0.1, -168)
 script = ExtResource("27_o341c")
 
-[node name="Cover_75" type="Marker3D" parent="CoverPoints" unique_id=1575832460]
+[node name="Cover_75" type="Marker3D" parent="CoverPoints" unique_id=882743306]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0.1, -170)
 script = ExtResource("27_o341c")
 
-[node name="Cover_76" type="Marker3D" parent="CoverPoints" unique_id=1513885446]
+[node name="Cover_76" type="Marker3D" parent="CoverPoints" unique_id=1596624710]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.35, 0.1, -168)
 script = ExtResource("27_o341c")
 
-[node name="Cover_77" type="Marker3D" parent="CoverPoints" unique_id=121545339]
+[node name="Cover_77" type="Marker3D" parent="CoverPoints" unique_id=405543822]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.65, 0.1, -170)
 script = ExtResource("27_o341c")
 
-[node name="Cover_78" type="Marker3D" parent="CoverPoints" unique_id=1320199530]
+[node name="Cover_78" type="Marker3D" parent="CoverPoints" unique_id=1427390162]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.7, 0.1, -110)
 script = ExtResource("27_o341c")
 
-[node name="Cover_79" type="Marker3D" parent="CoverPoints" unique_id=659219673]
+[node name="Cover_79" type="Marker3D" parent="CoverPoints" unique_id=1411377722]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.3, 0.1, -110)
 script = ExtResource("27_o341c")
 
-[node name="Cover_80" type="Marker3D" parent="CoverPoints" unique_id=924686359]
+[node name="Cover_80" type="Marker3D" parent="CoverPoints" unique_id=331971709]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18, 0.1, -106.7)
 script = ExtResource("27_o341c")
 
-[node name="Cover_81" type="Marker3D" parent="CoverPoints" unique_id=1299513806]
+[node name="Cover_81" type="Marker3D" parent="CoverPoints" unique_id=109599461]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18, 0.1, -113.3)
 script = ExtResource("27_o341c")
 
-[node name="Cover_82" type="Marker3D" parent="CoverPoints" unique_id=49872658]
+[node name="Cover_82" type="Marker3D" parent="CoverPoints" unique_id=289595255]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.8, 0.1, -128)
 script = ExtResource("27_o341c")
 
-[node name="Cover_83" type="Marker3D" parent="CoverPoints" unique_id=1909129679]
+[node name="Cover_83" type="Marker3D" parent="CoverPoints" unique_id=1315749895]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.2, 0.1, -128)
 script = ExtResource("27_o341c")
 
-[node name="Cover_84" type="Marker3D" parent="CoverPoints" unique_id=1540672088]
+[node name="Cover_84" type="Marker3D" parent="CoverPoints" unique_id=378184710]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 0.1, -125.2)
 script = ExtResource("27_o341c")
 
-[node name="Cover_85" type="Marker3D" parent="CoverPoints" unique_id=1848074516]
+[node name="Cover_85" type="Marker3D" parent="CoverPoints" unique_id=1153755680]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 0.1, -130.8)
 script = ExtResource("27_o341c")
 
-[node name="Cover_86" type="Marker3D" parent="CoverPoints" unique_id=473990098]
+[node name="Cover_86" type="Marker3D" parent="CoverPoints" unique_id=369519563]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.2, 0.1, -150)
 script = ExtResource("27_o341c")
 
-[node name="Cover_87" type="Marker3D" parent="CoverPoints" unique_id=844844071]
+[node name="Cover_87" type="Marker3D" parent="CoverPoints" unique_id=1988605501]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24.8, 0.1, -150)
 script = ExtResource("27_o341c")
 
-[node name="Cover_88" type="Marker3D" parent="CoverPoints" unique_id=1699866678]
+[node name="Cover_88" type="Marker3D" parent="CoverPoints" unique_id=76104078]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 0.1, -144.2)
 script = ExtResource("27_o341c")
 
-[node name="Cover_89" type="Marker3D" parent="CoverPoints" unique_id=341043649]
+[node name="Cover_89" type="Marker3D" parent="CoverPoints" unique_id=1069746710]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 0.1, -155.8)
 script = ExtResource("27_o341c")
 
-[node name="Cover_90" type="Marker3D" parent="CoverPoints" unique_id=1823254029]
+[node name="Cover_90" type="Marker3D" parent="CoverPoints" unique_id=1392040077]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 0.1, -171)
 script = ExtResource("27_o341c")
 
-[node name="Cover_91" type="Marker3D" parent="CoverPoints" unique_id=1028327022]
+[node name="Cover_91" type="Marker3D" parent="CoverPoints" unique_id=1416646325]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 0.1, -173)
 script = ExtResource("27_o341c")
 
-[node name="Cover_92" type="Marker3D" parent="CoverPoints" unique_id=760348077]
+[node name="Cover_92" type="Marker3D" parent="CoverPoints" unique_id=1777523166]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.65, 0.1, -171)
 script = ExtResource("27_o341c")
 
-[node name="Cover_93" type="Marker3D" parent="CoverPoints" unique_id=1972334215]
+[node name="Cover_93" type="Marker3D" parent="CoverPoints" unique_id=470044928]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.35, 0.1, -173)
 script = ExtResource("27_o341c")
 
-[node name="Cover_94" type="Marker3D" parent="CoverPoints" unique_id=704910993]
+[node name="Cover_94" type="Marker3D" parent="CoverPoints" unique_id=475919179]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 0.1, -171)
 script = ExtResource("27_o341c")
 
-[node name="Cover_95" type="Marker3D" parent="CoverPoints" unique_id=900526893]
+[node name="Cover_95" type="Marker3D" parent="CoverPoints" unique_id=370016000]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 0.1, -173)
 script = ExtResource("27_o341c")
 
-[node name="Cover_96" type="Marker3D" parent="CoverPoints" unique_id=1518206793]
+[node name="Cover_96" type="Marker3D" parent="CoverPoints" unique_id=1932995258]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.35, 0.1, -171)
 script = ExtResource("27_o341c")
 
-[node name="Cover_97" type="Marker3D" parent="CoverPoints" unique_id=2146170229]
+[node name="Cover_97" type="Marker3D" parent="CoverPoints" unique_id=430731699]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.65, 0.1, -173)
 script = ExtResource("27_o341c")
 
-[node name="Cover_98" type="Marker3D" parent="CoverPoints" unique_id=1953004012]
+[node name="Cover_98" type="Marker3D" parent="CoverPoints" unique_id=1549214874]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0.1, -181)
 script = ExtResource("27_o341c")
 
-[node name="Cover_99" type="Marker3D" parent="CoverPoints" unique_id=1994750087]
+[node name="Cover_99" type="Marker3D" parent="CoverPoints" unique_id=1242657933]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0.1, -183)
 script = ExtResource("27_o341c")
 
-[node name="Cover_100" type="Marker3D" parent="CoverPoints" unique_id=1313631690]
+[node name="Cover_100" type="Marker3D" parent="CoverPoints" unique_id=275009727]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.65, 0.1, -181)
 script = ExtResource("27_o341c")
 
-[node name="Cover_101" type="Marker3D" parent="CoverPoints" unique_id=359811632]
+[node name="Cover_101" type="Marker3D" parent="CoverPoints" unique_id=1776128765]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.35, 0.1, -183)
 script = ExtResource("27_o341c")
 
-[node name="Cover_102" type="Marker3D" parent="CoverPoints" unique_id=612052412]
+[node name="Cover_102" type="Marker3D" parent="CoverPoints" unique_id=929167368]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0.1, -181)
 script = ExtResource("27_o341c")
 
-[node name="Cover_103" type="Marker3D" parent="CoverPoints" unique_id=1191824441]
+[node name="Cover_103" type="Marker3D" parent="CoverPoints" unique_id=957373943]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0.1, -183)
 script = ExtResource("27_o341c")
 
-[node name="Cover_104" type="Marker3D" parent="CoverPoints" unique_id=848259314]
+[node name="Cover_104" type="Marker3D" parent="CoverPoints" unique_id=1923446399]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.35, 0.1, -181)
 script = ExtResource("27_o341c")
 
-[node name="Cover_105" type="Marker3D" parent="CoverPoints" unique_id=7864043]
+[node name="Cover_105" type="Marker3D" parent="CoverPoints" unique_id=1046626753]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.65, 0.1, -183)
 script = ExtResource("27_o341c")
 
-[node name="Player" parent="." unique_id=559002158 instance=ExtResource("28_dtcae")]
+[node name="Player" parent="." unique_id=558924001 instance=ExtResource("28_dtcae")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 6)
 
-[node name="StageKit" parent="." unique_id=875374900 instance=ExtResource("29_mgnrf")]
+[node name="StageKit" parent="." unique_id=1079321789 instance=ExtResource("29_mgnrf")]
