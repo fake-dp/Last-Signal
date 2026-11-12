@@ -92,3 +92,61 @@ func test_prop_models_are_recorded_in_the_license_file() -> void:
 		assert_true(ResourceLoader.exists("res://assets/models/%s/%s_1k.gltf" % [id, id]), id)
 		assert_string_contains(licenses, "`%s`" % id)
 	assert_gte(models, 9)
+
+
+# ---------- 코드로 만든 건물 · 차량 · 컨테이너 · 탱크 ----------
+
+func test_buildings_get_windows_doors_and_a_roof_edge() -> void:
+	var city: StageController = await _open("res://scenes/stages/ch1_1/ch1_1.tscn")
+	var block: Node = city.get_node("Navigation/Geometry/ApartmentSW")
+	assert_not_null(block.get_node_or_null("Mesh"), "건물은 상자를 그대로 두고 덧붙인다")
+	assert_not_null(block.get_node_or_null("Roof"))
+	var dark: InstancedMesh = block.get_node("Windows")
+	var lit: InstancedMesh = block.get_node("WindowsLit")
+	assert_gt(dark.transforms.size(), 10)
+	assert_gt(lit.transforms.size(), 0, "몇몇 창은 불이 켜져 있다")
+	assert_lt(lit.transforms.size(), dark.transforms.size(), "대부분은 꺼져 있다")
+	assert_eq(dark.multimesh.instance_count, dark.transforms.size(), "시작할 때 한 번에 그리는 묶음으로 만든다")
+	var floors: Dictionary = {}
+	for xform: Transform3D in dark.transforms:
+		floors[snappedf(xform.origin.y, 0.1)] = true
+	assert_gt(floors.size(), 1, "7m 건물은 두 층 이상")
+	var has_door: bool = false
+	for child: Node in block.get_children():
+		has_door = has_door or String(child.name).begins_with("Door")
+	assert_true(has_door)
+
+
+func test_trucks_have_a_cab_cargo_and_wheels() -> void:
+	var outskirts: StageController = await _open("res://scenes/stages/ch3_1/ch3_1.tscn")
+	var truck: Node = outskirts.get_node("Navigation/Geometry/ConvoyTruckA")
+	assert_null(truck.get_node_or_null("Mesh"))
+	assert_not_null(truck.get_node_or_null("CollisionShape3D"))
+	for part: String in ["Chassis", "Cab", "Cargo", "Windshield", "Wheel0", "Wheel5"]:
+		assert_not_null(truck.get_node_or_null(part), part)
+	# 바퀴는 바닥에 닿고, 차 전체는 충돌 상자 안에 있다.
+	var box: Vector3 = ((truck.get_node("CollisionShape3D") as CollisionShape3D).shape as BoxShape3D).size
+	var wheel: MeshInstance3D = truck.get_node("Wheel0")
+	assert_almost_eq(wheel.position.y - (wheel.mesh as CylinderMesh).bottom_radius, -box.y * 0.5, 0.01)
+	var cargo: MeshInstance3D = truck.get_node("Cargo")
+	assert_almost_eq(cargo.position.y + (cargo.mesh as BoxMesh).size.y * 0.5, box.y * 0.5, 0.01, "짐칸 윗면 = 상자 윗면")
+	var city: StageController = await _open("res://scenes/stages/ch1_1/ch1_1.tscn")
+	assert_not_null(city.get_node_or_null("Navigation/Geometry/BusWreck/Cabin"), "버스는 객실 하나")
+
+
+func test_containers_are_tinted_and_ribbed_and_tanks_are_round() -> void:
+	var port: StageController = await _open("res://scenes/stages/ch1_5/ch1_5.tscn")
+	var colors: Dictionary = {}
+	for body: Node in port.get_node("Navigation/Geometry").get_children():
+		if not String(body.name).begins_with("Container"):
+			continue
+		var mesh: MeshInstance3D = body.get_node("Mesh")
+		assert_not_null(mesh.material_override, String(body.name))
+		colors[mesh.material_override.get("albedo_color")] = true
+		assert_gt((body.get_node("Ribs") as InstancedMesh).transforms.size(), 10)
+	assert_gt(colors.size(), 2, "컨테이너 색이 여러 가지")
+	var depths: StageController = await _open("res://scenes/stages/ch3_5/ch3_5.tscn")
+	var tank: Node = depths.get_node("Navigation/Geometry/SpecimenTank0")
+	assert_null(tank.get_node_or_null("Mesh"))
+	assert_true((tank.get_node("Glass") as MeshInstance3D).mesh is CylinderMesh)
+	assert_not_null(tank.get_node_or_null("Specimen"), "안에 무언가 떠 있다")

@@ -479,62 +479,111 @@ size = Vector3(4.5, 1.1, 0.6)
 [sub_resource type="BoxShape3D" id="BoxShape3D_7gsrg"]
 size = Vector3(0.6, 1.1, 4.5)
 
-[sub_resource type="BoxMesh" id="BoxMesh_60yd0"]
-lightmap_size_hint = Vector2i(49, 64)
-material = ExtResource("8_swpv8")
-add_uv2 = true
+[sub_resource type="BoxShape3D" id="BoxShape3D_60yd0"]
 size = Vector3(2.6, 2.6, 6.5)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_k3n6o"]
-size = Vector3(2.6, 2.6, 6.5)
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_k3n6o"]
+resource_name = "trim"
+albedo_color = Color(0.12, 0.125, 0.135, 1)
+roughness = 0.9
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_tyvar"]
-size = Vector3(1, 0.8, 0.7)
+[sub_resource type="BoxMesh" id="BoxMesh_tyvar"]
+material = SubResource("StandardMaterial3D_k3n6o")
+size = Vector3(2.08, 0.26, 6.24)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_0271d"]
-size = Vector3(1, 0.8, 0.7)
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0271d"]
+resource_name = "paint_333d2b"
+albedo_color = Color(0.2, 0.24, 0.17, 1)
+metallic = 0.2
+roughness = 0.7
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_esgo6"]
-size = Vector3(1, 0.8, 0.7)
+[sub_resource type="BoxMesh" id="BoxMesh_esgo6"]
+material = SubResource("StandardMaterial3D_0271d")
+size = Vector3(2.444, 1.5184, 1.69)
 
-[sub_resource type="BoxMesh" id="BoxMesh_pmphw"]
-lightmap_size_hint = Vector2i(47, 86)
-material = ExtResource("8_swpv8")
-add_uv2 = true
-size = Vector3(8, 4, 0.6)
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pmphw"]
+resource_name = "glass"
+albedo_color = Color(0.04, 0.06, 0.08, 1)
+metallic = 0.5
+roughness = 0.15
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_lgocr"]
-size = Vector3(8, 4, 0.6)
+[sub_resource type="BoxMesh" id="BoxMesh_lgocr"]
+material = SubResource("StandardMaterial3D_pmphw")
+size = Vector3(2.08, 0.546624, 0.06)
 
 [sub_resource type="BoxMesh" id="BoxMesh_sovle"]
+material = SubResource("StandardMaterial3D_pmphw")
+size = Vector3(0.06, 0.516256, 0.845)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2mqng"]
+resource_name = "canvas_333d2b"
+albedo_color = Color(0.15, 0.17999999, 0.1275, 1)
+roughness = 0.95
+
+[sub_resource type="BoxMesh" id="BoxMesh_txm1a"]
+material = SubResource("StandardMaterial3D_2mqng")
+size = Vector3(2.6, 1.8979999, 4.55)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_c5kl0"]
+resource_name = "tyre"
+albedo_color = Color(0.05, 0.05, 0.055, 1)
+roughness = 0.95
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_kch3h"]
+material = SubResource("StandardMaterial3D_c5kl0")
+top_radius = 0.468
+bottom_radius = 0.468
+height = 0.41599998
+radial_segments = 16
+rings = 1
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_rsqhc"]
+size = Vector3(1, 0.8, 0.7)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_q8e83"]
+size = Vector3(1, 0.8, 0.7)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_qc7mi"]
+size = Vector3(1, 0.8, 0.7)
+
+[sub_resource type="BoxMesh" id="BoxMesh_6ayb6"]
 lightmap_size_hint = Vector2i(47, 86)
 material = ExtResource("8_swpv8")
 add_uv2 = true
 size = Vector3(8, 4, 0.6)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_2mqng"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_8p67h"]
 size = Vector3(8, 4, 0.6)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_txm1a"]
+[sub_resource type="BoxMesh" id="BoxMesh_lefkj"]
+lightmap_size_hint = Vector2i(47, 86)
+material = ExtResource("8_swpv8")
+add_uv2 = true
+size = Vector3(8, 4, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_sbcfb"]
+size = Vector3(8, 4, 0.6)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bs57q"]
 shading_mode = 0
 albedo_color = Color(1, 0.5, 0.15, 1)
 
-[sub_resource type="BoxMesh" id="BoxMesh_c5kl0"]
-material = SubResource("StandardMaterial3D_txm1a")
+[sub_resource type="BoxMesh" id="BoxMesh_ikk6e"]
+material = SubResource("StandardMaterial3D_bs57q")
 size = Vector3(1.1, 0.7, 0.8)
 
-[node name="Ch2_1" type="Node3D" unique_id=429932720 node_paths=PackedStringArray("kit", "player", "phases_root")]
+[node name="Ch2_1" type="Node3D" unique_id=1049419823 node_paths=PackedStringArray("kit", "player", "phases_root")]
 script = ExtResource("1_irrxo")
 stage_data = ExtResource("2_7c737")
 kit = NodePath("StageKit")
 player = NodePath("Player")
 phases_root = NodePath("Phases")
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1729865243]
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1080558596]
 environment = ExtResource("3_u5rjj")
 script = ExtResource("4_etgbt")
 
-[node name="Sun" type="DirectionalLight3D" parent="." unique_id=1336991595]
+[node name="Sun" type="DirectionalLight3D" parent="." unique_id=744871519]
 transform = Transform3D(0.76604444, -0.54511476, 0.34062552, 0, 0.52991927, 0.8480481, -0.6427876, -0.6496425, 0.4059417, 0, 0, 0)
 light_color = Color(0.86, 0.88, 0.84, 1)
 light_energy = 0.7
@@ -542,1329 +591,1374 @@ light_volumetric_fog_energy = 0.4
 shadow_enabled = true
 directional_shadow_max_distance = 90.0
 
-[node name="Navigation" type="NavigationRegion3D" parent="." unique_id=180242522]
+[node name="Navigation" type="NavigationRegion3D" parent="." unique_id=1048060022]
 navigation_mesh = SubResource("NavigationMesh_rbjdm")
 
-[node name="Geometry" type="Node3D" parent="Navigation" unique_id=1558071484]
+[node name="Geometry" type="Node3D" parent="Navigation" unique_id=960397825]
 
-[node name="Ground" type="StaticBody3D" parent="Navigation/Geometry" unique_id=65843385]
+[node name="Ground" type="StaticBody3D" parent="Navigation/Geometry" unique_id=24579793]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, -71)
 
-[node name="Mesh" type="MeshInstance3D" parent="Navigation/Geometry/Ground" unique_id=230301389]
+[node name="Mesh" type="MeshInstance3D" parent="Navigation/Geometry/Ground" unique_id=572004593]
 mesh = SubResource("BoxMesh_b7k2w")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Ground" unique_id=1957006090]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Ground" unique_id=413987699]
 shape = SubResource("BoxShape3D_1vqhq")
 
-[node name="WallWest" type="StaticBody3D" parent="Navigation/Geometry" unique_id=955764976]
+[node name="WallWest" type="StaticBody3D" parent="Navigation/Geometry" unique_id=1280087968]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.5, 3.5, -71)
 
-[node name="Mesh" type="MeshInstance3D" parent="Navigation/Geometry/WallWest" unique_id=1632529839]
+[node name="Mesh" type="MeshInstance3D" parent="Navigation/Geometry/WallWest" unique_id=1176092863]
 mesh = SubResource("BoxMesh_74bvw")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/WallWest" unique_id=11267971]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/WallWest" unique_id=1550276838]
 shape = SubResource("BoxShape3D_58fhb")
 
-[node name="WallEast" type="StaticBody3D" parent="Navigation/Geometry" unique_id=42752309]
+[node name="WallEast" type="StaticBody3D" parent="Navigation/Geometry" unique_id=1683956724]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.5, 3.5, -71)
 
-[node name="Mesh" type="MeshInstance3D" parent="Navigation/Geometry/WallEast" unique_id=903773226]
+[node name="Mesh" type="MeshInstance3D" parent="Navigation/Geometry/WallEast" unique_id=1270747734]
 mesh = SubResource("BoxMesh_g36hh")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/WallEast" unique_id=1937364566]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/WallEast" unique_id=504571904]
 shape = SubResource("BoxShape3D_s1ptu")
 
-[node name="WallSouth" type="StaticBody3D" parent="Navigation/Geometry" unique_id=361248075]
+[node name="WallSouth" type="StaticBody3D" parent="Navigation/Geometry" unique_id=175510442]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.5, 10.5)
 
-[node name="Mesh" type="MeshInstance3D" parent="Navigation/Geometry/WallSouth" unique_id=740755268]
+[node name="Mesh" type="MeshInstance3D" parent="Navigation/Geometry/WallSouth" unique_id=827312614]
 mesh = SubResource("BoxMesh_5bth6")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/WallSouth" unique_id=1713265558]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/WallSouth" unique_id=1876698348]
 shape = SubResource("BoxShape3D_xe50l")
 
-[node name="WallNorth" type="StaticBody3D" parent="Navigation/Geometry" unique_id=855748551]
+[node name="WallNorth" type="StaticBody3D" parent="Navigation/Geometry" unique_id=1555707630]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.5, -152.5)
 
-[node name="Mesh" type="MeshInstance3D" parent="Navigation/Geometry/WallNorth" unique_id=1080673901]
+[node name="Mesh" type="MeshInstance3D" parent="Navigation/Geometry/WallNorth" unique_id=1431084119]
 mesh = SubResource("BoxMesh_uaudm")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/WallNorth" unique_id=1259815679]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/WallNorth" unique_id=437570690]
 shape = SubResource("BoxShape3D_vedt7")
 
-[node name="Tree0" type="StaticBody3D" parent="Navigation/Geometry" unique_id=1382198290]
+[node name="Tree0" type="StaticBody3D" parent="Navigation/Geometry" unique_id=1319646425]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28, 3.5, 4)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree0" unique_id=370995306]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree0" unique_id=738506817]
 shape = SubResource("BoxShape3D_2j4ol")
 
-[node name="Prop" parent="Navigation/Geometry/Tree0" unique_id=1500706424 instance=ExtResource("7_su0qy")]
+[node name="Prop" parent="Navigation/Geometry/Tree0" unique_id=1477386083 instance=ExtResource("7_su0qy")]
 transform = Transform3D(-2.2561624, 0, -6.3299394, 0, 7, 0, 6.3299394, 0, -2.2561624, 0, -3.5, 0)
 
-[node name="Tree1" type="StaticBody3D" parent="Navigation/Geometry" unique_id=662084729]
+[node name="Tree1" type="StaticBody3D" parent="Navigation/Geometry" unique_id=1937612463]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 3.5, 0)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree1" unique_id=311757483]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree1" unique_id=950790632]
 shape = SubResource("BoxShape3D_knan8")
 
-[node name="Prop" parent="Navigation/Geometry/Tree1" unique_id=2061678457 instance=ExtResource("7_su0qy")]
+[node name="Prop" parent="Navigation/Geometry/Tree1" unique_id=924496260 instance=ExtResource("7_su0qy")]
 transform = Transform3D(-2.3297968, 0, -6.7491956, 0, 7, 0, 6.7491956, 0, -2.3297968, 0, -3.5, 0)
 
-[node name="Tree2" type="StaticBody3D" parent="Navigation/Geometry" unique_id=134624781]
+[node name="Tree2" type="StaticBody3D" parent="Navigation/Geometry" unique_id=2047257591]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 3.5, 2)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree2" unique_id=108961184]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree2" unique_id=1765345213]
 shape = SubResource("BoxShape3D_e6faq")
 
-[node name="Prop" parent="Navigation/Geometry/Tree2" unique_id=128157467 instance=ExtResource("7_su0qy")]
+[node name="Prop" parent="Navigation/Geometry/Tree2" unique_id=2146374659 instance=ExtResource("7_su0qy")]
 transform = Transform3D(-2.3952613, 0, -7.170518, 0, 7, 0, 7.170518, 0, -2.3952613, 0, -3.5, 0)
 
-[node name="Tree3" type="StaticBody3D" parent="Navigation/Geometry" unique_id=1733408220]
+[node name="Tree3" type="StaticBody3D" parent="Navigation/Geometry" unique_id=986177981]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 3.5, 3)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree3" unique_id=1474855324]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree3" unique_id=316630908]
 shape = SubResource("BoxShape3D_swxod")
 
-[node name="Prop" parent="Navigation/Geometry/Tree3" unique_id=862890454 instance=ExtResource("7_su0qy")]
+[node name="Prop" parent="Navigation/Geometry/Tree3" unique_id=643072509 instance=ExtResource("7_su0qy")]
 transform = Transform3D(-2.4525156, 0, -7.593785, 0, 7, 0, 7.593785, 0, -2.4525156, 0, -3.5, 0)
 
-[node name="Tree4" type="StaticBody3D" parent="Navigation/Geometry" unique_id=1806009636]
+[node name="Tree4" type="StaticBody3D" parent="Navigation/Geometry" unique_id=1202563806]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 3.5, 4)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree4" unique_id=579314952]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree4" unique_id=1739902160]
 shape = SubResource("BoxShape3D_xkl70")
 
-[node name="Prop" parent="Navigation/Geometry/Tree4" unique_id=1631256431 instance=ExtResource("7_su0qy")]
+[node name="Prop" parent="Navigation/Geometry/Tree4" unique_id=51103185 instance=ExtResource("7_su0qy")]
 transform = Transform3D(-1.8761513, 0, -6.014155, 0, 7, 0, 6.014155, 0, -1.8761513, 0, -3.5, 0)
 
-[node name="Tree5" type="StaticBody3D" parent="Navigation/Geometry" unique_id=860493151]
+[node name="Tree5" type="StaticBody3D" parent="Navigation/Geometry" unique_id=453687533]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26, 3.5, -6.5)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree5" unique_id=1148721362]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree5" unique_id=1766754381]
 shape = SubResource("BoxShape3D_6u2no")
 
-[node name="Prop" parent="Navigation/Geometry/Tree5" unique_id=197102030 instance=ExtResource("7_su0qy")]
+[node name="Prop" parent="Navigation/Geometry/Tree5" unique_id=1351727309 instance=ExtResource("7_su0qy")]
 transform = Transform3D(-1.9369764, 0, -6.4347897, 0, 7, 0, 6.4347897, 0, -1.9369764, 0, -3.5, 0)
 
-[node name="Tree6" type="StaticBody3D" parent="Navigation/Geometry" unique_id=942331956]
+[node name="Tree6" type="StaticBody3D" parent="Navigation/Geometry" unique_id=1541513972]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17, 3.5, -5.5)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree6" unique_id=1418552972]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree6" unique_id=192006261]
 shape = SubResource("BoxShape3D_r1d7t")
 
-[node name="Prop" parent="Navigation/Geometry/Tree6" unique_id=383641845 instance=ExtResource("7_su0qy")]
+[node name="Prop" parent="Navigation/Geometry/Tree6" unique_id=190007673 instance=ExtResource("7_su0qy")]
 transform = Transform3D(-1.9895679, 0, -6.8572016, 0, 7, 0, 6.8572016, 0, -1.9895679, 0, -3.5, 0)
 
-[node name="Tree7" type="StaticBody3D" parent="Navigation/Geometry" unique_id=1005156865]
+[node name="Tree7" type="StaticBody3D" parent="Navigation/Geometry" unique_id=1012578728]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 3.5, -9.5)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree7" unique_id=1815470645]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree7" unique_id=2024905742]
 shape = SubResource("BoxShape3D_e8ohu")
 
-[node name="Prop" parent="Navigation/Geometry/Tree7" unique_id=978410015 instance=ExtResource("7_su0qy")]
+[node name="Prop" parent="Navigation/Geometry/Tree7" unique_id=1561780697 instance=ExtResource("7_su0qy")]
 transform = Transform3D(-2.0338898, 0, -7.28127, 0, 7, 0, 7.28127, 0, -2.0338898, 0, -3.5, 0)
 
-[node name="Tree8" type="StaticBody3D" parent="Navigation/Geometry" unique_id=1001404510]
+[node name="Tree8" type="StaticBody3D" parent="Navigation/Geometry" unique_id=1437863309]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 3.5, -8.5)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree8" unique_id=1645606223]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree8" unique_id=671277887]
 shape = SubResource("BoxShape3D_cvn8p")
 
-[node name="Prop" parent="Navigation/Geometry/Tree8" unique_id=1967148628 instance=ExtResource("7_su0qy")]
+[node name="Prop" parent="Navigation/Geometry/Tree8" unique_id=711252786 instance=ExtResource("7_su0qy")]
 transform = Transform3D(-2.0699217, 0, -7.7068686, 0, 7, 0, 7.7068686, 0, -2.0699217, 0, -3.5, 0)
 
-[node name="Tree9" type="StaticBody3D" parent="Navigation/Geometry" unique_id=651794530]
+[node name="Tree9" type="StaticBody3D" parent="Navigation/Geometry" unique_id=832515269]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 3.5, -7.5)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree9" unique_id=1928053063]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree9" unique_id=563161182]
 shape = SubResource("BoxShape3D_21y6a")
 
-[node name="Prop" parent="Navigation/Geometry/Tree9" unique_id=995687011 instance=ExtResource("7_su0qy")]
+[node name="Prop" parent="Navigation/Geometry/Tree9" unique_id=757069117 instance=ExtResource("7_su0qy")]
 transform = Transform3D(-1.573223, 0, -6.1004076, 0, 7, 0, 6.1004076, 0, -1.573223, 0, -3.5, 0)
 
-[node name="Tree10" type="StaticBody3D" parent="Navigation/Geometry" unique_id=182855472]
+[node name="Tree10" type="StaticBody3D" parent="Navigation/Geometry" unique_id=287528653]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26, 3.5, -6.5)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree10" unique_id=225146757]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree10" unique_id=2072934765]
 shape = SubResource("BoxShape3D_5rm6s")
 
-[node name="Prop" parent="Navigation/Geometry/Tree10" unique_id=1661803056 instance=ExtResource("7_su0qy")]
+[node name="Prop" parent="Navigation/Geometry/Tree10" unique_id=2027727461 instance=ExtResource("7_su0qy")]
 transform = Transform3D(2.5979617, 0, 7.0995913, 0, 7, 0, -7.0995913, 0, 2.5979617, 0, -3.5, 0)
 
-[node name="Tree11" type="StaticBody3D" parent="Navigation/Geometry" unique_id=1523020041]
+[node name="Tree11" type="StaticBody3D" parent="Navigation/Geometry" unique_id=313719923]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24, 3.5, -17)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree11" unique_id=2138476104]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree11" unique_id=554914733]
 shape = SubResource("BoxShape3D_x2odb")
 
-[node name="Prop" parent="Navigation/Geometry/Tree11" unique_id=1207067107 instance=ExtResource("7_su0qy")]
+[node name="Prop" parent="Navigation/Geometry/Tree11" unique_id=1935754270 instance=ExtResource("7_su0qy")]
 transform = Transform3D(2.667217, 0, 7.5210605, 0, 7, 0, -7.5210605, 0, 2.667217, 0, -3.5, 0)
 
-[node name="Tree12" type="StaticBody3D" parent="Navigation/Geometry" unique_id=1378225071]
+[node name="Tree12" type="StaticBody3D" parent="Navigation/Geometry" unique_id=739198114]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 3.5, -16)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree12" unique_id=1193872925]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree12" unique_id=1181040278]
 shape = SubResource("BoxShape3D_bvky0")
 
-[node name="Prop" parent="Navigation/Geometry/Tree12" unique_id=610827775 instance=ExtResource("7_su0qy")]
+[node name="Prop" parent="Navigation/Geometry/Tree12" unique_id=1682867147 instance=ExtResource("7_su0qy")]
 transform = Transform3D(2.0462167, 0, 5.9584394, 0, 7, 0, -5.9584394, 0, 2.0462167, 0, -3.5, 0)
 
-[node name="Tree13" type="StaticBody3D" parent="Navigation/Geometry" unique_id=568493243]
+[node name="Tree13" type="StaticBody3D" parent="Navigation/Geometry" unique_id=61339549]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 3.5, -15)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree13" unique_id=1498177523]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree13" unique_id=1144752501]
 shape = SubResource("BoxShape3D_1nwln")
 
-[node name="Prop" parent="Navigation/Geometry/Tree13" unique_id=1417832332 instance=ExtResource("7_su0qy")]
+[node name="Prop" parent="Navigation/Geometry/Tree13" unique_id=1212945883 instance=ExtResource("7_su0qy")]
 transform = Transform3D(2.1189663, 0, 6.3771763, 0, 7, 0, -6.3771763, 0, 2.1189663, 0, -3.5, 0)
 
-[node name="Tree14" type="StaticBody3D" parent="Navigation/Geometry" unique_id=862352826]
+[node name="Tree14" type="StaticBody3D" parent="Navigation/Geometry" unique_id=1254697794]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 3.5, -19)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree14" unique_id=755553528]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree14" unique_id=2119145929]
 shape = SubResource("BoxShape3D_tdpsg")
 
-[node name="Prop" parent="Navigation/Geometry/Tree14" unique_id=1557068236 instance=ExtResource("7_su0qy")]
+[node name="Prop" parent="Navigation/Geometry/Tree14" unique_id=1842636850 instance=ExtResource("7_su0qy")]
 transform = Transform3D(2.1835327, 0, 6.797925, 0, 7, 0, -6.797925, 0, 2.1835327, 0, -3.5, 0)
 
-[node name="Tree15" type="StaticBody3D" parent="Navigation/Geometry" unique_id=1942946761]
+[node name="Tree15" type="StaticBody3D" parent="Navigation/Geometry" unique_id=945754322]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 3.5, -18)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree15" unique_id=1331986714]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree15" unique_id=460668340]
 shape = SubResource("BoxShape3D_i2ud5")
 
-[node name="Prop" parent="Navigation/Geometry/Tree15" unique_id=1115814675 instance=ExtResource("7_su0qy")]
+[node name="Prop" parent="Navigation/Geometry/Tree15" unique_id=1197998509 instance=ExtResource("7_su0qy")]
 transform = Transform3D(2.2398834, 0, 7.2205625, 0, 7, 0, -7.2205625, 0, 2.2398834, 0, -3.5, 0)
 
-[node name="Tree16" type="StaticBody3D" parent="Navigation/Geometry" unique_id=1882275165]
+[node name="Tree16" type="StaticBody3D" parent="Navigation/Geometry" unique_id=1469360015]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 3.5, -17)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree16" unique_id=1661417988]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree16" unique_id=1283920858]
 shape = SubResource("BoxShape3D_wmoup")
 
-[node name="Prop" parent="Navigation/Geometry/Tree16" unique_id=493361619 instance=ExtResource("7_su0qy")]
+[node name="Prop" parent="Navigation/Geometry/Tree16" unique_id=1889025477 instance=ExtResource("7_su0qy")]
 transform = Transform3D(2.2879877, 0, 7.6449666, 0, 7, 0, -7.6449666, 0, 2.2879877, 0, -3.5, 0)
 
-[node name="Tree17" type="StaticBody3D" parent="Navigation/Geometry" unique_id=19444911]
+[node name="Tree17" type="StaticBody3D" parent="Navigation/Geometry" unique_id=1049809054]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22, 3.5, -27.5)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree17" unique_id=1390236485]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree17" unique_id=1618264784]
 shape = SubResource("BoxShape3D_u7dw1")
 
-[node name="Prop" parent="Navigation/Geometry/Tree17" unique_id=352402291 instance=ExtResource("7_su0qy")]
+[node name="Prop" parent="Navigation/Geometry/Tree17" unique_id=2024557175 instance=ExtResource("7_su0qy")]
 transform = Transform3D(1.7458619, 0, 6.053261, 0, 7, 0, -6.053261, 0, 1.7458619, 0, -3.5, 0)
 
-[node name="Tree18" type="StaticBody3D" parent="Navigation/Geometry" unique_id=2106496942]
+[node name="Tree18" type="StaticBody3D" parent="Navigation/Geometry" unique_id=1294654784]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, 3.5, -26.5)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree18" unique_id=166298853]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree18" unique_id=1852287626]
 shape = SubResource("BoxShape3D_scv78")
 
-[node name="Prop" parent="Navigation/Geometry/Tree18" unique_id=294616874 instance=ExtResource("7_su0qy")]
+[node name="Prop" parent="Navigation/Geometry/Tree18" unique_id=872531823 instance=ExtResource("7_su0qy")]
 transform = Transform3D(1.7975924, 0, 6.475111, 0, 7, 0, -6.475111, 0, 1.7975924, 0, -3.5, 0)
 
-[node name="Tree19" type="StaticBody3D" parent="Navigation/Geometry" unique_id=1286622056]
+[node name="Tree19" type="StaticBody3D" parent="Navigation/Geometry" unique_id=1256910419]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 3.5, -25.5)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree19" unique_id=1211713277]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree19" unique_id=2104558242]
 shape = SubResource("BoxShape3D_ugn47")
 
-[node name="Prop" parent="Navigation/Geometry/Tree19" unique_id=1999394313 instance=ExtResource("7_su0qy")]
+[node name="Prop" parent="Navigation/Geometry/Tree19" unique_id=291791353 instance=ExtResource("7_su0qy")]
 transform = Transform3D(1.8410496, 0, 6.89856, 0, 7, 0, -6.89856, 0, 1.8410496, 0, -3.5, 0)
 
-[node name="Tree20" type="StaticBody3D" parent="Navigation/Geometry" unique_id=2109987805]
+[node name="Tree20" type="StaticBody3D" parent="Navigation/Geometry" unique_id=18592037]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 3.5, -24.5)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree20" unique_id=1658156301]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree20" unique_id=1128948086]
 shape = SubResource("BoxShape3D_0kcnb")
 
-[node name="Prop" parent="Navigation/Geometry/Tree20" unique_id=1174525963 instance=ExtResource("7_su0qy")]
+[node name="Prop" parent="Navigation/Geometry/Tree20" unique_id=468721602 instance=ExtResource("7_su0qy")]
 transform = Transform3D(0.13974155, 0, 6.7185464, 0, 7, 0, -6.7185464, 0, 0.13974155, 0, -3.5, 0)
 
-[node name="Tree21" type="StaticBody3D" parent="Navigation/Geometry" unique_id=1577880190]
+[node name="Tree21" type="StaticBody3D" parent="Navigation/Geometry" unique_id=535326071]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 3.5, -28.5)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree21" unique_id=1293199095]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree21" unique_id=1923753816]
 shape = SubResource("BoxShape3D_kx46t")
 
-[node name="Prop" parent="Navigation/Geometry/Tree21" unique_id=1445009049 instance=ExtResource("7_su0qy")]
+[node name="Prop" parent="Navigation/Geometry/Tree21" unique_id=2049734558 instance=ExtResource("7_su0qy")]
 transform = Transform3D(0.07708468, 0, 7.1395836, 0, 7, 0, -7.1395836, 0, 0.07708468, 0, -3.5, 0)
 
-[node name="Tree22" type="StaticBody3D" parent="Navigation/Geometry" unique_id=599157816]
+[node name="Tree22" type="StaticBody3D" parent="Navigation/Geometry" unique_id=361959924]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23, 3.5, -27.5)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree22" unique_id=568535709]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree22" unique_id=20505960]
 shape = SubResource("BoxShape3D_370po")
 
-[node name="Prop" parent="Navigation/Geometry/Tree22" unique_id=1191640429 instance=ExtResource("7_su0qy")]
+[node name="Prop" parent="Navigation/Geometry/Tree22" unique_id=1610481104 instance=ExtResource("7_su0qy")]
 transform = Transform3D(0.0060198335, 0, 7.5599976, 0, 7, 0, -7.5599976, 0, 0.0060198335, 0, -3.5, 0)
 
-[node name="Tree23" type="StaticBody3D" parent="Navigation/Geometry" unique_id=1657184053]
+[node name="Tree23" type="StaticBody3D" parent="Navigation/Geometry" unique_id=752128549]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -27, 3.5, -38)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree23" unique_id=1508277854]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree23" unique_id=1207830970]
 shape = SubResource("BoxShape3D_ld5dy")
 
-[node name="Prop" parent="Navigation/Geometry/Tree23" unique_id=2008368292 instance=ExtResource("7_su0qy")]
+[node name="Prop" parent="Navigation/Geometry/Tree23" unique_id=1945860779 instance=ExtResource("7_su0qy")]
 transform = Transform3D(-0.07344461, 0, 7.979662, 0, 7, 0, -7.979662, 0, -0.07344461, 0, -3.5, 0)
 
-[node name="Tree24" type="StaticBody3D" parent="Navigation/Geometry" unique_id=1520162561]
+[node name="Tree24" type="StaticBody3D" parent="Navigation/Geometry" unique_id=1009752027]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18, 3.5, -37)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree24" unique_id=1729795687]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree24" unique_id=1602057252]
 shape = SubResource("BoxShape3D_xkyjw")
 
-[node name="Prop" parent="Navigation/Geometry/Tree24" unique_id=1055183355 instance=ExtResource("7_su0qy")]
+[node name="Prop" parent="Navigation/Geometry/Tree24" unique_id=1292413757 instance=ExtResource("7_su0qy")]
 transform = Transform3D(-0.12097592, 0, 6.2988386, 0, 7, 0, -6.2988386, 0, -0.12097592, 0, -3.5, 0)
 
-[node name="Tree25" type="StaticBody3D" parent="Navigation/Geometry" unique_id=262285845]
+[node name="Tree25" type="StaticBody3D" parent="Navigation/Geometry" unique_id=1288420664]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 3.5, -36)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree25" unique_id=1509855308]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree25" unique_id=850177935]
 shape = SubResource("BoxShape3D_76vnf")
 
-[node name="Prop" parent="Navigation/Geometry/Tree25" unique_id=1503502663 instance=ExtResource("7_su0qy")]
+[node name="Prop" parent="Navigation/Geometry/Tree25" unique_id=2131312109 instance=ExtResource("7_su0qy")]
 transform = Transform3D(-0.19622095, 0, 6.7171345, 0, 7, 0, -6.7171345, 0, -0.19622095, 0, -3.5, 0)
 
-[node name="Tree26" type="StaticBody3D" parent="Navigation/Geometry" unique_id=264449122]
+[node name="Tree26" type="StaticBody3D" parent="Navigation/Geometry" unique_id=1187085734]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 3.5, -35)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree26" unique_id=1898918247]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree26" unique_id=1734251086]
 shape = SubResource("BoxShape3D_mlhbr")
 
-[node name="Prop" parent="Navigation/Geometry/Tree26" unique_id=1228476989 instance=ExtResource("7_su0qy")]
+[node name="Prop" parent="Navigation/Geometry/Tree26" unique_id=1085363983 instance=ExtResource("7_su0qy")]
 transform = Transform3D(-0.27984262, 0, 7.134514, 0, 7, 0, -7.134514, 0, -0.27984262, 0, -3.5, 0)
 
-[node name="Tree27" type="StaticBody3D" parent="Navigation/Geometry" unique_id=1604997882]
+[node name="Tree27" type="StaticBody3D" parent="Navigation/Geometry" unique_id=1786811794]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 3.5, -34)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree27" unique_id=539594122]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree27" unique_id=639532954]
 shape = SubResource("BoxShape3D_v4pjp")
 
-[node name="Prop" parent="Navigation/Geometry/Tree27" unique_id=1026420171 instance=ExtResource("7_su0qy")]
+[node name="Prop" parent="Navigation/Geometry/Tree27" unique_id=1070768902 instance=ExtResource("7_su0qy")]
 transform = Transform3D(-0.37182972, 0, 7.5508504, 0, 7, 0, -7.5508504, 0, -0.37182972, 0, -3.5, 0)
 
-[node name="Tree28" type="StaticBody3D" parent="Navigation/Geometry" unique_id=1564548375]
+[node name="Tree28" type="StaticBody3D" parent="Navigation/Geometry" unique_id=2106395350]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25, 3.5, -38)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree28" unique_id=2024687570]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree28" unique_id=1564233639]
 shape = SubResource("BoxShape3D_d530d")
 
-[node name="Prop" parent="Navigation/Geometry/Tree28" unique_id=781600098 instance=ExtResource("7_su0qy")]
+[node name="Prop" parent="Navigation/Geometry/Tree28" unique_id=494821821 instance=ExtResource("7_su0qy")]
 transform = Transform3D(-0.4721693, 0, 7.9660187, 0, 7, 0, -7.9660187, 0, -0.4721693, 0, -3.5, 0)
 
-[node name="Tree29" type="StaticBody3D" parent="Navigation/Geometry" unique_id=2014918221]
+[node name="Tree29" type="StaticBody3D" parent="Navigation/Geometry" unique_id=1616136878]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25, 3.5, -43.5)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree29" unique_id=1031192712]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree29" unique_id=1845312431]
 shape = SubResource("BoxShape3D_l1fgw")
 
-[node name="Prop" parent="Navigation/Geometry/Tree29" unique_id=467015173 instance=ExtResource("7_su0qy")]
+[node name="Prop" parent="Navigation/Geometry/Tree29" unique_id=1454179651 instance=ExtResource("7_su0qy")]
 transform = Transform3D(-0.43563515, 0, 6.2849207, 0, 7, 0, -6.2849207, 0, -0.43563515, 0, -3.5, 0)
 
-[node name="Tree30" type="StaticBody3D" parent="Navigation/Geometry" unique_id=2188111]
+[node name="Tree30" type="StaticBody3D" parent="Navigation/Geometry" unique_id=927600979]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 3.5, -47.5)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree30" unique_id=259043964]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree30" unique_id=1869885937]
 shape = SubResource("BoxShape3D_t63oq")
 
-[node name="Prop" parent="Navigation/Geometry/Tree30" unique_id=1710198722 instance=ExtResource("7_su0qy")]
+[node name="Prop" parent="Navigation/Geometry/Tree30" unique_id=1267462983 instance=ExtResource("7_su0qy")]
 transform = Transform3D(-2.4283152, 0, 7.601558, 0, 7, 0, -7.601558, 0, -2.4283152, 0, -3.5, 0)
 
-[node name="Tree31" type="StaticBody3D" parent="Navigation/Geometry" unique_id=1616609036]
+[node name="Tree31" type="StaticBody3D" parent="Navigation/Geometry" unique_id=842682568]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 3.5, -46.5)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree31" unique_id=581013312]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree31" unique_id=55429841]
 shape = SubResource("BoxShape3D_s2med")
 
-[node name="Prop" parent="Navigation/Geometry/Tree31" unique_id=1330602102 instance=ExtResource("7_su0qy")]
+[node name="Prop" parent="Navigation/Geometry/Tree31" unique_id=86595781 instance=ExtResource("7_su0qy")]
 transform = Transform3D(-1.9770066, 0, 5.9817595, 0, 7, 0, -5.9817595, 0, -1.9770066, 0, -3.5, 0)
 
-[node name="Tree32" type="StaticBody3D" parent="Navigation/Geometry" unique_id=1470578873]
+[node name="Tree32" type="StaticBody3D" parent="Navigation/Geometry" unique_id=1391188520]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 3.5, -45.5)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree32" unique_id=185435221]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree32" unique_id=2044082285]
 shape = SubResource("BoxShape3D_gtmvj")
 
-[node name="Prop" parent="Navigation/Geometry/Tree32" unique_id=1010836683 instance=ExtResource("7_su0qy")]
+[node name="Prop" parent="Navigation/Geometry/Tree32" unique_id=922562382 instance=ExtResource("7_su0qy")]
 transform = Transform3D(-2.1725056, 0, 6.3591366, 0, 7, 0, -6.3591366, 0, -2.1725056, 0, -3.5, 0)
 
-[node name="Tree33" type="StaticBody3D" parent="Navigation/Geometry" unique_id=1880334927]
+[node name="Tree33" type="StaticBody3D" parent="Navigation/Geometry" unique_id=748571795]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 3.5, -44.5)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree33" unique_id=924517254]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree33" unique_id=682882210]
 shape = SubResource("BoxShape3D_tij76")
 
-[node name="Prop" parent="Navigation/Geometry/Tree33" unique_id=1352061439 instance=ExtResource("7_su0qy")]
+[node name="Prop" parent="Navigation/Geometry/Tree33" unique_id=600230063 instance=ExtResource("7_su0qy")]
 transform = Transform3D(-2.3757367, 0, 6.733162, 0, 7, 0, -6.733162, 0, -2.3757367, 0, -3.5, 0)
 
-[node name="Tree34" type="StaticBody3D" parent="Navigation/Geometry" unique_id=1657007212]
+[node name="Tree34" type="StaticBody3D" parent="Navigation/Geometry" unique_id=631407469]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27, 3.5, -43.5)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree34" unique_id=1760040213]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree34" unique_id=1065284984]
 shape = SubResource("BoxShape3D_6q7g4")
 
-[node name="Prop" parent="Navigation/Geometry/Tree34" unique_id=1434888906 instance=ExtResource("7_su0qy")]
+[node name="Prop" parent="Navigation/Geometry/Tree34" unique_id=1392045831 instance=ExtResource("7_su0qy")]
 transform = Transform3D(-2.586651, 0, 7.1037197, 0, 7, 0, -7.1037197, 0, -2.586651, 0, -3.5, 0)
 
-[node name="Tree35" type="StaticBody3D" parent="Navigation/Geometry" unique_id=2048845458]
+[node name="Tree35" type="StaticBody3D" parent="Navigation/Geometry" unique_id=1295759807]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23, 3.5, -54)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree35" unique_id=1378316755]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree35" unique_id=486679299]
 shape = SubResource("BoxShape3D_u5lm5")
 
-[node name="Prop" parent="Navigation/Geometry/Tree35" unique_id=1308571818 instance=ExtResource("7_su0qy")]
+[node name="Prop" parent="Navigation/Geometry/Tree35" unique_id=596182011 instance=ExtResource("7_su0qy")]
 transform = Transform3D(-2.8051999, 0, 7.470693, 0, 7, 0, -7.470693, 0, -2.8051999, 0, -3.5, 0)
 
-[node name="Tree36" type="StaticBody3D" parent="Navigation/Geometry" unique_id=1049884485]
+[node name="Tree36" type="StaticBody3D" parent="Navigation/Geometry" unique_id=1969180602]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 3.5, -53)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree36" unique_id=1703080739]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree36" unique_id=1880038000]
 shape = SubResource("BoxShape3D_srgmg")
 
-[node name="Prop" parent="Navigation/Geometry/Tree36" unique_id=584814889 instance=ExtResource("7_su0qy")]
+[node name="Prop" parent="Navigation/Geometry/Tree36" unique_id=653180404 instance=ExtResource("7_su0qy")]
 transform = Transform3D(-2.2734995, 0, 5.8754745, 0, 7, 0, -5.8754745, 0, -2.2734995, 0, -3.5, 0)
 
-[node name="Tree37" type="StaticBody3D" parent="Navigation/Geometry" unique_id=483807443]
+[node name="Tree37" type="StaticBody3D" parent="Navigation/Geometry" unique_id=618376105]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 3.5, -57)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree37" unique_id=1681045298]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree37" unique_id=536088962]
 shape = SubResource("BoxShape3D_uqo7o")
 
-[node name="Prop" parent="Navigation/Geometry/Tree37" unique_id=765010839 instance=ExtResource("7_su0qy")]
+[node name="Prop" parent="Navigation/Geometry/Tree37" unique_id=1581025095 instance=ExtResource("7_su0qy")]
 transform = Transform3D(-2.4876153, 0, 6.2426085, 0, 7, 0, -6.2426085, 0, -2.4876153, 0, -3.5, 0)
 
-[node name="Tree38" type="StaticBody3D" parent="Navigation/Geometry" unique_id=1474204822]
+[node name="Tree38" type="StaticBody3D" parent="Navigation/Geometry" unique_id=1790837634]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 3.5, -56)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree38" unique_id=8005820]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree38" unique_id=93727097]
 shape = SubResource("BoxShape3D_mhd28")
 
-[node name="Prop" parent="Navigation/Geometry/Tree38" unique_id=1889385355 instance=ExtResource("7_su0qy")]
+[node name="Prop" parent="Navigation/Geometry/Tree38" unique_id=967138222 instance=ExtResource("7_su0qy")]
 transform = Transform3D(-2.709286, 0, 6.60601, 0, 7, 0, -6.60601, 0, -2.709286, 0, -3.5, 0)
 
-[node name="Tree39" type="StaticBody3D" parent="Navigation/Geometry" unique_id=1088702233]
+[node name="Tree39" type="StaticBody3D" parent="Navigation/Geometry" unique_id=511559685]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 3.5, -55)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree39" unique_id=1871460687]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree39" unique_id=339154482]
 shape = SubResource("BoxShape3D_46opc")
 
-[node name="Prop" parent="Navigation/Geometry/Tree39" unique_id=1476368698 instance=ExtResource("7_su0qy")]
+[node name="Prop" parent="Navigation/Geometry/Tree39" unique_id=1000863085 instance=ExtResource("7_su0qy")]
 transform = Transform3D(-2.938457, 0, 6.9655633, 0, 7, 0, -6.9655633, 0, -2.938457, 0, -3.5, 0)
 
-[node name="Tree40" type="StaticBody3D" parent="Navigation/Geometry" unique_id=1083684869]
+[node name="Tree40" type="StaticBody3D" parent="Navigation/Geometry" unique_id=1119009743]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22, 3.5, -54)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree40" unique_id=1308965350]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree40" unique_id=35297519]
 shape = SubResource("BoxShape3D_kt68f")
 
-[node name="Prop" parent="Navigation/Geometry/Tree40" unique_id=1098250640 instance=ExtResource("7_su0qy")]
+[node name="Prop" parent="Navigation/Geometry/Tree40" unique_id=1075602468 instance=ExtResource("7_su0qy")]
 transform = Transform3D(-4.2594137, 0, 5.730357, 0, 7, 0, -5.730357, 0, -4.2594137, 0, -3.5, 0)
 
-[node name="Tree41" type="StaticBody3D" parent="Navigation/Geometry" unique_id=781443546]
+[node name="Tree41" type="StaticBody3D" parent="Navigation/Geometry" unique_id=439657536]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28, 3.5, -64.5)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree41" unique_id=939608340]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree41" unique_id=1237771306]
 shape = SubResource("BoxShape3D_l7s5p")
 
-[node name="Prop" parent="Navigation/Geometry/Tree41" unique_id=319799830 instance=ExtResource("7_su0qy")]
+[node name="Prop" parent="Navigation/Geometry/Tree41" unique_id=1195346830 instance=ExtResource("7_su0qy")]
 transform = Transform3D(-4.570415, 0, 6.022035, 0, 7, 0, -6.022035, 0, -4.570415, 0, -3.5, 0)
 
-[node name="Tree42" type="StaticBody3D" parent="Navigation/Geometry" unique_id=628209669]
+[node name="Tree42" type="StaticBody3D" parent="Navigation/Geometry" unique_id=1046507691]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 3.5, -63.5)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree42" unique_id=1350295021]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree42" unique_id=812194227]
 shape = SubResource("BoxShape3D_62vlj")
 
-[node name="Prop" parent="Navigation/Geometry/Tree42" unique_id=219421061 instance=ExtResource("7_su0qy")]
+[node name="Prop" parent="Navigation/Geometry/Tree42" unique_id=35961662 instance=ExtResource("7_su0qy")]
 transform = Transform3D(-4.8876505, 0, 6.308032, 0, 7, 0, -6.308032, 0, -4.8876505, 0, -3.5, 0)
 
-[node name="Tree43" type="StaticBody3D" parent="Navigation/Geometry" unique_id=1809407584]
+[node name="Tree43" type="StaticBody3D" parent="Navigation/Geometry" unique_id=1742569824]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 3.5, -62.5)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree43" unique_id=1068192394]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree43" unique_id=1140369144]
 shape = SubResource("BoxShape3D_ecy2w")
 
-[node name="Prop" parent="Navigation/Geometry/Tree43" unique_id=1136060439 instance=ExtResource("7_su0qy")]
+[node name="Prop" parent="Navigation/Geometry/Tree43" unique_id=1928483146 instance=ExtResource("7_su0qy")]
 transform = Transform3D(-3.9082785, 0, 4.9411907, 0, 7, 0, -4.9411907, 0, -3.9082785, 0, -3.5, 0)
 
-[node name="Tree44" type="StaticBody3D" parent="Navigation/Geometry" unique_id=1635107231]
+[node name="Tree44" type="StaticBody3D" parent="Navigation/Geometry" unique_id=285014019]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 3.5, -66.5)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree44" unique_id=1466531098]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree44" unique_id=218214080]
 shape = SubResource("BoxShape3D_so36m")
 
-[node name="Prop" parent="Navigation/Geometry/Tree44" unique_id=1032947114 instance=ExtResource("7_su0qy")]
+[node name="Prop" parent="Navigation/Geometry/Tree44" unique_id=1278910636 instance=ExtResource("7_su0qy")]
 transform = Transform3D(-4.221327, 0, 5.2286515, 0, 7, 0, -5.2286515, 0, -4.221327, 0, -3.5, 0)
 
-[node name="Tree45" type="StaticBody3D" parent="Navigation/Geometry" unique_id=1793453784]
+[node name="Tree45" type="StaticBody3D" parent="Navigation/Geometry" unique_id=225752171]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 3.5, -65.5)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree45" unique_id=1605096870]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree45" unique_id=1830715146]
 shape = SubResource("BoxShape3D_odbr2")
 
-[node name="Prop" parent="Navigation/Geometry/Tree45" unique_id=697255558 instance=ExtResource("7_su0qy")]
+[node name="Prop" parent="Navigation/Geometry/Tree45" unique_id=98395408 instance=ExtResource("7_su0qy")]
 transform = Transform3D(-4.5404887, 0, 5.510314, 0, 7, 0, -5.510314, 0, -4.5404887, 0, -3.5, 0)
 
-[node name="Tree46" type="StaticBody3D" parent="Navigation/Geometry" unique_id=458200134]
+[node name="Tree46" type="StaticBody3D" parent="Navigation/Geometry" unique_id=1697282403]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 3.5, -64.5)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree46" unique_id=1475986474]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree46" unique_id=224225590]
 shape = SubResource("BoxShape3D_avf5l")
 
-[node name="Prop" parent="Navigation/Geometry/Tree46" unique_id=513833272 instance=ExtResource("7_su0qy")]
+[node name="Prop" parent="Navigation/Geometry/Tree46" unique_id=1416547779 instance=ExtResource("7_su0qy")]
 transform = Transform3D(-4.8656793, 0, 5.7860837, 0, 7, 0, -5.7860837, 0, -4.8656793, 0, -3.5, 0)
 
-[node name="Tree47" type="StaticBody3D" parent="Navigation/Geometry" unique_id=898347158]
+[node name="Tree47" type="StaticBody3D" parent="Navigation/Geometry" unique_id=1576324154]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26, 3.5, -75)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree47" unique_id=1330720782]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree47" unique_id=2074104707]
 shape = SubResource("BoxShape3D_fupke")
 
-[node name="Prop" parent="Navigation/Geometry/Tree47" unique_id=1573047225 instance=ExtResource("7_su0qy")]
+[node name="Prop" parent="Navigation/Geometry/Tree47" unique_id=1755907118 instance=ExtResource("7_su0qy")]
 transform = Transform3D(-5.196812, 0, 6.055868, 0, 7, 0, -6.055868, 0, -5.196812, 0, -3.5, 0)
 
-[node name="Tree48" type="StaticBody3D" parent="Navigation/Geometry" unique_id=274234127]
+[node name="Tree48" type="StaticBody3D" parent="Navigation/Geometry" unique_id=839659771]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17, 3.5, -74)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree48" unique_id=1465374266]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree48" unique_id=755707976]
 shape = SubResource("BoxShape3D_44c4q")
 
-[node name="Prop" parent="Navigation/Geometry/Tree48" unique_id=437091248 instance=ExtResource("7_su0qy")]
+[node name="Prop" parent="Navigation/Geometry/Tree48" unique_id=1961709913 instance=ExtResource("7_su0qy")]
 transform = Transform3D(-4.1503506, 0, 4.739683, 0, 7, 0, -4.739683, 0, -4.1503506, 0, -3.5, 0)
 
-[node name="Tree49" type="StaticBody3D" parent="Navigation/Geometry" unique_id=961338055]
+[node name="Tree49" type="StaticBody3D" parent="Navigation/Geometry" unique_id=806577899]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 3.5, -73)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree49" unique_id=1989114933]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree49" unique_id=1970335314]
 shape = SubResource("BoxShape3D_syitq")
 
-[node name="Prop" parent="Navigation/Geometry/Tree49" unique_id=142123584 instance=ExtResource("7_su0qy")]
+[node name="Prop" parent="Navigation/Geometry/Tree49" unique_id=668031245 instance=ExtResource("7_su0qy")]
 transform = Transform3D(-4.4773746, 0, 5.011139, 0, 7, 0, -5.011139, 0, -4.4773746, 0, -3.5, 0)
 
-[node name="Tree50" type="StaticBody3D" parent="Navigation/Geometry" unique_id=1078109947]
+[node name="Tree50" type="StaticBody3D" parent="Navigation/Geometry" unique_id=251323567]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 3.5, -72)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree50" unique_id=473679753]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree50" unique_id=2019511824]
 shape = SubResource("BoxShape3D_1ajbo")
 
-[node name="Prop" parent="Navigation/Geometry/Tree50" unique_id=471987352 instance=ExtResource("7_su0qy")]
+[node name="Prop" parent="Navigation/Geometry/Tree50" unique_id=985026388 instance=ExtResource("7_su0qy")]
 transform = Transform3D(-5.1939425, 0, 3.5655243, 0, 7, 0, -3.5655243, 0, -5.1939425, 0, -3.5, 0)
 
-[node name="Tree51" type="StaticBody3D" parent="Navigation/Geometry" unique_id=1702582498]
+[node name="Tree51" type="StaticBody3D" parent="Navigation/Geometry" unique_id=2013884768]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 3.5, -76)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree51" unique_id=2081763248]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree51" unique_id=774279462]
 shape = SubResource("BoxShape3D_xd5l0")
 
-[node name="Prop" parent="Navigation/Geometry/Tree51" unique_id=1166742590 instance=ExtResource("7_su0qy")]
+[node name="Prop" parent="Navigation/Geometry/Tree51" unique_id=264136001 instance=ExtResource("7_su0qy")]
 transform = Transform3D(-5.5779595, 0, 3.747635, 0, 7, 0, -3.747635, 0, -5.5779595, 0, -3.5, 0)
 
-[node name="Tree52" type="StaticBody3D" parent="Navigation/Geometry" unique_id=1380230885]
+[node name="Tree52" type="StaticBody3D" parent="Navigation/Geometry" unique_id=1603430329]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26, 3.5, -75)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree52" unique_id=1932999991]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree52" unique_id=156519591]
 shape = SubResource("BoxShape3D_n8g1w")
 
-[node name="Prop" parent="Navigation/Geometry/Tree52" unique_id=1583267017 instance=ExtResource("7_su0qy")]
+[node name="Prop" parent="Navigation/Geometry/Tree52" unique_id=463476232 instance=ExtResource("7_su0qy")]
 transform = Transform3D(-5.9661036, 0, 3.9223983, 0, 7, 0, -3.9223983, 0, -5.9661036, 0, -3.5, 0)
 
-[node name="Tree53" type="StaticBody3D" parent="Navigation/Geometry" unique_id=2063041397]
+[node name="Tree53" type="StaticBody3D" parent="Navigation/Geometry" unique_id=1681184569]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24, 3.5, -85.5)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree53" unique_id=1412388255]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree53" unique_id=367959419]
 shape = SubResource("BoxShape3D_rc48r")
 
-[node name="Prop" parent="Navigation/Geometry/Tree53" unique_id=532272759 instance=ExtResource("7_su0qy")]
+[node name="Prop" parent="Navigation/Geometry/Tree53" unique_id=932683098 instance=ExtResource("7_su0qy")]
 transform = Transform3D(-6.3582654, 0, 4.0897503, 0, 7, 0, -4.0897503, 0, -6.3582654, 0, -3.5, 0)
 
-[node name="Tree54" type="StaticBody3D" parent="Navigation/Geometry" unique_id=443423336]
+[node name="Tree54" type="StaticBody3D" parent="Navigation/Geometry" unique_id=2081973544]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 3.5, -84.5)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree54" unique_id=242595395]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree54" unique_id=881459793]
 shape = SubResource("BoxShape3D_2hjfu")
 
-[node name="Prop" parent="Navigation/Geometry/Tree54" unique_id=1539422812 instance=ExtResource("7_su0qy")]
+[node name="Prop" parent="Navigation/Geometry/Tree54" unique_id=1576913840 instance=ExtResource("7_su0qy")]
 transform = Transform3D(-6.754336, 0, 4.249629, 0, 7, 0, -4.249629, 0, -6.754336, 0, -3.5, 0)
 
-[node name="Tree55" type="StaticBody3D" parent="Navigation/Geometry" unique_id=40257634]
+[node name="Tree55" type="StaticBody3D" parent="Navigation/Geometry" unique_id=313540075]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 3.5, -83.5)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree55" unique_id=1468579396]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree55" unique_id=485126806]
 shape = SubResource("BoxShape3D_v8m1t")
 
-[node name="Prop" parent="Navigation/Geometry/Tree55" unique_id=361310433 instance=ExtResource("7_su0qy")]
+[node name="Prop" parent="Navigation/Geometry/Tree55" unique_id=1216263612 instance=ExtResource("7_su0qy")]
 transform = Transform3D(-5.365653, 0, 3.3014798, 0, 7, 0, -3.3014798, 0, -5.365653, 0, -3.5, 0)
 
-[node name="Tree56" type="StaticBody3D" parent="Navigation/Geometry" unique_id=1112924480]
+[node name="Tree56" type="StaticBody3D" parent="Navigation/Geometry" unique_id=997766501]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 3.5, -82.5)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree56" unique_id=353782536]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree56" unique_id=140147846]
 shape = SubResource("BoxShape3D_3fgfs")
 
-[node name="Prop" parent="Navigation/Geometry/Tree56" unique_id=1213115135 instance=ExtResource("7_su0qy")]
+[node name="Prop" parent="Navigation/Geometry/Tree56" unique_id=592409852 instance=ExtResource("7_su0qy")]
 transform = Transform3D(-5.758292, 0, 3.4641695, 0, 7, 0, -3.4641695, 0, -5.758292, 0, -3.5, 0)
 
-[node name="Tree57" type="StaticBody3D" parent="Navigation/Geometry" unique_id=983870072]
+[node name="Tree57" type="StaticBody3D" parent="Navigation/Geometry" unique_id=1062997028]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 3.5, -81.5)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree57" unique_id=2113929935]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree57" unique_id=1282130362]
 shape = SubResource("BoxShape3D_1odqt")
 
-[node name="Prop" parent="Navigation/Geometry/Tree57" unique_id=1718760181 instance=ExtResource("7_su0qy")]
+[node name="Prop" parent="Navigation/Geometry/Tree57" unique_id=748958020 instance=ExtResource("7_su0qy")]
 transform = Transform3D(-6.1546855, 0, 3.6193154, 0, 7, 0, -3.6193154, 0, -6.1546855, 0, -3.5, 0)
 
-[node name="Tree58" type="StaticBody3D" parent="Navigation/Geometry" unique_id=1301155359]
+[node name="Tree58" type="StaticBody3D" parent="Navigation/Geometry" unique_id=2026173441]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 3.5, -85.5)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree58" unique_id=1787385345]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree58" unique_id=467466527]
 shape = SubResource("BoxShape3D_7pc1y")
 
-[node name="Prop" parent="Navigation/Geometry/Tree58" unique_id=1248504911 instance=ExtResource("7_su0qy")]
+[node name="Prop" parent="Navigation/Geometry/Tree58" unique_id=1493693834 instance=ExtResource("7_su0qy")]
 transform = Transform3D(-6.554722, 0, 3.7668588, 0, 7, 0, -3.7668588, 0, -6.554722, 0, -3.5, 0)
 
-[node name="Tree59" type="StaticBody3D" parent="Navigation/Geometry" unique_id=325308645]
+[node name="Tree59" type="StaticBody3D" parent="Navigation/Geometry" unique_id=538716697]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22, 3.5, -91)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree59" unique_id=1492054653]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree59" unique_id=1728438189]
 shape = SubResource("BoxShape3D_1240w")
 
-[node name="Prop" parent="Navigation/Geometry/Tree59" unique_id=1723885261 instance=ExtResource("7_su0qy")]
+[node name="Prop" parent="Navigation/Geometry/Tree59" unique_id=795150362 instance=ExtResource("7_su0qy")]
 transform = Transform3D(-6.958288, 0, 3.9067407, 0, 7, 0, -3.9067407, 0, -6.958288, 0, -3.5, 0)
 
-[node name="Tree60" type="StaticBody3D" parent="Navigation/Geometry" unique_id=825272907]
+[node name="Tree60" type="StaticBody3D" parent="Navigation/Geometry" unique_id=725598765]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, 3.5, -95)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree60" unique_id=668969915]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree60" unique_id=1926775539]
 shape = SubResource("BoxShape3D_wlnvq")
 
-[node name="Prop" parent="Navigation/Geometry/Tree60" unique_id=1975654584 instance=ExtResource("7_su0qy")]
+[node name="Prop" parent="Navigation/Geometry/Tree60" unique_id=1572945609 instance=ExtResource("7_su0qy")]
 transform = Transform3D(-7.2828865, 0, 2.0280921, 0, 7, 0, -2.0280921, 0, -7.2828865, 0, -3.5, 0)
 
-[node name="Tree61" type="StaticBody3D" parent="Navigation/Geometry" unique_id=502949088]
+[node name="Tree61" type="StaticBody3D" parent="Navigation/Geometry" unique_id=1538840268]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 3.5, -94)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree61" unique_id=1265752619]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree61" unique_id=220877487]
 shape = SubResource("BoxShape3D_eon5o")
 
-[node name="Prop" parent="Navigation/Geometry/Tree61" unique_id=10405869 instance=ExtResource("7_su0qy")]
+[node name="Prop" parent="Navigation/Geometry/Tree61" unique_id=1549501788 instance=ExtResource("7_su0qy")]
 transform = Transform3D(-7.708515, 0, 2.0637815, 0, 7, 0, -2.0637815, 0, -7.708515, 0, -3.5, 0)
 
-[node name="Tree62" type="StaticBody3D" parent="Navigation/Geometry" unique_id=1715207465]
+[node name="Tree62" type="StaticBody3D" parent="Navigation/Geometry" unique_id=865943368]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 3.5, -93)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree62" unique_id=139789571]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree62" unique_id=805503684]
 shape = SubResource("BoxShape3D_opkhc")
 
-[node name="Prop" parent="Navigation/Geometry/Tree62" unique_id=474075568 instance=ExtResource("7_su0qy")]
+[node name="Prop" parent="Navigation/Geometry/Tree62" unique_id=1076016436 instance=ExtResource("7_su0qy")]
 transform = Transform3D(-6.1016583, 0, 1.5683641, 0, 7, 0, -1.5683641, 0, -6.1016583, 0, -3.5, 0)
 
-[node name="Tree63" type="StaticBody3D" parent="Navigation/Geometry" unique_id=1214224102]
+[node name="Tree63" type="StaticBody3D" parent="Navigation/Geometry" unique_id=1452600496]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 3.5, -92)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree63" unique_id=487951653]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree63" unique_id=1122856115]
 shape = SubResource("BoxShape3D_qof5d")
 
-[node name="Prop" parent="Navigation/Geometry/Tree63" unique_id=1210822740 instance=ExtResource("7_su0qy")]
+[node name="Prop" parent="Navigation/Geometry/Tree63" unique_id=1129550809 instance=ExtResource("7_su0qy")]
 transform = Transform3D(-6.524839, 0, 1.6077548, 0, 7, 0, -1.6077548, 0, -6.524839, 0, -3.5, 0)
 
-[node name="Tree64" type="StaticBody3D" parent="Navigation/Geometry" unique_id=1922449372]
+[node name="Tree64" type="StaticBody3D" parent="Navigation/Geometry" unique_id=1736630035]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23, 3.5, -91)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree64" unique_id=227272444]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree64" unique_id=666985716]
 shape = SubResource("BoxShape3D_vlj8n")
 
-[node name="Prop" parent="Navigation/Geometry/Tree64" unique_id=1639157094 instance=ExtResource("7_su0qy")]
+[node name="Prop" parent="Navigation/Geometry/Tree64" unique_id=1807721738 instance=ExtResource("7_su0qy")]
 transform = Transform3D(-6.9493766, 0, 1.6388289, 0, 7, 0, -1.6388289, 0, -6.9493766, 0, -3.5, 0)
 
-[node name="Tree65" type="StaticBody3D" parent="Navigation/Geometry" unique_id=1662081056]
+[node name="Tree65" type="StaticBody3D" parent="Navigation/Geometry" unique_id=180221361]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -27, 3.5, -101.5)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree65" unique_id=1036119530]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree65" unique_id=69731290]
 shape = SubResource("BoxShape3D_tp82i")
 
-[node name="Prop" parent="Navigation/Geometry/Tree65" unique_id=487758319 instance=ExtResource("7_su0qy")]
+[node name="Prop" parent="Navigation/Geometry/Tree65" unique_id=676624298 instance=ExtResource("7_su0qy")]
 transform = Transform3D(-7.375148, 0, 1.6615636, 0, 7, 0, -1.6615636, 0, -7.375148, 0, -3.5, 0)
 
-[node name="Tree66" type="StaticBody3D" parent="Navigation/Geometry" unique_id=960319173]
+[node name="Tree66" type="StaticBody3D" parent="Navigation/Geometry" unique_id=784760840]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18, 3.5, -100.5)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree66" unique_id=1402427180]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree66" unique_id=350707453]
 shape = SubResource("BoxShape3D_1tyhs")
 
-[node name="Prop" parent="Navigation/Geometry/Tree66" unique_id=1432409234 instance=ExtResource("7_su0qy")]
+[node name="Prop" parent="Navigation/Geometry/Tree66" unique_id=1023284380 instance=ExtResource("7_su0qy")]
 transform = Transform3D(-7.802027, 0, 1.6759375, 0, 7, 0, -1.6759375, 0, -7.802027, 0, -3.5, 0)
 
-[node name="Tree67" type="StaticBody3D" parent="Navigation/Geometry" unique_id=2079674748]
+[node name="Tree67" type="StaticBody3D" parent="Navigation/Geometry" unique_id=322662452]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 3.5, -104.5)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree67" unique_id=1033537042]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree67" unique_id=456719091]
 shape = SubResource("BoxShape3D_4gaf7")
 
-[node name="Prop" parent="Navigation/Geometry/Tree67" unique_id=537466778 instance=ExtResource("7_su0qy")]
+[node name="Prop" parent="Navigation/Geometry/Tree67" unique_id=1366462428 instance=ExtResource("7_su0qy")]
 transform = Transform3D(-6.1724186, 0, 1.2614486, 0, 7, 0, -1.2614486, 0, -6.1724186, 0, -3.5, 0)
 
-[node name="Tree68" type="StaticBody3D" parent="Navigation/Geometry" unique_id=2088166750]
+[node name="Tree68" type="StaticBody3D" parent="Navigation/Geometry" unique_id=1678441438]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 3.5, -103.5)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree68" unique_id=1836270280]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree68" unique_id=889513594]
 shape = SubResource("BoxShape3D_7t5dh")
 
-[node name="Prop" parent="Navigation/Geometry/Tree68" unique_id=1660361266 instance=ExtResource("7_su0qy")]
+[node name="Prop" parent="Navigation/Geometry/Tree68" unique_id=1503408558 instance=ExtResource("7_su0qy")]
 transform = Transform3D(-6.5970387, 0, 1.2796398, 0, 7, 0, -1.2796398, 0, -6.5970387, 0, -3.5, 0)
 
-[node name="Tree69" type="StaticBody3D" parent="Navigation/Geometry" unique_id=373882223]
+[node name="Tree69" type="StaticBody3D" parent="Navigation/Geometry" unique_id=899437335]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 3.5, -102.5)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree69" unique_id=246202342]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree69" unique_id=964848117]
 shape = SubResource("BoxShape3D_kj8pe")
 
-[node name="Prop" parent="Navigation/Geometry/Tree69" unique_id=425455082 instance=ExtResource("7_su0qy")]
+[node name="Prop" parent="Navigation/Geometry/Tree69" unique_id=1265950371 instance=ExtResource("7_su0qy")]
 transform = Transform3D(-7.022599, 0, 1.2894571, 0, 7, 0, -1.2894571, 0, -7.022599, 0, -3.5, 0)
 
-[node name="Tree70" type="StaticBody3D" parent="Navigation/Geometry" unique_id=1743239624]
+[node name="Tree70" type="StaticBody3D" parent="Navigation/Geometry" unique_id=1865108390]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25, 3.5, -101.5)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree70" unique_id=1707584332]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree70" unique_id=1971493200]
 shape = SubResource("BoxShape3D_s76uy")
 
-[node name="Prop" parent="Navigation/Geometry/Tree70" unique_id=1752282338 instance=ExtResource("7_su0qy")]
+[node name="Prop" parent="Navigation/Geometry/Tree70" unique_id=240835321 instance=ExtResource("7_su0qy")]
 transform = Transform3D(-6.7085404, 0, -0.39227456, 0, 7, 0, 0.39227456, 0, -6.7085404, 0, -3.5, 0)
 
-[node name="Tree71" type="StaticBody3D" parent="Navigation/Geometry" unique_id=733684262]
+[node name="Tree71" type="StaticBody3D" parent="Navigation/Geometry" unique_id=1987006781]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25, 3.5, -112)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree71" unique_id=922254384]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree71" unique_id=1699623936]
 shape = SubResource("BoxShape3D_oapjq")
 
-[node name="Prop" parent="Navigation/Geometry/Tree71" unique_id=217649422 instance=ExtResource("7_su0qy")]
+[node name="Prop" parent="Navigation/Geometry/Tree71" unique_id=1626289200 instance=ExtResource("7_su0qy")]
 transform = Transform3D(-7.1233, 0, -0.4880479, 0, 7, 0, 0.4880479, 0, -7.1233, 0, -3.5, 0)
 
-[node name="Tree72" type="StaticBody3D" parent="Navigation/Geometry" unique_id=985715985]
+[node name="Tree72" type="StaticBody3D" parent="Navigation/Geometry" unique_id=1430848273]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 3.5, -111)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree72" unique_id=189901828]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree72" unique_id=748025799]
 shape = SubResource("BoxShape3D_u182p")
 
-[node name="Prop" parent="Navigation/Geometry/Tree72" unique_id=658997110 instance=ExtResource("7_su0qy")]
+[node name="Prop" parent="Navigation/Geometry/Tree72" unique_id=648018522 instance=ExtResource("7_su0qy")]
 transform = Transform3D(-7.5367737, 0, -0.5921526, 0, 7, 0, 0.5921526, 0, -7.5367737, 0, -3.5, 0)
 
-[node name="Tree73" type="StaticBody3D" parent="Navigation/Geometry" unique_id=1495817661]
+[node name="Tree73" type="StaticBody3D" parent="Navigation/Geometry" unique_id=420779611]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 3.5, -110)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree73" unique_id=1218922948]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree73" unique_id=1030827781]
 shape = SubResource("BoxShape3D_6ssol")
 
-[node name="Prop" parent="Navigation/Geometry/Tree73" unique_id=1736869580 instance=ExtResource("7_su0qy")]
+[node name="Prop" parent="Navigation/Geometry/Tree73" unique_id=1844514950 instance=ExtResource("7_su0qy")]
 transform = Transform3D(-7.948835, 0, -0.70457214, 0, 7, 0, 0.70457214, 0, -7.948835, 0, -3.5, 0)
 
-[node name="Tree74" type="StaticBody3D" parent="Navigation/Geometry" unique_id=1952430155]
+[node name="Tree74" type="StaticBody3D" parent="Navigation/Geometry" unique_id=2128625760]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 3.5, -114)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree74" unique_id=1614575363]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree74" unique_id=1611129388]
 shape = SubResource("BoxShape3D_0ycdt")
 
-[node name="Prop" parent="Navigation/Geometry/Tree74" unique_id=1270448379 instance=ExtResource("7_su0qy")]
+[node name="Prop" parent="Navigation/Geometry/Tree74" unique_id=1213157191 instance=ExtResource("7_su0qy")]
 transform = Transform3D(-6.2695203, 0, -0.6189662, 0, 7, 0, 0.6189662, 0, -6.2695203, 0, -3.5, 0)
 
-[node name="Tree75" type="StaticBody3D" parent="Navigation/Geometry" unique_id=1932154284]
+[node name="Tree75" type="StaticBody3D" parent="Navigation/Geometry" unique_id=1299926971]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 3.5, -113)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree75" unique_id=966268744]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree75" unique_id=609278172]
 shape = SubResource("BoxShape3D_bon7h")
 
-[node name="Prop" parent="Navigation/Geometry/Tree75" unique_id=1139947054 instance=ExtResource("7_su0qy")]
+[node name="Prop" parent="Navigation/Geometry/Tree75" unique_id=1301308084 instance=ExtResource("7_su0qy")]
 transform = Transform3D(-6.680551, 0, -0.7270713, 0, 7, 0, 0.7270713, 0, -6.680551, 0, -3.5, 0)
 
-[node name="Tree76" type="StaticBody3D" parent="Navigation/Geometry" unique_id=2003342218]
+[node name="Tree76" type="StaticBody3D" parent="Navigation/Geometry" unique_id=134172449]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27, 3.5, -112)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree76" unique_id=1917782472]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree76" unique_id=2007891993]
 shape = SubResource("BoxShape3D_j5iyq")
 
-[node name="Prop" parent="Navigation/Geometry/Tree76" unique_id=508898641 instance=ExtResource("7_su0qy")]
+[node name="Prop" parent="Navigation/Geometry/Tree76" unique_id=756838051 instance=ExtResource("7_su0qy")]
 transform = Transform3D(-7.090006, 0, -0.84345424, 0, 7, 0, 0.84345424, 0, -7.090006, 0, -3.5, 0)
 
-[node name="Tree77" type="StaticBody3D" parent="Navigation/Geometry" unique_id=1141912653]
+[node name="Tree77" type="StaticBody3D" parent="Navigation/Geometry" unique_id=1441053294]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23, 3.5, -122.5)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree77" unique_id=738147943]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree77" unique_id=147796240]
 shape = SubResource("BoxShape3D_3dbaq")
 
-[node name="Prop" parent="Navigation/Geometry/Tree77" unique_id=985643419 instance=ExtResource("7_su0qy")]
+[node name="Prop" parent="Navigation/Geometry/Tree77" unique_id=2046318349 instance=ExtResource("7_su0qy")]
 transform = Transform3D(-7.4977593, 0, -0.96809393, 0, 7, 0, 0.96809393, 0, -7.4977593, 0, -3.5, 0)
 
-[node name="Tree78" type="StaticBody3D" parent="Navigation/Geometry" unique_id=1742846148]
+[node name="Tree78" type="StaticBody3D" parent="Navigation/Geometry" unique_id=181875195]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 3.5, -121.5)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree78" unique_id=550944663]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree78" unique_id=269372455]
 shape = SubResource("BoxShape3D_fijme")
 
-[node name="Prop" parent="Navigation/Geometry/Tree78" unique_id=2088309137 instance=ExtResource("7_su0qy")]
+[node name="Prop" parent="Navigation/Geometry/Tree78" unique_id=292423124 instance=ExtResource("7_su0qy")]
 transform = Transform3D(-7.903687, 0, -1.1009674, 0, 7, 0, 1.1009674, 0, -7.903687, 0, -3.5, 0)
 
-[node name="Tree79" type="StaticBody3D" parent="Navigation/Geometry" unique_id=1734564408]
+[node name="Tree79" type="StaticBody3D" parent="Navigation/Geometry" unique_id=397268763]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 3.5, -120.5)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree79" unique_id=284913721]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree79" unique_id=85598969]
 shape = SubResource("BoxShape3D_sj72e")
 
-[node name="Prop" parent="Navigation/Geometry/Tree79" unique_id=113465553 instance=ExtResource("7_su0qy")]
+[node name="Prop" parent="Navigation/Geometry/Tree79" unique_id=955628115 instance=ExtResource("7_su0qy")]
 transform = Transform3D(-6.2307496, 0, -0.93153775, 0, 7, 0, 0.93153775, 0, -6.2307496, 0, -3.5, 0)
 
-[node name="Tree80" type="StaticBody3D" parent="Navigation/Geometry" unique_id=1003928791]
+[node name="Tree80" type="StaticBody3D" parent="Navigation/Geometry" unique_id=2011931617]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 3.5, -119.5)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree80" unique_id=969518286]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree80" unique_id=973092312]
 shape = SubResource("BoxShape3D_md2is")
 
-[node name="Prop" parent="Navigation/Geometry/Tree80" unique_id=1475372517 instance=ExtResource("7_su0qy")]
+[node name="Prop" parent="Navigation/Geometry/Tree80" unique_id=310265332 instance=ExtResource("7_su0qy")]
 transform = Transform3D(-7.3855968, 0, -3.0221446, 0, 7, 0, 3.0221446, 0, -7.3855968, 0, -3.5, 0)
 
-[node name="Tree81" type="StaticBody3D" parent="Navigation/Geometry" unique_id=2037916206]
+[node name="Tree81" type="StaticBody3D" parent="Navigation/Geometry" unique_id=306330285]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 3.5, -123.5)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree81" unique_id=1053325032]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree81" unique_id=406027386]
 shape = SubResource("BoxShape3D_iedm2")
 
-[node name="Prop" parent="Navigation/Geometry/Tree81" unique_id=547674298 instance=ExtResource("7_su0qy")]
+[node name="Prop" parent="Navigation/Geometry/Tree81" unique_id=2067942055 instance=ExtResource("7_su0qy")]
 transform = Transform3D(-5.8065844, 0, -2.4440908, 0, 7, 0, 2.4440908, 0, -5.8065844, 0, -3.5, 0)
 
-[node name="Tree82" type="StaticBody3D" parent="Navigation/Geometry" unique_id=695335701]
+[node name="Tree82" type="StaticBody3D" parent="Navigation/Geometry" unique_id=1684103459]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22, 3.5, -122.5)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree82" unique_id=1329649336]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree82" unique_id=552397887]
 shape = SubResource("BoxShape3D_n42pe")
 
-[node name="Prop" parent="Navigation/Geometry/Tree82" unique_id=1610149755 instance=ExtResource("7_su0qy")]
+[node name="Prop" parent="Navigation/Geometry/Tree82" unique_id=1254832643 instance=ExtResource("7_su0qy")]
 transform = Transform3D(-6.16731, 0, -2.6688354, 0, 7, 0, 2.6688354, 0, -6.16731, 0, -3.5, 0)
 
-[node name="Tree83" type="StaticBody3D" parent="Navigation/Geometry" unique_id=1049737398]
+[node name="Tree83" type="StaticBody3D" parent="Navigation/Geometry" unique_id=79363060]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28, 3.5, -133)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree83" unique_id=339960790]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree83" unique_id=491228821]
 shape = SubResource("BoxShape3D_mxmb5")
 
-[node name="Prop" parent="Navigation/Geometry/Tree83" unique_id=387774814 instance=ExtResource("7_su0qy")]
+[node name="Prop" parent="Navigation/Geometry/Tree83" unique_id=786707048 instance=ExtResource("7_su0qy")]
 transform = Transform3D(-6.5240836, 0, -2.9010222, 0, 7, 0, 2.9010222, 0, -6.5240836, 0, -3.5, 0)
 
-[node name="Tree84" type="StaticBody3D" parent="Navigation/Geometry" unique_id=1650374860]
+[node name="Tree84" type="StaticBody3D" parent="Navigation/Geometry" unique_id=46412793]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 3.5, -132)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree84" unique_id=1705211489]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree84" unique_id=382084381]
 shape = SubResource("BoxShape3D_kunaf")
 
-[node name="Prop" parent="Navigation/Geometry/Tree84" unique_id=1890206362 instance=ExtResource("7_su0qy")]
+[node name="Prop" parent="Navigation/Geometry/Tree84" unique_id=277126182 instance=ExtResource("7_su0qy")]
 transform = Transform3D(-6.876792, 0, -3.1405945, 0, 7, 0, 3.1405945, 0, -6.876792, 0, -3.5, 0)
 
-[node name="Tree85" type="StaticBody3D" parent="Navigation/Geometry" unique_id=388215386]
+[node name="Tree85" type="StaticBody3D" parent="Navigation/Geometry" unique_id=1655608869]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 3.5, -131)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree85" unique_id=752185114]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree85" unique_id=772652850]
 shape = SubResource("BoxShape3D_x1usq")
 
-[node name="Prop" parent="Navigation/Geometry/Tree85" unique_id=1905635477 instance=ExtResource("7_su0qy")]
+[node name="Prop" parent="Navigation/Geometry/Tree85" unique_id=777900551 instance=ExtResource("7_su0qy")]
 transform = Transform3D(-7.225323, 0, -3.3874934, 0, 7, 0, 3.3874934, 0, -7.225323, 0, -3.5, 0)
 
-[node name="Tree86" type="StaticBody3D" parent="Navigation/Geometry" unique_id=456940626]
+[node name="Tree86" type="StaticBody3D" parent="Navigation/Geometry" unique_id=1498415229]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 3.5, -130)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree86" unique_id=381561435]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree86" unique_id=1896259069]
 shape = SubResource("BoxShape3D_icawt")
 
-[node name="Prop" parent="Navigation/Geometry/Tree86" unique_id=910073352 instance=ExtResource("7_su0qy")]
+[node name="Prop" parent="Navigation/Geometry/Tree86" unique_id=643000513 instance=ExtResource("7_su0qy")]
 transform = Transform3D(-5.677174, 0, -2.731244, 0, 7, 0, 2.731244, 0, -5.677174, 0, -3.5, 0)
 
-[node name="Tree87" type="StaticBody3D" parent="Navigation/Geometry" unique_id=1851983105]
+[node name="Tree87" type="StaticBody3D" parent="Navigation/Geometry" unique_id=1140097914]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 3.5, -129)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree87" unique_id=694316632]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree87" unique_id=248483945]
 shape = SubResource("BoxShape3D_5q1df")
 
-[node name="Prop" parent="Navigation/Geometry/Tree87" unique_id=423077927 instance=ExtResource("7_su0qy")]
+[node name="Prop" parent="Navigation/Geometry/Tree87" unique_id=1335552828 instance=ExtResource("7_su0qy")]
 transform = Transform3D(-6.0262165, 0, -2.9737368, 0, 7, 0, 2.9737368, 0, -6.0262165, 0, -3.5, 0)
 
-[node name="Tree88" type="StaticBody3D" parent="Navigation/Geometry" unique_id=499659858]
+[node name="Tree88" type="StaticBody3D" parent="Navigation/Geometry" unique_id=641580328]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 3.5, -133)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree88" unique_id=1619072244]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree88" unique_id=681169855]
 shape = SubResource("BoxShape3D_6bsrm")
 
-[node name="Prop" parent="Navigation/Geometry/Tree88" unique_id=1693679791 instance=ExtResource("7_su0qy")]
+[node name="Prop" parent="Navigation/Geometry/Tree88" unique_id=1716222959 instance=ExtResource("7_su0qy")]
 transform = Transform3D(-6.3709397, 0, -3.2234647, 0, 7, 0, 3.2234647, 0, -6.3709397, 0, -3.5, 0)
 
-[node name="Tree89" type="StaticBody3D" parent="Navigation/Geometry" unique_id=315301521]
+[node name="Tree89" type="StaticBody3D" parent="Navigation/Geometry" unique_id=480494032]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26, 3.5, -138.5)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree89" unique_id=101034560]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree89" unique_id=1951105784]
 shape = SubResource("BoxShape3D_a7sek")
 
-[node name="Prop" parent="Navigation/Geometry/Tree89" unique_id=2073739369 instance=ExtResource("7_su0qy")]
+[node name="Prop" parent="Navigation/Geometry/Tree89" unique_id=1077418632 instance=ExtResource("7_su0qy")]
 transform = Transform3D(-6.711233, 0, -3.4803655, 0, 7, 0, 3.4803655, 0, -6.711233, 0, -3.5, 0)
 
-[node name="Tree90" type="StaticBody3D" parent="Navigation/Geometry" unique_id=1533670536]
+[node name="Tree90" type="StaticBody3D" parent="Navigation/Geometry" unique_id=1631226647]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17, 3.5, -142.5)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree90" unique_id=1346325601]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree90" unique_id=979873824]
 shape = SubResource("BoxShape3D_de003")
 
-[node name="Prop" parent="Navigation/Geometry/Tree90" unique_id=1308824321 instance=ExtResource("7_su0qy")]
+[node name="Prop" parent="Navigation/Geometry/Tree90" unique_id=621655521 instance=ExtResource("7_su0qy")]
 transform = Transform3D(-5.375385, 0, -4.6994505, 0, 7, 0, 4.6994505, 0, -5.375385, 0, -3.5, 0)
 
-[node name="Tree91" type="StaticBody3D" parent="Navigation/Geometry" unique_id=990688441]
+[node name="Tree91" type="StaticBody3D" parent="Navigation/Geometry" unique_id=884655876]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 3.5, -141.5)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree91" unique_id=1891325263]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree91" unique_id=1507497136]
 shape = SubResource("BoxShape3D_h2v3n")
 
-[node name="Prop" parent="Navigation/Geometry/Tree91" unique_id=1649406993 instance=ExtResource("7_su0qy")]
+[node name="Prop" parent="Navigation/Geometry/Tree91" unique_id=547916628 instance=ExtResource("7_su0qy")]
 transform = Transform3D(-5.641541, 0, -5.032555, 0, 7, 0, 5.032555, 0, -5.641541, 0, -3.5, 0)
 
-[node name="Tree92" type="StaticBody3D" parent="Navigation/Geometry" unique_id=1644589349]
+[node name="Tree92" type="StaticBody3D" parent="Navigation/Geometry" unique_id=1118281908]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 3.5, -140.5)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree92" unique_id=581761500]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree92" unique_id=553032521]
 shape = SubResource("BoxShape3D_a4b32")
 
-[node name="Prop" parent="Navigation/Geometry/Tree92" unique_id=577081019 instance=ExtResource("7_su0qy")]
+[node name="Prop" parent="Navigation/Geometry/Tree92" unique_id=211164084 instance=ExtResource("7_su0qy")]
 transform = Transform3D(-5.9015408, 0, -5.371426, 0, 7, 0, 5.371426, 0, -5.9015408, 0, -3.5, 0)
 
-[node name="Tree93" type="StaticBody3D" parent="Navigation/Geometry" unique_id=1073686374]
+[node name="Tree93" type="StaticBody3D" parent="Navigation/Geometry" unique_id=1910412649]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 3.5, -139.5)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree93" unique_id=349835575]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree93" unique_id=210343023]
 shape = SubResource("BoxShape3D_i1f52")
 
-[node name="Prop" parent="Navigation/Geometry/Tree93" unique_id=1680762703 instance=ExtResource("7_su0qy")]
+[node name="Prop" parent="Navigation/Geometry/Tree93" unique_id=1074833021 instance=ExtResource("7_su0qy")]
 transform = Transform3D(-4.616473, 0, -4.286978, 0, 7, 0, 4.286978, 0, -4.616473, 0, -3.5, 0)
 
-[node name="Tree94" type="StaticBody3D" parent="Navigation/Geometry" unique_id=1226400826]
+[node name="Tree94" type="StaticBody3D" parent="Navigation/Geometry" unique_id=838665341]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26, 3.5, -138.5)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree94" unique_id=2086215335]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Tree94" unique_id=1869255369]
 shape = SubResource("BoxShape3D_k881t")
 
-[node name="Prop" parent="Navigation/Geometry/Tree94" unique_id=1119516689 instance=ExtResource("7_su0qy")]
+[node name="Prop" parent="Navigation/Geometry/Tree94" unique_id=689476890 instance=ExtResource("7_su0qy")]
 transform = Transform3D(-4.8782644, 0, -4.621789, 0, 7, 0, 4.621789, 0, -4.8782644, 0, -3.5, 0)
 
-[node name="HeliBody" type="StaticBody3D" parent="Navigation/Geometry" unique_id=652207910]
+[node name="HeliBody" type="StaticBody3D" parent="Navigation/Geometry" unique_id=1045633950]
 transform = Transform3D(0.8743548, -0.12288255, 0.46947157, 0.1391731, 0.99026805, 0, -0.4649027, 0.065337814, 0.88294756, 0, 1.3, -25)
 
-[node name="Mesh" type="MeshInstance3D" parent="Navigation/Geometry/HeliBody" unique_id=382818897]
+[node name="Mesh" type="MeshInstance3D" parent="Navigation/Geometry/HeliBody" unique_id=510111482]
 mesh = SubResource("BoxMesh_odbe4")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/HeliBody" unique_id=830488869]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/HeliBody" unique_id=795754118]
 shape = SubResource("BoxShape3D_g4n38")
 
-[node name="HeliTail" type="StaticBody3D" parent="Navigation/Geometry" unique_id=2126994265]
+[node name="HeliTail" type="StaticBody3D" parent="Navigation/Geometry" unique_id=2012538185]
 transform = Transform3D(0.49999997, 0, 0.86602545, 0, 1, 0, -0.86602545, 0, 0.49999997, 4.5, 0.6, -30.5)
 
-[node name="Mesh" type="MeshInstance3D" parent="Navigation/Geometry/HeliTail" unique_id=2000905244]
+[node name="Mesh" type="MeshInstance3D" parent="Navigation/Geometry/HeliTail" unique_id=1498879785]
 mesh = SubResource("BoxMesh_fsga2")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/HeliTail" unique_id=1084944644]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/HeliTail" unique_id=545910044]
 shape = SubResource("BoxShape3D_dcb11")
 
-[node name="RockA0" type="StaticBody3D" parent="Navigation/Geometry" unique_id=702316911]
+[node name="RockA0" type="StaticBody3D" parent="Navigation/Geometry" unique_id=2032921488]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 0.55, -14)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/RockA0" unique_id=1391833722]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/RockA0" unique_id=1478459232]
 shape = SubResource("BoxShape3D_uqk6e")
 
 [node name="Prop" parent="Navigation/Geometry/RockA0" unique_id=688790520 instance=ExtResource("9_85yie")]
 transform = Transform3D(-3.5436946e-07, 0, 27.657827, 0, 33.465763, 0, -8.107028, 0, -1.208962e-06, -0.3111378, -0.5307874, 0.0022062894)
 
-[node name="RockA1" type="StaticBody3D" parent="Navigation/Geometry" unique_id=1385540308]
+[node name="RockA1" type="StaticBody3D" parent="Navigation/Geometry" unique_id=1680998783]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0.55, -36)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/RockA1" unique_id=1964440451]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/RockA1" unique_id=669855453]
 shape = SubResource("BoxShape3D_e1afc")
 
-[node name="Prop" parent="Navigation/Geometry/RockA1" unique_id=392649713 instance=ExtResource("9_85yie")]
+[node name="Prop" parent="Navigation/Geometry/RockA1" unique_id=1522379845 instance=ExtResource("9_85yie")]
 transform = Transform3D(8.107028, 0, 0, 0, 33.465763, 0, 0, 0, 27.657827, -0.002206276, -0.5307874, -0.3111378)
 
-[node name="RockA2" type="StaticBody3D" parent="Navigation/Geometry" unique_id=698161348]
+[node name="RockA2" type="StaticBody3D" parent="Navigation/Geometry" unique_id=1055307558]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, -14)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/RockA2" unique_id=507929978]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/RockA2" unique_id=693852271]
 shape = SubResource("BoxShape3D_l7h75")
 
-[node name="Prop" parent="Navigation/Geometry/RockA2" unique_id=189849727 instance=ExtResource("9_85yie")]
+[node name="Prop" parent="Navigation/Geometry/RockA2" unique_id=503494544 instance=ExtResource("9_85yie")]
 transform = Transform3D(-3.5436946e-07, 0, 27.657827, 0, 33.465763, 0, -8.107028, 0, -1.208962e-06, -0.3111378, -0.5307874, 0.0022062894)
 
-[node name="RockA3" type="StaticBody3D" parent="Navigation/Geometry" unique_id=1642626566]
+[node name="RockA3" type="StaticBody3D" parent="Navigation/Geometry" unique_id=1562187089]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0.55, -36)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/RockA3" unique_id=1882152072]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/RockA3" unique_id=431312915]
 shape = SubResource("BoxShape3D_uly5p")
 
-[node name="Prop" parent="Navigation/Geometry/RockA3" unique_id=517197313 instance=ExtResource("9_85yie")]
+[node name="Prop" parent="Navigation/Geometry/RockA3" unique_id=194571147 instance=ExtResource("9_85yie")]
 transform = Transform3D(8.107028, 0, 0, 0, 33.465763, 0, 0, 0, 27.657827, -0.002206276, -0.5307874, -0.3111378)
 
-[node name="RockA4" type="StaticBody3D" parent="Navigation/Geometry" unique_id=1382433100]
+[node name="RockA4" type="StaticBody3D" parent="Navigation/Geometry" unique_id=247922935]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0.55, -14)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/RockA4" unique_id=208785113]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/RockA4" unique_id=1103167746]
 shape = SubResource("BoxShape3D_d0xmv")
 
-[node name="Prop" parent="Navigation/Geometry/RockA4" unique_id=1777559947 instance=ExtResource("9_85yie")]
+[node name="Prop" parent="Navigation/Geometry/RockA4" unique_id=1647223953 instance=ExtResource("9_85yie")]
 transform = Transform3D(-3.5436946e-07, 0, 27.657827, 0, 33.465763, 0, -8.107028, 0, -1.208962e-06, -0.3111378, -0.5307874, 0.0022062894)
 
-[node name="RidgeABA" type="StaticBody3D" parent="Navigation/Geometry" unique_id=1246600872]
+[node name="RidgeABA" type="StaticBody3D" parent="Navigation/Geometry" unique_id=1289314854]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17, 2, -50)
 
-[node name="Mesh" type="MeshInstance3D" parent="Navigation/Geometry/RidgeABA" unique_id=501942581]
+[node name="Mesh" type="MeshInstance3D" parent="Navigation/Geometry/RidgeABA" unique_id=415024931]
 mesh = SubResource("BoxMesh_kyvym")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/RidgeABA" unique_id=1266602013]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/RidgeABA" unique_id=516803511]
 shape = SubResource("BoxShape3D_bkw63")
 
-[node name="RidgeABB" type="StaticBody3D" parent="Navigation/Geometry" unique_id=518771496]
+[node name="RidgeABB" type="StaticBody3D" parent="Navigation/Geometry" unique_id=1247857191]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 2, -50)
 
-[node name="Mesh" type="MeshInstance3D" parent="Navigation/Geometry/RidgeABB" unique_id=199731275]
+[node name="Mesh" type="MeshInstance3D" parent="Navigation/Geometry/RidgeABB" unique_id=920223506]
 mesh = SubResource("BoxMesh_3qjch")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/RidgeABB" unique_id=777595024]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/RidgeABB" unique_id=1636458927]
 shape = SubResource("BoxShape3D_htfgg")
 
-[node name="RockB0" type="StaticBody3D" parent="Navigation/Geometry" unique_id=1918802033]
+[node name="RockB0" type="StaticBody3D" parent="Navigation/Geometry" unique_id=462421848]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22, 0.55, -62)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/RockB0" unique_id=1984656896]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/RockB0" unique_id=385583756]
 shape = SubResource("BoxShape3D_y323s")
 
-[node name="Prop" parent="Navigation/Geometry/RockB0" unique_id=2084830121 instance=ExtResource("9_85yie")]
+[node name="Prop" parent="Navigation/Geometry/RockB0" unique_id=227600381 instance=ExtResource("9_85yie")]
 transform = Transform3D(8.107028, 0, 0, 0, 33.465763, 0, 0, 0, 31.115057, -0.002206276, -0.5307874, -0.35003003)
 
-[node name="RockB1" type="StaticBody3D" parent="Navigation/Geometry" unique_id=1801184556]
+[node name="RockB1" type="StaticBody3D" parent="Navigation/Geometry" unique_id=1871939735]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, 0.55, -72)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/RockB1" unique_id=2140985428]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/RockB1" unique_id=526145126]
 shape = SubResource("BoxShape3D_w5e2u")
 
-[node name="Prop" parent="Navigation/Geometry/RockB1" unique_id=1155594414 instance=ExtResource("9_85yie")]
+[node name="Prop" parent="Navigation/Geometry/RockB1" unique_id=1678101593 instance=ExtResource("9_85yie")]
 transform = Transform3D(-3.5436946e-07, 0, 31.115057, 0, 33.465763, 0, -8.107028, 0, -1.3600824e-06, -0.35003003, -0.5307874, 0.0022062913)
 
-[node name="RockB2" type="StaticBody3D" parent="Navigation/Geometry" unique_id=1231826674]
+[node name="RockB2" type="StaticBody3D" parent="Navigation/Geometry" unique_id=1705903767]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0.55, -82)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/RockB2" unique_id=569550676]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/RockB2" unique_id=1717968756]
 shape = SubResource("BoxShape3D_iwjle")
 
-[node name="Prop" parent="Navigation/Geometry/RockB2" unique_id=312181623 instance=ExtResource("9_85yie")]
+[node name="Prop" parent="Navigation/Geometry/RockB2" unique_id=92963443 instance=ExtResource("9_85yie")]
 transform = Transform3D(8.107028, 0, 0, 0, 33.465763, 0, 0, 0, 31.115057, -0.002206276, -0.5307874, -0.35003003)
 
-[node name="RockB3" type="StaticBody3D" parent="Navigation/Geometry" unique_id=52964124]
+[node name="RockB3" type="StaticBody3D" parent="Navigation/Geometry" unique_id=1754483228]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0.55, -62)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/RockB3" unique_id=2091814284]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/RockB3" unique_id=1510415662]
 shape = SubResource("BoxShape3D_3jbrb")
 
-[node name="Prop" parent="Navigation/Geometry/RockB3" unique_id=1554881691 instance=ExtResource("9_85yie")]
+[node name="Prop" parent="Navigation/Geometry/RockB3" unique_id=549178223 instance=ExtResource("9_85yie")]
 transform = Transform3D(-3.5436946e-07, 0, 31.115057, 0, 33.465763, 0, -8.107028, 0, -1.3600824e-06, -0.35003003, -0.5307874, 0.0022062913)
 
-[node name="RockB4" type="StaticBody3D" parent="Navigation/Geometry" unique_id=741986942]
+[node name="RockB4" type="StaticBody3D" parent="Navigation/Geometry" unique_id=866592713]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 0.55, -72)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/RockB4" unique_id=344449413]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/RockB4" unique_id=146628138]
 shape = SubResource("BoxShape3D_2m2yg")
 
-[node name="Prop" parent="Navigation/Geometry/RockB4" unique_id=950776747 instance=ExtResource("9_85yie")]
+[node name="Prop" parent="Navigation/Geometry/RockB4" unique_id=792393023 instance=ExtResource("9_85yie")]
 transform = Transform3D(8.107028, 0, 0, 0, 33.465763, 0, 0, 0, 31.115057, -0.002206276, -0.5307874, -0.35003003)
 
-[node name="RockB5" type="StaticBody3D" parent="Navigation/Geometry" unique_id=10660528]
+[node name="RockB5" type="StaticBody3D" parent="Navigation/Geometry" unique_id=1431246145]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23, 0.55, -82)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/RockB5" unique_id=597805899]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/RockB5" unique_id=1478654161]
 shape = SubResource("BoxShape3D_5klah")
 
-[node name="Prop" parent="Navigation/Geometry/RockB5" unique_id=1186281066 instance=ExtResource("9_85yie")]
+[node name="Prop" parent="Navigation/Geometry/RockB5" unique_id=1415857185 instance=ExtResource("9_85yie")]
 transform = Transform3D(-3.5436946e-07, 0, 31.115057, 0, 33.465763, 0, -8.107028, 0, -1.3600824e-06, -0.35003003, -0.5307874, 0.0022062913)
 
-[node name="FallenLog" type="StaticBody3D" parent="Navigation/Geometry" unique_id=1491734261]
+[node name="FallenLog" type="StaticBody3D" parent="Navigation/Geometry" unique_id=118500991]
 transform = Transform3D(0.9659258, 0, 0.25881904, 0, 1, 0, -0.25881904, 0, 0.9659258, 0, 0.5, -70)
 
-[node name="Mesh" type="MeshInstance3D" parent="Navigation/Geometry/FallenLog" unique_id=954434197]
+[node name="Mesh" type="MeshInstance3D" parent="Navigation/Geometry/FallenLog" unique_id=1068994681]
 mesh = SubResource("BoxMesh_rummp")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/FallenLog" unique_id=166289050]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/FallenLog" unique_id=697008712]
 shape = SubResource("BoxShape3D_c8rdb")
 
-[node name="SupplyTable_5_-54" type="StaticBody3D" parent="Navigation/Geometry" unique_id=191685259]
+[node name="SupplyTable_5_-54" type="StaticBody3D" parent="Navigation/Geometry" unique_id=1259978039]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0.4, -54)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/SupplyTable_5_-54" unique_id=811815418]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/SupplyTable_5_-54" unique_id=441270574]
 shape = SubResource("BoxShape3D_joplg")
 
 [node name="Prop" parent="Navigation/Geometry/SupplyTable_5_-54" unique_id=2120144953 instance=ExtResource("11_a36fr")]
 transform = Transform3D(0.6999998, 0, 0, 0, 1.015873, 0, 0, 0, 0.9501553, 4.172324e-07, -0.39999998, -0.0042724726)
 
-[node name="RidgeBCA" type="StaticBody3D" parent="Navigation/Geometry" unique_id=1044791525]
+[node name="RidgeBCA" type="StaticBody3D" parent="Navigation/Geometry" unique_id=691479527]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17, 2, -95)
 
-[node name="Mesh" type="MeshInstance3D" parent="Navigation/Geometry/RidgeBCA" unique_id=2137219893]
+[node name="Mesh" type="MeshInstance3D" parent="Navigation/Geometry/RidgeBCA" unique_id=753252522]
 mesh = SubResource("BoxMesh_3kxp1")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/RidgeBCA" unique_id=1837251575]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/RidgeBCA" unique_id=483994107]
 shape = SubResource("BoxShape3D_63vki")
 
-[node name="RidgeBCB" type="StaticBody3D" parent="Navigation/Geometry" unique_id=190930896]
+[node name="RidgeBCB" type="StaticBody3D" parent="Navigation/Geometry" unique_id=435264583]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 2, -95)
 
-[node name="Mesh" type="MeshInstance3D" parent="Navigation/Geometry/RidgeBCB" unique_id=1885404383]
+[node name="Mesh" type="MeshInstance3D" parent="Navigation/Geometry/RidgeBCB" unique_id=602298172]
 mesh = SubResource("BoxMesh_xq2bw")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/RidgeBCB" unique_id=785991415]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/RidgeBCB" unique_id=1281556133]
 shape = SubResource("BoxShape3D_n4xkd")
 
-[node name="RockC0" type="StaticBody3D" parent="Navigation/Geometry" unique_id=2142274237]
+[node name="RockC0" type="StaticBody3D" parent="Navigation/Geometry" unique_id=2055602189]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22, 0.55, -106)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/RockC0" unique_id=162154769]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/RockC0" unique_id=1548079893]
 shape = SubResource("BoxShape3D_cyjqb")
 
-[node name="Prop" parent="Navigation/Geometry/RockC0" unique_id=698935168 instance=ExtResource("9_85yie")]
+[node name="Prop" parent="Navigation/Geometry/RockC0" unique_id=1063410555 instance=ExtResource("9_85yie")]
 transform = Transform3D(-3.5436946e-07, 0, 31.115057, 0, 33.465763, 0, -8.107028, 0, -1.3600824e-06, -0.35003003, -0.5307874, 0.0022062913)
 
-[node name="RockC1" type="StaticBody3D" parent="Navigation/Geometry" unique_id=47897760]
+[node name="RockC1" type="StaticBody3D" parent="Navigation/Geometry" unique_id=604551594]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, 0.55, -118)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/RockC1" unique_id=1548444897]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/RockC1" unique_id=922265147]
 shape = SubResource("BoxShape3D_nt1ok")
 
-[node name="Prop" parent="Navigation/Geometry/RockC1" unique_id=561274980 instance=ExtResource("9_85yie")]
+[node name="Prop" parent="Navigation/Geometry/RockC1" unique_id=1182986722 instance=ExtResource("9_85yie")]
 transform = Transform3D(8.107028, 0, 0, 0, 33.465763, 0, 0, 0, 31.115057, -0.002206276, -0.5307874, -0.35003003)
 
-[node name="RockC2" type="StaticBody3D" parent="Navigation/Geometry" unique_id=903629479]
+[node name="RockC2" type="StaticBody3D" parent="Navigation/Geometry" unique_id=152322412]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0.55, -130)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/RockC2" unique_id=1261807165]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/RockC2" unique_id=1701114592]
 shape = SubResource("BoxShape3D_xo2n1")
 
-[node name="Prop" parent="Navigation/Geometry/RockC2" unique_id=1188557379 instance=ExtResource("9_85yie")]
+[node name="Prop" parent="Navigation/Geometry/RockC2" unique_id=1911444615 instance=ExtResource("9_85yie")]
 transform = Transform3D(-3.5436946e-07, 0, 31.115057, 0, 33.465763, 0, -8.107028, 0, -1.3600824e-06, -0.35003003, -0.5307874, 0.0022062913)
 
-[node name="RockC3" type="StaticBody3D" parent="Navigation/Geometry" unique_id=1979769819]
+[node name="RockC3" type="StaticBody3D" parent="Navigation/Geometry" unique_id=586232943]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0.55, -106)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/RockC3" unique_id=377131939]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/RockC3" unique_id=525049398]
 shape = SubResource("BoxShape3D_ja83v")
 
-[node name="Prop" parent="Navigation/Geometry/RockC3" unique_id=1076614102 instance=ExtResource("9_85yie")]
+[node name="Prop" parent="Navigation/Geometry/RockC3" unique_id=314701345 instance=ExtResource("9_85yie")]
 transform = Transform3D(8.107028, 0, 0, 0, 33.465763, 0, 0, 0, 31.115057, -0.002206276, -0.5307874, -0.35003003)
 
-[node name="RockC4" type="StaticBody3D" parent="Navigation/Geometry" unique_id=356982606]
+[node name="RockC4" type="StaticBody3D" parent="Navigation/Geometry" unique_id=1314196784]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 0.55, -118)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/RockC4" unique_id=1635453556]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/RockC4" unique_id=1615694617]
 shape = SubResource("BoxShape3D_qsw0c")
 
-[node name="Prop" parent="Navigation/Geometry/RockC4" unique_id=139748834 instance=ExtResource("9_85yie")]
+[node name="Prop" parent="Navigation/Geometry/RockC4" unique_id=2095492674 instance=ExtResource("9_85yie")]
 transform = Transform3D(-3.5436946e-07, 0, 31.115057, 0, 33.465763, 0, -8.107028, 0, -1.3600824e-06, -0.35003003, -0.5307874, 0.0022062913)
 
-[node name="RockC5" type="StaticBody3D" parent="Navigation/Geometry" unique_id=2129835285]
+[node name="RockC5" type="StaticBody3D" parent="Navigation/Geometry" unique_id=2085581999]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23, 0.55, -130)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/RockC5" unique_id=1275901265]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/RockC5" unique_id=1873844085]
 shape = SubResource("BoxShape3D_7gsrg")
 
-[node name="Prop" parent="Navigation/Geometry/RockC5" unique_id=1118315412 instance=ExtResource("9_85yie")]
+[node name="Prop" parent="Navigation/Geometry/RockC5" unique_id=1812867954 instance=ExtResource("9_85yie")]
 transform = Transform3D(8.107028, 0, 0, 0, 33.465763, 0, 0, 0, 31.115057, -0.002206276, -0.5307874, -0.35003003)
 
-[node name="Truck" type="StaticBody3D" parent="Navigation/Geometry" unique_id=1898917208]
+[node name="Truck" type="StaticBody3D" parent="Navigation/Geometry" unique_id=213030829]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3, -148)
 
-[node name="Mesh" type="MeshInstance3D" parent="Navigation/Geometry/Truck" unique_id=1977075872]
-mesh = SubResource("BoxMesh_60yd0")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Truck" unique_id=615656666]
+shape = SubResource("BoxShape3D_60yd0")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Truck" unique_id=1324922015]
-shape = SubResource("BoxShape3D_k3n6o")
+[node name="Chassis" type="MeshInstance3D" parent="Navigation/Geometry/Truck" unique_id=1794964458]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, -0.728, 0)
+mesh = SubResource("BoxMesh_tyvar")
 
-[node name="Table_BlackBox" type="StaticBody3D" parent="Navigation/Geometry" unique_id=1375036564]
+[node name="Cab" type="MeshInstance3D" parent="Navigation/Geometry/Truck" unique_id=1196133864]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 2.1025177e-07, 0.16119999, 2.405)
+mesh = SubResource("BoxMesh_esgo6")
+
+[node name="Windshield" type="MeshInstance3D" parent="Navigation/Geometry/Truck" unique_id=1004201404]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 2.84124e-07, 0.46488, 3.25)
+mesh = SubResource("BoxMesh_lgocr")
+
+[node name="SideGlass-1" type="MeshInstance3D" parent="Navigation/Geometry/Truck" unique_id=1306768556]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 1.2220002, 0.46488, 2.4895)
+mesh = SubResource("BoxMesh_sovle")
+
+[node name="SideGlass1" type="MeshInstance3D" parent="Navigation/Geometry/Truck" unique_id=1162400498]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -1.2219998, 0.46488, 2.4895)
+mesh = SubResource("BoxMesh_sovle")
+
+[node name="Cargo" type="MeshInstance3D" parent="Navigation/Geometry/Truck" unique_id=1781272688]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -8.523721e-08, 0.35099998, -0.975)
+mesh = SubResource("BoxMesh_txm1a")
+
+[node name="Wheel0" type="MeshInstance3D" parent="Navigation/Geometry/Truck" unique_id=2077082499]
+transform = Transform3D(4.371139e-08, 1, -8.742278e-08, 1, -4.371139e-08, 0, -3.821371e-15, -8.742278e-08, -1, 1.0920002, -0.83199996, 2.34)
+mesh = SubResource("CylinderMesh_kch3h")
+
+[node name="Wheel1" type="MeshInstance3D" parent="Navigation/Geometry/Truck" unique_id=131761568]
+transform = Transform3D(4.371139e-08, 1, -8.742278e-08, 1, -4.371139e-08, 0, -3.821371e-15, -8.742278e-08, -1, -1.0919998, -0.83199996, 2.34)
+mesh = SubResource("CylinderMesh_kch3h")
+
+[node name="Wheel2" type="MeshInstance3D" parent="Navigation/Geometry/Truck" unique_id=562952566]
+transform = Transform3D(4.371139e-08, 1, -8.742278e-08, 1, -4.371139e-08, 0, -3.821371e-15, -8.742278e-08, -1, 1.0919999, -0.83199996, -1.0400001)
+mesh = SubResource("CylinderMesh_kch3h")
+
+[node name="Wheel3" type="MeshInstance3D" parent="Navigation/Geometry/Truck" unique_id=1483834099]
+transform = Transform3D(4.371139e-08, 1, -8.742278e-08, 1, -4.371139e-08, 0, -3.821371e-15, -8.742278e-08, -1, -1.0920001, -0.83199996, -1.0399998)
+mesh = SubResource("CylinderMesh_kch3h")
+
+[node name="Wheel4" type="MeshInstance3D" parent="Navigation/Geometry/Truck" unique_id=2046892555]
+transform = Transform3D(4.371139e-08, 1, -8.742278e-08, 1, -4.371139e-08, 0, -3.821371e-15, -8.742278e-08, -1, 1.0919998, -0.83199996, -2.34)
+mesh = SubResource("CylinderMesh_kch3h")
+
+[node name="Wheel5" type="MeshInstance3D" parent="Navigation/Geometry/Truck" unique_id=592026580]
+transform = Transform3D(4.371139e-08, 1, -8.742278e-08, 1, -4.371139e-08, 0, -3.821371e-15, -8.742278e-08, -1, -1.0920002, -0.83199996, -2.34)
+mesh = SubResource("CylinderMesh_kch3h")
+
+[node name="Table_BlackBox" type="StaticBody3D" parent="Navigation/Geometry" unique_id=537068449]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, 0.4, -24)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Table_BlackBox" unique_id=1820709644]
-shape = SubResource("BoxShape3D_tyvar")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Table_BlackBox" unique_id=1982101922]
+shape = SubResource("BoxShape3D_rsqhc")
 
-[node name="Prop" parent="Navigation/Geometry/Table_BlackBox" unique_id=753788368 instance=ExtResource("11_a36fr")]
+[node name="Prop" parent="Navigation/Geometry/Table_BlackBox" unique_id=1462085681 instance=ExtResource("11_a36fr")]
 transform = Transform3D(0.49999988, 0, 0, 0, 1.015873, 0, 0, 0, 0.7390097, 2.9802317e-07, -0.39999998, -0.003323034)
 
-[node name="Table_FlightLog" type="StaticBody3D" parent="Navigation/Geometry" unique_id=1188445290]
+[node name="Table_FlightLog" type="StaticBody3D" parent="Navigation/Geometry" unique_id=1321870062]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0.4, -33)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Table_FlightLog" unique_id=2011003875]
-shape = SubResource("BoxShape3D_0271d")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Table_FlightLog" unique_id=1095311003]
+shape = SubResource("BoxShape3D_q8e83")
 
-[node name="Prop" parent="Navigation/Geometry/Table_FlightLog" unique_id=1473841112 instance=ExtResource("11_a36fr")]
+[node name="Prop" parent="Navigation/Geometry/Table_FlightLog" unique_id=2095908077 instance=ExtResource("11_a36fr")]
 transform = Transform3D(0.49999988, 0, 0, 0, 1.015873, 0, 0, 0, 0.7390097, 2.9802317e-07, -0.39999998, -0.003323034)
 
-[node name="Table_CipherKey" type="StaticBody3D" parent="Navigation/Geometry" unique_id=697628600]
+[node name="Table_CipherKey" type="StaticBody3D" parent="Navigation/Geometry" unique_id=1016234954]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18, 0.4, -40)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Table_CipherKey" unique_id=1721717407]
-shape = SubResource("BoxShape3D_esgo6")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Table_CipherKey" unique_id=1111789300]
+shape = SubResource("BoxShape3D_qc7mi")
 
-[node name="Prop" parent="Navigation/Geometry/Table_CipherKey" unique_id=418203442 instance=ExtResource("11_a36fr")]
+[node name="Prop" parent="Navigation/Geometry/Table_CipherKey" unique_id=218699931 instance=ExtResource("11_a36fr")]
 transform = Transform3D(0.49999988, 0, 0, 0, 1.015873, 0, 0, 0, 0.7390097, 2.9802317e-07, -0.39999998, -0.003323034)
 
-[node name="LightmapGI" type="LightmapGI" parent="." unique_id=1178706704]
+[node name="LightmapGI" type="LightmapGI" parent="." unique_id=1088396098]
 
-[node name="Phases" type="Node3D" parent="." unique_id=429461132]
+[node name="Phases" type="Node3D" parent="." unique_id=1780683487]
 
-[node name="search" type="Node3D" parent="Phases" unique_id=1656435690]
+[node name="search" type="Node3D" parent="Phases" unique_id=1097447023]
 script = ExtResource("12_yg8ve")
 
-[node name="Checkpoint" type="Marker3D" parent="Phases/search" unique_id=1718579980]
+[node name="Checkpoint" type="Marker3D" parent="Phases/search" unique_id=1573070333]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 6)
 
-[node name="BlackBox" parent="Phases/search" unique_id=884168255 instance=ExtResource("13_c3n8p")]
+[node name="BlackBox" parent="Phases/search" unique_id=26154124 instance=ExtResource("13_c3n8p")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, 0.8, -24)
 item_name = "블랙박스"
 
-[node name="FlightLog" parent="Phases/search" unique_id=187864369 instance=ExtResource("13_c3n8p")]
+[node name="FlightLog" parent="Phases/search" unique_id=2058376624 instance=ExtResource("13_c3n8p")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0.8, -33)
 item_name = "비행 기록"
 
-[node name="CipherKey" parent="Phases/search" unique_id=314147003 instance=ExtResource("13_c3n8p")]
+[node name="CipherKey" parent="Phases/search" unique_id=418158499 instance=ExtResource("13_c3n8p")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18, 0.8, -40)
 item_name = "암호 키"
 
-[node name="SpawnPoints" type="Node3D" parent="Phases/search" unique_id=9746966]
+[node name="SpawnPoints" type="Node3D" parent="Phases/search" unique_id=454219736]
 
-[node name="Any_0" type="Marker3D" parent="Phases/search/SpawnPoints" unique_id=1277146976]
+[node name="Any_0" type="Marker3D" parent="Phases/search/SpawnPoints" unique_id=56549029]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28, 0.1, -46)
 script = ExtResource("14_5uwnh")
 
-[node name="Any_1" type="Marker3D" parent="Phases/search/SpawnPoints" unique_id=1073165433]
+[node name="Any_1" type="Marker3D" parent="Phases/search/SpawnPoints" unique_id=378966760]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 0.1, -46)
 script = ExtResource("14_5uwnh")
 
-[node name="Any_2" type="Marker3D" parent="Phases/search/SpawnPoints" unique_id=2065921164]
+[node name="Any_2" type="Marker3D" parent="Phases/search/SpawnPoints" unique_id=101085879]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28, 0.1, -20)
 script = ExtResource("14_5uwnh")
 
-[node name="Any_3" type="Marker3D" parent="Phases/search/SpawnPoints" unique_id=516820399]
+[node name="Any_3" type="Marker3D" parent="Phases/search/SpawnPoints" unique_id=1517996576]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 0.1, -8)
 script = ExtResource("14_5uwnh")
 
-[node name="Any_4" type="Marker3D" parent="Phases/search/SpawnPoints" unique_id=655497461]
+[node name="Any_4" type="Marker3D" parent="Phases/search/SpawnPoints" unique_id=1962166328]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, -47)
 script = ExtResource("14_5uwnh")
 
-[node name="Any_5" type="Marker3D" parent="Phases/search/SpawnPoints" unique_id=707434176]
+[node name="Any_5" type="Marker3D" parent="Phases/search/SpawnPoints" unique_id=2048296240]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 0.1, 6)
 script = ExtResource("14_5uwnh")
 
-[node name="hold" type="Node3D" parent="Phases" unique_id=134444755]
+[node name="hold" type="Node3D" parent="Phases" unique_id=1939836022]
 script = ExtResource("12_yg8ve")
 
-[node name="GateRidge" type="StaticBody3D" parent="Phases/hold" unique_id=1730841426]
+[node name="GateRidge" type="StaticBody3D" parent="Phases/hold" unique_id=494342051]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, -50)
 collision_layer = 32
 collision_mask = 0
 script = ExtResource("15_umoml")
 
-[node name="Mesh" type="MeshInstance3D" parent="Phases/hold/GateRidge" unique_id=218783142]
-mesh = SubResource("BoxMesh_pmphw")
+[node name="Mesh" type="MeshInstance3D" parent="Phases/hold/GateRidge" unique_id=224032371]
+mesh = SubResource("BoxMesh_6ayb6")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Phases/hold/GateRidge" unique_id=1556658875]
-shape = SubResource("BoxShape3D_lgocr")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Phases/hold/GateRidge" unique_id=137533365]
+shape = SubResource("BoxShape3D_8p67h")
 
-[node name="Checkpoint" type="Marker3D" parent="Phases/hold" unique_id=1006281998]
+[node name="Checkpoint" type="Marker3D" parent="Phases/hold" unique_id=878734221]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, -53)
 
-[node name="SupplyCrate" parent="Phases/hold" unique_id=359524485 instance=ExtResource("16_d2k7w")]
+[node name="SupplyCrate" parent="Phases/hold" unique_id=1811975053 instance=ExtResource("16_d2k7w")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0.8, -54)
 reopen_on_wave_cleared = true
 
-[node name="SpawnPoints" type="Node3D" parent="Phases/hold" unique_id=712870529]
+[node name="SpawnPoints" type="Node3D" parent="Phases/hold" unique_id=153032276]
 
-[node name="North_0" type="Marker3D" parent="Phases/hold/SpawnPoints" unique_id=1637851575]
+[node name="North_0" type="Marker3D" parent="Phases/hold/SpawnPoints" unique_id=758743689]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 0.1, -92)
 script = ExtResource("14_5uwnh")
 group = &"north"
 
-[node name="North_1" type="Marker3D" parent="Phases/hold/SpawnPoints" unique_id=1604711976]
+[node name="North_1" type="Marker3D" parent="Phases/hold/SpawnPoints" unique_id=463668137]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, -93)
 script = ExtResource("14_5uwnh")
 group = &"north"
 
-[node name="North_2" type="Marker3D" parent="Phases/hold/SpawnPoints" unique_id=662626301]
+[node name="North_2" type="Marker3D" parent="Phases/hold/SpawnPoints" unique_id=254993620]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0.1, -92)
 script = ExtResource("14_5uwnh")
 group = &"north"
 
-[node name="East_3" type="Marker3D" parent="Phases/hold/SpawnPoints" unique_id=1435159162]
+[node name="East_3" type="Marker3D" parent="Phases/hold/SpawnPoints" unique_id=108823944]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 0.1, -60)
 script = ExtResource("14_5uwnh")
 group = &"east"
 
-[node name="East_4" type="Marker3D" parent="Phases/hold/SpawnPoints" unique_id=1767996748]
+[node name="East_4" type="Marker3D" parent="Phases/hold/SpawnPoints" unique_id=1975448228]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 0.1, -80)
 script = ExtResource("14_5uwnh")
 group = &"east"
 
-[node name="West_5" type="Marker3D" parent="Phases/hold/SpawnPoints" unique_id=1343019591]
+[node name="West_5" type="Marker3D" parent="Phases/hold/SpawnPoints" unique_id=1519955597]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28, 0.1, -60)
 script = ExtResource("14_5uwnh")
 group = &"west"
 
-[node name="West_6" type="Marker3D" parent="Phases/hold/SpawnPoints" unique_id=1318084662]
+[node name="West_6" type="Marker3D" parent="Phases/hold/SpawnPoints" unique_id=1222197243]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28, 0.1, -80)
 script = ExtResource("14_5uwnh")
 group = &"west"
 
-[node name="push" type="Node3D" parent="Phases" unique_id=1181495327]
+[node name="push" type="Node3D" parent="Phases" unique_id=937058330]
 script = ExtResource("12_yg8ve")
 
-[node name="GateTrail" type="StaticBody3D" parent="Phases/push" unique_id=183094533]
+[node name="GateTrail" type="StaticBody3D" parent="Phases/push" unique_id=521282898]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, -95)
 collision_layer = 32
 collision_mask = 0
 script = ExtResource("15_umoml")
 
-[node name="Mesh" type="MeshInstance3D" parent="Phases/push/GateTrail" unique_id=1317744174]
-mesh = SubResource("BoxMesh_sovle")
+[node name="Mesh" type="MeshInstance3D" parent="Phases/push/GateTrail" unique_id=606382403]
+mesh = SubResource("BoxMesh_lefkj")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Phases/push/GateTrail" unique_id=1799080113]
-shape = SubResource("BoxShape3D_2mqng")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Phases/push/GateTrail" unique_id=1067781641]
+shape = SubResource("BoxShape3D_sbcfb")
 
-[node name="Checkpoint" type="Marker3D" parent="Phases/push" unique_id=1711084431]
+[node name="Checkpoint" type="Marker3D" parent="Phases/push" unique_id=586911998]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, -92)
 
-[node name="GoalZone" parent="Phases/push" unique_id=586131216 instance=ExtResource("17_qignb")]
+[node name="GoalZone" parent="Phases/push" unique_id=86002628 instance=ExtResource("17_qignb")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -142)
 
-[node name="SpawnPoints" type="Node3D" parent="Phases/push" unique_id=990980520]
+[node name="SpawnPoints" type="Node3D" parent="Phases/push" unique_id=112071402]
 
-[node name="Any_0" type="Marker3D" parent="Phases/push/SpawnPoints" unique_id=1891827557]
+[node name="Any_0" type="Marker3D" parent="Phases/push/SpawnPoints" unique_id=939465861]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28, 0.1, -100)
 script = ExtResource("14_5uwnh")
 
-[node name="Any_1" type="Marker3D" parent="Phases/push/SpawnPoints" unique_id=1054424092]
+[node name="Any_1" type="Marker3D" parent="Phases/push/SpawnPoints" unique_id=1667222913]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 0.1, -112)
 script = ExtResource("14_5uwnh")
 
-[node name="Any_2" type="Marker3D" parent="Phases/push/SpawnPoints" unique_id=1500999068]
+[node name="Any_2" type="Marker3D" parent="Phases/push/SpawnPoints" unique_id=1001801234]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28, 0.1, -128)
 script = ExtResource("14_5uwnh")
 
-[node name="Any_3" type="Marker3D" parent="Phases/push/SpawnPoints" unique_id=1894488615]
+[node name="Any_3" type="Marker3D" parent="Phases/push/SpawnPoints" unique_id=1557951631]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 0.1, -140)
 script = ExtResource("14_5uwnh")
 
-[node name="Any_4" type="Marker3D" parent="Phases/push/SpawnPoints" unique_id=901771343]
+[node name="Any_4" type="Marker3D" parent="Phases/push/SpawnPoints" unique_id=10875153]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 0.1, -150)
 script = ExtResource("14_5uwnh")
 
-[node name="Any_5" type="Marker3D" parent="Phases/push/SpawnPoints" unique_id=910581386]
+[node name="Any_5" type="Marker3D" parent="Phases/push/SpawnPoints" unique_id=2146732680]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0.1, -150)
 script = ExtResource("14_5uwnh")
 
-[node name="Lights" type="Node3D" parent="." unique_id=237079850]
+[node name="Lights" type="Node3D" parent="." unique_id=1609488379]
 
-[node name="HeliFire" type="OmniLight3D" parent="Lights" unique_id=1715260018]
+[node name="HeliFire" type="OmniLight3D" parent="Lights" unique_id=1602626089]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.9, -25)
 light_volumetric_fog_energy = 0.5
 shadow_enabled = true
@@ -1872,1054 +1966,1054 @@ omni_attenuation = 1.4
 script = ExtResource("18_6hk7w")
 data = ExtResource("19_k8p0r")
 
-[node name="Glow" type="MeshInstance3D" parent="Lights/HeliFire" unique_id=1805053029]
+[node name="Glow" type="MeshInstance3D" parent="Lights/HeliFire" unique_id=1877446713]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.7, 0)
 cast_shadow = 0
-mesh = SubResource("BoxMesh_c5kl0")
+mesh = SubResource("BoxMesh_ikk6e")
 
-[node name="Pickups" type="Node3D" parent="." unique_id=1404581888]
+[node name="Pickups" type="Node3D" parent="." unique_id=524738244]
 
-[node name="PartsForestA" parent="Pickups" unique_id=238556983 instance=ExtResource("20_e6kol")]
+[node name="PartsForestA" parent="Pickups" unique_id=155834875 instance=ExtResource("20_e6kol")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -27, 0, -4)
 
-[node name="PartsForestB" parent="Pickups" unique_id=1586315755 instance=ExtResource("20_e6kol")]
+[node name="PartsForestB" parent="Pickups" unique_id=1483640057 instance=ExtResource("20_e6kol")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26, 0, -122)
 
-[node name="CoverPoints" type="Node3D" parent="." unique_id=1223381409]
+[node name="CoverPoints" type="Node3D" parent="." unique_id=903359551]
 
-[node name="Cover_0" type="Marker3D" parent="CoverPoints" unique_id=1209012311]
+[node name="Cover_0" type="Marker3D" parent="CoverPoints" unique_id=1121165231]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28, 0.1, 5)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_1" type="Marker3D" parent="CoverPoints" unique_id=1933022509]
+[node name="Cover_1" type="Marker3D" parent="CoverPoints" unique_id=951210118]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28, 0.1, 3)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_2" type="Marker3D" parent="CoverPoints" unique_id=1328053030]
+[node name="Cover_2" type="Marker3D" parent="CoverPoints" unique_id=1091946701]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 0.1, 1)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_3" type="Marker3D" parent="CoverPoints" unique_id=959943250]
+[node name="Cover_3" type="Marker3D" parent="CoverPoints" unique_id=1658966472]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 0.1, -1)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_4" type="Marker3D" parent="CoverPoints" unique_id=1399049503]
+[node name="Cover_4" type="Marker3D" parent="CoverPoints" unique_id=1089432752]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0.1, 3)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_5" type="Marker3D" parent="CoverPoints" unique_id=1379719254]
+[node name="Cover_5" type="Marker3D" parent="CoverPoints" unique_id=1295775697]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0.1, 1)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_6" type="Marker3D" parent="CoverPoints" unique_id=1476529660]
+[node name="Cover_6" type="Marker3D" parent="CoverPoints" unique_id=632961727]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 0.1, 4)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_7" type="Marker3D" parent="CoverPoints" unique_id=2067388475]
+[node name="Cover_7" type="Marker3D" parent="CoverPoints" unique_id=1600996785]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 0.1, 2)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_8" type="Marker3D" parent="CoverPoints" unique_id=1429030345]
+[node name="Cover_8" type="Marker3D" parent="CoverPoints" unique_id=1379156509]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 0.1, 5)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_9" type="Marker3D" parent="CoverPoints" unique_id=1688585674]
+[node name="Cover_9" type="Marker3D" parent="CoverPoints" unique_id=2096050315]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 0.1, 3)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_10" type="Marker3D" parent="CoverPoints" unique_id=1867891543]
+[node name="Cover_10" type="Marker3D" parent="CoverPoints" unique_id=435989551]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26, 0.1, -5.5)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_11" type="Marker3D" parent="CoverPoints" unique_id=1871228219]
+[node name="Cover_11" type="Marker3D" parent="CoverPoints" unique_id=846474552]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26, 0.1, -7.5)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_12" type="Marker3D" parent="CoverPoints" unique_id=1355563809]
+[node name="Cover_12" type="Marker3D" parent="CoverPoints" unique_id=643856241]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17, 0.1, -4.5)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_13" type="Marker3D" parent="CoverPoints" unique_id=1225162156]
+[node name="Cover_13" type="Marker3D" parent="CoverPoints" unique_id=1514284663]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17, 0.1, -6.5)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_14" type="Marker3D" parent="CoverPoints" unique_id=1865609819]
+[node name="Cover_14" type="Marker3D" parent="CoverPoints" unique_id=1884916516]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0.1, -8.5)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_15" type="Marker3D" parent="CoverPoints" unique_id=1886861326]
+[node name="Cover_15" type="Marker3D" parent="CoverPoints" unique_id=887156126]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0.1, -10.5)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_16" type="Marker3D" parent="CoverPoints" unique_id=1162964636]
+[node name="Cover_16" type="Marker3D" parent="CoverPoints" unique_id=1212466799]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0.1, -7.5)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_17" type="Marker3D" parent="CoverPoints" unique_id=447517560]
+[node name="Cover_17" type="Marker3D" parent="CoverPoints" unique_id=1103359641]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0.1, -9.5)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_18" type="Marker3D" parent="CoverPoints" unique_id=649046050]
+[node name="Cover_18" type="Marker3D" parent="CoverPoints" unique_id=771428893]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 0.1, -6.5)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_19" type="Marker3D" parent="CoverPoints" unique_id=2106624490]
+[node name="Cover_19" type="Marker3D" parent="CoverPoints" unique_id=1820486668]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 0.1, -8.5)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_20" type="Marker3D" parent="CoverPoints" unique_id=23080691]
+[node name="Cover_20" type="Marker3D" parent="CoverPoints" unique_id=1052103265]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26, 0.1, -5.5)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_21" type="Marker3D" parent="CoverPoints" unique_id=1987579717]
+[node name="Cover_21" type="Marker3D" parent="CoverPoints" unique_id=1855965811]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26, 0.1, -7.5)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_22" type="Marker3D" parent="CoverPoints" unique_id=1257571503]
+[node name="Cover_22" type="Marker3D" parent="CoverPoints" unique_id=1270210444]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24, 0.1, -16)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_23" type="Marker3D" parent="CoverPoints" unique_id=1985182333]
+[node name="Cover_23" type="Marker3D" parent="CoverPoints" unique_id=1453575092]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24, 0.1, -18)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_24" type="Marker3D" parent="CoverPoints" unique_id=473825864]
+[node name="Cover_24" type="Marker3D" parent="CoverPoints" unique_id=350971124]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 0.1, -15)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_25" type="Marker3D" parent="CoverPoints" unique_id=1930804544]
+[node name="Cover_25" type="Marker3D" parent="CoverPoints" unique_id=763190721]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 0.1, -17)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_26" type="Marker3D" parent="CoverPoints" unique_id=481344882]
+[node name="Cover_26" type="Marker3D" parent="CoverPoints" unique_id=1070688236]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0.1, -14)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_27" type="Marker3D" parent="CoverPoints" unique_id=1468395391]
+[node name="Cover_27" type="Marker3D" parent="CoverPoints" unique_id=338377342]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0.1, -16)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_28" type="Marker3D" parent="CoverPoints" unique_id=1077858026]
+[node name="Cover_28" type="Marker3D" parent="CoverPoints" unique_id=207718636]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0.1, -18)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_29" type="Marker3D" parent="CoverPoints" unique_id=1855818165]
+[node name="Cover_29" type="Marker3D" parent="CoverPoints" unique_id=387116126]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0.1, -20)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_30" type="Marker3D" parent="CoverPoints" unique_id=752863048]
+[node name="Cover_30" type="Marker3D" parent="CoverPoints" unique_id=1922208955]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0.1, -17)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_31" type="Marker3D" parent="CoverPoints" unique_id=210072430]
+[node name="Cover_31" type="Marker3D" parent="CoverPoints" unique_id=1258037180]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0.1, -19)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_32" type="Marker3D" parent="CoverPoints" unique_id=419584479]
+[node name="Cover_32" type="Marker3D" parent="CoverPoints" unique_id=1887153782]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 0.1, -16)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_33" type="Marker3D" parent="CoverPoints" unique_id=1723577033]
+[node name="Cover_33" type="Marker3D" parent="CoverPoints" unique_id=1854322150]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 0.1, -18)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_34" type="Marker3D" parent="CoverPoints" unique_id=1529778885]
+[node name="Cover_34" type="Marker3D" parent="CoverPoints" unique_id=1725164121]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22, 0.1, -26.5)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_35" type="Marker3D" parent="CoverPoints" unique_id=309994703]
+[node name="Cover_35" type="Marker3D" parent="CoverPoints" unique_id=1023209159]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22, 0.1, -28.5)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_36" type="Marker3D" parent="CoverPoints" unique_id=34949352]
+[node name="Cover_36" type="Marker3D" parent="CoverPoints" unique_id=27718733]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, 0.1, -25.5)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_37" type="Marker3D" parent="CoverPoints" unique_id=604471181]
+[node name="Cover_37" type="Marker3D" parent="CoverPoints" unique_id=457639054]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, 0.1, -27.5)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_38" type="Marker3D" parent="CoverPoints" unique_id=372412465]
+[node name="Cover_38" type="Marker3D" parent="CoverPoints" unique_id=713357623]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0.1, -24.5)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_39" type="Marker3D" parent="CoverPoints" unique_id=1680047522]
+[node name="Cover_39" type="Marker3D" parent="CoverPoints" unique_id=1921258456]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0.1, -26.5)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_40" type="Marker3D" parent="CoverPoints" unique_id=394250408]
+[node name="Cover_40" type="Marker3D" parent="CoverPoints" unique_id=2083104102]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0.1, -23.5)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_41" type="Marker3D" parent="CoverPoints" unique_id=404082403]
+[node name="Cover_41" type="Marker3D" parent="CoverPoints" unique_id=196587605]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0.1, -25.5)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_42" type="Marker3D" parent="CoverPoints" unique_id=1677632719]
+[node name="Cover_42" type="Marker3D" parent="CoverPoints" unique_id=1370862174]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 0.1, -27.5)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_43" type="Marker3D" parent="CoverPoints" unique_id=501693006]
+[node name="Cover_43" type="Marker3D" parent="CoverPoints" unique_id=1598270637]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 0.1, -29.5)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_44" type="Marker3D" parent="CoverPoints" unique_id=413343730]
+[node name="Cover_44" type="Marker3D" parent="CoverPoints" unique_id=808360877]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23, 0.1, -26.5)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_45" type="Marker3D" parent="CoverPoints" unique_id=1226542139]
+[node name="Cover_45" type="Marker3D" parent="CoverPoints" unique_id=1578137818]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23, 0.1, -28.5)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_46" type="Marker3D" parent="CoverPoints" unique_id=287885160]
+[node name="Cover_46" type="Marker3D" parent="CoverPoints" unique_id=1558621036]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -27, 0.1, -37)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_47" type="Marker3D" parent="CoverPoints" unique_id=1186343527]
+[node name="Cover_47" type="Marker3D" parent="CoverPoints" unique_id=1179964280]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -27, 0.1, -39)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_48" type="Marker3D" parent="CoverPoints" unique_id=1491508548]
+[node name="Cover_48" type="Marker3D" parent="CoverPoints" unique_id=863852334]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18, 0.1, -36)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_49" type="Marker3D" parent="CoverPoints" unique_id=1233645621]
+[node name="Cover_49" type="Marker3D" parent="CoverPoints" unique_id=1581386037]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18, 0.1, -38)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_50" type="Marker3D" parent="CoverPoints" unique_id=713750829]
+[node name="Cover_50" type="Marker3D" parent="CoverPoints" unique_id=662930146]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0.1, -35)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_51" type="Marker3D" parent="CoverPoints" unique_id=112611504]
+[node name="Cover_51" type="Marker3D" parent="CoverPoints" unique_id=1694922079]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0.1, -37)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_52" type="Marker3D" parent="CoverPoints" unique_id=803189548]
+[node name="Cover_52" type="Marker3D" parent="CoverPoints" unique_id=2099161803]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0.1, -34)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_53" type="Marker3D" parent="CoverPoints" unique_id=989540795]
+[node name="Cover_53" type="Marker3D" parent="CoverPoints" unique_id=3138609]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0.1, -36)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_54" type="Marker3D" parent="CoverPoints" unique_id=790563383]
+[node name="Cover_54" type="Marker3D" parent="CoverPoints" unique_id=2091735032]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 0.1, -33)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_55" type="Marker3D" parent="CoverPoints" unique_id=1611573906]
+[node name="Cover_55" type="Marker3D" parent="CoverPoints" unique_id=1574140541]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 0.1, -35)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_56" type="Marker3D" parent="CoverPoints" unique_id=31567703]
+[node name="Cover_56" type="Marker3D" parent="CoverPoints" unique_id=914487434]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25, 0.1, -37)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_57" type="Marker3D" parent="CoverPoints" unique_id=3981518]
+[node name="Cover_57" type="Marker3D" parent="CoverPoints" unique_id=39727964]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25, 0.1, -39)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_58" type="Marker3D" parent="CoverPoints" unique_id=1696695239]
+[node name="Cover_58" type="Marker3D" parent="CoverPoints" unique_id=657238101]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25, 0.1, -42.5)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_59" type="Marker3D" parent="CoverPoints" unique_id=1041450222]
+[node name="Cover_59" type="Marker3D" parent="CoverPoints" unique_id=983957407]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25, 0.1, -44.5)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_60" type="Marker3D" parent="CoverPoints" unique_id=7149096]
+[node name="Cover_60" type="Marker3D" parent="CoverPoints" unique_id=1230682634]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 0.1, -46.5)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_61" type="Marker3D" parent="CoverPoints" unique_id=902955008]
+[node name="Cover_61" type="Marker3D" parent="CoverPoints" unique_id=935594296]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 0.1, -48.5)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_62" type="Marker3D" parent="CoverPoints" unique_id=403573685]
+[node name="Cover_62" type="Marker3D" parent="CoverPoints" unique_id=549451250]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 0.1, -45.5)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_63" type="Marker3D" parent="CoverPoints" unique_id=882068998]
+[node name="Cover_63" type="Marker3D" parent="CoverPoints" unique_id=844124335]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 0.1, -47.5)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_64" type="Marker3D" parent="CoverPoints" unique_id=1006106207]
+[node name="Cover_64" type="Marker3D" parent="CoverPoints" unique_id=1724079942]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.1, -44.5)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_65" type="Marker3D" parent="CoverPoints" unique_id=245612102]
+[node name="Cover_65" type="Marker3D" parent="CoverPoints" unique_id=1253019357]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.1, -46.5)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_66" type="Marker3D" parent="CoverPoints" unique_id=833370053]
+[node name="Cover_66" type="Marker3D" parent="CoverPoints" unique_id=1422453407]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 0.1, -43.5)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_67" type="Marker3D" parent="CoverPoints" unique_id=1528516003]
+[node name="Cover_67" type="Marker3D" parent="CoverPoints" unique_id=1610208053]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 0.1, -45.5)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_68" type="Marker3D" parent="CoverPoints" unique_id=2105656652]
+[node name="Cover_68" type="Marker3D" parent="CoverPoints" unique_id=966000409]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27, 0.1, -42.5)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_69" type="Marker3D" parent="CoverPoints" unique_id=221324653]
+[node name="Cover_69" type="Marker3D" parent="CoverPoints" unique_id=1911169248]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27, 0.1, -44.5)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_70" type="Marker3D" parent="CoverPoints" unique_id=88185164]
+[node name="Cover_70" type="Marker3D" parent="CoverPoints" unique_id=1020023984]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23, 0.1, -53)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_71" type="Marker3D" parent="CoverPoints" unique_id=1410668750]
+[node name="Cover_71" type="Marker3D" parent="CoverPoints" unique_id=311335030]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23, 0.1, -55)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_72" type="Marker3D" parent="CoverPoints" unique_id=741126959]
+[node name="Cover_72" type="Marker3D" parent="CoverPoints" unique_id=1674415232]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 0.1, -52)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_73" type="Marker3D" parent="CoverPoints" unique_id=1183844983]
+[node name="Cover_73" type="Marker3D" parent="CoverPoints" unique_id=1441846041]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 0.1, -54)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_74" type="Marker3D" parent="CoverPoints" unique_id=1629558715]
+[node name="Cover_74" type="Marker3D" parent="CoverPoints" unique_id=82554444]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0.1, -56)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_75" type="Marker3D" parent="CoverPoints" unique_id=114447758]
+[node name="Cover_75" type="Marker3D" parent="CoverPoints" unique_id=1440431371]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0.1, -58)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_76" type="Marker3D" parent="CoverPoints" unique_id=265003797]
+[node name="Cover_76" type="Marker3D" parent="CoverPoints" unique_id=496358217]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0.1, -55)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_77" type="Marker3D" parent="CoverPoints" unique_id=1263809518]
+[node name="Cover_77" type="Marker3D" parent="CoverPoints" unique_id=663933345]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0.1, -57)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_78" type="Marker3D" parent="CoverPoints" unique_id=2123201163]
+[node name="Cover_78" type="Marker3D" parent="CoverPoints" unique_id=1937946759]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 0.1, -54)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_79" type="Marker3D" parent="CoverPoints" unique_id=11816195]
+[node name="Cover_79" type="Marker3D" parent="CoverPoints" unique_id=1948548183]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 0.1, -56)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_80" type="Marker3D" parent="CoverPoints" unique_id=945848202]
+[node name="Cover_80" type="Marker3D" parent="CoverPoints" unique_id=390665179]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22, 0.1, -53)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_81" type="Marker3D" parent="CoverPoints" unique_id=391958933]
+[node name="Cover_81" type="Marker3D" parent="CoverPoints" unique_id=1133083588]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22, 0.1, -55)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_82" type="Marker3D" parent="CoverPoints" unique_id=216178315]
+[node name="Cover_82" type="Marker3D" parent="CoverPoints" unique_id=2050476045]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28, 0.1, -63.5)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_83" type="Marker3D" parent="CoverPoints" unique_id=819107199]
+[node name="Cover_83" type="Marker3D" parent="CoverPoints" unique_id=1073199822]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28, 0.1, -65.5)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_84" type="Marker3D" parent="CoverPoints" unique_id=1349922738]
+[node name="Cover_84" type="Marker3D" parent="CoverPoints" unique_id=306455578]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 0.1, -62.5)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_85" type="Marker3D" parent="CoverPoints" unique_id=1712530700]
+[node name="Cover_85" type="Marker3D" parent="CoverPoints" unique_id=2080874929]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 0.1, -64.5)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_86" type="Marker3D" parent="CoverPoints" unique_id=423828799]
+[node name="Cover_86" type="Marker3D" parent="CoverPoints" unique_id=1319290214]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0.1, -61.5)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_87" type="Marker3D" parent="CoverPoints" unique_id=435212620]
+[node name="Cover_87" type="Marker3D" parent="CoverPoints" unique_id=300347826]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0.1, -63.5)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_88" type="Marker3D" parent="CoverPoints" unique_id=199751957]
+[node name="Cover_88" type="Marker3D" parent="CoverPoints" unique_id=2028284089]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0.1, -65.5)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_89" type="Marker3D" parent="CoverPoints" unique_id=1338620943]
+[node name="Cover_89" type="Marker3D" parent="CoverPoints" unique_id=1408829209]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0.1, -67.5)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_90" type="Marker3D" parent="CoverPoints" unique_id=161138077]
+[node name="Cover_90" type="Marker3D" parent="CoverPoints" unique_id=1940580945]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 0.1, -64.5)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_91" type="Marker3D" parent="CoverPoints" unique_id=1006625864]
+[node name="Cover_91" type="Marker3D" parent="CoverPoints" unique_id=344659390]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 0.1, -66.5)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_92" type="Marker3D" parent="CoverPoints" unique_id=483650854]
+[node name="Cover_92" type="Marker3D" parent="CoverPoints" unique_id=413041420]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 0.1, -63.5)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_93" type="Marker3D" parent="CoverPoints" unique_id=96171524]
+[node name="Cover_93" type="Marker3D" parent="CoverPoints" unique_id=1915382179]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 0.1, -65.5)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_94" type="Marker3D" parent="CoverPoints" unique_id=1121835828]
+[node name="Cover_94" type="Marker3D" parent="CoverPoints" unique_id=1753613118]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26, 0.1, -74)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_95" type="Marker3D" parent="CoverPoints" unique_id=168952412]
+[node name="Cover_95" type="Marker3D" parent="CoverPoints" unique_id=1746512430]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26, 0.1, -76)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_96" type="Marker3D" parent="CoverPoints" unique_id=1682791459]
+[node name="Cover_96" type="Marker3D" parent="CoverPoints" unique_id=952950062]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17, 0.1, -73)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_97" type="Marker3D" parent="CoverPoints" unique_id=641071007]
+[node name="Cover_97" type="Marker3D" parent="CoverPoints" unique_id=1782047637]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17, 0.1, -75)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_98" type="Marker3D" parent="CoverPoints" unique_id=940348547]
+[node name="Cover_98" type="Marker3D" parent="CoverPoints" unique_id=1486235280]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0.1, -72)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_99" type="Marker3D" parent="CoverPoints" unique_id=1218991073]
+[node name="Cover_99" type="Marker3D" parent="CoverPoints" unique_id=505041176]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0.1, -74)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_100" type="Marker3D" parent="CoverPoints" unique_id=2009374732]
+[node name="Cover_100" type="Marker3D" parent="CoverPoints" unique_id=434696997]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0.1, -71)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_101" type="Marker3D" parent="CoverPoints" unique_id=695401505]
+[node name="Cover_101" type="Marker3D" parent="CoverPoints" unique_id=366384150]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0.1, -73)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_102" type="Marker3D" parent="CoverPoints" unique_id=1765367297]
+[node name="Cover_102" type="Marker3D" parent="CoverPoints" unique_id=2110984258]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 0.1, -75)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_103" type="Marker3D" parent="CoverPoints" unique_id=74413373]
+[node name="Cover_103" type="Marker3D" parent="CoverPoints" unique_id=1573484347]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 0.1, -77)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_104" type="Marker3D" parent="CoverPoints" unique_id=234716043]
+[node name="Cover_104" type="Marker3D" parent="CoverPoints" unique_id=1171513829]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26, 0.1, -74)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_105" type="Marker3D" parent="CoverPoints" unique_id=1922995869]
+[node name="Cover_105" type="Marker3D" parent="CoverPoints" unique_id=2055902301]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26, 0.1, -76)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_106" type="Marker3D" parent="CoverPoints" unique_id=918234240]
+[node name="Cover_106" type="Marker3D" parent="CoverPoints" unique_id=728662276]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24, 0.1, -84.5)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_107" type="Marker3D" parent="CoverPoints" unique_id=712734172]
+[node name="Cover_107" type="Marker3D" parent="CoverPoints" unique_id=442259886]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24, 0.1, -86.5)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_108" type="Marker3D" parent="CoverPoints" unique_id=512500025]
+[node name="Cover_108" type="Marker3D" parent="CoverPoints" unique_id=1186239727]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 0.1, -83.5)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_109" type="Marker3D" parent="CoverPoints" unique_id=1442782158]
+[node name="Cover_109" type="Marker3D" parent="CoverPoints" unique_id=627412087]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 0.1, -85.5)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_110" type="Marker3D" parent="CoverPoints" unique_id=214607199]
+[node name="Cover_110" type="Marker3D" parent="CoverPoints" unique_id=899658477]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0.1, -82.5)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_111" type="Marker3D" parent="CoverPoints" unique_id=980183328]
+[node name="Cover_111" type="Marker3D" parent="CoverPoints" unique_id=908042132]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0.1, -84.5)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_112" type="Marker3D" parent="CoverPoints" unique_id=244532066]
+[node name="Cover_112" type="Marker3D" parent="CoverPoints" unique_id=821417379]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0.1, -81.5)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_113" type="Marker3D" parent="CoverPoints" unique_id=331787625]
+[node name="Cover_113" type="Marker3D" parent="CoverPoints" unique_id=137164861]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0.1, -83.5)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_114" type="Marker3D" parent="CoverPoints" unique_id=1630507152]
+[node name="Cover_114" type="Marker3D" parent="CoverPoints" unique_id=1258053355]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0.1, -80.5)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_115" type="Marker3D" parent="CoverPoints" unique_id=718579236]
+[node name="Cover_115" type="Marker3D" parent="CoverPoints" unique_id=2022316369]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0.1, -82.5)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_116" type="Marker3D" parent="CoverPoints" unique_id=351303980]
+[node name="Cover_116" type="Marker3D" parent="CoverPoints" unique_id=434645417]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 0.1, -84.5)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_117" type="Marker3D" parent="CoverPoints" unique_id=983490936]
+[node name="Cover_117" type="Marker3D" parent="CoverPoints" unique_id=841406408]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 0.1, -86.5)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_118" type="Marker3D" parent="CoverPoints" unique_id=1384809487]
+[node name="Cover_118" type="Marker3D" parent="CoverPoints" unique_id=98213478]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22, 0.1, -90)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_119" type="Marker3D" parent="CoverPoints" unique_id=1090360178]
+[node name="Cover_119" type="Marker3D" parent="CoverPoints" unique_id=2103301087]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22, 0.1, -92)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_120" type="Marker3D" parent="CoverPoints" unique_id=962397601]
+[node name="Cover_120" type="Marker3D" parent="CoverPoints" unique_id=1376462269]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, 0.1, -94)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_121" type="Marker3D" parent="CoverPoints" unique_id=94167383]
+[node name="Cover_121" type="Marker3D" parent="CoverPoints" unique_id=753058028]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, 0.1, -96)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_122" type="Marker3D" parent="CoverPoints" unique_id=1235408471]
+[node name="Cover_122" type="Marker3D" parent="CoverPoints" unique_id=1664020920]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0.1, -93)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_123" type="Marker3D" parent="CoverPoints" unique_id=1579821150]
+[node name="Cover_123" type="Marker3D" parent="CoverPoints" unique_id=2103672425]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0.1, -95)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_124" type="Marker3D" parent="CoverPoints" unique_id=639604460]
+[node name="Cover_124" type="Marker3D" parent="CoverPoints" unique_id=84291228]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0.1, -92)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_125" type="Marker3D" parent="CoverPoints" unique_id=469459902]
+[node name="Cover_125" type="Marker3D" parent="CoverPoints" unique_id=540261116]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0.1, -94)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_126" type="Marker3D" parent="CoverPoints" unique_id=1303763098]
+[node name="Cover_126" type="Marker3D" parent="CoverPoints" unique_id=997490768]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 0.1, -91)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_127" type="Marker3D" parent="CoverPoints" unique_id=706655656]
+[node name="Cover_127" type="Marker3D" parent="CoverPoints" unique_id=1351959980]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 0.1, -93)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_128" type="Marker3D" parent="CoverPoints" unique_id=920051204]
+[node name="Cover_128" type="Marker3D" parent="CoverPoints" unique_id=455879615]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23, 0.1, -90)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_129" type="Marker3D" parent="CoverPoints" unique_id=2080330620]
+[node name="Cover_129" type="Marker3D" parent="CoverPoints" unique_id=1429937302]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23, 0.1, -92)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_130" type="Marker3D" parent="CoverPoints" unique_id=46976470]
+[node name="Cover_130" type="Marker3D" parent="CoverPoints" unique_id=1955222517]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -27, 0.1, -100.5)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_131" type="Marker3D" parent="CoverPoints" unique_id=1543867137]
+[node name="Cover_131" type="Marker3D" parent="CoverPoints" unique_id=834219566]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -27, 0.1, -102.5)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_132" type="Marker3D" parent="CoverPoints" unique_id=795108157]
+[node name="Cover_132" type="Marker3D" parent="CoverPoints" unique_id=449565754]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18, 0.1, -99.5)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_133" type="Marker3D" parent="CoverPoints" unique_id=2082588218]
+[node name="Cover_133" type="Marker3D" parent="CoverPoints" unique_id=750138591]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18, 0.1, -101.5)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_134" type="Marker3D" parent="CoverPoints" unique_id=1189417268]
+[node name="Cover_134" type="Marker3D" parent="CoverPoints" unique_id=618216855]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0.1, -103.5)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_135" type="Marker3D" parent="CoverPoints" unique_id=1596594590]
+[node name="Cover_135" type="Marker3D" parent="CoverPoints" unique_id=583711190]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0.1, -105.5)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_136" type="Marker3D" parent="CoverPoints" unique_id=1928112145]
+[node name="Cover_136" type="Marker3D" parent="CoverPoints" unique_id=402178036]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0.1, -102.5)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_137" type="Marker3D" parent="CoverPoints" unique_id=936983824]
+[node name="Cover_137" type="Marker3D" parent="CoverPoints" unique_id=257234673]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0.1, -104.5)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_138" type="Marker3D" parent="CoverPoints" unique_id=1572256285]
+[node name="Cover_138" type="Marker3D" parent="CoverPoints" unique_id=569383332]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 0.1, -101.5)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_139" type="Marker3D" parent="CoverPoints" unique_id=370200522]
+[node name="Cover_139" type="Marker3D" parent="CoverPoints" unique_id=568463223]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 0.1, -103.5)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_140" type="Marker3D" parent="CoverPoints" unique_id=434014285]
+[node name="Cover_140" type="Marker3D" parent="CoverPoints" unique_id=1388034831]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25, 0.1, -100.5)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_141" type="Marker3D" parent="CoverPoints" unique_id=1530502004]
+[node name="Cover_141" type="Marker3D" parent="CoverPoints" unique_id=1477630956]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25, 0.1, -102.5)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_142" type="Marker3D" parent="CoverPoints" unique_id=998523331]
+[node name="Cover_142" type="Marker3D" parent="CoverPoints" unique_id=690651397]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25, 0.1, -111)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_143" type="Marker3D" parent="CoverPoints" unique_id=1512482980]
+[node name="Cover_143" type="Marker3D" parent="CoverPoints" unique_id=559984687]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25, 0.1, -113)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_144" type="Marker3D" parent="CoverPoints" unique_id=1129934085]
+[node name="Cover_144" type="Marker3D" parent="CoverPoints" unique_id=490384076]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 0.1, -110)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_145" type="Marker3D" parent="CoverPoints" unique_id=1039901643]
+[node name="Cover_145" type="Marker3D" parent="CoverPoints" unique_id=1457262242]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 0.1, -112)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_146" type="Marker3D" parent="CoverPoints" unique_id=1025093426]
+[node name="Cover_146" type="Marker3D" parent="CoverPoints" unique_id=627709580]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 0.1, -109)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_147" type="Marker3D" parent="CoverPoints" unique_id=128389657]
+[node name="Cover_147" type="Marker3D" parent="CoverPoints" unique_id=117987414]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 0.1, -111)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_148" type="Marker3D" parent="CoverPoints" unique_id=1248424353]
+[node name="Cover_148" type="Marker3D" parent="CoverPoints" unique_id=2138684545]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.1, -113)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_149" type="Marker3D" parent="CoverPoints" unique_id=1042383162]
+[node name="Cover_149" type="Marker3D" parent="CoverPoints" unique_id=841087252]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.1, -115)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_150" type="Marker3D" parent="CoverPoints" unique_id=2130307922]
+[node name="Cover_150" type="Marker3D" parent="CoverPoints" unique_id=992338386]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 0.1, -112)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_151" type="Marker3D" parent="CoverPoints" unique_id=1994170494]
+[node name="Cover_151" type="Marker3D" parent="CoverPoints" unique_id=1145233850]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 0.1, -114)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_152" type="Marker3D" parent="CoverPoints" unique_id=964200262]
+[node name="Cover_152" type="Marker3D" parent="CoverPoints" unique_id=714476624]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27, 0.1, -111)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_153" type="Marker3D" parent="CoverPoints" unique_id=51552360]
+[node name="Cover_153" type="Marker3D" parent="CoverPoints" unique_id=1919219096]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27, 0.1, -113)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_154" type="Marker3D" parent="CoverPoints" unique_id=1875253123]
+[node name="Cover_154" type="Marker3D" parent="CoverPoints" unique_id=577988807]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23, 0.1, -121.5)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_155" type="Marker3D" parent="CoverPoints" unique_id=584022655]
+[node name="Cover_155" type="Marker3D" parent="CoverPoints" unique_id=1675640561]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23, 0.1, -123.5)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_156" type="Marker3D" parent="CoverPoints" unique_id=1505456789]
+[node name="Cover_156" type="Marker3D" parent="CoverPoints" unique_id=971491929]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 0.1, -120.5)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_157" type="Marker3D" parent="CoverPoints" unique_id=327984979]
+[node name="Cover_157" type="Marker3D" parent="CoverPoints" unique_id=1378287531]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 0.1, -122.5)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_158" type="Marker3D" parent="CoverPoints" unique_id=1466555007]
+[node name="Cover_158" type="Marker3D" parent="CoverPoints" unique_id=899565298]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0.1, -119.5)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_159" type="Marker3D" parent="CoverPoints" unique_id=276640009]
+[node name="Cover_159" type="Marker3D" parent="CoverPoints" unique_id=264781089]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0.1, -121.5)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_160" type="Marker3D" parent="CoverPoints" unique_id=1904974491]
+[node name="Cover_160" type="Marker3D" parent="CoverPoints" unique_id=255823901]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0.1, -118.5)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_161" type="Marker3D" parent="CoverPoints" unique_id=1646267191]
+[node name="Cover_161" type="Marker3D" parent="CoverPoints" unique_id=155445379]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0.1, -120.5)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_162" type="Marker3D" parent="CoverPoints" unique_id=1415949843]
+[node name="Cover_162" type="Marker3D" parent="CoverPoints" unique_id=854807264]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 0.1, -122.5)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_163" type="Marker3D" parent="CoverPoints" unique_id=2000894905]
+[node name="Cover_163" type="Marker3D" parent="CoverPoints" unique_id=1528818754]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 0.1, -124.5)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_164" type="Marker3D" parent="CoverPoints" unique_id=844406230]
+[node name="Cover_164" type="Marker3D" parent="CoverPoints" unique_id=948840565]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22, 0.1, -121.5)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_165" type="Marker3D" parent="CoverPoints" unique_id=1258657768]
+[node name="Cover_165" type="Marker3D" parent="CoverPoints" unique_id=1104459089]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22, 0.1, -123.5)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_166" type="Marker3D" parent="CoverPoints" unique_id=269911766]
+[node name="Cover_166" type="Marker3D" parent="CoverPoints" unique_id=1238725097]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28, 0.1, -132)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_167" type="Marker3D" parent="CoverPoints" unique_id=1449529048]
+[node name="Cover_167" type="Marker3D" parent="CoverPoints" unique_id=1593665298]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28, 0.1, -134)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_168" type="Marker3D" parent="CoverPoints" unique_id=1702655449]
+[node name="Cover_168" type="Marker3D" parent="CoverPoints" unique_id=432522382]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 0.1, -131)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_169" type="Marker3D" parent="CoverPoints" unique_id=449761250]
+[node name="Cover_169" type="Marker3D" parent="CoverPoints" unique_id=114788335]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 0.1, -133)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_170" type="Marker3D" parent="CoverPoints" unique_id=502034866]
+[node name="Cover_170" type="Marker3D" parent="CoverPoints" unique_id=29894750]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0.1, -130)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_171" type="Marker3D" parent="CoverPoints" unique_id=740084885]
+[node name="Cover_171" type="Marker3D" parent="CoverPoints" unique_id=1120253780]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0.1, -132)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_172" type="Marker3D" parent="CoverPoints" unique_id=987038314]
+[node name="Cover_172" type="Marker3D" parent="CoverPoints" unique_id=1236472746]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0.1, -129)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_173" type="Marker3D" parent="CoverPoints" unique_id=1499032497]
+[node name="Cover_173" type="Marker3D" parent="CoverPoints" unique_id=302986595]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0.1, -131)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_174" type="Marker3D" parent="CoverPoints" unique_id=2040662141]
+[node name="Cover_174" type="Marker3D" parent="CoverPoints" unique_id=1905344449]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 0.1, -128)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_175" type="Marker3D" parent="CoverPoints" unique_id=544839452]
+[node name="Cover_175" type="Marker3D" parent="CoverPoints" unique_id=1168457261]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 0.1, -130)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_176" type="Marker3D" parent="CoverPoints" unique_id=332070562]
+[node name="Cover_176" type="Marker3D" parent="CoverPoints" unique_id=841704901]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 0.1, -132)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_177" type="Marker3D" parent="CoverPoints" unique_id=44456359]
+[node name="Cover_177" type="Marker3D" parent="CoverPoints" unique_id=366221651]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 0.1, -134)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_178" type="Marker3D" parent="CoverPoints" unique_id=1231805208]
+[node name="Cover_178" type="Marker3D" parent="CoverPoints" unique_id=574588593]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26, 0.1, -137.5)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_179" type="Marker3D" parent="CoverPoints" unique_id=443304499]
+[node name="Cover_179" type="Marker3D" parent="CoverPoints" unique_id=514076763]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26, 0.1, -139.5)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_180" type="Marker3D" parent="CoverPoints" unique_id=1261422630]
+[node name="Cover_180" type="Marker3D" parent="CoverPoints" unique_id=1395202365]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17, 0.1, -141.5)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_181" type="Marker3D" parent="CoverPoints" unique_id=1749149399]
+[node name="Cover_181" type="Marker3D" parent="CoverPoints" unique_id=1478139125]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17, 0.1, -143.5)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_182" type="Marker3D" parent="CoverPoints" unique_id=81735239]
+[node name="Cover_182" type="Marker3D" parent="CoverPoints" unique_id=1392977205]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0.1, -140.5)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_183" type="Marker3D" parent="CoverPoints" unique_id=1837619483]
+[node name="Cover_183" type="Marker3D" parent="CoverPoints" unique_id=1713674551]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0.1, -142.5)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_184" type="Marker3D" parent="CoverPoints" unique_id=806493709]
+[node name="Cover_184" type="Marker3D" parent="CoverPoints" unique_id=1808892915]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0.1, -139.5)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_185" type="Marker3D" parent="CoverPoints" unique_id=1333255941]
+[node name="Cover_185" type="Marker3D" parent="CoverPoints" unique_id=1046584427]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0.1, -141.5)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_186" type="Marker3D" parent="CoverPoints" unique_id=1342605922]
+[node name="Cover_186" type="Marker3D" parent="CoverPoints" unique_id=1705171316]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 0.1, -138.5)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_187" type="Marker3D" parent="CoverPoints" unique_id=534203799]
+[node name="Cover_187" type="Marker3D" parent="CoverPoints" unique_id=386112476]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 0.1, -140.5)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_188" type="Marker3D" parent="CoverPoints" unique_id=888295965]
+[node name="Cover_188" type="Marker3D" parent="CoverPoints" unique_id=1505577382]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26, 0.1, -137.5)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_189" type="Marker3D" parent="CoverPoints" unique_id=1745922863]
+[node name="Cover_189" type="Marker3D" parent="CoverPoints" unique_id=684078245]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26, 0.1, -139.5)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_190" type="Marker3D" parent="CoverPoints" unique_id=292281328]
+[node name="Cover_190" type="Marker3D" parent="CoverPoints" unique_id=344417068]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 0.1, -13)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_191" type="Marker3D" parent="CoverPoints" unique_id=1165841958]
+[node name="Cover_191" type="Marker3D" parent="CoverPoints" unique_id=544184123]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 0.1, -15)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_192" type="Marker3D" parent="CoverPoints" unique_id=530495879]
+[node name="Cover_192" type="Marker3D" parent="CoverPoints" unique_id=695552515]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.8, 0.1, -13)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_193" type="Marker3D" parent="CoverPoints" unique_id=676801769]
+[node name="Cover_193" type="Marker3D" parent="CoverPoints" unique_id=1253124035]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.2, 0.1, -15)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_194" type="Marker3D" parent="CoverPoints" unique_id=1680214297]
+[node name="Cover_194" type="Marker3D" parent="CoverPoints" unique_id=350408982]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 0.1, -36)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_195" type="Marker3D" parent="CoverPoints" unique_id=688218893]
+[node name="Cover_195" type="Marker3D" parent="CoverPoints" unique_id=590193394]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11, 0.1, -36)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_196" type="Marker3D" parent="CoverPoints" unique_id=71698349]
+[node name="Cover_196" type="Marker3D" parent="CoverPoints" unique_id=265159414]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 0.1, -34.8)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_197" type="Marker3D" parent="CoverPoints" unique_id=1629151117]
+[node name="Cover_197" type="Marker3D" parent="CoverPoints" unique_id=60480198]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11, 0.1, -37.2)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_198" type="Marker3D" parent="CoverPoints" unique_id=578171891]
+[node name="Cover_198" type="Marker3D" parent="CoverPoints" unique_id=54658138]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, -13)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_199" type="Marker3D" parent="CoverPoints" unique_id=1496610720]
+[node name="Cover_199" type="Marker3D" parent="CoverPoints" unique_id=440202164]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, -15)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_200" type="Marker3D" parent="CoverPoints" unique_id=311607780]
+[node name="Cover_200" type="Marker3D" parent="CoverPoints" unique_id=747122249]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2, 0.1, -13)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_201" type="Marker3D" parent="CoverPoints" unique_id=366014160]
+[node name="Cover_201" type="Marker3D" parent="CoverPoints" unique_id=1446296395]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2, 0.1, -15)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_202" type="Marker3D" parent="CoverPoints" unique_id=215116266]
+[node name="Cover_202" type="Marker3D" parent="CoverPoints" unique_id=1195128790]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 0.1, -36)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_203" type="Marker3D" parent="CoverPoints" unique_id=759800779]
+[node name="Cover_203" type="Marker3D" parent="CoverPoints" unique_id=781008314]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0.1, -36)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_204" type="Marker3D" parent="CoverPoints" unique_id=167545326]
+[node name="Cover_204" type="Marker3D" parent="CoverPoints" unique_id=1612117723]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 0.1, -34.8)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_205" type="Marker3D" parent="CoverPoints" unique_id=1157322900]
+[node name="Cover_205" type="Marker3D" parent="CoverPoints" unique_id=2087230706]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0.1, -37.2)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_206" type="Marker3D" parent="CoverPoints" unique_id=329482256]
+[node name="Cover_206" type="Marker3D" parent="CoverPoints" unique_id=1066564536]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0.1, -13)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_207" type="Marker3D" parent="CoverPoints" unique_id=71090055]
+[node name="Cover_207" type="Marker3D" parent="CoverPoints" unique_id=1497435032]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0.1, -15)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_208" type="Marker3D" parent="CoverPoints" unique_id=727232047]
+[node name="Cover_208" type="Marker3D" parent="CoverPoints" unique_id=701232007]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.2, 0.1, -13)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_209" type="Marker3D" parent="CoverPoints" unique_id=1197100782]
+[node name="Cover_209" type="Marker3D" parent="CoverPoints" unique_id=870784503]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.8, 0.1, -15)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_210" type="Marker3D" parent="CoverPoints" unique_id=547447121]
+[node name="Cover_210" type="Marker3D" parent="CoverPoints" unique_id=1898704654]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21, 0.1, -62)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_211" type="Marker3D" parent="CoverPoints" unique_id=459457780]
+[node name="Cover_211" type="Marker3D" parent="CoverPoints" unique_id=576063819]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23, 0.1, -62)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_212" type="Marker3D" parent="CoverPoints" unique_id=1040475619]
+[node name="Cover_212" type="Marker3D" parent="CoverPoints" unique_id=1067355573]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21, 0.1, -60.65)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_213" type="Marker3D" parent="CoverPoints" unique_id=774858665]
+[node name="Cover_213" type="Marker3D" parent="CoverPoints" unique_id=1799625418]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23, 0.1, -63.35)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_214" type="Marker3D" parent="CoverPoints" unique_id=560110466]
+[node name="Cover_214" type="Marker3D" parent="CoverPoints" unique_id=1100634716]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, 0.1, -71)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_215" type="Marker3D" parent="CoverPoints" unique_id=338519464]
+[node name="Cover_215" type="Marker3D" parent="CoverPoints" unique_id=609158621]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, 0.1, -73)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_216" type="Marker3D" parent="CoverPoints" unique_id=1046255874]
+[node name="Cover_216" type="Marker3D" parent="CoverPoints" unique_id=678388067]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.65, 0.1, -71)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_217" type="Marker3D" parent="CoverPoints" unique_id=2058429275]
+[node name="Cover_217" type="Marker3D" parent="CoverPoints" unique_id=732392291]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.35, 0.1, -73)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_218" type="Marker3D" parent="CoverPoints" unique_id=1542482449]
+[node name="Cover_218" type="Marker3D" parent="CoverPoints" unique_id=1701352156]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0.1, -82)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_219" type="Marker3D" parent="CoverPoints" unique_id=259291620]
+[node name="Cover_219" type="Marker3D" parent="CoverPoints" unique_id=1301419102]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0.1, -82)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_220" type="Marker3D" parent="CoverPoints" unique_id=1075364460]
+[node name="Cover_220" type="Marker3D" parent="CoverPoints" unique_id=400963215]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0.1, -80.65)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_221" type="Marker3D" parent="CoverPoints" unique_id=1013674416]
+[node name="Cover_221" type="Marker3D" parent="CoverPoints" unique_id=1137140549]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0.1, -83.35)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_222" type="Marker3D" parent="CoverPoints" unique_id=1192586893]
+[node name="Cover_222" type="Marker3D" parent="CoverPoints" unique_id=1346771113]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0.1, -61)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_223" type="Marker3D" parent="CoverPoints" unique_id=1228213532]
+[node name="Cover_223" type="Marker3D" parent="CoverPoints" unique_id=1324507347]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0.1, -63)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_224" type="Marker3D" parent="CoverPoints" unique_id=1553461133]
+[node name="Cover_224" type="Marker3D" parent="CoverPoints" unique_id=1294554263]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.35, 0.1, -61)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_225" type="Marker3D" parent="CoverPoints" unique_id=1261865770]
+[node name="Cover_225" type="Marker3D" parent="CoverPoints" unique_id=1462924500]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.65, 0.1, -63)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_226" type="Marker3D" parent="CoverPoints" unique_id=762317300]
+[node name="Cover_226" type="Marker3D" parent="CoverPoints" unique_id=2117666556]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 0.1, -72)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_227" type="Marker3D" parent="CoverPoints" unique_id=1266242569]
+[node name="Cover_227" type="Marker3D" parent="CoverPoints" unique_id=288880464]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 0.1, -72)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_228" type="Marker3D" parent="CoverPoints" unique_id=905872029]
+[node name="Cover_228" type="Marker3D" parent="CoverPoints" unique_id=1206927230]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 0.1, -70.65)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_229" type="Marker3D" parent="CoverPoints" unique_id=1027338377]
+[node name="Cover_229" type="Marker3D" parent="CoverPoints" unique_id=891706726]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 0.1, -73.35)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_230" type="Marker3D" parent="CoverPoints" unique_id=199548848]
+[node name="Cover_230" type="Marker3D" parent="CoverPoints" unique_id=352255963]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23, 0.1, -81)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_231" type="Marker3D" parent="CoverPoints" unique_id=127369072]
+[node name="Cover_231" type="Marker3D" parent="CoverPoints" unique_id=1800490379]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23, 0.1, -83)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_232" type="Marker3D" parent="CoverPoints" unique_id=1846105048]
+[node name="Cover_232" type="Marker3D" parent="CoverPoints" unique_id=828093626]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.35, 0.1, -81)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_233" type="Marker3D" parent="CoverPoints" unique_id=687876862]
+[node name="Cover_233" type="Marker3D" parent="CoverPoints" unique_id=251323036]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.65, 0.1, -83)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_234" type="Marker3D" parent="CoverPoints" unique_id=11269517]
+[node name="Cover_234" type="Marker3D" parent="CoverPoints" unique_id=385813962]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22, 0.1, -105)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_235" type="Marker3D" parent="CoverPoints" unique_id=26348634]
+[node name="Cover_235" type="Marker3D" parent="CoverPoints" unique_id=1519812349]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22, 0.1, -107)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_236" type="Marker3D" parent="CoverPoints" unique_id=1741293108]
+[node name="Cover_236" type="Marker3D" parent="CoverPoints" unique_id=212324508]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.65, 0.1, -105)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_237" type="Marker3D" parent="CoverPoints" unique_id=733864442]
+[node name="Cover_237" type="Marker3D" parent="CoverPoints" unique_id=91800583]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23.35, 0.1, -107)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_238" type="Marker3D" parent="CoverPoints" unique_id=2099655274]
+[node name="Cover_238" type="Marker3D" parent="CoverPoints" unique_id=508623357]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 0.1, -118)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_239" type="Marker3D" parent="CoverPoints" unique_id=485496423]
+[node name="Cover_239" type="Marker3D" parent="CoverPoints" unique_id=1685946771]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 0.1, -118)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_240" type="Marker3D" parent="CoverPoints" unique_id=1215021826]
+[node name="Cover_240" type="Marker3D" parent="CoverPoints" unique_id=1509182056]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 0.1, -116.65)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_241" type="Marker3D" parent="CoverPoints" unique_id=514915990]
+[node name="Cover_241" type="Marker3D" parent="CoverPoints" unique_id=621235575]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 0.1, -119.35)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_242" type="Marker3D" parent="CoverPoints" unique_id=1309255661]
+[node name="Cover_242" type="Marker3D" parent="CoverPoints" unique_id=411144277]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0.1, -129)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_243" type="Marker3D" parent="CoverPoints" unique_id=1665582835]
+[node name="Cover_243" type="Marker3D" parent="CoverPoints" unique_id=2071323770]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0.1, -131)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_244" type="Marker3D" parent="CoverPoints" unique_id=1462644419]
+[node name="Cover_244" type="Marker3D" parent="CoverPoints" unique_id=952959733]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.65, 0.1, -129)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_245" type="Marker3D" parent="CoverPoints" unique_id=676084383]
+[node name="Cover_245" type="Marker3D" parent="CoverPoints" unique_id=832617408]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.35, 0.1, -131)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_246" type="Marker3D" parent="CoverPoints" unique_id=283969144]
+[node name="Cover_246" type="Marker3D" parent="CoverPoints" unique_id=173605269]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0.1, -106)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_247" type="Marker3D" parent="CoverPoints" unique_id=1437310080]
+[node name="Cover_247" type="Marker3D" parent="CoverPoints" unique_id=2145790985]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0.1, -106)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_248" type="Marker3D" parent="CoverPoints" unique_id=908798699]
+[node name="Cover_248" type="Marker3D" parent="CoverPoints" unique_id=1351950975]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0.1, -104.65)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_249" type="Marker3D" parent="CoverPoints" unique_id=1458146783]
+[node name="Cover_249" type="Marker3D" parent="CoverPoints" unique_id=791022963]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0.1, -107.35)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_250" type="Marker3D" parent="CoverPoints" unique_id=804283967]
+[node name="Cover_250" type="Marker3D" parent="CoverPoints" unique_id=941975802]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 0.1, -117)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_251" type="Marker3D" parent="CoverPoints" unique_id=1913937912]
+[node name="Cover_251" type="Marker3D" parent="CoverPoints" unique_id=1009354872]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 0.1, -119)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_252" type="Marker3D" parent="CoverPoints" unique_id=1461404680]
+[node name="Cover_252" type="Marker3D" parent="CoverPoints" unique_id=366482405]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.35, 0.1, -117)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_253" type="Marker3D" parent="CoverPoints" unique_id=1728381216]
+[node name="Cover_253" type="Marker3D" parent="CoverPoints" unique_id=1537165368]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.65, 0.1, -119)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_254" type="Marker3D" parent="CoverPoints" unique_id=1874256796]
+[node name="Cover_254" type="Marker3D" parent="CoverPoints" unique_id=69388251]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 0.1, -130)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_255" type="Marker3D" parent="CoverPoints" unique_id=508558340]
+[node name="Cover_255" type="Marker3D" parent="CoverPoints" unique_id=714145593]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22, 0.1, -130)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_256" type="Marker3D" parent="CoverPoints" unique_id=1255659816]
+[node name="Cover_256" type="Marker3D" parent="CoverPoints" unique_id=2077278722]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 0.1, -128.65)
 script = ExtResource("21_e6oyu")
 
-[node name="Cover_257" type="Marker3D" parent="CoverPoints" unique_id=2028207865]
+[node name="Cover_257" type="Marker3D" parent="CoverPoints" unique_id=1389384245]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22, 0.1, -131.35)
 script = ExtResource("21_e6oyu")
 
-[node name="Player" parent="." unique_id=1623784705 instance=ExtResource("22_ydex1")]
+[node name="Player" parent="." unique_id=1741438320 instance=ExtResource("22_ydex1")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 6)
 
-[node name="StageKit" parent="." unique_id=630549234 instance=ExtResource("23_gibn5")]
+[node name="StageKit" parent="." unique_id=1717368193 instance=ExtResource("23_gibn5")]

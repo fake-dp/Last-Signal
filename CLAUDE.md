@@ -40,6 +40,7 @@
 - 배포 빌드는 `tools/export.sh`(세 플랫폼 내보내기 → 리눅스 빌드로 모든 씬을 여는 점검 → `builds/*.zip`). 결과물은 커밋하지 않는다. itch.io 자료는 `store/`(Godot 이 임포트하지 않게 `.gdignore`가 있다).
 - 적 모형은 상자 조각을 `BodyModel`이 둥글게 다듬고 `BodyAnimator`가 팔다리를 움직인다(수치는 `EnemyData`의 "모형 · 움직임"). 한눈에 보려면 `tools/screenshot.sh res://scenes/dev/enemy_lineup.tscn artifacts/models.png --frames=47`.
 - 총기 모형은 `python3 tools/greybox/gen_weapon_scenes.py`(8종의 씬을 다시 쓴다 — 조준선 높이는 `viewmodel_ads_position.y`와 맞춘다). 이펙트는 `scenes/effects/*.tscn`(파티클) + `EffectsPool`(탄피·예광·착탄). 확인용: `scenes/dev/weapon_rack.tscn`, `scenes/dev/fx_showcase.tscn`.
+- 건물·트럭·컨테이너·탱크는 같은 단계에서 코드로 만든다(`greybox_builder.gd`의 `CODE_RULES`). 화면 없이 도는 생성기에서는 `MultiMesh`의 내용이 씬에 저장되지 않으므로, 창문처럼 여러 개를 찍는 것은 `InstancedMesh`(자리만 저장하고 시작할 때 만든다)를 쓴다.
 - 맵 소품: 맵 생성기가 저장할 때 상자 이름이 `greybox_builder.gd`의 `PROP_RULES`에 맞으면 `assets/models/`의 모형(Poly Haven CC0, manifest 의 `"type": "model"`)이나 `scenes/props/`의 나무로 바꾼다. 충돌·내비메시는 상자 그대로.
 - 3장 실험체·최종 보스의 상자 모형 씬은 `python3 tools/greybox/gen_creature_scenes.py`로 만든다.
 - 적 스크립트에서 플레이어 쪽 클래스(`PlayerFlashlight` 등)를 타입으로 참조하지 않는다(카탈로그를 거치는 순환 참조로 임포트가 깨진다). `target.get(&"flashlight")`처럼 값으로 읽는다.

@@ -220,6 +220,7 @@ ASSETS_LICENSE.md
 - **조명**: 그림자를 드리우는 것은 달빛과 점광원 1개뿐. 화재·가로등·비상등은 `FlickerLight`(그림자 없음).
 - **후처리**: 비네트·필름 그레인은 `scenes/ui/post_process.tscn`(HUD 아래 CanvasLayer).
 - **소품(다듬기 ③)**: 그레이박스 상자 중 이름이 `PROP_RULES`(`tools/greybox/greybox_builder.gd`)에 맞는 것은 저장할 때 모형으로 바뀐다 — 상자의 `Mesh`를 지우고 `Prop` 노드(모델 인스턴스)를 상자 크기에 맞춰 넣는다. `fit`(늘여 맞춤) · `grid`(여러 개로 채움) · `tree`(높이 기준). 충돌체는 그대로라 내비메시와 엄폐 판정이 바뀌지 않는다. 모델은 `assets/models/<id>/`(glTF, 1K), 나무는 `scenes/props/pine_tree*.tscn`.
+- **코드 모형(다듬기 ④)**: `CODE_RULES`에 맞는 상자는 코드로 꾸민다 — 건물(지붕 테두리 · 창문 · 문을 덧붙임), 트럭 · 버스(운전석 · 짐칸 · 바퀴로 교체), 컨테이너 · 화차(색 + 골 + 빗장), 탱크(원통). 반복되는 조각은 `InstancedMesh`(`scripts/graphics/instanced_mesh.gd`).
 - **프리셋**: `data/graphics/preset_{low,medium,high,ultra}.tres`. 고르면 개별 옵션(그림자·SSAO·볼류메트릭 안개·해상도 배율·FSR·안티에일리어싱·필름 그레인)에 값이 들어가고, 개별 옵션을 손대면 "사용자 지정"이 된다. FPS 제한은 프리셋과 무관.
 - **라이트맵**: 맵에 `LightmapGI` 노드와 UV2 는 준비돼 있으나 **베이크는 에디터에서 해야 한다**(클라우드에는 GPU 가 없다). 그 전까지는 전부 실시간 조명.
 

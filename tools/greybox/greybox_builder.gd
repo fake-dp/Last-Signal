@@ -667,6 +667,20 @@ func save(path: String) -> void:
 
 # ---------- 소품 ----------
 
+## 상자 이름(정규식) → 코드로 만드는 모형. PROP_RULES 보다 먼저 본다.
+##   building = 창문·문·지붕 테두리를 덧붙인다 / truck · bus = 운전석·짐칸·바퀴로 바꾼다
+##   container = 색을 입히고 골·문을 덧붙인다 / tank · tower · specimen = 원통으로 바꾼다
+const CODE_RULES: Array = [
+	["^(Apartment|House|PlazaBlock|Office|Warehouse|Barracks|ServerHall|GuardRoom|WatchPost|GateHouse|Chapel|SquareHouse|CommandPost|Hangar$|Booth|GuardBooth|GuardPost|RestStop$|SignalHut|ControlRoom|ArchiveOffice)", "building"],
+	["(TruckWreck|ConvoyTruck|GuardTruck|^Truck$|^Vehicle|SnowCat|Forklift)", "truck"],
+	["^BusWreck", "bus"],
+	["^(Container|FreightCar|TrainCar)", "container"],
+	["^WaterTower", "tower"],
+	["(FuelTank|^Tank(West|East))", "tank"],
+	["^SpecimenTank", "specimen"],
+]
+var _shared: Dictionary = {}
+
 ## 지형의 상자 중 이름이 규칙에 맞는 것을 실제 모형으로 바꾼다(충돌·길 찾기는 상자 그대로, 보이는 것만).
 func dress_props() -> void:
 	var dressed: int = 0
@@ -676,6 +690,9 @@ func dress_props() -> void:
 		if mesh == null or not (mesh.mesh is BoxMesh):
 			continue
 		var size: Vector3 = (mesh.mesh as BoxMesh).size
+		if _dress_with_code(body, mesh, size):
+			dressed += 1
+			continue
 		for rule: Array in PROP_RULES:
 			var pattern := RegEx.new()
 			pattern.compile(rule[0])
@@ -687,6 +704,279 @@ func dress_props() -> void:
 				dressed += 1
 			break
 	print("props: ", dressed)
+
+
+func _dress_with_code(body: StaticBody3D, mesh: MeshInstance3D, size: Vector3) -> bool:
+	for rule: Array in CODE_RULES:
+		var pattern := RegEx.new()
+		pattern.compile(rule[0])
+		if pattern.search(String(body.name)) == null:
+			continue
+		match rule[1]:
+			"building":
+				_building(body, size)
+			"truck":
+				_truck(body, size, false)
+				_drop(body, mesh)
+			"bus":
+				_truck(body, size, true)
+				_drop(body, mesh)
+			"container":
+				_container(body, mesh, size)
+			"tower":
+				_tank(body, size, true)
+				_drop(body, mesh)
+			"tank":
+				_tank(body, size, false)
+				_drop(body, mesh)
+			"specimen":
+				_specimen(body, size)
+				_drop(body, mesh)
+		return true
+	return false
+
+
+func _drop(body: Node, mesh: Node) -> void:
+	body.remove_child(mesh)
+	mesh.free()
+
+
+## 색·질감만 정한 단색 재질(같은 것은 한 번만 만든다).
+func _paint(key: String, color: Color, roughness: float = 0.8, metallic: float = 0.0, glow: float = 0.0) -> StandardMaterial3D:
+	if not _shared.has("mat_" + key):
+		var m := StandardMaterial3D.new()
+		m.resource_name = key
+		m.albedo_color = color
+		m.roughness = roughness
+		m.metallic = metallic
+		if glow > 0.0:
+			m.emission_enabled = true
+			m.emission = color
+			m.emission_energy_multiplier = glow
+		if color.a < 1.0:
+			m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+			m.cull_mode = BaseMaterial3D.CULL_DISABLED
+		_shared["mat_" + key] = m
+	return _shared["mat_" + key]
+
+
+func _box_mesh(size: Vector3, m: Material) -> BoxMesh:
+	var key: String = "box_%s_%s" % [size, m.resource_name]
+	if not _shared.has(key):
+		var mesh := BoxMesh.new()
+		mesh.size = size
+		mesh.material = m
+		_shared[key] = mesh
+	return _shared[key]
+
+
+func _cyl_mesh(radius: float, height: float, m: Material, top_radius: float = -1.0) -> CylinderMesh:
+	var key: String = "cyl_%.3f_%.3f_%.3f_%s" % [radius, height, top_radius, m.resource_name]
+	if not _shared.has(key):
+		var mesh := CylinderMesh.new()
+		mesh.bottom_radius = radius
+		mesh.top_radius = radius if top_radius < 0.0 else top_radius
+		mesh.height = height
+		mesh.radial_segments = 16
+		mesh.rings = 1
+		mesh.material = m
+		_shared[key] = mesh
+	return _shared[key]
+
+
+func _part(body: Node3D, name: String, mesh: Mesh, xform: Transform3D) -> MeshInstance3D:
+	var mi := MeshInstance3D.new()
+	mi.name = name
+	mi.mesh = mesh
+	mi.transform = xform
+	body.add_child(mi)
+	return mi
+
+
+## 같은 조각 여러 개를 한 번에 그린다(창문·컨테이너의 골).
+func _many(body: Node3D, name: String, mesh: Mesh, xforms: Array) -> void:
+	if xforms.is_empty():
+		return
+	var node: MultiMeshInstance3D = load("res://scripts/graphics/instanced_mesh.gd").new()
+	node.name = name
+	node.set("mesh", mesh)
+	var list: Array[Transform3D] = []
+	for xform: Transform3D in xforms:
+		list.append(xform)
+	node.set("transforms", list)
+	body.add_child(node)
+
+
+## 건물: 상자는 그대로 두고 지붕 테두리, 층마다 창문(일부는 불이 켜져 있다), 문을 덧붙인다.
+func _building(body: StaticBody3D, size: Vector3) -> void:
+	var seed_value: int = hash(String(body.name))
+	var indoor: bool = mood_name == "lab" or mood_name == "dark"
+	var glass: Material = _paint("glass", Color(0.04, 0.06, 0.08), 0.15, 0.5)
+	var lit: Material = _paint("window_cool", Color(0.75, 0.9, 1.0), 0.5, 0.0, 1.4) if indoor \
+			else _paint("window_warm", Color(1.0, 0.78, 0.45), 0.5, 0.0, 1.6)
+	var trim: Material = _paint("trim", Color(0.12, 0.125, 0.135), 0.9)
+	_part(body, "Roof", _box_mesh(Vector3(size.x + 0.4, 0.3, size.z + 0.4), trim), Transform3D(Basis.IDENTITY, Vector3(0, size.y * 0.5 + 0.15, 0)))
+	var window := Vector3(1.2, 1.3, 0.1)
+	var dark_list: Array = []
+	var lit_list: Array = []
+	for face: int in 4:
+		var along_z: bool = face < 2
+		var width: float = size.z if along_z else size.x
+		var depth: float = (size.x if along_z else size.z) * 0.5 + 0.02
+		var sign_value: float = 1.0 if face % 2 == 0 else -1.0
+		var turn: Basis = Basis(Vector3.UP, PI * 0.5) if along_z else Basis.IDENTITY
+		var columns: int = int((width - 1.2) / 2.8)
+		var rows: int = maxi(1, int((size.y - 0.6) / 2.6))
+		for column: int in columns:
+			var u: float = -width * 0.5 + width / columns * (column + 0.5)
+			for row: int in rows:
+				var y: float = -size.y * 0.5 + 1.65 + row * 2.6
+				if y + window.y * 0.5 > size.y * 0.5 - 0.3:
+					continue
+				var at: Vector3 = Vector3(depth * sign_value, y, u) if along_z else Vector3(u, y, depth * sign_value)
+				if hash([seed_value, face, row, column]) % 6 == 0:
+					lit_list.append(Transform3D(turn, at))
+				else:
+					dark_list.append(Transform3D(turn, at))
+		# 문: 넓은 면의 가운데 아래.
+		if width >= 6.0 and (along_z == (size.z >= size.x)):
+			var door_at: Vector3 = Vector3(depth * sign_value, -size.y * 0.5 + 1.1, 0.0) if along_z else Vector3(0.0, -size.y * 0.5 + 1.1, depth * sign_value)
+			_part(body, "Door%d" % face, _box_mesh(Vector3(1.4, 2.2, 0.14), trim), Transform3D(turn, door_at))
+	_many(body, "Windows", _box_mesh(window, glass), dark_list)
+	_many(body, "WindowsLit", _box_mesh(window, lit), lit_list)
+
+
+## 트럭·버스: 긴 축을 앞뒤로 삼아 운전석 · 짐칸(또는 객실) · 바퀴를 놓는다. 어느 쪽이 앞인지는 이름으로 정한다.
+func _truck(body: StaticBody3D, size: Vector3, is_bus: bool) -> void:
+	var seed_value: int = hash(String(body.name))
+	var length: float = maxf(size.x, size.z)
+	var width: float = minf(size.x, size.z)
+	var height: float = size.y
+	var frame: Basis = Basis.IDENTITY if size.z >= size.x else Basis(Vector3.UP, PI * 0.5)
+	if seed_value % 2 == 0:
+		frame = frame * Basis(Vector3.UP, PI)
+	var name: String = String(body.name)
+	var body_color: Color = Color(0.2, 0.24, 0.17)
+	if name.contains("Wreck"):
+		body_color = Color(0.3, 0.2, 0.15)
+	elif name.contains("SnowCat"):
+		body_color = Color(0.78, 0.42, 0.14)
+	elif name.contains("Forklift"):
+		body_color = Color(0.72, 0.58, 0.12)
+	var paint: Material = _paint("paint_%s" % body_color.to_html(false), body_color, 0.7, 0.2)
+	var canvas: Material = _paint("canvas_%s" % body_color.to_html(false), body_color.darkened(0.25), 0.95)
+	var dark: Material = _paint("trim", Color(0.12, 0.125, 0.135), 0.9)
+	var glass: Material = _paint("glass", Color(0.04, 0.06, 0.08), 0.15, 0.5)
+	var tyre: Material = _paint("tyre", Color(0.05, 0.05, 0.055), 0.95)
+	var wheel_r: float = height * 0.18
+	var floor_y: float = -height * 0.5
+	var deck_y: float = floor_y + wheel_r * 1.5
+	var place := func(part_name: String, mesh: Mesh, at: Vector3, turn: Basis = Basis.IDENTITY) -> void:
+		_part(body, part_name, mesh, Transform3D(frame * turn, frame * at))
+	place.call("Chassis", _box_mesh(Vector3(width * 0.8, height * 0.1, length * 0.96), dark), Vector3(0, deck_y - height * 0.05, 0))
+	if is_bus:
+		var cabin_h: float = height * 0.5 - deck_y
+		place.call("Cabin", _box_mesh(Vector3(width, cabin_h, length), paint), Vector3(0, deck_y + cabin_h * 0.5, 0))
+		for side: float in [-1.0, 1.0]:
+			place.call("Windows%d" % int(side), _box_mesh(Vector3(0.06, cabin_h * 0.32, length * 0.86), glass), Vector3(side * width * 0.5, deck_y + cabin_h * 0.66, 0))
+		place.call("Windshield", _box_mesh(Vector3(width * 0.84, cabin_h * 0.4, 0.06), glass), Vector3(0, deck_y + cabin_h * 0.62, -length * 0.5))
+	else:
+		var cab_len: float = length * 0.26
+		var cab_h: float = (height * 0.5 - deck_y) * 0.8
+		place.call("Cab", _box_mesh(Vector3(width * 0.94, cab_h, cab_len), paint), Vector3(0, deck_y + cab_h * 0.5, -length * 0.5 + cab_len * 0.5))
+		place.call("Windshield", _box_mesh(Vector3(width * 0.8, cab_h * 0.36, 0.06), glass), Vector3(0, deck_y + cab_h * 0.7, -length * 0.5))
+		for side: float in [-1.0, 1.0]:
+			place.call("SideGlass%d" % int(side), _box_mesh(Vector3(0.06, cab_h * 0.34, cab_len * 0.5), glass), Vector3(side * width * 0.47, deck_y + cab_h * 0.7, -length * 0.5 + cab_len * 0.45))
+		var cargo_len: float = length - cab_len - length * 0.04
+		var cargo_h: float = height * 0.5 - deck_y
+		place.call("Cargo", _box_mesh(Vector3(width, cargo_h, cargo_len), canvas), Vector3(0, deck_y + cargo_h * 0.5, length * 0.5 - cargo_len * 0.5))
+	var wheel: Mesh = _cyl_mesh(wheel_r, width * 0.16, tyre)
+	var axles: Array = [-length * 0.36, length * 0.36] if length < 5.0 else [-length * 0.36, length * 0.16, length * 0.36]
+	var index: int = 0
+	for z: float in axles:
+		for side: float in [-1.0, 1.0]:
+			place.call("Wheel%d" % index, wheel, Vector3(side * width * 0.42, floor_y + wheel_r, z), Basis(Vector3.BACK, PI * 0.5))
+			index += 1
+
+
+## 컨테이너 · 화차 · 전동차: 상자는 그대로 두고 색을 입히고, 옆면의 골과 끝의 문 빗장을 덧붙인다.
+func _container(body: StaticBody3D, mesh: MeshInstance3D, size: Vector3) -> void:
+	var seed_value: int = hash(String(body.name))
+	var name: String = String(body.name)
+	var palette: Array = [Color(0.5, 0.2, 0.15), Color(0.18, 0.3, 0.46), Color(0.2, 0.36, 0.27), Color(0.48, 0.47, 0.44), Color(0.55, 0.4, 0.14)]
+	var color: Color = palette[seed_value % palette.size()]
+	if name.begins_with("FreightCar"):
+		color = [Color(0.36, 0.2, 0.15), Color(0.25, 0.27, 0.25), Color(0.3, 0.24, 0.17)][seed_value % 3]
+	elif name.begins_with("TrainCar"):
+		color = Color(0.6, 0.62, 0.64)
+	var key: String = "tint_%s" % color.to_html(false)
+	if not _shared.has(key):
+		var tinted: Material = marker().duplicate()
+		tinted.resource_name = key
+		tinted.set("albedo_color", color)
+		_shared[key] = tinted
+	mesh.material_override = _shared[key]
+	var rib_paint: Material = _paint("rib_%s" % color.to_html(false), color.darkened(0.2), 0.75, 0.3)
+	var dark: Material = _paint("trim", Color(0.12, 0.125, 0.135), 0.9)
+	var long_z: bool = size.z >= size.x
+	var length: float = size.z if long_z else size.x
+	var width: float = size.x if long_z else size.z
+	var frame: Basis = Basis.IDENTITY if long_z else Basis(Vector3.UP, PI * 0.5)
+	var ribs: Array = []
+	var count: int = int(length / 0.5)
+	for i: int in count:
+		var z: float = -length * 0.5 + length / count * (i + 0.5)
+		for side: float in [-1.0, 1.0]:
+			ribs.append(Transform3D(frame, frame * Vector3(side * (width * 0.5 + 0.02), 0.0, z)))
+	_many(body, "Ribs", _box_mesh(Vector3(0.06, size.y * 0.9, 0.1), rib_paint), ribs)
+	if name.begins_with("TrainCar"):
+		var glass: Material = _paint("glass", Color(0.04, 0.06, 0.08), 0.15, 0.5)
+		for side: float in [-1.0, 1.0]:
+			_part(body, "Windows%d" % int(side), _box_mesh(Vector3(0.1, size.y * 0.26, length * 0.84), glass), Transform3D(frame, frame * Vector3(side * (width * 0.5 + 0.03), size.y * 0.16, 0)))
+	else:
+		# 문 쪽 끝: 세로 빗장 넷.
+		var bars: Array = []
+		for x: float in [-0.36, -0.12, 0.12, 0.36]:
+			bars.append(Transform3D(frame, frame * Vector3(x * width, 0.0, length * 0.5 + 0.03)))
+		_many(body, "DoorBars", _box_mesh(Vector3(0.06, size.y * 0.9, 0.06), dark), bars)
+	if not name.begins_with("Container"):
+		for end: float in [-1.0, 1.0]:
+			_part(body, "Bogie%d" % int(end), _box_mesh(Vector3(width * 0.86, 0.55, 2.4), dark), Transform3D(frame, frame * Vector3(0, -size.y * 0.5 + 0.275, end * length * 0.34)))
+
+
+## 탱크: 세운 원통 + 띠. tower 면 다리 위에 올린 물탱크.
+func _tank(body: StaticBody3D, size: Vector3, tower: bool) -> void:
+	var radius: float = minf(size.x, size.z) * 0.49
+	var steel: Material = _paint("steel", Color(0.5, 0.52, 0.53), 0.45, 0.6)
+	var dark: Material = _paint("trim", Color(0.12, 0.125, 0.135), 0.9)
+	var tank_h: float = size.y * (0.42 if tower else 1.0)
+	var tank_y: float = size.y * 0.5 - tank_h * 0.5
+	_part(body, "Tank", _cyl_mesh(radius, tank_h, steel), Transform3D(Basis.IDENTITY, Vector3(0, tank_y, 0)))
+	for i: int in 2:
+		_part(body, "Band%d" % i, _cyl_mesh(radius * 1.03, 0.14, dark), Transform3D(Basis.IDENTITY, Vector3(0, tank_y - tank_h * 0.3 + i * tank_h * 0.6, 0)))
+	_part(body, "Cap", _cyl_mesh(radius * 0.96, 0.3, steel, radius * 0.5), Transform3D(Basis.IDENTITY, Vector3(0, size.y * 0.5 + 0.15, 0)))
+	if tower:
+		var leg_h: float = size.y - tank_h
+		for corner: Vector2 in [Vector2(-1, -1), Vector2(1, -1), Vector2(-1, 1), Vector2(1, 1)]:
+			_part(body, "Leg%d%d" % [int(corner.x) + 1, int(corner.y) + 1], _box_mesh(Vector3(0.22, leg_h, 0.22), dark),
+					Transform3D(Basis.IDENTITY, Vector3(corner.x * radius * 0.7, -size.y * 0.5 + leg_h * 0.5, corner.y * radius * 0.7)))
+
+
+## 표본 탱크: 받침 · 뚜껑 사이의 유리 원통 안에 무언가 떠 있다. 희미하게 빛난다.
+func _specimen(body: StaticBody3D, size: Vector3) -> void:
+	var radius: float = minf(size.x, size.z) * 0.46
+	var dark: Material = _paint("trim", Color(0.12, 0.125, 0.135), 0.9)
+	var fluid: Material = _paint("fluid", Color(0.25, 0.85, 0.6, 0.3), 0.1, 0.0, 0.7)
+	var shape: Material = _paint("specimen", Color(0.05, 0.09, 0.08), 0.9)
+	_part(body, "Base", _cyl_mesh(radius * 1.08, 0.4, dark), Transform3D(Basis.IDENTITY, Vector3(0, -size.y * 0.5 + 0.2, 0)))
+	_part(body, "Lid", _cyl_mesh(radius * 1.08, 0.3, dark), Transform3D(Basis.IDENTITY, Vector3(0, size.y * 0.5 - 0.15, 0)))
+	_part(body, "Glass", _cyl_mesh(radius, size.y - 0.7, fluid), Transform3D(Basis.IDENTITY, Vector3(0, 0.05, 0)))
+	var inside := CapsuleMesh.new()
+	inside.radius = radius * 0.3
+	inside.height = (size.y - 0.7) * 0.6
+	inside.material = shape
+	var seed_value: int = hash(String(body.name))
+	_part(body, "Specimen", inside, Transform3D(Basis(Vector3.BACK, ((seed_value % 5) - 2) * 0.08), Vector3(0, 0.0, 0)))
 
 
 func _dress(body: StaticBody3D, size: Vector3, model: String, mode: String) -> bool:

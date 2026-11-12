@@ -184,18 +184,18 @@ albedo_color = Color(1, 0.12, 0.08, 1)
 material = SubResource("StandardMaterial3D_b5d5f")
 size = Vector3(0.3, 0.2, 0.3)
 
-[node name="Ch1_B" type="Node3D" unique_id=1186792449 node_paths=PackedStringArray("kit", "player", "phases_root")]
+[node name="Ch1_B" type="Node3D" unique_id=1528875738 node_paths=PackedStringArray("kit", "player", "phases_root")]
 script = ExtResource("1_7hh2m")
 stage_data = ExtResource("2_qbojh")
 kit = NodePath("StageKit")
 player = NodePath("Player")
 phases_root = NodePath("Phases")
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=441571152]
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1242383411]
 environment = ExtResource("3_cmdpg")
 script = ExtResource("4_3c5ro")
 
-[node name="Moon" type="DirectionalLight3D" parent="." unique_id=1689849517]
+[node name="Moon" type="DirectionalLight3D" parent="." unique_id=1927710855]
 transform = Transform3D(0.81915206, -0.45198438, 0.35312894, 0, 0.6156615, 0.7880107, -0.57357645, -0.6455006, 0.5043204, 0, 0, 0)
 light_color = Color(0.62, 0.74, 1, 1)
 light_energy = 0.55
@@ -203,198 +203,198 @@ light_volumetric_fog_energy = 0.5
 shadow_enabled = true
 directional_shadow_max_distance = 90.0
 
-[node name="Navigation" type="NavigationRegion3D" parent="." unique_id=1494840983]
+[node name="Navigation" type="NavigationRegion3D" parent="." unique_id=1160963002]
 navigation_mesh = SubResource("NavigationMesh_mmjoh")
 
-[node name="Geometry" type="Node3D" parent="Navigation" unique_id=746276680]
+[node name="Geometry" type="Node3D" parent="Navigation" unique_id=1190948908]
 
-[node name="Ground" type="StaticBody3D" parent="Navigation/Geometry" unique_id=1145711449]
+[node name="Ground" type="StaticBody3D" parent="Navigation/Geometry" unique_id=1072753210]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, -19)
 
-[node name="Mesh" type="MeshInstance3D" parent="Navigation/Geometry/Ground" unique_id=25594333]
+[node name="Mesh" type="MeshInstance3D" parent="Navigation/Geometry/Ground" unique_id=398220670]
 mesh = SubResource("BoxMesh_diy2b")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Ground" unique_id=1756445870]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Ground" unique_id=1008286386]
 shape = SubResource("BoxShape3D_8lx51")
 
-[node name="WallWest" type="StaticBody3D" parent="Navigation/Geometry" unique_id=1486752516]
+[node name="WallWest" type="StaticBody3D" parent="Navigation/Geometry" unique_id=117035093]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.5, 3, -19)
 
-[node name="Mesh" type="MeshInstance3D" parent="Navigation/Geometry/WallWest" unique_id=1795327346]
+[node name="Mesh" type="MeshInstance3D" parent="Navigation/Geometry/WallWest" unique_id=1988091817]
 mesh = SubResource("BoxMesh_np5dn")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/WallWest" unique_id=1102341525]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/WallWest" unique_id=712622012]
 shape = SubResource("BoxShape3D_p1syx")
 
-[node name="WallEast" type="StaticBody3D" parent="Navigation/Geometry" unique_id=449532903]
+[node name="WallEast" type="StaticBody3D" parent="Navigation/Geometry" unique_id=520927359]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.5, 3, -19)
 
-[node name="Mesh" type="MeshInstance3D" parent="Navigation/Geometry/WallEast" unique_id=1266896052]
+[node name="Mesh" type="MeshInstance3D" parent="Navigation/Geometry/WallEast" unique_id=462078991]
 mesh = SubResource("BoxMesh_0sl3b")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/WallEast" unique_id=114912740]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/WallEast" unique_id=1852109247]
 shape = SubResource("BoxShape3D_ex7tb")
 
-[node name="WallSouth" type="StaticBody3D" parent="Navigation/Geometry" unique_id=94801947]
+[node name="WallSouth" type="StaticBody3D" parent="Navigation/Geometry" unique_id=141206257]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 8.5)
 
-[node name="Mesh" type="MeshInstance3D" parent="Navigation/Geometry/WallSouth" unique_id=431429221]
+[node name="Mesh" type="MeshInstance3D" parent="Navigation/Geometry/WallSouth" unique_id=466021637]
 mesh = SubResource("BoxMesh_hvewn")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/WallSouth" unique_id=637991176]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/WallSouth" unique_id=2105819915]
 shape = SubResource("BoxShape3D_qaxdf")
 
-[node name="WallNorth" type="StaticBody3D" parent="Navigation/Geometry" unique_id=2068236720]
+[node name="WallNorth" type="StaticBody3D" parent="Navigation/Geometry" unique_id=1108847616]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, -46.5)
 
-[node name="Mesh" type="MeshInstance3D" parent="Navigation/Geometry/WallNorth" unique_id=1022947133]
+[node name="Mesh" type="MeshInstance3D" parent="Navigation/Geometry/WallNorth" unique_id=1150728534]
 mesh = SubResource("BoxMesh_l8dmk")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/WallNorth" unique_id=698306266]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/WallNorth" unique_id=41935345]
 shape = SubResource("BoxShape3D_4kprr")
 
-[node name="Pillar0" type="StaticBody3D" parent="Navigation/Geometry" unique_id=1782680117]
+[node name="Pillar0" type="StaticBody3D" parent="Navigation/Geometry" unique_id=87259178]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 2.5, -10)
 
-[node name="Mesh" type="MeshInstance3D" parent="Navigation/Geometry/Pillar0" unique_id=1953127116]
+[node name="Mesh" type="MeshInstance3D" parent="Navigation/Geometry/Pillar0" unique_id=1945589478]
 mesh = SubResource("BoxMesh_qsk7u")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Pillar0" unique_id=1139039306]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Pillar0" unique_id=1564755707]
 shape = SubResource("BoxShape3D_3jw46")
 
-[node name="Pillar1" type="StaticBody3D" parent="Navigation/Geometry" unique_id=1385293846]
+[node name="Pillar1" type="StaticBody3D" parent="Navigation/Geometry" unique_id=686440105]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, -10)
 
-[node name="Mesh" type="MeshInstance3D" parent="Navigation/Geometry/Pillar1" unique_id=1601205696]
+[node name="Mesh" type="MeshInstance3D" parent="Navigation/Geometry/Pillar1" unique_id=1699263416]
 mesh = SubResource("BoxMesh_ocxml")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Pillar1" unique_id=1512217654]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Pillar1" unique_id=1914574886]
 shape = SubResource("BoxShape3D_unc0e")
 
-[node name="Pillar2" type="StaticBody3D" parent="Navigation/Geometry" unique_id=817461504]
+[node name="Pillar2" type="StaticBody3D" parent="Navigation/Geometry" unique_id=1136925399]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 2.5, -10)
 
-[node name="Mesh" type="MeshInstance3D" parent="Navigation/Geometry/Pillar2" unique_id=1478097292]
+[node name="Mesh" type="MeshInstance3D" parent="Navigation/Geometry/Pillar2" unique_id=272080381]
 mesh = SubResource("BoxMesh_ctyok")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Pillar2" unique_id=675671665]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Pillar2" unique_id=1737627758]
 shape = SubResource("BoxShape3D_2f8bj")
 
-[node name="Pillar3" type="StaticBody3D" parent="Navigation/Geometry" unique_id=2090926929]
+[node name="Pillar3" type="StaticBody3D" parent="Navigation/Geometry" unique_id=203496646]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 2.5, -30)
 
-[node name="Mesh" type="MeshInstance3D" parent="Navigation/Geometry/Pillar3" unique_id=921567323]
+[node name="Mesh" type="MeshInstance3D" parent="Navigation/Geometry/Pillar3" unique_id=1821964907]
 mesh = SubResource("BoxMesh_yj36p")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Pillar3" unique_id=838609212]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Pillar3" unique_id=1037916145]
 shape = SubResource("BoxShape3D_btuin")
 
-[node name="Pillar4" type="StaticBody3D" parent="Navigation/Geometry" unique_id=2081809434]
+[node name="Pillar4" type="StaticBody3D" parent="Navigation/Geometry" unique_id=136523860]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, -30)
 
-[node name="Mesh" type="MeshInstance3D" parent="Navigation/Geometry/Pillar4" unique_id=952944292]
+[node name="Mesh" type="MeshInstance3D" parent="Navigation/Geometry/Pillar4" unique_id=177695302]
 mesh = SubResource("BoxMesh_dxbt2")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Pillar4" unique_id=1848268791]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Pillar4" unique_id=251452832]
 shape = SubResource("BoxShape3D_wcc1o")
 
-[node name="Pillar5" type="StaticBody3D" parent="Navigation/Geometry" unique_id=400113038]
+[node name="Pillar5" type="StaticBody3D" parent="Navigation/Geometry" unique_id=951515124]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 2.5, -30)
 
-[node name="Mesh" type="MeshInstance3D" parent="Navigation/Geometry/Pillar5" unique_id=1635494472]
+[node name="Mesh" type="MeshInstance3D" parent="Navigation/Geometry/Pillar5" unique_id=1843345607]
 mesh = SubResource("BoxMesh_uc458")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Pillar5" unique_id=2051012168]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/Pillar5" unique_id=298162750]
 shape = SubResource("BoxShape3D_80u05")
 
-[node name="WreckA" type="StaticBody3D" parent="Navigation/Geometry" unique_id=109346458]
+[node name="WreckA" type="StaticBody3D" parent="Navigation/Geometry" unique_id=993859607]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17, 0.7, -20)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/WreckA" unique_id=383563123]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/WreckA" unique_id=1254157485]
 shape = SubResource("BoxShape3D_458eu")
 
 [node name="Prop" parent="Navigation/Geometry/WreckA" unique_id=828676217 instance=ExtResource("8_5bdnv")]
 transform = Transform3D(1.0620679, 0, 0, 0, 0.9921246, 0, 0, 0, 0.9588484, -0.05076767, -0.70000005, -0.022831466)
 
-[node name="WreckB" type="StaticBody3D" parent="Navigation/Geometry" unique_id=1485478426]
+[node name="WreckB" type="StaticBody3D" parent="Navigation/Geometry" unique_id=131234750]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 0.7, -20)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/WreckB" unique_id=711026987]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/WreckB" unique_id=2092881104]
 shape = SubResource("BoxShape3D_ddmer")
 
-[node name="Prop" parent="Navigation/Geometry/WreckB" unique_id=1896229237 instance=ExtResource("8_5bdnv")]
+[node name="Prop" parent="Navigation/Geometry/WreckB" unique_id=937586464 instance=ExtResource("8_5bdnv")]
 transform = Transform3D(1.0620679, 0, 0, 0, 0.9921246, 0, 0, 0, 0.9588484, -0.05076767, -0.70000005, -0.022831466)
 
-[node name="SupplyTable_-19_4" type="StaticBody3D" parent="Navigation/Geometry" unique_id=965464375]
+[node name="SupplyTable_-19_4" type="StaticBody3D" parent="Navigation/Geometry" unique_id=609911504]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19, 0.4, 4)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/SupplyTable_-19_4" unique_id=251136089]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/SupplyTable_-19_4" unique_id=260709525]
 shape = SubResource("BoxShape3D_ekgvr")
 
 [node name="Prop" parent="Navigation/Geometry/SupplyTable_-19_4" unique_id=2120144953 instance=ExtResource("9_y10ut")]
 transform = Transform3D(0.6999998, 0, 0, 0, 1.015873, 0, 0, 0, 0.9501553, 4.172324e-07, -0.39999998, -0.0042724726)
 
-[node name="SupplyTable_19_4" type="StaticBody3D" parent="Navigation/Geometry" unique_id=1570946477]
+[node name="SupplyTable_19_4" type="StaticBody3D" parent="Navigation/Geometry" unique_id=358340175]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19, 0.4, 4)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/SupplyTable_19_4" unique_id=638454912]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Navigation/Geometry/SupplyTable_19_4" unique_id=1978024214]
 shape = SubResource("BoxShape3D_ci0fq")
 
-[node name="Prop" parent="Navigation/Geometry/SupplyTable_19_4" unique_id=1519121201 instance=ExtResource("9_y10ut")]
+[node name="Prop" parent="Navigation/Geometry/SupplyTable_19_4" unique_id=293910782 instance=ExtResource("9_y10ut")]
 transform = Transform3D(0.6999998, 0, 0, 0, 1.015873, 0, 0, 0, 0.9501553, 4.172324e-07, -0.39999998, -0.0042724726)
 
-[node name="LightmapGI" type="LightmapGI" parent="." unique_id=595572013]
+[node name="LightmapGI" type="LightmapGI" parent="." unique_id=469316619]
 
-[node name="Phases" type="Node3D" parent="." unique_id=942682520]
+[node name="Phases" type="Node3D" parent="." unique_id=1617717911]
 
-[node name="boss" type="Node3D" parent="Phases" unique_id=1591720097]
+[node name="boss" type="Node3D" parent="Phases" unique_id=328410976]
 script = ExtResource("10_n7gu6")
 
-[node name="Checkpoint" type="Marker3D" parent="Phases/boss" unique_id=725902861]
+[node name="Checkpoint" type="Marker3D" parent="Phases/boss" unique_id=1217393942]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 4)
 
-[node name="Sentry_1" type="Marker3D" parent="Phases/boss" unique_id=507169521]
+[node name="Sentry_1" type="Marker3D" parent="Phases/boss" unique_id=239119184]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0.1, -38)
 script = ExtResource("11_u8gen")
 enemy_scene = ExtResource("12_cd4mg")
 
-[node name="SupplyCrate" parent="Phases/boss" unique_id=1025785909 instance=ExtResource("13_nby7u")]
+[node name="SupplyCrate" parent="Phases/boss" unique_id=1998528678 instance=ExtResource("13_nby7u")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19, 0.8, 4)
 reopen_on_wave_cleared = true
 
-[node name="SupplyCrateEast" parent="Phases/boss" unique_id=409929874 instance=ExtResource("13_nby7u")]
+[node name="SupplyCrateEast" parent="Phases/boss" unique_id=1570203589 instance=ExtResource("13_nby7u")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19, 0.8, 4)
 reopen_on_wave_cleared = true
 
-[node name="SpawnPoints" type="Node3D" parent="Phases/boss" unique_id=1917490242]
+[node name="SpawnPoints" type="Node3D" parent="Phases/boss" unique_id=768885826]
 
-[node name="Any_0" type="Marker3D" parent="Phases/boss/SpawnPoints" unique_id=22800000]
+[node name="Any_0" type="Marker3D" parent="Phases/boss/SpawnPoints" unique_id=206633760]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 0.1, -44)
 script = ExtResource("14_tdbnx")
 
-[node name="Any_1" type="Marker3D" parent="Phases/boss/SpawnPoints" unique_id=799325455]
+[node name="Any_1" type="Marker3D" parent="Phases/boss/SpawnPoints" unique_id=16757874]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0.1, -44)
 script = ExtResource("14_tdbnx")
 
-[node name="Any_2" type="Marker3D" parent="Phases/boss/SpawnPoints" unique_id=1542688659]
+[node name="Any_2" type="Marker3D" parent="Phases/boss/SpawnPoints" unique_id=6043208]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 0.1, 6)
 script = ExtResource("14_tdbnx")
 
-[node name="Any_3" type="Marker3D" parent="Phases/boss/SpawnPoints" unique_id=1771648802]
+[node name="Any_3" type="Marker3D" parent="Phases/boss/SpawnPoints" unique_id=596838795]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0.1, 6)
 script = ExtResource("14_tdbnx")
 
-[node name="Any_4" type="Marker3D" parent="Phases/boss/SpawnPoints" unique_id=1871822870]
+[node name="Any_4" type="Marker3D" parent="Phases/boss/SpawnPoints" unique_id=876540757]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 0.1, -20)
 script = ExtResource("14_tdbnx")
 
-[node name="Any_5" type="Marker3D" parent="Phases/boss/SpawnPoints" unique_id=1131747488]
+[node name="Any_5" type="Marker3D" parent="Phases/boss/SpawnPoints" unique_id=506901305]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0.1, -20)
 script = ExtResource("14_tdbnx")
 
-[node name="Lights" type="Node3D" parent="." unique_id=123300689]
+[node name="Lights" type="Node3D" parent="." unique_id=492651090]
 
-[node name="FireWest" type="OmniLight3D" parent="Lights" unique_id=1422702527]
+[node name="FireWest" type="OmniLight3D" parent="Lights" unique_id=273758688]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17, 2.5, -20)
 light_volumetric_fog_energy = 0.5
 shadow_enabled = true
@@ -402,61 +402,61 @@ omni_attenuation = 1.4
 script = ExtResource("15_getlb")
 data = ExtResource("16_ds1um")
 
-[node name="Glow" type="MeshInstance3D" parent="Lights/FireWest" unique_id=1146058354]
+[node name="Glow" type="MeshInstance3D" parent="Lights/FireWest" unique_id=16935276]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.7, 0)
 cast_shadow = 0
 mesh = SubResource("BoxMesh_yn33f")
 
-[node name="FireEast" type="OmniLight3D" parent="Lights" unique_id=1085850033]
+[node name="FireEast" type="OmniLight3D" parent="Lights" unique_id=1828637547]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 2.5, -20)
 light_volumetric_fog_energy = 0.5
 omni_attenuation = 1.4
 script = ExtResource("15_getlb")
 data = ExtResource("16_ds1um")
 
-[node name="Glow" type="MeshInstance3D" parent="Lights/FireEast" unique_id=552960334]
+[node name="Glow" type="MeshInstance3D" parent="Lights/FireEast" unique_id=480227776]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.7, 0)
 cast_shadow = 0
 mesh = SubResource("BoxMesh_gu78v")
 
-[node name="LampSouth" type="OmniLight3D" parent="Lights" unique_id=1079700594]
+[node name="LampSouth" type="OmniLight3D" parent="Lights" unique_id=583818027]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.5, 6.5)
 light_volumetric_fog_energy = 0.35
 omni_attenuation = 1.4
 script = ExtResource("15_getlb")
 data = ExtResource("17_t4v2q")
 
-[node name="Glow" type="MeshInstance3D" parent="Lights/LampSouth" unique_id=1737750853]
+[node name="Glow" type="MeshInstance3D" parent="Lights/LampSouth" unique_id=804087976]
 cast_shadow = 0
 mesh = SubResource("BoxMesh_qt66o")
 
-[node name="Pole" type="MeshInstance3D" parent="Lights/LampSouth" unique_id=1429600195]
+[node name="Pole" type="MeshInstance3D" parent="Lights/LampSouth" unique_id=957676385]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.25, 0)
 mesh = SubResource("BoxMesh_7o04t")
 
-[node name="GateLightWest" type="OmniLight3D" parent="Lights" unique_id=1357278653]
+[node name="GateLightWest" type="OmniLight3D" parent="Lights" unique_id=177272062]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 4, -45.5)
 light_volumetric_fog_energy = 0.5
 omni_attenuation = 1.4
 script = ExtResource("15_getlb")
 data = ExtResource("18_vsgpr")
 
-[node name="Glow" type="MeshInstance3D" parent="Lights/GateLightWest" unique_id=981837737]
+[node name="Glow" type="MeshInstance3D" parent="Lights/GateLightWest" unique_id=930256462]
 cast_shadow = 0
 mesh = SubResource("BoxMesh_r0vyk")
 
-[node name="GateLightEast" type="OmniLight3D" parent="Lights" unique_id=438229409]
+[node name="GateLightEast" type="OmniLight3D" parent="Lights" unique_id=859334202]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 4, -45.5)
 light_volumetric_fog_energy = 0.5
 omni_attenuation = 1.4
 script = ExtResource("15_getlb")
 data = ExtResource("18_vsgpr")
 
-[node name="Glow" type="MeshInstance3D" parent="Lights/GateLightEast" unique_id=436347982]
+[node name="Glow" type="MeshInstance3D" parent="Lights/GateLightEast" unique_id=726283479]
 cast_shadow = 0
 mesh = SubResource("BoxMesh_u2044")
 
-[node name="Player" parent="." unique_id=1860818996 instance=ExtResource("19_as24u")]
+[node name="Player" parent="." unique_id=408477792 instance=ExtResource("19_as24u")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 4)
 
-[node name="StageKit" parent="." unique_id=519983800 instance=ExtResource("20_d1g1g")]
+[node name="StageKit" parent="." unique_id=1222598315 instance=ExtResource("20_d1g1g")]
