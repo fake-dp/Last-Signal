@@ -208,6 +208,8 @@ ASSETS_LICENSE.md
 - 오브젝트 풀링: 탄피·데칼·파티클·적.
 - 디버그 오버레이(F3): FPS, 프레임 시간, 드로우콜, 활성 적 수.
 - 측정: `godot --path . -s tools/benchmark.gd -- --preset=1` — 1-1 광장에 적 30마리를 세우고 평균·하위 1% fps 를 출력한다. **실제 GPU 가 있는 로컬에서만 의미가 있다.**
+  - `--active [--kind=walker|rifleman|hound] [--enemies=40]`를 붙이면 적이 플레이어를 쫓는다. 물리 틱(AI·길 찾기·충돌) 시간이 함께 나오며, 이 값은 `--headless`로도 잴 수 있다. M10 측정(클라우드 VM): 워커 40 → 3.4ms, 소총수 16 → 2.1ms, 하운드 30 → 2.9ms.
+- 깜빡이는 조명은 `FlickerData.fade_begin`(45m)부터 흐려져 꺼진다.
 
 ### 4.1 그래픽 구성 (M5)
 - **재질**: 지형은 표면 이름(ground/wall/block/prop/marker)으로 재질을 고른다. `assets/materials/<이름>.tres`(ORMMaterial3D, 2K 알베도·노멀·ARM, 월드 트라이플래너 — 상자 크기와 무관하게 같은 밀도)가 있으면 그것을, 없으면 단색. 텍스처를 바꾸려면 `tools/assets_manifest.json`의 `use`만 고쳐 다시 받는다.
@@ -272,7 +274,11 @@ GitHub LFS 무료 용량이 작으므로(약 1GB) 세 단계로 나눈다.
 ---
 
 ## 8. 빌드 · 배포
-- `export_presets.cfg`에 Windows x86_64 / macOS(Universal) 프리셋.
-- GitHub Actions: 태그(`v*`) 푸시 시 헤드리스 export → 아티팩트 업로드. (비공개 레포 무료 Actions 시간 내에서 운영)
-- itch.io: butler CLI로 업로드(선택). 다운로드 페이지에 macOS "우클릭 → 열기", Windows "추가 정보 → 실행" 안내.
-- 버전 표기: 메인 메뉴 우하단에 `v0.x.y (커밋 해시)`.
+- `export_presets.cfg`: Windows x86_64(실행 파일에 꾸러미 포함) / macOS(Universal, 임시 서명) / Linux x86_64. `tests/ tools/ docs/ store/ artifacts/ addons/gut/`은 제외.
+- **`tools/export.sh [windows] [macos] [linux]`** — 임포트 검사 → 내보내기(`export/`) → 빌드 점검 → `builds/LastSignal-v<버전>-<플랫폼>.zip`. 둘 다 커밋하지 않는다.
+  - 빌드 점검: 리눅스 빌드를 `--headless -- --smoke-test`로 띄우면 `SmokeTest`(`scripts/core/smoke_test.gd`)가 모든 스테이지·메뉴 씬을 차례로 열고 `SMOKE TEST OK`를 찍는다. 릴리스 빌드는 씬 경로 인자를 받지 않으므로 이 방법을 쓴다.
+  - zip에는 `store/README_PLAYER.txt`(→ README.txt), `LICENSES.txt`(`tools/dump_licenses.gd`가 엔진에서 뽑는다), 글꼴·에셋 라이선스가 함께 들어간다.
+- GitHub Actions `Release`(`.github/workflows/release.yml`): `v*` 태그 푸시 → `tools/export.sh` → 아티팩트.
+- itch.io: `store/UPLOAD.md` — 확인 목록, 페이지 글(`itch_page_ko.md` / `itch_page_en.md`), 표지·스크린샷, butler 명령.
+- 버전: `project.godot`의 `config/version`. 타이틀 오른쪽 아래에 `v버전 (커밋)` — 커밋 해시는 내보낼 때 `build_info.txt`로 넣는다.
+- 처음 실행: `Settings.first_run_done`이 false면 타이틀이 `FirstRunGuide`를 띄운다. 창 설정(`fullscreen`, `vsync`)은 `Graphics.apply_window()` — 에디터 실행에서는 시작할 때 적용하지 않는다.

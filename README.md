@@ -21,3 +21,12 @@ Godot 4 · Windows / macOS.
    - 특정 맵만 보려면 씬을 열어 F6: `scenes/stages/ch2_1/ch2_1.tscn` 등. 훈련용 맵: `greybox_defense/`, `phase_sandbox/`, `shooting_range/`.
 
 검사: `tools/run_tests.sh` (헤드리스 임포트 + 테스트).
+
+## 배포 빌드
+
+```bash
+tools/export.sh
+```
+
+`builds/LastSignal-v<버전>-{windows,macos,linux}.zip`이 만들어진다(Godot과 export 템플릿이 없으면 알아서 받는다). 한 플랫폼만: `tools/export.sh macos`.
+itch.io에 올리는 순서와 올리기 전 확인 목록은 [store/UPLOAD.md](store/UPLOAD.md).

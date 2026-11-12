@@ -74,6 +74,11 @@ var gfx_effect_quality: int = 1
 var gfx_film_grain: bool = true
 ## 0 = 제한 없음.
 var gfx_fps_limit: int = 0
+## 전체 화면(내보낸 게임의 기본값). 에디터에서 실행할 때는 직접 바꾸기 전까지 창으로 뜬다.
+var fullscreen: bool = true
+var vsync: bool = true
+## 처음 실행 안내를 봤다.
+var first_run_done: bool = false
 ## 바꾼 키: 액션 → {"type": "key"|"mouse", "code": int}. 없는 액션은 기본 키.
 var bindings: Dictionary = {}
 
@@ -83,6 +88,7 @@ const _KEYS: Array[StringName] = [
 	&"gfx_preset", &"gfx_shadow_quality", &"gfx_ssao", &"gfx_volumetric_fog", &"gfx_render_scale", &"gfx_fsr",
 	&"gfx_antialiasing", &"gfx_effect_quality", &"gfx_film_grain", &"gfx_fps_limit",
 	&"volume_gunfire", &"volume_enemies", &"volume_ambient", &"volume_music", &"volume_radio", &"volume_ui",
+	&"fullscreen", &"vsync", &"first_run_done",
 	&"subtitle_background", &"hud_scale", &"aim_toggle", &"crouch_toggle", &"reduce_flashes", &"hud_accent",
 ]
 

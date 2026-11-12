@@ -61,6 +61,8 @@ func _ready() -> void:
 	middle.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	columns.add_child(middle)
 	middle.add_child(MenuBuilder.label("그래픽", 18, MenuBuilder.DIM))
+	_add_toggle(middle, "전체 화면", &"fullscreen")
+	_add_toggle(middle, "수직 동기화", &"vsync")
 	_add_choice(middle, "프리셋", &"gfx_preset", [0, 1, 2, 3, Graphics.CUSTOM], ["낮음", "중간", "높음", "최고", "사용자 지정"])
 	_add_choice(middle, "그림자", &"gfx_shadow_quality", [0, 1, 2, 3], ["낮음", "중간", "높음", "최고"])
 	_add_toggle(middle, "주변광 차폐 (SSAO)", &"gfx_ssao")

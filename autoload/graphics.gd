@@ -28,6 +28,19 @@ var _environments: Dictionary[Environment, Dictionary] = {}
 func _ready() -> void:
 	Settings.changed.connect(_on_setting_changed)
 	apply()
+	# 내보낸 게임은 저장된 창 설정으로 시작한다. 에디터에서 실행할 때는 창 그대로 둔다(개발 편의).
+	if not OS.has_feature("editor"):
+		apply_window()
+
+
+## 전체 화면·수직 동기화를 적용한다.
+func apply_window() -> void:
+	if DisplayServer.get_name() == "headless":
+		return
+	var mode: DisplayServer.WindowMode = DisplayServer.WINDOW_MODE_FULLSCREEN if Settings.fullscreen else DisplayServer.WINDOW_MODE_WINDOWED
+	if DisplayServer.window_get_mode() != mode:
+		DisplayServer.window_set_mode(mode)
+	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_ENABLED if Settings.vsync else DisplayServer.VSYNC_DISABLED)
 
 
 ## 프리셋의 값을 개별 옵션에 넣는다.
@@ -103,5 +116,7 @@ func _apply_environment(environment: Environment) -> void:
 
 
 func _on_setting_changed(key: StringName) -> void:
+	if key == &"fullscreen" or key == &"vsync":
+		apply_window()
 	if String(key).begins_with("gfx_") and key != &"gfx_preset":
 		apply()

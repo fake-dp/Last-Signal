@@ -12,6 +12,10 @@ func _ready() -> void:
 	light_color = data.color
 	light_energy = data.energy
 	omni_range = data.light_range
+	if data.fade_begin > 0.0:
+		distance_fade_enabled = true
+		distance_fade_begin = data.fade_begin
+		distance_fade_length = data.fade_length
 	# 여러 개가 같이 깜빡이지 않게 시작 위상을 위치로 흩뜨린다.
 	_phase = global_position.x * 1.7 + global_position.z * 0.9
 

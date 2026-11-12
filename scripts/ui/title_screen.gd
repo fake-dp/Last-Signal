@@ -11,6 +11,10 @@ var _continue_button: Button
 var _new_button: Button
 var _status: Label
 var _settings: SettingsMenu
+var _guide: FirstRunGuide
+
+## 내보낼 때 tools/export.sh 가 커밋 해시를 적어 두는 파일.
+const BUILD_INFO: String = "res://build_info.txt"
 
 
 func _ready() -> void:
@@ -34,6 +38,7 @@ func _ready() -> void:
 	_new_button = MenuBuilder.button("새 게임", new_game)
 	column.add_child(_new_button)
 	column.add_child(MenuBuilder.button("설정", _on_settings_pressed))
+	column.add_child(MenuBuilder.button("조작 안내", open_guide))
 	column.add_child(MenuBuilder.button("종료", _on_quit_pressed))
 	column.add_child(MenuBuilder.spacer(0.0, 16.0))
 	_status = MenuBuilder.label("", 18, MenuBuilder.DIM)
@@ -47,12 +52,42 @@ func _ready() -> void:
 	hint.offset_bottom = -60.0
 	add_child(hint)
 
+	var version: Label = MenuBuilder.label(version_text(), 16, MenuBuilder.DIM)
+	version.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT)
+	version.offset_left = -420.0
+	version.offset_top = -90.0
+	version.offset_right = -90.0
+	version.offset_bottom = -60.0
+	version.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	add_child(version)
+
 	_settings = SettingsMenu.new()
 	add_child(_settings)
 	_settings.closed.connect(_focus_default)
+	_guide = FirstRunGuide.new()
+	add_child(_guide)
+	_guide.finished.connect(_focus_default)
 	AudioManager.enter_menu(AudioManager.BANK.music_title)
 	refresh()
 	_focus_default()
+	if SmokeTest.requested():
+		add_child(SmokeTest.new())
+	elif not Settings.first_run_done:
+		open_guide()
+
+
+## "v0.9.0 (커밋)" — 커밋 해시는 내보낸 빌드에만 붙는다.
+static func version_text() -> String:
+	var text: String = "v%s" % ProjectSettings.get_setting("application/config/version", "")
+	if FileAccess.file_exists(BUILD_INFO):
+		text += " (%s)" % FileAccess.get_file_as_string(BUILD_INFO).strip_edges()
+	return text
+
+
+func open_guide() -> void:
+	confirming_new_game = false
+	refresh()
+	_guide.open()
 
 
 ## 저장된 진행 상황이 있는가(스테이지를 하나라도 깼거나 무언가를 샀다).
