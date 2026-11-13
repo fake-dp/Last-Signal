@@ -13,6 +13,17 @@ var _sway: Vector2 = Vector2.ZERO
 var _reload_blend: float = 0.0
 var _sprint_blend: float = 0.0
 var _flash_timer: float = 0.0
+# 재장전 때 움직이는 왼손 조각들과 탄창(없으면 한 발씩 넣는 탄 "Shell").
+const LEFT_HAND_PREFIXES: Array[String] = ["HandLeft", "WristLeft", "ArmLeft"]
+const MAGAZINE_NAMES: Array[String] = ["Magazine", "AmmoBox", "Shell"]
+var _left_parts: Array[Node3D] = []
+var _left_rest: Array[Vector3] = []
+var _magazine: Node3D
+var _magazine_rest: Vector3 = Vector3.ZERO
+var _magazine_is_round: bool = false
+var _hand_to_magazine: Vector3 = Vector3.ZERO
+var _hand_reach: float = 0.0
+var _hand_moved: bool = false
 
 
 func _ready() -> void:
@@ -22,6 +33,59 @@ func _ready() -> void:
 		muzzle_flash.visible = false
 	if weapon.data != null:
 		position = weapon.data.viewmodel_hip_position
+	_find_reload_parts()
+
+
+func _find_reload_parts() -> void:
+	var palm: Node3D = null
+	for child: Node in get_children():
+		var part: Node3D = child as Node3D
+		if part == null:
+			continue
+		for prefix: String in LEFT_HAND_PREFIXES:
+			if String(part.name).begins_with(prefix):
+				_left_parts.append(part)
+				_left_rest.append(part.position)
+				if part.name == &"HandLeftPalm":
+					palm = part
+				break
+	for magazine_name: String in MAGAZINE_NAMES:
+		_magazine = get_node_or_null(magazine_name) as Node3D
+		if _magazine != null:
+			_magazine_rest = _magazine.position
+			_magazine_is_round = magazine_name == "Shell"
+			break
+	if palm == null or _magazine == null:
+		return
+	# 손바닥이 탄창 밑을 받치는 자리.
+	var bottom: Vector3 = _magazine_rest
+	var mesh: MeshInstance3D = _magazine as MeshInstance3D
+	if mesh != null and mesh.mesh != null:
+		bottom.y -= mesh.mesh.get_aabb().size.y * 0.5
+	_hand_to_magazine = bottom - palm.position
+	if _magazine_is_round:
+		_magazine.visible = false
+
+
+## 재장전하는 동안 왼손이 탄창으로 가서 빼 내렸다가 새 탄창을 꽂고 돌아온다.
+func _animate_reload_hand(data: WeaponData, delta: float) -> void:
+	_hand_reach = move_toward(_hand_reach, 1.0 if weapon.is_reloading else 0.0, data.viewmodel_reload_hand_speed * delta)
+	if _hand_reach <= 0.0 and not _hand_moved:
+		return
+	var window: Vector2 = data.viewmodel_reload_swap_window
+	var swap: float = 0.0
+	if weapon.is_reloading and window.y > window.x:
+		swap = clampf(inverse_lerp(window.x, window.y, weapon.reload_progress()), 0.0, 1.0)
+	var drop: Vector3 = Vector3.DOWN * data.viewmodel_reload_hand_drop * sin(PI * swap)
+	var offset: Vector3 = _hand_to_magazine * smoothstep(0.0, 1.0, _hand_reach) + drop
+	for i: int in _left_parts.size():
+		_left_parts[i].position = _left_rest[i] + offset
+	if _magazine != null:
+		_magazine.position = _magazine_rest + drop
+		if _magazine_is_round:
+			# 새 탄은 손이 올라올 때만 보인다.
+			_magazine.visible = swap > 0.5 and swap < 1.0
+	_hand_moved = _hand_reach > 0.0
 
 
 ## 시점 회전량(도)을 받아 총이 살짝 늦게 따라오게 한다.
@@ -58,6 +122,7 @@ func _process(delta: float) -> void:
 	tilt.z += data.viewmodel_reload_tilt * _reload_blend
 	tilt.x -= data.viewmodel_reload_tilt * (1.0 - weapon.equip_blend)
 	rotation_degrees = tilt
+	_animate_reload_hand(data, delta)
 
 	if _flash_timer > 0.0:
 		_flash_timer -= delta

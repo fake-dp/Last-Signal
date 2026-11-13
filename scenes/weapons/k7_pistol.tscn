@@ -103,16 +103,16 @@ material = SubResource("Mat_polymer")
 size = Vector3(0.03, 0.11, 0.05)
 
 [sub_resource type="BoxMesh" id="Mesh_5"]
-material = SubResource("Mat_polymer")
-size = Vector3(0.008, 0.008, 0.06)
+material = SubResource("Mat_metal")
+size = Vector3(0.022, 0.108, 0.034)
 
 [sub_resource type="BoxMesh" id="Mesh_6"]
 material = SubResource("Mat_polymer")
-size = Vector3(0.004, 0.016, 0.04)
+size = Vector3(0.008, 0.008, 0.06)
 
 [sub_resource type="BoxMesh" id="Mesh_7"]
-material = SubResource("Mat_metal")
-size = Vector3(0.006, 0.011, 0.012)
+material = SubResource("Mat_polymer")
+size = Vector3(0.004, 0.016, 0.04)
 
 [sub_resource type="BoxMesh" id="Mesh_8"]
 material = SubResource("Mat_metal")
@@ -120,19 +120,19 @@ size = Vector3(0.006, 0.011, 0.012)
 
 [sub_resource type="BoxMesh" id="Mesh_9"]
 material = SubResource("Mat_metal")
-size = Vector3(0.004, 0.011, 0.008)
+size = Vector3(0.006, 0.011, 0.012)
 
 [sub_resource type="BoxMesh" id="Mesh_10"]
+material = SubResource("Mat_metal")
+size = Vector3(0.004, 0.011, 0.008)
+
+[sub_resource type="BoxMesh" id="Mesh_11"]
 material = SubResource("Mat_glove")
 size = Vector3(0.052, 0.082, 0.034)
 
-[sub_resource type="BoxMesh" id="Mesh_11"]
+[sub_resource type="BoxMesh" id="Mesh_12"]
 material = SubResource("Mat_glove_pad")
 size = Vector3(0.056, 0.03, 0.03)
-
-[sub_resource type="BoxMesh" id="Mesh_12"]
-material = SubResource("Mat_glove")
-size = Vector3(0.058, 0.019, 0.022)
 
 [sub_resource type="BoxMesh" id="Mesh_13"]
 material = SubResource("Mat_glove")
@@ -144,33 +144,33 @@ size = Vector3(0.058, 0.019, 0.022)
 
 [sub_resource type="BoxMesh" id="Mesh_15"]
 material = SubResource("Mat_glove")
-size = Vector3(0.017, 0.017, 0.066)
+size = Vector3(0.058, 0.019, 0.022)
 
 [sub_resource type="BoxMesh" id="Mesh_16"]
 material = SubResource("Mat_glove")
+size = Vector3(0.017, 0.017, 0.066)
+
+[sub_resource type="BoxMesh" id="Mesh_17"]
+material = SubResource("Mat_glove")
 size = Vector3(0.018, 0.02, 0.052)
 
-[sub_resource type="CapsuleMesh" id="Mesh_17"]
+[sub_resource type="CapsuleMesh" id="Mesh_18"]
 material = SubResource("Mat_glove_pad")
 radius = 0.036
 height = 0.1175
 radial_segments = 10
 rings = 4
 
-[sub_resource type="CapsuleMesh" id="Mesh_18"]
+[sub_resource type="CapsuleMesh" id="Mesh_19"]
 material = SubResource("Mat_sleeve")
 radius = 0.043
 height = 0.447
 radial_segments = 10
 rings = 4
 
-[sub_resource type="BoxMesh" id="Mesh_19"]
-material = SubResource("Mat_glove")
-size = Vector3(0.03, 0.08, 0.05)
-
 [sub_resource type="BoxMesh" id="Mesh_20"]
 material = SubResource("Mat_glove")
-size = Vector3(0.07, 0.018, 0.02)
+size = Vector3(0.03, 0.08, 0.05)
 
 [sub_resource type="BoxMesh" id="Mesh_21"]
 material = SubResource("Mat_glove")
@@ -182,16 +182,20 @@ size = Vector3(0.07, 0.018, 0.02)
 
 [sub_resource type="BoxMesh" id="Mesh_23"]
 material = SubResource("Mat_glove")
+size = Vector3(0.07, 0.018, 0.02)
+
+[sub_resource type="BoxMesh" id="Mesh_24"]
+material = SubResource("Mat_glove")
 size = Vector3(0.018, 0.02, 0.06)
 
-[sub_resource type="CapsuleMesh" id="Mesh_24"]
+[sub_resource type="CapsuleMesh" id="Mesh_25"]
 material = SubResource("Mat_glove_pad")
 radius = 0.036
 height = 0.1107
 radial_segments = 10
 rings = 4
 
-[sub_resource type="CapsuleMesh" id="Mesh_25"]
+[sub_resource type="CapsuleMesh" id="Mesh_26"]
 material = SubResource("Mat_sleeve")
 radius = 0.043
 height = 0.5348
@@ -228,110 +232,115 @@ transform = Transform3D(1, 0, 0, 0, 0.9703, 0.2419, 0, -0.2419, 0.9703, 0, -0.03
 cast_shadow = 0
 mesh = SubResource("Mesh_4")
 
+[node name="Magazine" type="MeshInstance3D" parent="Viewmodel"]
+transform = Transform3D(1, 0, 0, 0, 0.9703, 0.2419, 0, -0.2419, 0.9703, 0, -0.034, 0.056)
+cast_shadow = 0
+mesh = SubResource("Mesh_5")
+
 [node name="TriggerGuard" type="MeshInstance3D" parent="Viewmodel"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.01)
 cast_shadow = 0
-mesh = SubResource("Mesh_5")
+mesh = SubResource("Mesh_6")
 
 [node name="EjectPort" type="MeshInstance3D" parent="Viewmodel"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0155, 0.062, -0.02)
 cast_shadow = 0
-mesh = SubResource("Mesh_6")
+mesh = SubResource("Mesh_7")
 
 [node name="RearSightLeft" type="MeshInstance3D" parent="Viewmodel"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.009, 0.0795, 0.06)
 cast_shadow = 0
-mesh = SubResource("Mesh_7")
+mesh = SubResource("Mesh_8")
 
 [node name="RearSightRight" type="MeshInstance3D" parent="Viewmodel"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.009, 0.0795, 0.06)
 cast_shadow = 0
-mesh = SubResource("Mesh_8")
+mesh = SubResource("Mesh_9")
 
 [node name="FrontSight" type="MeshInstance3D" parent="Viewmodel"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0785, -0.12)
 cast_shadow = 0
-mesh = SubResource("Mesh_9")
+mesh = SubResource("Mesh_10")
 
 [node name="HandRightPalm" type="MeshInstance3D" parent="Viewmodel"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.004, -0.024, 0.09)
 cast_shadow = 0
-mesh = SubResource("Mesh_10")
+mesh = SubResource("Mesh_11")
 
 [node name="HandRightKnuckles" type="MeshInstance3D" parent="Viewmodel"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.004, 0.01, 0.082)
 cast_shadow = 0
-mesh = SubResource("Mesh_11")
+mesh = SubResource("Mesh_12")
 
 [node name="HandRightFinger0" type="MeshInstance3D" parent="Viewmodel"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.002, -0.012, 0.034)
 cast_shadow = 0
-mesh = SubResource("Mesh_12")
+mesh = SubResource("Mesh_13")
 
 [node name="HandRightFinger1" type="MeshInstance3D" parent="Viewmodel"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.002, -0.035, 0.034)
 cast_shadow = 0
-mesh = SubResource("Mesh_13")
+mesh = SubResource("Mesh_14")
 
 [node name="HandRightFinger2" type="MeshInstance3D" parent="Viewmodel"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.002, -0.058, 0.034)
 cast_shadow = 0
-mesh = SubResource("Mesh_14")
+mesh = SubResource("Mesh_15")
 
 [node name="HandRightIndex" type="MeshInstance3D" parent="Viewmodel"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.024, 0.016, 0.03)
 cast_shadow = 0
-mesh = SubResource("Mesh_15")
+mesh = SubResource("Mesh_16")
 
 [node name="HandRightThumb" type="MeshInstance3D" parent="Viewmodel"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.026, 0.01, 0.056)
 cast_shadow = 0
-mesh = SubResource("Mesh_16")
+mesh = SubResource("Mesh_17")
 
 [node name="WristRight" type="MeshInstance3D" parent="Viewmodel"]
 transform = Transform3D(-0.9646, 0.2639, 0, -0.1083, -0.3958, 0.9119, 0.2406, 0.8796, 0.4104, 0.016, -0.049, 0.13)
 cast_shadow = 0
-mesh = SubResource("Mesh_17")
+mesh = SubResource("Mesh_18")
 
 [node name="ArmRight" type="MeshInstance3D" parent="Viewmodel"]
 transform = Transform3D(-0.9542, 0.2992, 0, -0.139, -0.4433, 0.8855, 0.265, 0.845, 0.4645, 0.076, -0.14, 0.3075)
 cast_shadow = 0
-mesh = SubResource("Mesh_18")
+mesh = SubResource("Mesh_19")
 
 [node name="HandLeftPalm" type="MeshInstance3D" parent="Viewmodel"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.04, -0.032, 0.072)
 cast_shadow = 0
-mesh = SubResource("Mesh_19")
+mesh = SubResource("Mesh_20")
 
 [node name="HandLeftFinger0" type="MeshInstance3D" parent="Viewmodel"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.004, -0.018, 0.016)
 cast_shadow = 0
-mesh = SubResource("Mesh_20")
+mesh = SubResource("Mesh_21")
 
 [node name="HandLeftFinger1" type="MeshInstance3D" parent="Viewmodel"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.004, -0.041, 0.016)
 cast_shadow = 0
-mesh = SubResource("Mesh_21")
+mesh = SubResource("Mesh_22")
 
 [node name="HandLeftFinger2" type="MeshInstance3D" parent="Viewmodel"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.004, -0.064, 0.016)
 cast_shadow = 0
-mesh = SubResource("Mesh_22")
+mesh = SubResource("Mesh_23")
 
 [node name="HandLeftThumb" type="MeshInstance3D" parent="Viewmodel"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.03, 0.026, 0.04)
 cast_shadow = 0
-mesh = SubResource("Mesh_23")
+mesh = SubResource("Mesh_24")
 
 [node name="WristLeft" type="MeshInstance3D" parent="Viewmodel"]
 transform = Transform3D(-0.8559, -0.5171, 0, 0.2187, -0.362, 0.9062, -0.4686, 0.7756, 0.4229, -0.06, -0.057, 0.125)
 cast_shadow = 0
-mesh = SubResource("Mesh_24")
+mesh = SubResource("Mesh_25")
 
 [node name="ArmLeft" type="MeshInstance3D" parent="Viewmodel"]
 transform = Transform3D(-0.9101, -0.4144, 0, 0.1643, -0.3609, 0.918, -0.3804, 0.8355, 0.3966, -0.167, -0.149, 0.3325)
 cast_shadow = 0
-mesh = SubResource("Mesh_25")
+mesh = SubResource("Mesh_26")
 
 [node name="Eject" type="Marker3D" parent="Viewmodel"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.03, 0.062, -0.02)

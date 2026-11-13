@@ -170,3 +170,38 @@ func test_soldier_shots_leave_tracers() -> void:
 			break
 	assert_true(fired)
 	assert_signal_emitted(EventBus, "tracer_fired")
+
+
+func test_left_hand_swaps_the_magazine_while_reloading() -> void:
+	for data: WeaponData in PlayerProfile.CATALOG.weapons:
+		var weapon: Weapon = (load(data.scene_path) as PackedScene).instantiate()
+		add_child_autofree(weapon)
+		var view: WeaponViewmodel = weapon.get_node("Viewmodel")
+		var id: String = String(data.id)
+		var palm: Node3D = view.get_node("HandLeftPalm")
+		var arm: Node3D = view.get_node("ArmLeft")
+		var right: Node3D = view.get_node("HandRightPalm")
+		var magazine: Node3D = null
+		for magazine_name: String in WeaponViewmodel.MAGAZINE_NAMES:
+			if magazine == null:
+				magazine = view.get_node_or_null(magazine_name)
+		assert_not_null(magazine, "%s: 탄창(또는 한 발씩 넣는 탄)" % id)
+		var palm_rest: Vector3 = palm.position
+		var arm_rest: Vector3 = arm.position
+		var right_rest: Vector3 = right.position
+		var magazine_rest: Vector3 = magazine.position
+		weapon.set_ammo(0, data.magazine_size)
+		assert_true(weapon.request_reload(), id)
+		# 탄창을 빼 내린 한가운데까지 기다린다.
+		var window: Vector2 = data.viewmodel_reload_swap_window
+		await wait_seconds(data.reload_time_empty * (window.x + window.y) * 0.5)
+		assert_true(weapon.is_reloading, "%s: 아직 재장전 중" % id)
+		assert_lt(palm.position.y, palm_rest.y - data.viewmodel_reload_hand_drop * 0.5, "%s: 왼손이 내려갔다" % id)
+		assert_lt(magazine.position.y, magazine_rest.y - data.viewmodel_reload_hand_drop * 0.5, "%s: 탄창이 손을 따라 내려갔다" % id)
+		assert_almost_eq((arm.position - arm_rest).y, (palm.position - palm_rest).y, 0.001, "%s: 팔이 손과 함께 움직인다" % id)
+		assert_eq(right.position, right_rest, "%s: 오른손은 손잡이에 그대로" % id)
+		weapon.cancel_reload()
+		await wait_seconds(0.5)
+		assert_almost_eq(palm.position, palm_rest, Vector3.ONE * 0.001, "%s: 왼손이 제자리로" % id)
+		assert_almost_eq(magazine.position, magazine_rest, Vector3.ONE * 0.001, "%s: 탄창이 제자리로" % id)
+		weapon.queue_free()

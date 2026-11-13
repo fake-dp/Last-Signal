@@ -221,6 +221,7 @@ def pistol():
     g.box("Frame", (0.028, 0.022, 0.15), (0, 0.03, -0.02), "polymer")
     g.tube("Barrel", 0.007, -0.1, -0.14)
     g.box("Grip", (0.03, 0.11, 0.05), (0, -0.03, 0.055), "polymer", tilt=-14)
+    g.box("Magazine", (0.022, 0.108, 0.034), (0, -0.034, 0.056), tilt=-14)
     g.box("TriggerGuard", (0.008, 0.008, 0.06), (0, 0.0, -0.01), "polymer")
     g.box("EjectPort", (0.004, 0.016, 0.04), (0.0155, 0.062, -0.02), "polymer")
     g.iron_sights(sy, 0.06, -0.12, 0.074)
@@ -255,6 +256,7 @@ def shotgun(file="r12_shotgun.tscn", node="R12Shotgun", data="r12_shotgun"):
     g.box("Grip", (0.034, 0.07, 0.11), (0, 0.0, 0.17), "wood", tilt=-28)
     g.box("Stock", (0.036, 0.08, 0.12), (0, 0.01, 0.24), "wood", tilt=-8)
     g.box("EjectPort", (0.004, 0.022, 0.07), (0.0235, 0.055, -0.02), "polymer")
+    g.tube("Shell", 0.011, 0.03, -0.03, y=0.0, mat="red")
     g.box("Bead", (0.006, sy - 0.063 - 0.028, 0.006), (0, 0.063 + (sy - 0.063 - 0.028) * 0.5, -0.6))
     for side, x in (("Left", -0.009), ("Right", 0.009)):
         g.box(f"RearSight{side}", (0.006, sy - 0.079, 0.012), (x, 0.079 + (sy - 0.079) * 0.5, 0.1))
@@ -272,6 +274,7 @@ def launcher():
     g.box("Grip", (0.032, 0.09, 0.04), (0, -0.04, 0.09), "polymer", tilt=-18)
     g.box("Stock", (0.03, 0.06, 0.15), (0, 0.02, 0.21), "polymer", tilt=-5)
     g.box("StockPad", (0.036, 0.09, 0.016), (0, 0.012, 0.292), "polymer")
+    g.tube("Shell", 0.03, -0.02, -0.12, y=-0.03, mat="olive")
     g.box("Bead", (0.006, sy - 0.084, 0.006), (0, 0.084 + (sy - 0.084) * 0.5, -0.6))
     for side, x in (("Left", -0.009), ("Right", 0.009)):
         g.box(f"RearSight{side}", (0.006, sy - 0.075, 0.012), (x, 0.075 + (sy - 0.075) * 0.5, 0.1))

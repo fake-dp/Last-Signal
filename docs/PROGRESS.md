@@ -4,6 +4,26 @@
 
 ---
 
+## 다듬기 ⑥ — 재장전 손 동작 (2026-11-13)
+
+### 한 일
+- 재장전하면 **왼손이 탄창으로 가서 → 빼 내리고 → 새 탄창을 들고 올라와 꽂고 → 제자리로** 돌아간다. 탄창도 손을 따라 움직인다(`WeaponViewmodel._animate_reload_hand`, 진행도는 `Weapon.reload_progress()`).
+- 산탄총 · 유탄 발사기처럼 한 발씩 넣는 총은 한 발마다 손이 내려갔다가 탄(`Shell`)을 들고 올라온다. 권총은 손잡이 안의 탄창이 빠져나온다. 기관총은 탄통(`AmmoBox`)을 갈아 끼운다.
+- 재장전 중 총이 화면 밖으로 내려가 손이 안 보이던 것을 고쳤다 — 총을 거의 내리지 않고 기울이기만 한다(`viewmodel_reload_drop` 0.16 → 0.02, `viewmodel_reload_tilt` 25 → 18).
+- 수치는 `WeaponData`: `viewmodel_reload_hand_speed`, `viewmodel_reload_hand_drop`, `viewmodel_reload_swap_window`.
+- 확인용 씬 `scenes/dev/reload_preview.tscn`(재장전을 되풀이한다. `weapon_index`로 무기 선택).
+
+### 확인 방법
+- `tools/run_tests.sh` — 275개 통과 (`test_left_hand_swaps_the_magazine_while_reloading`: 8종 모두 재장전 중간에 왼손 · 탄창이 내려가고 끝나면 제자리).
+- 눈으로: `artifacts/reload_sheet.png` (기관단총의 네 순간).
+
+### 솔직한 상태
+- 손 전체가 통째로 움직인다. 손가락이 따로 쥐었다 펴지지는 않는다.
+- 빼낸 탄창을 버리는 동작, 노리쇠를 당기는 동작(오른손)은 없다. 저격총 볼트도 움직이지 않는다.
+- 화면으로 본 것은 기관단총뿐이다. 나머지 7종은 테스트로 움직임만 확인했다 — 권총 · 기관총에서 손이 총을 뚫고 지나가 보일 수 있다.
+
+---
+
 ## 다듬기 ⑤ — 남은 상자 · 총을 쥔 손 (2026-11-12)
 
 ### 한 일

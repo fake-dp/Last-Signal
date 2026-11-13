@@ -45,6 +45,7 @@ var _trigger_fresh: bool = false
 var _wants_aim: bool = false
 var _cooldown: float = 0.0
 var _reload_timer: float = 0.0
+var _reload_duration: float = 0.0
 var _shot_index: int = 0
 var _time_since_shot: float = INF
 var _recoil_target: Vector2 = Vector2.ZERO
@@ -111,6 +112,7 @@ func request_reload() -> bool:
 		return false
 	is_reloading = true
 	_reload_timer = data.reload_time_empty if ammo_in_magazine == 0 else data.reload_time
+	_reload_duration = _reload_timer
 	AudioManager.play_2d(data.reload_sound, AudioManager.BUS_GUNFIRE)
 	reload_started.emit(_reload_timer)
 	return true
@@ -125,6 +127,13 @@ func set_ammo(in_magazine: int, in_reserve: int) -> void:
 	ammo_changed.emit(ammo_in_magazine, reserve_ammo)
 	if was_reloading:
 		reload_finished.emit()
+
+
+## 지금 재장전(한 발씩 넣는 총은 그 한 발)이 얼마나 진행됐는가 (0~1).
+func reload_progress() -> float:
+	if not is_reloading or _reload_duration <= 0.0:
+		return 0.0
+	return clampf(1.0 - _reload_timer / _reload_duration, 0.0, 1.0)
 
 
 ## 진행 중인 재장전을 취소한다(무기 교체).
@@ -320,6 +329,7 @@ func _finish_reload() -> void:
 	ammo_changed.emit(ammo_in_magazine, reserve_ammo)
 	if data.reload_per_round and ammo_in_magazine < data.magazine_size and reserve_ammo > 0:
 		_reload_timer = data.reload_time
+		_reload_duration = _reload_timer
 		return
 	_end_reload()
 

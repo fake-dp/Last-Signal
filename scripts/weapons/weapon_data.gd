@@ -105,6 +105,11 @@ enum Slot { PRIMARY, SECONDARY }
 ## 재장전 중 총을 내리는 거리(m)와 기울기(도).
 @export var viewmodel_reload_drop: float = 0.0
 @export var viewmodel_reload_tilt: float = 0.0
+## 재장전 중 왼손: 탄창으로 옮겨 가는 빠르기(1/초), 탄창을 빼 내리는 거리(m),
+## 재장전 시간 중 탄창을 빼서 다시 꽂는 구간(시작·끝 비율).
+@export var viewmodel_reload_hand_speed: float = 0.0
+@export var viewmodel_reload_hand_drop: float = 0.0
+@export var viewmodel_reload_swap_window: Vector2 = Vector2.ZERO
 ## 질주 중 총을 내리는 자세.
 @export var viewmodel_sprint_offset: Vector3 = Vector3.ZERO
 @export var viewmodel_sprint_tilt: Vector3 = Vector3.ZERO
