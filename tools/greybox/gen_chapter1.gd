@@ -234,6 +234,9 @@ func _hospital() -> void:
 	b.box("Floor2CoverA", Vector3(2, 4.7, -48), Vector3(4, 1.0, 0.6), b.prop())
 	b.box("Floor2CoverB", Vector3(-8, 4.7, -54), Vector3(0.6, 1.0, 4), b.prop())
 	b.ramp("StairB", -21, -14, -58, 4.2, -42, 8.6)
+	# 경사로 옆면을 막는다: 적이 옆의 낮은 턱으로 올라타려다 걸려 서지 않고 아래 끝으로 돌아 들어오게.
+	b.rect("StairBSideWall", -14, -13.6, -58, -42, 4.0, b.wall())
+	b.get("geometry").get_node("StairBSideWall").position.y = 6.2
 	# 옥상 (y 8.6): 계단 구멍(x -22~-13, z -60~-42)만 빼고 덮는다
 	b.ceiling("RoofSouth", -22, 22, -42, 2, 8.2)
 	b.ceiling("RoofNorthEast", -13, 22, -62, -42, 8.2)

@@ -224,3 +224,25 @@ func test_power_restore_turns_on_lights() -> void:
 	subway.begin_stage(2)
 	for light: Light3D in track.phase_lights:
 		assert_true(light.visible, "선로 국면이 시작되면 켜진다")
+
+
+## 1-3: 2층의 적이 경사로를 타고 옥상의 플레이어에게 올라온다(경사로 옆 턱에 걸려 서 있던 문제).
+func test_hospital_enemies_climb_from_the_second_floor_to_the_roof() -> void:
+	var stage: StageController = await _open("1-3")
+	var player: PlayerController = stage.get_node("Player")
+	var roof: PhaseAnchor = stage.get_node("Phases").get_child(3)
+	player.teleport(roof.checkpoint.global_position + Vector3(0.0, 0.05, 0.0))
+	assert_gt(player.global_position.y, 8.0, "플레이어는 옥상에 있다")
+	var runner: PackedScene = load("res://scenes/enemies/infected/runner.tscn")
+	var climbers: Array[Enemy] = []
+	for at: Vector3 in [Vector3(0.0, 4.3, -50.0), Vector3(-8.0, 4.3, -57.0), Vector3(5.0, 4.3, -47.0)]:
+		climbers.append(stage.kit.pool.spawn(runner, at, player))
+	var deadline: int = Time.get_ticks_msec() + 20000
+	var on_roof: int = 0
+	while on_roof < climbers.size() and Time.get_ticks_msec() < deadline:
+		await wait_physics_frames(10)
+		on_roof = 0
+		for enemy: Enemy in climbers:
+			if enemy.global_position.y > 8.0:
+				on_roof += 1
+	assert_eq(on_roof, climbers.size(), "2층에서 출발한 적이 모두 옥상에 올라왔다")
