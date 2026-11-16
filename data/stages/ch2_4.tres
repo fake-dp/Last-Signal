@@ -1,0 +1,92 @@
+[gd_resource type="Resource" script_class="StageData" format=3]
+
+[ext_resource type="Script" path="res://scripts/stage/phase_data.gd" id="1_ry18o"]
+[ext_resource type="Script" path="res://scripts/stage/radio_line.gd" id="2_5wq58"]
+[ext_resource type="Resource" path="res://data/stages/ch2_4_push_waves.tres" id="3_kkccg"]
+[ext_resource type="Resource" path="res://data/stages/ch2_4_escort_waves.tres" id="4_qjqli"]
+[ext_resource type="Resource" path="res://data/stages/ch2_4_hold_waves.tres" id="5_61l4l"]
+[ext_resource type="Script" path="res://scripts/stage/stage_data.gd" id="6_j6sni"]
+
+[sub_resource type="Resource" id="Resource_ry18o"]
+script = ExtResource("2_5wq58")
+speaker = "시그널"
+text = "본선이다. 열차를 우리가 몬다. 화물칸에 뭐가 실렸는지 봐야겠다."
+
+[sub_resource type="Resource" id="Resource_5wq58"]
+script = ExtResource("2_5wq58")
+speaker = "시그널"
+text = "조차장이다. 카스텔의 화물 열차가 본선에 서 있다."
+
+[sub_resource type="Resource" id="Resource_kkccg"]
+script = ExtResource("2_5wq58")
+speaker = "시그널"
+text = "유탄병이 있다. 엄폐물 뒤에 숨어도 포물선으로 넘겨 던진다 — 계속 자리를 옮겨라."
+
+[sub_resource type="Resource" id="Resource_qjqli"]
+script = ExtResource("1_ry18o")
+id = &"push"
+kind = 2
+objective = "화차 사이를 지나 본선까지 가라"
+start_delay = 4.0
+wave_set = ExtResource("3_kkccg")
+loop_waves = true
+radio_on_start = Array[ExtResource("2_5wq58")]([SubResource("Resource_5wq58"), SubResource("Resource_kkccg")])
+radio_on_complete = Array[ExtResource("2_5wq58")]([SubResource("Resource_ry18o")])
+
+[sub_resource type="Resource" id="Resource_61l4l"]
+script = ExtResource("2_5wq58")
+speaker = "시그널"
+text = "분기점 통과. 그런데 앞쪽 신호가 붉다 — 놈들이 선로를 막았다."
+
+[sub_resource type="Resource" id="Resource_j6sni"]
+script = ExtResource("2_5wq58")
+speaker = "시그널"
+text = "시동을 걸었다. 열차 곁에 붙어라. 놈들이 열차를 세우려 들 거다."
+
+[sub_resource type="Resource" id="Resource_bfmii"]
+script = ExtResource("1_ry18o")
+id = &"escort"
+kind = 3
+objective = "열차가 조차장을 빠져나갈 때까지 호위하라"
+start_delay = 10.0
+wave_set = ExtResource("4_qjqli")
+loop_waves = true
+escort_target_ratio = 0.4
+radio_on_start = Array[ExtResource("2_5wq58")]([SubResource("Resource_j6sni")])
+radio_on_complete = Array[ExtResource("2_5wq58")]([SubResource("Resource_61l4l")])
+
+[sub_resource type="Resource" id="Resource_hb4sf"]
+script = ExtResource("2_5wq58")
+speaker = "시그널"
+text = "선로가 열렸다. 화물칸은… 비어 있었다. 미끼였어. 하지만 운행표에 목적지가 있다 — 전진기지."
+
+[sub_resource type="Resource" id="Resource_m4ajm"]
+script = ExtResource("2_5wq58")
+speaker = "시그널"
+text = "전철기를 원격으로 돌리는 중이다. 그동안 열차 주변을 지켜라."
+
+[sub_resource type="Resource" id="Resource_dndcs"]
+script = ExtResource("1_ry18o")
+id = &"hold"
+objective = "선로가 열릴 때까지 열차를 지켜라"
+start_delay = 12.0
+wave_set = ExtResource("5_61l4l")
+radio_on_start = Array[ExtResource("2_5wq58")]([SubResource("Resource_m4ajm")])
+radio_on_complete = Array[ExtResource("2_5wq58")]([SubResource("Resource_hb4sf")])
+
+[resource]
+script = ExtResource("6_j6sni")
+id = "2-4"
+chapter = 2
+title = "화물 조차장"
+location = "베일 분기역"
+briefing = "카스텔 대령은 조차장에서 화물 열차로 무언가를 옮기고 있다. 열차를 빼앗으면 그의 다음 행선지를 알 수 있다.
+
+화차 사이를 뚫고 본선의 열차를 확보한 뒤, 조차장을 빠져나갈 때까지 지켜라.
+
+새 위협: 유탄병 — 엄폐물 너머로 유탄을 던진다. 한자리에 머물지 마라."
+phases = Array[ExtResource("1_ry18o")]([SubResource("Resource_qjqli"), SubResource("Resource_bfmii"), SubResource("Resource_dndcs")])
+scene_path = "res://scenes/stages/ch2_4/ch2_4.tscn"
+clear_credits = 850
+clear_parts = 6
+parts_per_pickup = 1

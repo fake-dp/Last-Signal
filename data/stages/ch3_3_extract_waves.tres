@@ -1,0 +1,50 @@
+[gd_resource type="Resource" script_class="WaveSetData" format=3]
+
+[ext_resource type="Script" path="res://scripts/stage/wave_set_data.gd" id="1_w10od"]
+[ext_resource type="Script" path="res://scripts/stage/wave_data.gd" id="2_13qeq"]
+[ext_resource type="Script" path="res://scripts/stage/wave_entry.gd" id="3_2bkmm"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/creatures/hound.tscn" id="4_sg0vd"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/creatures/spitter.tscn" id="5_nysq4"]
+
+[sub_resource type="Resource" id="Resource_w10od"]
+script = ExtResource("3_2bkmm")
+enemy_scene = ExtResource("4_sg0vd")
+count = 6
+spawn_interval = 1.0
+
+[sub_resource type="Resource" id="Resource_13qeq"]
+script = ExtResource("3_2bkmm")
+enemy_scene = ExtResource("5_nysq4")
+count = 2
+start_delay = 3.0
+spawn_interval = 4.0
+
+[sub_resource type="Resource" id="Resource_2bkmm"]
+script = ExtResource("2_13qeq")
+entries = Array[ExtResource("3_2bkmm")]([SubResource("Resource_w10od"), SubResource("Resource_13qeq")])
+
+[sub_resource type="Resource" id="Resource_sg0vd"]
+script = ExtResource("3_2bkmm")
+enemy_scene = ExtResource("4_sg0vd")
+count = 8
+spawn_interval = 0.9
+
+[sub_resource type="Resource" id="Resource_nysq4"]
+script = ExtResource("3_2bkmm")
+enemy_scene = ExtResource("5_nysq4")
+count = 3
+start_delay = 4.0
+spawn_interval = 3.0
+
+[sub_resource type="Resource" id="Resource_w0sug"]
+script = ExtResource("2_13qeq")
+entries = Array[ExtResource("3_2bkmm")]([SubResource("Resource_sg0vd"), SubResource("Resource_nysq4")])
+
+[resource]
+script = ExtResource("1_w10od")
+waves = Array[ExtResource("2_13qeq")]([SubResource("Resource_2bkmm"), SubResource("Resource_w0sug")])
+first_wave_delay = 3.0
+intermission = 8.0
+max_active_enemies = 14
+min_spawn_distance = 12.0
+spawn_retry_interval = 0.5

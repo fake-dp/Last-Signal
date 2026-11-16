@@ -1,0 +1,50 @@
+[gd_resource type="Resource" script_class="WaveSetData" format=3]
+
+[ext_resource type="Script" path="res://scripts/stage/wave_set_data.gd" id="1_chptt"]
+[ext_resource type="Script" path="res://scripts/stage/wave_data.gd" id="2_v6l12"]
+[ext_resource type="Script" path="res://scripts/stage/wave_entry.gd" id="3_ut5cl"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/soldiers/rifleman.tscn" id="4_v7pp8"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/soldiers/shotgunner.tscn" id="5_sjjm5"]
+
+[sub_resource type="Resource" id="Resource_chptt"]
+script = ExtResource("3_ut5cl")
+enemy_scene = ExtResource("4_v7pp8")
+count = 3
+spawn_interval = 2.5
+
+[sub_resource type="Resource" id="Resource_v6l12"]
+script = ExtResource("3_ut5cl")
+enemy_scene = ExtResource("5_sjjm5")
+count = 2
+start_delay = 3.0
+spawn_interval = 3.0
+
+[sub_resource type="Resource" id="Resource_ut5cl"]
+script = ExtResource("2_v6l12")
+entries = Array[ExtResource("3_ut5cl")]([SubResource("Resource_chptt"), SubResource("Resource_v6l12")])
+
+[sub_resource type="Resource" id="Resource_v7pp8"]
+script = ExtResource("3_ut5cl")
+enemy_scene = ExtResource("4_v7pp8")
+count = 4
+spawn_interval = 2.5
+
+[sub_resource type="Resource" id="Resource_sjjm5"]
+script = ExtResource("3_ut5cl")
+enemy_scene = ExtResource("5_sjjm5")
+count = 1
+start_delay = 4.0
+spawn_interval = 1.0
+
+[sub_resource type="Resource" id="Resource_ckj4s"]
+script = ExtResource("2_v6l12")
+entries = Array[ExtResource("3_ut5cl")]([SubResource("Resource_v7pp8"), SubResource("Resource_sjjm5")])
+
+[resource]
+script = ExtResource("1_chptt")
+waves = Array[ExtResource("2_v6l12")]([SubResource("Resource_ut5cl"), SubResource("Resource_ckj4s")])
+first_wave_delay = 3.0
+intermission = 10.0
+max_active_enemies = 8
+min_spawn_distance = 18.0
+spawn_retry_interval = 0.5

@@ -1,0 +1,58 @@
+[gd_resource type="Resource" script_class="WaveSetData" format=3]
+
+[ext_resource type="Script" path="res://scripts/stage/wave_set_data.gd" id="1_sitwe"]
+[ext_resource type="Script" path="res://scripts/stage/wave_data.gd" id="2_5m4qj"]
+[ext_resource type="Script" path="res://scripts/stage/wave_entry.gd" id="3_sasjw"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/infected/walker.tscn" id="4_0qwnf"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/infected/runner.tscn" id="5_8p5n6"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/infected/bloater.tscn" id="6_46t6r"]
+
+[sub_resource type="Resource" id="Resource_sitwe"]
+script = ExtResource("3_sasjw")
+enemy_scene = ExtResource("4_0qwnf")
+count = 5
+spawn_interval = 2.0
+
+[sub_resource type="Resource" id="Resource_5m4qj"]
+script = ExtResource("3_sasjw")
+enemy_scene = ExtResource("5_8p5n6")
+count = 3
+start_delay = 3.0
+spawn_interval = 2.0
+
+[sub_resource type="Resource" id="Resource_sasjw"]
+script = ExtResource("2_5m4qj")
+entries = Array[ExtResource("3_sasjw")]([SubResource("Resource_sitwe"), SubResource("Resource_5m4qj")])
+
+[sub_resource type="Resource" id="Resource_0qwnf"]
+script = ExtResource("3_sasjw")
+enemy_scene = ExtResource("4_0qwnf")
+count = 4
+spawn_interval = 2.0
+
+[sub_resource type="Resource" id="Resource_8p5n6"]
+script = ExtResource("3_sasjw")
+enemy_scene = ExtResource("5_8p5n6")
+count = 4
+start_delay = 2.0
+spawn_interval = 1.8
+
+[sub_resource type="Resource" id="Resource_46t6r"]
+script = ExtResource("3_sasjw")
+enemy_scene = ExtResource("6_46t6r")
+count = 1
+start_delay = 6.0
+spawn_interval = 1.0
+
+[sub_resource type="Resource" id="Resource_lbccu"]
+script = ExtResource("2_5m4qj")
+entries = Array[ExtResource("3_sasjw")]([SubResource("Resource_0qwnf"), SubResource("Resource_8p5n6"), SubResource("Resource_46t6r")])
+
+[resource]
+script = ExtResource("1_sitwe")
+waves = Array[ExtResource("2_5m4qj")]([SubResource("Resource_sasjw"), SubResource("Resource_lbccu")])
+first_wave_delay = 3.0
+intermission = 7.0
+max_active_enemies = 12
+min_spawn_distance = 14.0
+spawn_retry_interval = 0.5

@@ -1,0 +1,47 @@
+[gd_resource type="Resource" script_class="CreatureData" format=3]
+
+[ext_resource type="Script" path="res://scripts/ai/creatures/creature_data.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/creatures/hound.tscn" id="2"]
+[ext_resource type="Resource" path="res://data/enemies/hazard_hive_acid.tres" id="3"]
+
+[resource]
+script = ExtResource("1")
+id = &"hive"
+display_name = "하이브"
+sound_set = &"creature"
+credit_reward = 60
+max_health = 700.0
+color = Color(0.3, 0.2, 0.22, 1)
+accent_color = Color(0.42, 0.24, 0.2, 1)
+move_speed = 0.0
+acceleration = 0.0
+turn_speed = 0.0
+repath_interval = 1.0
+brood_scene = ExtResource("2")
+brood_count = 2
+brood_interval = 9.0
+brood_windup = 1.5
+brood_max_alive = 6
+brood_radius = 30.0
+swell_scale = 1.18
+explodes_on_death = true
+explosion_radius = 4.0
+explosion_damage = 25.0
+explosion_edge_damage = 8.0
+hazard = ExtResource("3")
+stagger_damage = 100000.0
+stagger_time = 0.0
+detect_time = 0.0
+fall_time = 0.5
+corpse_time = 3.0
+far_distance = 25.0
+far_repath_multiplier = 3.0
+sight_range = 14.0
+sight_angle = 100.0
+detect_close_multiplier = 5.0
+detect_decay = 0.5
+sight_crouch_multiplier = 0.6
+stagger_immunity = 1.2
+flash_time = 0.15
+fade_time = 0.6
+hit_color = Color(1, 0.45, 0.1, 1)

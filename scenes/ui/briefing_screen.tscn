@@ -1,0 +1,135 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/briefing_screen.gd" id="1_script"]
+[ext_resource type="FontFile" path="res://assets/fonts/Pretendard-Regular.ttf" id="2_font"]
+[ext_resource type="FontFile" path="res://assets/fonts/Pretendard-SemiBold.ttf" id="3_bold"]
+
+[sub_resource type="Theme" id="Theme_screen"]
+default_font = ExtResource("2_font")
+default_font_size = 22
+Label/colors/font_color = Color(0.92, 0.94, 0.94, 1)
+
+[node name="BriefingScreen" type="CanvasLayer"]
+layer = 10
+script = ExtResource("1_script")
+
+[node name="Root" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = SubResource("Theme_screen")
+
+[node name="Background" type="ColorRect" parent="Root"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.05, 0.06, 0.07, 0.96)
+
+[node name="Columns" type="HBoxContainer" parent="Root"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 140.0
+offset_top = 130.0
+offset_right = -140.0
+offset_bottom = -170.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 90
+
+[node name="Left" type="VBoxContainer" parent="Root/Columns"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 1.4
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="Caption" type="Label" parent="Root/Columns/Left"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.92, 0.94, 0.94, 0.65)
+theme_override_font_sizes/font_size = 18
+text = "작전 브리핑"
+
+[node name="StageNumber" type="Label" parent="Root/Columns/Left"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_bold")
+theme_override_font_sizes/font_size = 30
+theme_override_colors/font_color = Color(1, 0.45, 0.1, 1)
+
+[node name="StageTitle" type="Label" parent="Root/Columns/Left"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_bold")
+theme_override_font_sizes/font_size = 64
+
+[node name="StageLocation" type="Label" parent="Root/Columns/Left"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.92, 0.94, 0.94, 0.65)
+theme_override_font_sizes/font_size = 24
+
+[node name="Rule" type="ColorRect" parent="Root/Columns/Left"]
+custom_minimum_size = Vector2(0, 1)
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.92, 0.94, 0.94, 0.35)
+
+[node name="BriefingBody" type="Label" parent="Root/Columns/Left"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+autowrap_mode = 3
+theme_override_constants/line_spacing = 10
+
+[node name="Right" type="VBoxContainer" parent="Root/Columns"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_constants/separation = 16
+
+[node name="ObjectiveCaption" type="Label" parent="Root/Columns/Right"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.92, 0.94, 0.94, 0.65)
+theme_override_font_sizes/font_size = 18
+text = "작전 목표"
+
+[node name="Rule" type="ColorRect" parent="Root/Columns/Right"]
+custom_minimum_size = Vector2(0, 1)
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.92, 0.94, 0.94, 0.35)
+
+[node name="ObjectiveList" type="Label" parent="Root/Columns/Right"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+autowrap_mode = 3
+theme_override_constants/line_spacing = 14
+
+[node name="Hint" type="Label" parent="Root"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -540.0
+offset_top = -110.0
+offset_right = -140.0
+offset_bottom = -76.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.92, 0.94, 0.94, 0.65)
+text = "Enter  작전 시작"
+horizontal_alignment = 2

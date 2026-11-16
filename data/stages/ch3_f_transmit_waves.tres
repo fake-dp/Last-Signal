@@ -1,0 +1,83 @@
+[gd_resource type="Resource" script_class="WaveSetData" format=3]
+
+[ext_resource type="Script" path="res://scripts/stage/wave_set_data.gd" id="1_kecmp"]
+[ext_resource type="Script" path="res://scripts/stage/wave_data.gd" id="2_bhjca"]
+[ext_resource type="Script" path="res://scripts/stage/wave_entry.gd" id="3_l8tpd"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/creatures/hound.tscn" id="4_ox0pq"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/creatures/spitter.tscn" id="5_ub630"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/creatures/stalker.tscn" id="6_bt66p"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/creatures/breacher.tscn" id="7_cdfre"]
+
+[sub_resource type="Resource" id="Resource_kecmp"]
+script = ExtResource("3_l8tpd")
+enemy_scene = ExtResource("4_ox0pq")
+count = 8
+spawn_interval = 0.8
+
+[sub_resource type="Resource" id="Resource_bhjca"]
+script = ExtResource("3_l8tpd")
+enemy_scene = ExtResource("5_ub630")
+count = 2
+start_delay = 3.0
+spawn_interval = 4.0
+
+[sub_resource type="Resource" id="Resource_l8tpd"]
+script = ExtResource("2_bhjca")
+entries = Array[ExtResource("3_l8tpd")]([SubResource("Resource_kecmp"), SubResource("Resource_bhjca")])
+
+[sub_resource type="Resource" id="Resource_ox0pq"]
+script = ExtResource("3_l8tpd")
+enemy_scene = ExtResource("6_bt66p")
+count = 3
+spawn_interval = 3.0
+
+[sub_resource type="Resource" id="Resource_ub630"]
+script = ExtResource("3_l8tpd")
+enemy_scene = ExtResource("4_ox0pq")
+count = 8
+start_delay = 2.0
+spawn_interval = 0.8
+
+[sub_resource type="Resource" id="Resource_bt66p"]
+script = ExtResource("3_l8tpd")
+enemy_scene = ExtResource("7_cdfre")
+count = 1
+start_delay = 6.0
+spawn_interval = 1.0
+
+[sub_resource type="Resource" id="Resource_cdfre"]
+script = ExtResource("2_bhjca")
+entries = Array[ExtResource("3_l8tpd")]([SubResource("Resource_ox0pq"), SubResource("Resource_ub630"), SubResource("Resource_bt66p")])
+
+[sub_resource type="Resource" id="Resource_6rpiw"]
+script = ExtResource("3_l8tpd")
+enemy_scene = ExtResource("4_ox0pq")
+count = 10
+spawn_interval = 0.7
+
+[sub_resource type="Resource" id="Resource_l4jpa"]
+script = ExtResource("3_l8tpd")
+enemy_scene = ExtResource("5_ub630")
+count = 3
+start_delay = 3.0
+spawn_interval = 3.0
+
+[sub_resource type="Resource" id="Resource_3y7el"]
+script = ExtResource("3_l8tpd")
+enemy_scene = ExtResource("6_bt66p")
+count = 2
+start_delay = 6.0
+spawn_interval = 3.0
+
+[sub_resource type="Resource" id="Resource_ffelx"]
+script = ExtResource("2_bhjca")
+entries = Array[ExtResource("3_l8tpd")]([SubResource("Resource_6rpiw"), SubResource("Resource_l4jpa"), SubResource("Resource_3y7el")])
+
+[resource]
+script = ExtResource("1_kecmp")
+waves = Array[ExtResource("2_bhjca")]([SubResource("Resource_l8tpd"), SubResource("Resource_cdfre"), SubResource("Resource_ffelx")])
+first_wave_delay = 4.0
+intermission = 8.0
+max_active_enemies = 16
+min_spawn_distance = 10.0
+spawn_retry_interval = 0.5

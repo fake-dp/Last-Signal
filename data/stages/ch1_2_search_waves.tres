@@ -1,0 +1,51 @@
+[gd_resource type="Resource" script_class="WaveSetData" format=3]
+
+[ext_resource type="Script" path="res://scripts/stage/wave_set_data.gd" id="1_kudmt"]
+[ext_resource type="Script" path="res://scripts/stage/wave_data.gd" id="2_kbdb3"]
+[ext_resource type="Script" path="res://scripts/stage/wave_entry.gd" id="3_6x4fx"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/infected/walker.tscn" id="4_1myq6"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/infected/bloater.tscn" id="5_l1oub"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/infected/runner.tscn" id="6_krkbj"]
+
+[sub_resource type="Resource" id="Resource_kudmt"]
+script = ExtResource("3_6x4fx")
+enemy_scene = ExtResource("4_1myq6")
+count = 4
+spawn_interval = 3.0
+
+[sub_resource type="Resource" id="Resource_kbdb3"]
+script = ExtResource("3_6x4fx")
+enemy_scene = ExtResource("5_l1oub")
+count = 2
+start_delay = 5.0
+spawn_interval = 4.0
+
+[sub_resource type="Resource" id="Resource_6x4fx"]
+script = ExtResource("2_kbdb3")
+entries = Array[ExtResource("3_6x4fx")]([SubResource("Resource_kudmt"), SubResource("Resource_kbdb3")])
+
+[sub_resource type="Resource" id="Resource_1myq6"]
+script = ExtResource("3_6x4fx")
+enemy_scene = ExtResource("6_krkbj")
+count = 3
+spawn_interval = 2.0
+
+[sub_resource type="Resource" id="Resource_l1oub"]
+script = ExtResource("3_6x4fx")
+enemy_scene = ExtResource("4_1myq6")
+count = 3
+start_delay = 2.0
+spawn_interval = 3.0
+
+[sub_resource type="Resource" id="Resource_krkbj"]
+script = ExtResource("2_kbdb3")
+entries = Array[ExtResource("3_6x4fx")]([SubResource("Resource_1myq6"), SubResource("Resource_l1oub")])
+
+[resource]
+script = ExtResource("1_kudmt")
+waves = Array[ExtResource("2_kbdb3")]([SubResource("Resource_6x4fx"), SubResource("Resource_krkbj")])
+first_wave_delay = 8.0
+intermission = 10.0
+max_active_enemies = 10
+min_spawn_distance = 14.0
+spawn_retry_interval = 0.5

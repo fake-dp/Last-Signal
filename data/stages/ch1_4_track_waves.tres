@@ -1,0 +1,59 @@
+[gd_resource type="Resource" script_class="WaveSetData" format=3]
+
+[ext_resource type="Script" path="res://scripts/stage/wave_set_data.gd" id="1_mskul"]
+[ext_resource type="Script" path="res://scripts/stage/wave_data.gd" id="2_77csu"]
+[ext_resource type="Script" path="res://scripts/stage/wave_entry.gd" id="3_mslci"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/infected/crawler.tscn" id="4_5hl7o"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/infected/runner.tscn" id="5_ooh8m"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/infected/walker.tscn" id="6_ctgf0"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/infected/bloater.tscn" id="7_rs8ep"]
+
+[sub_resource type="Resource" id="Resource_mskul"]
+script = ExtResource("3_mslci")
+enemy_scene = ExtResource("4_5hl7o")
+count = 5
+spawn_interval = 2.0
+
+[sub_resource type="Resource" id="Resource_77csu"]
+script = ExtResource("3_mslci")
+enemy_scene = ExtResource("5_ooh8m")
+count = 3
+start_delay = 2.0
+spawn_interval = 2.0
+
+[sub_resource type="Resource" id="Resource_mslci"]
+script = ExtResource("2_77csu")
+entries = Array[ExtResource("3_mslci")]([SubResource("Resource_mskul"), SubResource("Resource_77csu")])
+
+[sub_resource type="Resource" id="Resource_5hl7o"]
+script = ExtResource("3_mslci")
+enemy_scene = ExtResource("6_ctgf0")
+count = 4
+spawn_interval = 2.0
+
+[sub_resource type="Resource" id="Resource_ooh8m"]
+script = ExtResource("3_mslci")
+enemy_scene = ExtResource("4_5hl7o")
+count = 4
+start_delay = 2.0
+spawn_interval = 2.0
+
+[sub_resource type="Resource" id="Resource_ctgf0"]
+script = ExtResource("3_mslci")
+enemy_scene = ExtResource("7_rs8ep")
+count = 1
+start_delay = 5.0
+spawn_interval = 1.0
+
+[sub_resource type="Resource" id="Resource_rs8ep"]
+script = ExtResource("2_77csu")
+entries = Array[ExtResource("3_mslci")]([SubResource("Resource_5hl7o"), SubResource("Resource_ooh8m"), SubResource("Resource_ctgf0")])
+
+[resource]
+script = ExtResource("1_mskul")
+waves = Array[ExtResource("2_77csu")]([SubResource("Resource_mslci"), SubResource("Resource_rs8ep")])
+first_wave_delay = 2.0
+intermission = 7.0
+max_active_enemies = 12
+min_spawn_distance = 9.0
+spawn_retry_interval = 0.5

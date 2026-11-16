@@ -1,0 +1,63 @@
+[gd_resource type="Resource" script_class="StageData" format=3]
+
+[ext_resource type="Script" path="res://scripts/stage/phase_data.gd" id="1_khyp6"]
+[ext_resource type="Script" path="res://scripts/stage/radio_line.gd" id="2_h10bw"]
+[ext_resource type="Resource" path="res://data/stages/ch1_b_boss_waves.tres" id="3_echwc"]
+[ext_resource type="Script" path="res://scripts/stage/stage_data.gd" id="4_yiedo"]
+
+[sub_resource type="Resource" id="Resource_khyp6"]
+script = ExtResource("2_h10bw")
+speaker = "시그널"
+text = "쓰러졌다. 수문이 열린다. …에코, 이제 도시 밖이다. 놈들이 널 찾으러 올 거다. 증거를 가진 사람은 너뿐이니까."
+
+[sub_resource type="Resource" id="Resource_h10bw"]
+script = ExtResource("2_h10bw")
+speaker = "시그널"
+text = "화가 났군. 돌진한다 — 직선으로만 온다, 옆으로 피해라!"
+
+[sub_resource type="Resource" id="Resource_echwc"]
+script = ExtResource("2_h10bw")
+speaker = "시그널"
+text = "수문 앞을 막고 있는 저게 보이나. 헬릭스의 '시료' 중 하나다."
+
+[sub_resource type="Resource" id="Resource_yiedo"]
+script = ExtResource("2_h10bw")
+speaker = "시그널"
+text = "정면은 총알이 안 박힌다. 등에 붙은 종양을 노려라 — 휘두른 뒤나 돌진한 뒤에 등을 보인다."
+
+[sub_resource type="Resource" id="Resource_2ec0h"]
+script = ExtResource("2_h10bw")
+speaker = "시그널"
+text = "돌진은 기둥으로 유도해라. 부딪히면 한동안 못 움직인다."
+
+[sub_resource type="Resource" id="Resource_awmpv"]
+script = ExtResource("1_khyp6")
+id = &"boss"
+kind = 6
+objective = "브루트를 쓰러뜨려라"
+start_delay = 8.0
+wave_set = ExtResource("3_echwc")
+loop_waves = true
+radio_on_start = Array[ExtResource("2_h10bw")]([SubResource("Resource_echwc"), SubResource("Resource_yiedo"), SubResource("Resource_2ec0h")])
+radio_on_event = Array[ExtResource("2_h10bw")]([SubResource("Resource_h10bw")])
+radio_on_complete = Array[ExtResource("2_h10bw")]([SubResource("Resource_khyp6")])
+
+[resource]
+script = ExtResource("4_yiedo")
+id = "1-B"
+title = "브루트"
+location = "노스게이트 항 수문"
+briefing = "보트가 항구를 빠져나가는 유일한 수로를 거대한 변이체가 막고 있다.
+
+브루트: 정면은 거의 피해를 받지 않는다. 등의 종양이 약점이다.
+· 휘두른 뒤 잠시 등을 드러낸다
+· 체력이 줄면 돌진한다 — 기둥에 부딪히게 하면 오래 기절한다
+· 마지막에는 빨라지고 감염자를 불러들인다
+
+보급 상자는 감염자 무리를 처리할 때마다 다시 열린다."
+phases = Array[ExtResource("1_khyp6")]([SubResource("Resource_awmpv")])
+scene_path = "res://scenes/stages/ch1_b/ch1_b.tscn"
+unlocks_chapter = 2
+clear_credits = 800
+clear_parts = 8
+parts_per_pickup = 1

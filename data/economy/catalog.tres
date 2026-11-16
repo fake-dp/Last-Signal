@@ -1,0 +1,60 @@
+[gd_resource type="Resource" script_class="ArmoryCatalog" format=3]
+
+[ext_resource type="Script" path="res://scripts/economy/armory_catalog.gd" id="1"]
+[ext_resource type="Resource" path="res://data/weapons/k7_pistol.tres" id="w1"]
+[ext_resource type="Resource" path="res://data/weapons/vs5_smg.tres" id="w2"]
+[ext_resource type="Resource" path="res://data/weapons/r12_shotgun.tres" id="w3"]
+[ext_resource type="Resource" path="res://data/weapons/vk4_rifle.tres" id="w4"]
+[ext_resource type="Resource" path="res://data/weapons/dr7_dmr.tres" id="w5"]
+[ext_resource type="Resource" path="res://data/weapons/sv9_sniper.tres" id="w6"]
+[ext_resource type="Resource" path="res://data/weapons/lm6_lmg.tres" id="w7"]
+[ext_resource type="Resource" path="res://data/weapons/gl3_launcher.tres" id="w8"]
+[ext_resource type="Resource" path="res://data/perks/fast_reload.tres" id="p_fast_reload"]
+[ext_resource type="Resource" path="res://data/perks/vitality.tres" id="p_vitality"]
+[ext_resource type="Resource" path="res://data/perks/scavenger.tres" id="p_scavenger"]
+[ext_resource type="Resource" path="res://data/perks/plate_carrier.tres" id="p_plate_carrier"]
+[ext_resource type="Resource" path="res://data/perks/sprinter.tres" id="p_sprinter"]
+[ext_resource type="Resource" path="res://data/perks/grenadier.tres" id="p_grenadier"]
+[ext_resource type="Resource" path="res://data/throwables/frag_grenade.tres" id="t1"]
+[ext_resource type="Resource" path="res://data/throwables/firebomb.tres" id="t2"]
+[ext_resource type="Resource" path="res://data/economy/upgrades.tres" id="up"]
+[ext_resource type="Resource" path="res://data/story/stage_extras.tres" id="ex"]
+[ext_resource type="Resource" path="res://data/stages/ch1_1.tres" id="s1"]
+[ext_resource type="Resource" path="res://data/stages/ch1_2.tres" id="s2"]
+[ext_resource type="Resource" path="res://data/stages/ch1_3.tres" id="s3"]
+[ext_resource type="Resource" path="res://data/stages/ch1_4.tres" id="s4"]
+[ext_resource type="Resource" path="res://data/stages/ch1_5.tres" id="s5"]
+[ext_resource type="Resource" path="res://data/stages/ch1_b.tres" id="s6"]
+[ext_resource type="Resource" path="res://data/stages/ch2_1.tres" id="s7"]
+[ext_resource type="Resource" path="res://data/stages/ch2_2.tres" id="s8"]
+[ext_resource type="Resource" path="res://data/stages/ch2_3.tres" id="s9"]
+[ext_resource type="Resource" path="res://data/stages/ch2_4.tres" id="s10"]
+[ext_resource type="Resource" path="res://data/stages/ch2_5.tres" id="s11"]
+[ext_resource type="Resource" path="res://data/stages/ch2_b.tres" id="s12"]
+[ext_resource type="Resource" path="res://data/stages/ch3_1.tres" id="s13"]
+[ext_resource type="Resource" path="res://data/stages/ch3_2.tres" id="s14"]
+[ext_resource type="Resource" path="res://data/stages/ch3_3.tres" id="s15"]
+[ext_resource type="Resource" path="res://data/stages/ch3_4.tres" id="s16"]
+[ext_resource type="Resource" path="res://data/stages/ch3_5.tres" id="s17"]
+[ext_resource type="Resource" path="res://data/stages/ch3_f.tres" id="s18"]
+[ext_resource type="Script" path="res://scripts/weapons/weapon_data.gd" id="s_w"]
+[ext_resource type="Script" path="res://scripts/economy/perk_data.gd" id="s_p"]
+[ext_resource type="Script" path="res://scripts/economy/throwable_data.gd" id="s_t"]
+[ext_resource type="Script" path="res://scripts/stage/stage_data.gd" id="s_s"]
+
+[resource]
+script = ExtResource("1")
+weapons = Array[ExtResource("s_w")]([ExtResource("w1"), ExtResource("w2"), ExtResource("w3"), ExtResource("w4"), ExtResource("w5"), ExtResource("w6"), ExtResource("w7"), ExtResource("w8")])
+perks = Array[ExtResource("s_p")]([ExtResource("p_fast_reload"), ExtResource("p_vitality"), ExtResource("p_scavenger"), ExtResource("p_plate_carrier"), ExtResource("p_sprinter"), ExtResource("p_grenadier")])
+throwables = Array[ExtResource("s_t")]([ExtResource("t1"), ExtResource("t2")])
+upgrade_rules = ExtResource("up")
+stages = Array[ExtResource("s_s")]([ExtResource("s1"), ExtResource("s2"), ExtResource("s3"), ExtResource("s4"), ExtResource("s5"), ExtResource("s6"), ExtResource("s7"), ExtResource("s8"), ExtResource("s9"), ExtResource("s10"), ExtResource("s11"), ExtResource("s12"), ExtResource("s13"), ExtResource("s14"), ExtResource("s15"), ExtResource("s16"), ExtResource("s17"), ExtResource("s18")])
+extra_set = ExtResource("ex")
+credits_per_collectible = 60
+parts_per_star = 1
+starting_credits = 0
+starting_parts = 0
+starting_primary = &"vs5_smg"
+starting_secondary = &"k7_pistol"
+perk_slots_per_chapter = 1
+max_perk_slots = 3

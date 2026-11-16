@@ -1,0 +1,55 @@
+[gd_resource type="Resource" script_class="StageData" format=3]
+
+[ext_resource type="Script" path="res://scripts/stage/phase_data.gd" id="1_wox71"]
+[ext_resource type="Script" path="res://scripts/stage/radio_line.gd" id="2_5foyv"]
+[ext_resource type="Resource" path="res://data/stages/phase_sandbox_escort_waves.tres" id="3_ra6ml"]
+[ext_resource type="Resource" path="res://data/stages/phase_sandbox_stealth_waves.tres" id="4_78t27"]
+[ext_resource type="Script" path="res://scripts/stage/stage_data.gd" id="5_csyr7"]
+
+[sub_resource type="Resource" id="Resource_e4f6o"]
+script = ExtResource("2_5foyv")
+speaker = "시그널"
+text = "생존자는 네가 곁에 있고 주변이 조용할 때만 움직인다. 앞길을 정리해라."
+
+[sub_resource type="Resource" id="Resource_2rbln"]
+script = ExtResource("1_wox71")
+id = &"escort"
+kind = 3
+objective = "생존자를 문까지 호위하라"
+start_delay = 2.0
+wave_set = ExtResource("3_ra6ml")
+loop_waves = true
+escort_target_ratio = 0.5
+radio_on_start = Array[ExtResource("2_5foyv")]([SubResource("Resource_e4f6o")])
+
+[sub_resource type="Resource" id="Resource_fg3tm"]
+script = ExtResource("2_5foyv")
+speaker = "시그널"
+text = "들켰다. 증원이 온다 — 뚫고 나가라."
+
+[sub_resource type="Resource" id="Resource_lathh"]
+script = ExtResource("2_5foyv")
+speaker = "시그널"
+text = "앞쪽 놈들은 아직 널 못 봤다. 앉아서, 등 뒤로 돌아가라. 총을 쏘면 전부 듣는다."
+
+[sub_resource type="Resource" id="Resource_nahlo"]
+script = ExtResource("1_wox71")
+id = &"stealth"
+kind = 4
+objective = "들키지 않고 북쪽 끝까지 가라"
+start_delay = 3.0
+wave_set = ExtResource("4_78t27")
+radio_on_start = Array[ExtResource("2_5foyv")]([SubResource("Resource_lathh")])
+radio_on_event = Array[ExtResource("2_5foyv")]([SubResource("Resource_fg3tm")])
+
+[resource]
+script = ExtResource("5_csyr7")
+id = "T-1"
+chapter = 0
+title = "호위 · 잠입 훈련"
+location = "그레이박스 훈련장"
+briefing = "1-1에는 나오지 않는 두 국면을 시험한다.
+
+호위: 생존자가 문에 닿을 때까지 지킨다. 생존자가 죽으면 국면을 다시 한다.
+잠입: 보초의 시야(정면 100도, 14m)를 피해 북쪽 끝까지 간다. 들키면 증원이 오지만 실패는 아니다."
+phases = Array[ExtResource("1_wox71")]([SubResource("Resource_2rbln"), SubResource("Resource_nahlo")])

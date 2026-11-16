@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="WaveSetData" format=3]
+
+[ext_resource type="Script" path="res://scripts/stage/wave_set_data.gd" id="1_uv0xt"]
+[ext_resource type="Script" path="res://scripts/stage/wave_data.gd" id="2_1bd0w"]
+[ext_resource type="Script" path="res://scripts/stage/wave_entry.gd" id="3_2t85b"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/infected/runner.tscn" id="4_n03bq"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/infected/walker.tscn" id="5_x4wyq"]
+
+[sub_resource type="Resource" id="Resource_hb5qh"]
+script = ExtResource("3_2t85b")
+enemy_scene = ExtResource("4_n03bq")
+count = 4
+spawn_interval = 1.5
+
+[sub_resource type="Resource" id="Resource_elmhj"]
+script = ExtResource("3_2t85b")
+enemy_scene = ExtResource("5_x4wyq")
+count = 4
+start_delay = 2.0
+spawn_interval = 2.0
+
+[sub_resource type="Resource" id="Resource_jfidd"]
+script = ExtResource("2_1bd0w")
+entries = Array[ExtResource("3_2t85b")]([SubResource("Resource_hb5qh"), SubResource("Resource_elmhj")])
+
+[resource]
+script = ExtResource("1_uv0xt")
+waves = Array[ExtResource("2_1bd0w")]([SubResource("Resource_jfidd")])
+first_wave_delay = 2.0
+intermission = 8.0
+max_active_enemies = 10
+min_spawn_distance = 10.0
+spawn_retry_interval = 0.5

@@ -1,0 +1,129 @@
+[gd_resource type="Resource" script_class="StageData" format=3]
+
+[ext_resource type="Script" path="res://scripts/stage/phase_data.gd" id="1_yphvw"]
+[ext_resource type="Script" path="res://scripts/stage/radio_line.gd" id="2_flqw1"]
+[ext_resource type="Resource" path="res://data/stages/ch1_1_search_waves.tres" id="3_w1q1t"]
+[ext_resource type="Resource" path="res://data/stages/ch1_1_hold_waves.tres" id="4_mh65d"]
+[ext_resource type="Resource" path="res://data/stages/ch1_1_push_waves.tres" id="5_rqndl"]
+[ext_resource type="Resource" path="res://data/stages/ch1_1_extract_waves.tres" id="6_63igv"]
+[ext_resource type="Script" path="res://scripts/stage/stage_data.gd" id="7_aqkg2"]
+
+[sub_resource type="Resource" id="Resource_yphvw"]
+script = ExtResource("2_flqw1")
+speaker = "시그널"
+text = "조립됐군. 이제 내 목소리가 또렷할 거다. 나를 시그널이라고 불러라."
+
+[sub_resource type="Resource" id="Resource_flqw1"]
+script = ExtResource("2_flqw1")
+speaker = "시그널"
+text = "…에코. 이 주파수가 들린다면 움직여라. 설명할 시간이 없다."
+
+[sub_resource type="Resource" id="Resource_w1q1t"]
+script = ExtResource("2_flqw1")
+speaker = "시그널"
+text = "단지 안에 비상 무전기 부품이 흩어져 있다. 본체, 배터리, 안테나. 셋 다 필요하다."
+
+[sub_resource type="Resource" id="Resource_mh65d"]
+script = ExtResource("2_flqw1")
+speaker = "시그널"
+text = "밖에 있는 사람들은… 더는 사람이 아니다. 머리를 노려라."
+
+[sub_resource type="Resource" id="Resource_rqndl"]
+script = ExtResource("1_yphvw")
+id = &"search"
+kind = 1
+objective = "비상 무전기 부품을 찾아라"
+start_delay = 4.0
+wave_set = ExtResource("3_w1q1t")
+loop_waves = true
+radio_on_start = Array[ExtResource("2_flqw1")]([SubResource("Resource_flqw1"), SubResource("Resource_w1q1t"), SubResource("Resource_mh65d")])
+radio_on_complete = Array[ExtResource("2_flqw1")]([SubResource("Resource_yphvw")])
+
+[sub_resource type="Resource" id="Resource_63igv"]
+script = ExtResource("2_flqw1")
+speaker = "시그널"
+text = "송신 완료. 응답이 왔다 — 구조 차량이 정문으로 간다."
+
+[sub_resource type="Resource" id="Resource_aqkg2"]
+script = ExtResource("2_flqw1")
+speaker = "시그널"
+text = "북쪽 문을 열었다. 중앙 광장으로 가라. 거기가 송신이 가장 잘 잡힌다."
+
+[sub_resource type="Resource" id="Resource_6oavg"]
+script = ExtResource("2_flqw1")
+speaker = "시그널"
+text = "문 옆에 보급 상자가 있다. 챙겨라. 송신을 시작하면 소리를 듣고 몰려온다."
+
+[sub_resource type="Resource" id="Resource_i7si3"]
+script = ExtResource("1_yphvw")
+id = &"hold"
+objective = "광장에서 구조 신호를 송신하라"
+start_delay = 18.0
+wave_set = ExtResource("4_mh65d")
+radio_on_start = Array[ExtResource("2_flqw1")]([SubResource("Resource_aqkg2"), SubResource("Resource_6oavg")])
+radio_on_complete = Array[ExtResource("2_flqw1")]([SubResource("Resource_63igv")])
+
+[sub_resource type="Resource" id="Resource_n3avi"]
+script = ExtResource("2_flqw1")
+speaker = "시그널"
+text = "정문이다. 차량 도착까지 구십 초."
+
+[sub_resource type="Resource" id="Resource_jn36f"]
+script = ExtResource("2_flqw1")
+speaker = "시그널"
+text = "주차장 쪽 문이 열렸다. 차 사이로 지나가야 한다. 멈추지 마라."
+
+[sub_resource type="Resource" id="Resource_cmk0u"]
+script = ExtResource("1_yphvw")
+id = &"push"
+kind = 2
+objective = "주차장을 지나 정문으로 가라"
+start_delay = 8.0
+wave_set = ExtResource("5_rqndl")
+loop_waves = true
+radio_on_start = Array[ExtResource("2_flqw1")]([SubResource("Resource_jn36f")])
+radio_on_complete = Array[ExtResource("2_flqw1")]([SubResource("Resource_n3avi")])
+
+[sub_resource type="Resource" id="Resource_mlnam"]
+script = ExtResource("2_flqw1")
+speaker = "시그널"
+text = "잘했다. 하지만 이건 시작일 뿐이다. 이 도시에서 무슨 일이 벌어졌는지, 곧 알게 될 거다."
+
+[sub_resource type="Resource" id="Resource_lhbsh"]
+script = ExtResource("2_flqw1")
+speaker = "시그널"
+text = "차량 도착. 지금이다, 에코 — 정문으로 뛰어라!"
+
+[sub_resource type="Resource" id="Resource_cnvjm"]
+script = ExtResource("2_flqw1")
+speaker = "시그널"
+text = "사방에서 온다. 보급을 챙기고 정문 앞을 지켜라."
+
+[sub_resource type="Resource" id="Resource_0enus"]
+script = ExtResource("1_yphvw")
+id = &"extract"
+kind = 5
+objective = "구조 차량이 올 때까지 버텨라"
+start_delay = 6.0
+wave_set = ExtResource("6_63igv")
+loop_waves = true
+duration = 90.0
+radio_on_start = Array[ExtResource("2_flqw1")]([SubResource("Resource_cnvjm")])
+radio_on_event = Array[ExtResource("2_flqw1")]([SubResource("Resource_lhbsh")])
+radio_on_complete = Array[ExtResource("2_flqw1")]([SubResource("Resource_mlnam")])
+
+[resource]
+script = ExtResource("7_aqkg2")
+id = "1-1"
+title = "첫 신호"
+location = "노스게이트 · 리버사이드 아파트 단지"
+briefing = "노스게이트 전역에서 원인 불명의 폭력 사태가 보고되고 있다. 통신망은 대부분 끊겼다.
+
+휴가 중이던 당신은 총성에 잠을 깼다. 단지는 이미 아수라장이고, 낡은 군용 주파수에서 누군가 당신의 호출부호를 부르고 있다.
+
+목소리를 따라 단지를 빠져나가라."
+phases = Array[ExtResource("1_yphvw")]([SubResource("Resource_rqndl"), SubResource("Resource_i7si3"), SubResource("Resource_cmk0u"), SubResource("Resource_0enus")])
+scene_path = "res://scenes/stages/ch1_1/ch1_1.tscn"
+clear_credits = 300
+clear_parts = 3
+parts_per_pickup = 1

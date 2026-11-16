@@ -1,0 +1,63 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3]
+
+[ext_resource type="Script" path="res://scripts/weapons/weapon_data.gd" id="1"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/fire_pistol.wav" id="snd_fire"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/dry_fire.wav" id="snd_dry"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/reload.wav" id="snd_reload"]
+
+[resource]
+script = ExtResource("1")
+id = &"k7_pistol"
+display_name = "K-7 권총"
+category = "권총"
+slot = 1
+scene_path = "res://scenes/weapons/k7_pistol.tscn"
+automatic = false
+damage = 26.0
+max_range = 200.0
+falloff_start = 15.0
+falloff_end = 45.0
+falloff_min_multiplier = 0.5
+fire_rate_rpm = 380.0
+magazine_size = 12
+reserve_ammo_start = 60
+reserve_ammo_max = 96
+reload_time = 1.4
+reload_time_empty = 1.7
+equip_time = 0.25
+holster_time = 0.2
+recoil_pattern = PackedVector2Array(0.04, 1.3, -0.04, 1.242, 0.04, 1.184, 0.12, 1.125, 0.12, 1.067, 0.12, 1.009, -0.144, 0.951, -0.144, 0.9, -0.144, 0.9, -0.144, 0.9, 0.096, 0.9, 0.096, 0.9)
+recoil_random = Vector2(0.15, 0.1)
+recoil_ads_multiplier = 0.75
+recoil_snappiness = 32.0
+recoil_recovery_delay = 0.1
+recoil_recovery_speed = 9.0
+recoil_pattern_reset_time = 0.3
+spread_hip = 1.6
+spread_ads = 0.2
+spread_move_penalty = 1.0
+spread_air_penalty = 2.5
+ads_time = 0.14
+ads_fov_multiplier = 0.85
+ads_move_multiplier = 0.8
+viewmodel_hip_position = Vector3(0.16, -0.17, -0.5)
+viewmodel_ads_position = Vector3(0, -0.085, -0.42)
+viewmodel_kick_back = 0.03
+viewmodel_kick_pitch = 5.0
+viewmodel_kick_return = 16.0
+viewmodel_sway_amount = 0.0015
+viewmodel_sway_limit = 0.03
+viewmodel_sway_return = 9.0
+viewmodel_reload_drop = 0.02
+viewmodel_reload_tilt = 18.0
+viewmodel_reload_hand_speed = 7.0
+viewmodel_reload_hand_drop = 0.24
+viewmodel_reload_swap_window = Vector2(0.18, 0.85)
+viewmodel_sprint_offset = Vector3(-0.06, -0.05, 0.04)
+viewmodel_sprint_tilt = Vector3(-12, 28, 0)
+viewmodel_pose_speed = 6.0
+muzzle_flash_time = 0.04
+noise_radius = 45.0
+fire_sound = ExtResource("snd_fire")
+dry_fire_sound = ExtResource("snd_dry")
+reload_sound = ExtResource("snd_reload")

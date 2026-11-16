@@ -1,0 +1,70 @@
+[gd_resource type="Resource" script_class="WaveSetData" format=3]
+
+[ext_resource type="Script" path="res://scripts/stage/wave_set_data.gd" id="1_7qgat"]
+[ext_resource type="Script" path="res://scripts/stage/wave_data.gd" id="2_u3wyq"]
+[ext_resource type="Script" path="res://scripts/stage/wave_entry.gd" id="3_fkl34"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/creatures/stalker.tscn" id="4_iex75"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/creatures/hound.tscn" id="5_264b1"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/creatures/breacher.tscn" id="6_kcpia"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/creatures/spitter.tscn" id="7_50qeu"]
+
+[sub_resource type="Resource" id="Resource_7qgat"]
+script = ExtResource("3_fkl34")
+enemy_scene = ExtResource("4_iex75")
+count = 2
+spawn_interval = 5.0
+
+[sub_resource type="Resource" id="Resource_u3wyq"]
+script = ExtResource("3_fkl34")
+enemy_scene = ExtResource("5_264b1")
+count = 3
+start_delay = 3.0
+spawn_interval = 1.5
+
+[sub_resource type="Resource" id="Resource_fkl34"]
+script = ExtResource("2_u3wyq")
+entries = Array[ExtResource("3_fkl34")]([SubResource("Resource_7qgat"), SubResource("Resource_u3wyq")])
+
+[sub_resource type="Resource" id="Resource_iex75"]
+script = ExtResource("3_fkl34")
+enemy_scene = ExtResource("6_kcpia")
+count = 1
+spawn_interval = 1.0
+spawn_group = &"breach"
+
+[sub_resource type="Resource" id="Resource_264b1"]
+script = ExtResource("3_fkl34")
+enemy_scene = ExtResource("7_50qeu")
+count = 2
+start_delay = 4.0
+spawn_interval = 4.0
+
+[sub_resource type="Resource" id="Resource_kcpia"]
+script = ExtResource("2_u3wyq")
+entries = Array[ExtResource("3_fkl34")]([SubResource("Resource_iex75"), SubResource("Resource_264b1")])
+
+[sub_resource type="Resource" id="Resource_50qeu"]
+script = ExtResource("3_fkl34")
+enemy_scene = ExtResource("5_264b1")
+count = 5
+spawn_interval = 1.2
+
+[sub_resource type="Resource" id="Resource_8nbqn"]
+script = ExtResource("3_fkl34")
+enemy_scene = ExtResource("4_iex75")
+count = 1
+start_delay = 5.0
+spawn_interval = 1.0
+
+[sub_resource type="Resource" id="Resource_1od02"]
+script = ExtResource("2_u3wyq")
+entries = Array[ExtResource("3_fkl34")]([SubResource("Resource_50qeu"), SubResource("Resource_8nbqn")])
+
+[resource]
+script = ExtResource("1_7qgat")
+waves = Array[ExtResource("2_u3wyq")]([SubResource("Resource_fkl34"), SubResource("Resource_kcpia"), SubResource("Resource_1od02")])
+first_wave_delay = 10.0
+intermission = 14.0
+max_active_enemies = 7
+min_spawn_distance = 10.0
+spawn_retry_interval = 0.5

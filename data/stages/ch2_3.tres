@@ -1,0 +1,120 @@
+[gd_resource type="Resource" script_class="StageData" format=3]
+
+[ext_resource type="Script" path="res://scripts/stage/phase_data.gd" id="1_ptwy6"]
+[ext_resource type="Script" path="res://scripts/stage/radio_line.gd" id="2_qp0p0"]
+[ext_resource type="Resource" path="res://data/stages/ch2_3_push_waves.tres" id="3_dddt1"]
+[ext_resource type="Resource" path="res://data/stages/ch2_3_search_waves.tres" id="4_ukban"]
+[ext_resource type="Resource" path="res://data/stages/ch2_3_hold_waves.tres" id="5_rmejs"]
+[ext_resource type="Resource" path="res://data/stages/ch2_3_extract_waves.tres" id="6_6po6b"]
+[ext_resource type="Script" path="res://scripts/stage/stage_data.gd" id="7_074w1"]
+
+[sub_resource type="Resource" id="Resource_ptwy6"]
+script = ExtResource("2_qp0p0")
+speaker = "시그널"
+text = "울타리 안이다. 서버동에서 데이터를 뽑아라."
+
+[sub_resource type="Resource" id="Resource_qp0p0"]
+script = ExtResource("2_qp0p0")
+speaker = "시그널"
+text = "통신 기지다. 아이언베일의 모든 명령이 여기를 거친다."
+
+[sub_resource type="Resource" id="Resource_dddt1"]
+script = ExtResource("2_qp0p0")
+speaker = "시그널"
+text = "방패를 든 놈은 정면으로는 안 뚫린다. 옆으로 돌거나 수류탄을 써라."
+
+[sub_resource type="Resource" id="Resource_ukban"]
+script = ExtResource("1_ptwy6")
+id = &"push"
+kind = 2
+objective = "진입로를 뚫고 기지 울타리까지 가라"
+start_delay = 4.0
+wave_set = ExtResource("3_dddt1")
+loop_waves = true
+radio_on_start = Array[ExtResource("2_qp0p0")]([SubResource("Resource_qp0p0"), SubResource("Resource_dddt1")])
+radio_on_complete = Array[ExtResource("2_qp0p0")]([SubResource("Resource_ptwy6")])
+
+[sub_resource type="Resource" id="Resource_rmejs"]
+script = ExtResource("2_qp0p0")
+speaker = "시그널"
+text = "전부 암호화돼 있다. 안테나에 직접 물려서 풀어야 한다. 시간이 걸린다."
+
+[sub_resource type="Resource" id="Resource_6po6b"]
+script = ExtResource("2_qp0p0")
+speaker = "시그널"
+text = "저장 장치 세 개. 하늘도 봐라 — 드론이 뜬다. 약하지만 귀찮다."
+
+[sub_resource type="Resource" id="Resource_074w1"]
+script = ExtResource("1_ptwy6")
+id = &"search"
+kind = 1
+objective = "서버동에서 저장 장치를 회수하라"
+start_delay = 6.0
+wave_set = ExtResource("4_ukban")
+loop_waves = true
+radio_on_start = Array[ExtResource("2_qp0p0")]([SubResource("Resource_6po6b")])
+radio_on_complete = Array[ExtResource("2_qp0p0")]([SubResource("Resource_rmejs")])
+
+[sub_resource type="Resource" id="Resource_5xfeb"]
+script = ExtResource("2_qp0p0")
+speaker = "시그널"
+text = "풀렸다. …연구소 위치는 여기 없다. 하지만 누가 아는지는 나왔다 — 카스텔 대령."
+
+[sub_resource type="Resource" id="Resource_kncih"]
+script = ExtResource("2_qp0p0")
+speaker = "시그널"
+text = "안테나 밑에서 버텨라. 보급 상자가 있다."
+
+[sub_resource type="Resource" id="Resource_db7mg"]
+script = ExtResource("1_ptwy6")
+id = &"hold"
+objective = "암호를 푸는 동안 안테나를 지켜라"
+start_delay = 15.0
+wave_set = ExtResource("5_rmejs")
+radio_on_start = Array[ExtResource("2_qp0p0")]([SubResource("Resource_kncih")])
+radio_on_complete = Array[ExtResource("2_qp0p0")]([SubResource("Resource_5xfeb")])
+
+[sub_resource type="Resource" id="Resource_m18gx"]
+script = ExtResource("2_qp0p0")
+speaker = "시그널"
+text = "탔군. 다음은 조차장이다. 카스텔이 화물 열차로 뭔가를 빼돌리고 있다."
+
+[sub_resource type="Resource" id="Resource_d3fqe"]
+script = ExtResource("2_qp0p0")
+speaker = "시그널"
+text = "헬기 착륙. 올라타라!"
+
+[sub_resource type="Resource" id="Resource_uqc5c"]
+script = ExtResource("2_qp0p0")
+speaker = "시그널"
+text = "놈들의 수송 헬기를 불렀다. 조종사는 네가 누군지 모른다. 헬기장에서 버텨라."
+
+[sub_resource type="Resource" id="Resource_tko0j"]
+script = ExtResource("1_ptwy6")
+id = &"extract"
+kind = 5
+objective = "헬기장에서 놈들의 헬기를 기다려라"
+start_delay = 6.0
+wave_set = ExtResource("6_6po6b")
+loop_waves = true
+duration = 90.0
+radio_on_start = Array[ExtResource("2_qp0p0")]([SubResource("Resource_uqc5c")])
+radio_on_event = Array[ExtResource("2_qp0p0")]([SubResource("Resource_d3fqe")])
+radio_on_complete = Array[ExtResource("2_qp0p0")]([SubResource("Resource_m18gx")])
+
+[resource]
+script = ExtResource("7_074w1")
+id = "2-3"
+chapter = 2
+title = "통신 기지"
+location = "베일 능선 중계소"
+briefing = "마을의 통신 기록은 산 위 중계소를 가리킨다. 아이언베일의 지휘 체계가 거기 있다.
+
+기지에 들어가 서버의 데이터를 빼내고, 암호가 풀릴 때까지 안테나를 지킨 뒤 헬기장으로 빠져나가라.
+
+새 위협: 방패병 — 정면의 총알을 전부 막는다. 측면이나 폭발물로 처리하라. 드론 — 공중에서 맴돌며 쏜다. 체력은 낮다."
+phases = Array[ExtResource("1_ptwy6")]([SubResource("Resource_ukban"), SubResource("Resource_074w1"), SubResource("Resource_db7mg"), SubResource("Resource_tko0j")])
+scene_path = "res://scenes/stages/ch2_3/ch2_3.tscn"
+clear_credits = 800
+clear_parts = 6
+parts_per_pickup = 1

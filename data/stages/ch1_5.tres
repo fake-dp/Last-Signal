@@ -1,0 +1,124 @@
+[gd_resource type="Resource" script_class="StageData" format=3]
+
+[ext_resource type="Script" path="res://scripts/stage/phase_data.gd" id="1_218rg"]
+[ext_resource type="Script" path="res://scripts/stage/radio_line.gd" id="2_madrw"]
+[ext_resource type="Resource" path="res://data/stages/ch1_5_push_waves.tres" id="3_x0sg0"]
+[ext_resource type="Resource" path="res://data/stages/ch1_5_search_waves.tres" id="4_pirfr"]
+[ext_resource type="Resource" path="res://data/stages/ch1_5_hold_waves.tres" id="5_4gn3x"]
+[ext_resource type="Resource" path="res://data/stages/ch1_5_extract_waves.tres" id="6_vvhe4"]
+[ext_resource type="Script" path="res://scripts/stage/stage_data.gd" id="7_gejdf"]
+
+[sub_resource type="Resource" id="Resource_218rg"]
+script = ExtResource("2_madrw")
+speaker = "시그널"
+text = "검문소 사무동이다. 통관 기록을 찾아라."
+
+[sub_resource type="Resource" id="Resource_madrw"]
+script = ExtResource("2_madrw")
+speaker = "시그널"
+text = "항구다. 터널에서 나온 화물은 전부 이 검문소를 거쳤다."
+
+[sub_resource type="Resource" id="Resource_x0sg0"]
+script = ExtResource("2_madrw")
+speaker = "시그널"
+text = "진압복을 입은 채 감염된 놈들이 있다. 몸통은 막힌다 — 머리나 다리를 쏴라."
+
+[sub_resource type="Resource" id="Resource_pirfr"]
+script = ExtResource("1_218rg")
+id = &"push"
+kind = 2
+objective = "컨테이너 야적장을 지나 검문소로 가라"
+start_delay = 4.0
+wave_set = ExtResource("3_x0sg0")
+loop_waves = true
+radio_on_start = Array[ExtResource("2_madrw")]([SubResource("Resource_madrw"), SubResource("Resource_x0sg0")])
+radio_on_complete = Array[ExtResource("2_madrw")]([SubResource("Resource_218rg")])
+
+[sub_resource type="Resource" id="Resource_4gn3x"]
+script = ExtResource("2_madrw")
+speaker = "시그널"
+text = "…읽었나. 화물은 '헬릭스 연구 시료'. 검문 면제. 서명은 아이언베일. 이건 사고가 아니다, 에코. 누군가 풀어놓은 거다."
+
+[sub_resource type="Resource" id="Resource_vvhe4"]
+script = ExtResource("2_madrw")
+speaker = "시그널"
+text = "서류 세 건이다. 화물 목록, 통과 허가서, 그리고 서명이 있는 지시서."
+
+[sub_resource type="Resource" id="Resource_gejdf"]
+script = ExtResource("1_218rg")
+id = &"search"
+kind = 1
+objective = "검문소에서 통관 기록을 찾아라"
+start_delay = 5.0
+wave_set = ExtResource("4_pirfr")
+loop_waves = true
+radio_on_start = Array[ExtResource("2_madrw")]([SubResource("Resource_vvhe4")])
+radio_on_complete = Array[ExtResource("2_madrw")]([SubResource("Resource_4gn3x")])
+
+[sub_resource type="Resource" id="Resource_35jq0"]
+script = ExtResource("2_madrw")
+speaker = "시그널"
+text = "보트가 잔교 끝에 닿는다. 마지막이다."
+
+[sub_resource type="Resource" id="Resource_wo8s8"]
+script = ExtResource("2_madrw")
+speaker = "시그널"
+text = "증거를 들고 나가야 한다. 부두에 보트를 대는 중이다."
+
+[sub_resource type="Resource" id="Resource_3x47g"]
+script = ExtResource("2_madrw")
+speaker = "시그널"
+text = "총성을 듣고 항구 전체가 몰려온다. 보급을 챙겨라."
+
+[sub_resource type="Resource" id="Resource_eglhf"]
+script = ExtResource("1_218rg")
+id = &"hold"
+objective = "보트가 준비될 때까지 부두 입구를 지켜라"
+start_delay = 16.0
+wave_set = ExtResource("5_4gn3x")
+radio_on_start = Array[ExtResource("2_madrw")]([SubResource("Resource_wo8s8"), SubResource("Resource_3x47g")])
+radio_on_complete = Array[ExtResource("2_madrw")]([SubResource("Resource_35jq0")])
+
+[sub_resource type="Resource" id="Resource_otuow"]
+script = ExtResource("2_madrw")
+speaker = "시그널"
+text = "탔군. 증거는 안전하다. 하지만 항구 밖으로 나가는 수로에… 뭔가 큰 게 있다."
+
+[sub_resource type="Resource" id="Resource_m1dqj"]
+script = ExtResource("2_madrw")
+speaker = "시그널"
+text = "보트 도착. 잔교 끝으로!"
+
+[sub_resource type="Resource" id="Resource_hp4ma"]
+script = ExtResource("2_madrw")
+speaker = "시그널"
+text = "잔교는 좁다. 뒤는 바다다 — 앞만 막으면 된다."
+
+[sub_resource type="Resource" id="Resource_7lgq6"]
+script = ExtResource("1_218rg")
+id = &"extract"
+kind = 5
+objective = "보트가 닿을 때까지 잔교에서 버텨라"
+start_delay = 6.0
+wave_set = ExtResource("6_vvhe4")
+loop_waves = true
+duration = 100.0
+radio_on_start = Array[ExtResource("2_madrw")]([SubResource("Resource_hp4ma")])
+radio_on_event = Array[ExtResource("2_madrw")]([SubResource("Resource_m1dqj")])
+radio_on_complete = Array[ExtResource("2_madrw")]([SubResource("Resource_otuow")])
+
+[resource]
+script = ExtResource("7_gejdf")
+id = "1-5"
+title = "항구 검문소"
+location = "노스게이트 항 제3부두"
+briefing = "터널의 화물 표식은 항구 검문소를 가리킨다. 감염이 어디서 시작됐는지 알 수 있는 기록이 거기 있다.
+
+야적장을 뚫고 통관 기록을 확보한 뒤, 부두에서 보트로 빠져나가라.
+
+새 위협: 아머드 — 진압복 때문에 몸통 피해가 거의 들어가지 않는다. 머리와 팔다리를 노려라."
+phases = Array[ExtResource("1_218rg")]([SubResource("Resource_pirfr"), SubResource("Resource_gejdf"), SubResource("Resource_eglhf"), SubResource("Resource_7lgq6")])
+scene_path = "res://scenes/stages/ch1_5/ch1_5.tscn"
+clear_credits = 500
+clear_parts = 5
+parts_per_pickup = 1

@@ -1,0 +1,49 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://scripts/ai/enemy_data.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/infected/walker.tscn" id="2"]
+
+[resource]
+script = ExtResource("1")
+eye_color = Color(1, 0.72, 0.25, 1)
+stride_length = 1.3
+leg_swing = 24
+arm_swing = 8
+attack_arm_raise = 40
+id = &"screamer"
+display_name = "스크리머"
+credit_reward = 15
+max_health = 70.0
+color = Color(0.72, 0.7, 0.78, 1)
+move_speed = 3.0
+acceleration = 10.0
+turn_speed = 6.0
+repath_interval = 0.3
+attack_damage = 8.0
+attack_range = 1.4
+attack_reach = 1.9
+attack_windup = 0.4
+attack_lean_angle = 25.0
+attack_recovery = 0.8
+keep_distance = 11.0
+scream_scene = ExtResource("2")
+scream_count = 3
+scream_range = 16.0
+scream_windup = 1.2
+scream_cooldown = 9.0
+stagger_damage = 25.0
+stagger_time = 0.4
+far_distance = 25.0
+far_repath_multiplier = 3.0
+sight_range = 14.0
+sight_angle = 100.0
+detect_time = 2.5
+detect_close_multiplier = 5.0
+detect_decay = 0.5
+sight_crouch_multiplier = 0.6
+stagger_immunity = 1.2
+flash_time = 0.15
+fall_time = 0.35
+corpse_time = 5.0
+fade_time = 0.6
+hit_color = Color(1, 0.45, 0.1, 1)

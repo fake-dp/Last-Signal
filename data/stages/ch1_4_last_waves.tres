@@ -1,0 +1,122 @@
+[gd_resource type="Resource" script_class="WaveSetData" format=3]
+
+[ext_resource type="Script" path="res://scripts/stage/wave_set_data.gd" id="1_oolnu"]
+[ext_resource type="Script" path="res://scripts/stage/wave_data.gd" id="2_fkot4"]
+[ext_resource type="Script" path="res://scripts/stage/wave_entry.gd" id="3_4mgno"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/infected/walker.tscn" id="4_2dyso"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/infected/crawler.tscn" id="5_e83bj"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/infected/runner.tscn" id="6_vldjh"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/infected/screamer.tscn" id="7_avof4"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/infected/bloater.tscn" id="8_piqij"]
+
+[sub_resource type="Resource" id="Resource_oolnu"]
+script = ExtResource("3_4mgno")
+enemy_scene = ExtResource("4_2dyso")
+count = 8
+spawn_interval = 1.5
+
+[sub_resource type="Resource" id="Resource_fkot4"]
+script = ExtResource("3_4mgno")
+enemy_scene = ExtResource("5_e83bj")
+count = 6
+start_delay = 2.0
+spawn_interval = 1.5
+
+[sub_resource type="Resource" id="Resource_4mgno"]
+script = ExtResource("2_fkot4")
+entries = Array[ExtResource("3_4mgno")]([SubResource("Resource_oolnu"), SubResource("Resource_fkot4")])
+
+[sub_resource type="Resource" id="Resource_2dyso"]
+script = ExtResource("3_4mgno")
+enemy_scene = ExtResource("6_vldjh")
+count = 6
+spawn_interval = 1.6
+
+[sub_resource type="Resource" id="Resource_e83bj"]
+script = ExtResource("3_4mgno")
+enemy_scene = ExtResource("5_e83bj")
+count = 8
+start_delay = 2.0
+spawn_interval = 1.4
+
+[sub_resource type="Resource" id="Resource_vldjh"]
+script = ExtResource("3_4mgno")
+enemy_scene = ExtResource("7_avof4")
+count = 1
+start_delay = 6.0
+spawn_interval = 1.0
+
+[sub_resource type="Resource" id="Resource_avof4"]
+script = ExtResource("2_fkot4")
+entries = Array[ExtResource("3_4mgno")]([SubResource("Resource_2dyso"), SubResource("Resource_e83bj"), SubResource("Resource_vldjh")])
+
+[sub_resource type="Resource" id="Resource_piqij"]
+script = ExtResource("3_4mgno")
+enemy_scene = ExtResource("4_2dyso")
+count = 8
+spawn_interval = 1.3
+
+[sub_resource type="Resource" id="Resource_obvyx"]
+script = ExtResource("3_4mgno")
+enemy_scene = ExtResource("6_vldjh")
+count = 6
+start_delay = 3.0
+spawn_interval = 1.5
+
+[sub_resource type="Resource" id="Resource_x1gcp"]
+script = ExtResource("3_4mgno")
+enemy_scene = ExtResource("8_piqij")
+count = 3
+start_delay = 6.0
+spawn_interval = 3.0
+
+[sub_resource type="Resource" id="Resource_y1h7t"]
+script = ExtResource("3_4mgno")
+enemy_scene = ExtResource("5_e83bj")
+count = 6
+start_delay = 8.0
+spawn_interval = 1.4
+
+[sub_resource type="Resource" id="Resource_o2byd"]
+script = ExtResource("2_fkot4")
+entries = Array[ExtResource("3_4mgno")]([SubResource("Resource_piqij"), SubResource("Resource_obvyx"), SubResource("Resource_x1gcp"), SubResource("Resource_y1h7t")])
+
+[sub_resource type="Resource" id="Resource_kixvg"]
+script = ExtResource("3_4mgno")
+enemy_scene = ExtResource("4_2dyso")
+count = 10
+spawn_interval = 1.2
+
+[sub_resource type="Resource" id="Resource_md2xr"]
+script = ExtResource("3_4mgno")
+enemy_scene = ExtResource("6_vldjh")
+count = 8
+start_delay = 3.0
+spawn_interval = 1.4
+
+[sub_resource type="Resource" id="Resource_6sq5k"]
+script = ExtResource("3_4mgno")
+enemy_scene = ExtResource("5_e83bj")
+count = 10
+start_delay = 5.0
+spawn_interval = 1.2
+
+[sub_resource type="Resource" id="Resource_vga3m"]
+script = ExtResource("3_4mgno")
+enemy_scene = ExtResource("7_avof4")
+count = 2
+start_delay = 8.0
+spawn_interval = 6.0
+
+[sub_resource type="Resource" id="Resource_56vmg"]
+script = ExtResource("2_fkot4")
+entries = Array[ExtResource("3_4mgno")]([SubResource("Resource_kixvg"), SubResource("Resource_md2xr"), SubResource("Resource_6sq5k"), SubResource("Resource_vga3m")])
+
+[resource]
+script = ExtResource("1_oolnu")
+waves = Array[ExtResource("2_fkot4")]([SubResource("Resource_4mgno"), SubResource("Resource_avof4"), SubResource("Resource_o2byd"), SubResource("Resource_56vmg")])
+first_wave_delay = 6.0
+intermission = 13.0
+max_active_enemies = 30
+min_spawn_distance = 9.0
+spawn_retry_interval = 0.5

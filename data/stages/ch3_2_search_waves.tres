@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="WaveSetData" format=3]
+
+[ext_resource type="Script" path="res://scripts/stage/wave_set_data.gd" id="1_wvdpo"]
+[ext_resource type="Script" path="res://scripts/stage/wave_data.gd" id="2_v2nyg"]
+[ext_resource type="Script" path="res://scripts/stage/wave_entry.gd" id="3_bbl4a"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/creatures/stalker.tscn" id="4_3tsct"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/creatures/hound.tscn" id="5_6eyim"]
+
+[sub_resource type="Resource" id="Resource_wvdpo"]
+script = ExtResource("3_bbl4a")
+enemy_scene = ExtResource("4_3tsct")
+count = 2
+spawn_interval = 6.0
+
+[sub_resource type="Resource" id="Resource_v2nyg"]
+script = ExtResource("2_v2nyg")
+entries = Array[ExtResource("3_bbl4a")]([SubResource("Resource_wvdpo")])
+
+[sub_resource type="Resource" id="Resource_bbl4a"]
+script = ExtResource("3_bbl4a")
+enemy_scene = ExtResource("5_6eyim")
+count = 3
+spawn_interval = 1.5
+
+[sub_resource type="Resource" id="Resource_3tsct"]
+script = ExtResource("3_bbl4a")
+enemy_scene = ExtResource("4_3tsct")
+count = 1
+start_delay = 6.0
+spawn_interval = 1.0
+
+[sub_resource type="Resource" id="Resource_6eyim"]
+script = ExtResource("2_v2nyg")
+entries = Array[ExtResource("3_bbl4a")]([SubResource("Resource_bbl4a"), SubResource("Resource_3tsct")])
+
+[resource]
+script = ExtResource("1_wvdpo")
+waves = Array[ExtResource("2_v2nyg")]([SubResource("Resource_v2nyg"), SubResource("Resource_6eyim")])
+first_wave_delay = 12.0
+intermission = 16.0
+max_active_enemies = 5
+min_spawn_distance = 9.0
+spawn_retry_interval = 0.5

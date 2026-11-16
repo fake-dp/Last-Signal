@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="EnvHazardData" format=3]
+
+[ext_resource type="Script" path="res://scripts/stage/env_hazard_data.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/effects/sparks.tscn" id="fx"]
+
+[resource]
+script = ExtResource("1")
+display_name = "누전"
+idle_time = 4.0
+warn_time = 1.0
+active_time = 3.0
+tick = 0.5
+damage = 12.0
+hurts_enemies = true
+sound = &"hazard_electric"
+idle_color = Color(0.3, 0.6, 1, 0.04)
+warn_color = Color(0.4, 0.7, 1, 0.25)
+active_color = Color(0.55, 0.8, 1, 0.65)
+effect = ExtResource("fx")

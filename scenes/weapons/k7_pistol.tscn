@@ -1,0 +1,372 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/weapons/weapon.gd" id="1_weapon"]
+[ext_resource type="Resource" path="res://data/weapons/k7_pistol.tres" id="2_data"]
+[ext_resource type="Script" path="res://scripts/weapons/weapon_viewmodel.gd" id="3_view"]
+
+[sub_resource type="StandardMaterial3D" id="Mat_metal"]
+albedo_color = Color(0.13, 0.135, 0.145, 1)
+metallic = 0.7
+roughness = 0.42
+
+[sub_resource type="StandardMaterial3D" id="Mat_polymer"]
+albedo_color = Color(0.085, 0.09, 0.095, 1)
+metallic = 0.0
+roughness = 0.85
+
+[sub_resource type="StandardMaterial3D" id="Mat_tan"]
+albedo_color = Color(0.36, 0.3, 0.2, 1)
+metallic = 0.0
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="Mat_wood"]
+albedo_color = Color(0.3, 0.19, 0.11, 1)
+metallic = 0.0
+roughness = 0.7
+
+[sub_resource type="StandardMaterial3D" id="Mat_olive"]
+albedo_color = Color(0.2, 0.23, 0.16, 1)
+metallic = 0.0
+roughness = 0.85
+
+[sub_resource type="StandardMaterial3D" id="Mat_sleeve"]
+albedo_color = Color(0.22, 0.25, 0.19, 1)
+metallic = 0.0
+roughness = 0.95
+
+[sub_resource type="StandardMaterial3D" id="Mat_glove"]
+albedo_color = Color(0.46, 0.39, 0.27, 1)
+metallic = 0.0
+roughness = 0.85
+
+[sub_resource type="StandardMaterial3D" id="Mat_glove_pad"]
+albedo_color = Color(0.2, 0.19, 0.17, 1)
+metallic = 0.0
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="Mat_red"]
+albedo_color = Color(0.55, 0.1, 0.08, 1)
+metallic = 0.0
+roughness = 0.7
+
+[sub_resource type="StandardMaterial3D" id="Mat_metal_open"]
+cull_mode = 2
+albedo_color = Color(0.1, 0.105, 0.115, 1)
+metallic = 0.7
+roughness = 0.4
+
+[sub_resource type="Gradient" id="Grad_flash"]
+offsets = PackedFloat32Array(0, 0.35, 1)
+colors = PackedColorArray(1, 0.97, 0.85, 1, 1, 0.7, 0.3, 0.7, 1, 0.45, 0.1, 0)
+
+[sub_resource type="GradientTexture2D" id="Tex_flash"]
+gradient = SubResource("Grad_flash")
+width = 64
+height = 64
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="StandardMaterial3D" id="Mat_flash"]
+transparency = 1
+blend_mode = 1
+cull_mode = 2
+shading_mode = 0
+albedo_texture = SubResource("Tex_flash")
+
+[sub_resource type="QuadMesh" id="Mesh_flash_front"]
+material = SubResource("Mat_flash")
+size = Vector2(0.2, 0.2)
+
+[sub_resource type="QuadMesh" id="Mesh_flash_side"]
+material = SubResource("Mat_flash")
+size = Vector2(0.11, 0.3)
+
+[sub_resource type="BoxMesh" id="Mesh_1"]
+material = SubResource("Mat_metal")
+size = Vector3(0.03, 0.036, 0.2)
+
+[sub_resource type="BoxMesh" id="Mesh_2"]
+material = SubResource("Mat_polymer")
+size = Vector3(0.028, 0.022, 0.15)
+
+[sub_resource type="CylinderMesh" id="Mesh_3"]
+material = SubResource("Mat_metal")
+top_radius = 0.007
+bottom_radius = 0.007
+height = 0.04
+radial_segments = 12
+rings = 1
+
+[sub_resource type="BoxMesh" id="Mesh_4"]
+material = SubResource("Mat_polymer")
+size = Vector3(0.03, 0.11, 0.05)
+
+[sub_resource type="BoxMesh" id="Mesh_5"]
+material = SubResource("Mat_metal")
+size = Vector3(0.022, 0.108, 0.034)
+
+[sub_resource type="BoxMesh" id="Mesh_6"]
+material = SubResource("Mat_polymer")
+size = Vector3(0.008, 0.008, 0.06)
+
+[sub_resource type="BoxMesh" id="Mesh_7"]
+material = SubResource("Mat_polymer")
+size = Vector3(0.004, 0.016, 0.04)
+
+[sub_resource type="BoxMesh" id="Mesh_8"]
+material = SubResource("Mat_metal")
+size = Vector3(0.006, 0.011, 0.012)
+
+[sub_resource type="BoxMesh" id="Mesh_9"]
+material = SubResource("Mat_metal")
+size = Vector3(0.006, 0.011, 0.012)
+
+[sub_resource type="BoxMesh" id="Mesh_10"]
+material = SubResource("Mat_metal")
+size = Vector3(0.004, 0.011, 0.008)
+
+[sub_resource type="BoxMesh" id="Mesh_11"]
+material = SubResource("Mat_glove")
+size = Vector3(0.052, 0.082, 0.034)
+
+[sub_resource type="BoxMesh" id="Mesh_12"]
+material = SubResource("Mat_glove_pad")
+size = Vector3(0.056, 0.03, 0.03)
+
+[sub_resource type="BoxMesh" id="Mesh_13"]
+material = SubResource("Mat_glove")
+size = Vector3(0.058, 0.019, 0.022)
+
+[sub_resource type="BoxMesh" id="Mesh_14"]
+material = SubResource("Mat_glove")
+size = Vector3(0.058, 0.019, 0.022)
+
+[sub_resource type="BoxMesh" id="Mesh_15"]
+material = SubResource("Mat_glove")
+size = Vector3(0.058, 0.019, 0.022)
+
+[sub_resource type="BoxMesh" id="Mesh_16"]
+material = SubResource("Mat_glove")
+size = Vector3(0.017, 0.017, 0.066)
+
+[sub_resource type="BoxMesh" id="Mesh_17"]
+material = SubResource("Mat_glove")
+size = Vector3(0.018, 0.02, 0.052)
+
+[sub_resource type="CapsuleMesh" id="Mesh_18"]
+material = SubResource("Mat_glove_pad")
+radius = 0.036
+height = 0.1175
+radial_segments = 10
+rings = 4
+
+[sub_resource type="CapsuleMesh" id="Mesh_19"]
+material = SubResource("Mat_sleeve")
+radius = 0.043
+height = 0.447
+radial_segments = 10
+rings = 4
+
+[sub_resource type="BoxMesh" id="Mesh_20"]
+material = SubResource("Mat_glove")
+size = Vector3(0.03, 0.08, 0.05)
+
+[sub_resource type="BoxMesh" id="Mesh_21"]
+material = SubResource("Mat_glove")
+size = Vector3(0.07, 0.018, 0.02)
+
+[sub_resource type="BoxMesh" id="Mesh_22"]
+material = SubResource("Mat_glove")
+size = Vector3(0.07, 0.018, 0.02)
+
+[sub_resource type="BoxMesh" id="Mesh_23"]
+material = SubResource("Mat_glove")
+size = Vector3(0.07, 0.018, 0.02)
+
+[sub_resource type="BoxMesh" id="Mesh_24"]
+material = SubResource("Mat_glove")
+size = Vector3(0.018, 0.02, 0.06)
+
+[sub_resource type="CapsuleMesh" id="Mesh_25"]
+material = SubResource("Mat_glove_pad")
+radius = 0.036
+height = 0.1107
+radial_segments = 10
+rings = 4
+
+[sub_resource type="CapsuleMesh" id="Mesh_26"]
+material = SubResource("Mat_sleeve")
+radius = 0.043
+height = 0.5348
+radial_segments = 10
+rings = 4
+
+[node name="K7Pistol" type="Node3D"]
+script = ExtResource("1_weapon")
+data = ExtResource("2_data")
+
+[node name="Viewmodel" type="Node3D" parent="." node_paths=PackedStringArray("weapon", "muzzle_flash", "eject_point")]
+script = ExtResource("3_view")
+weapon = NodePath("..")
+muzzle_flash = NodePath("Muzzle/MuzzleFlash")
+eject_point = NodePath("Eject")
+
+[node name="Slide" type="MeshInstance3D" parent="Viewmodel"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.056, -0.03)
+cast_shadow = 0
+mesh = SubResource("Mesh_1")
+
+[node name="Frame" type="MeshInstance3D" parent="Viewmodel"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, -0.02)
+cast_shadow = 0
+mesh = SubResource("Mesh_2")
+
+[node name="Barrel" type="MeshInstance3D" parent="Viewmodel"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0.05, -0.12)
+cast_shadow = 0
+mesh = SubResource("Mesh_3")
+
+[node name="Grip" type="MeshInstance3D" parent="Viewmodel"]
+transform = Transform3D(1, 0, 0, 0, 0.9703, 0.2419, 0, -0.2419, 0.9703, 0, -0.03, 0.055)
+cast_shadow = 0
+mesh = SubResource("Mesh_4")
+
+[node name="Magazine" type="MeshInstance3D" parent="Viewmodel"]
+transform = Transform3D(1, 0, 0, 0, 0.9703, 0.2419, 0, -0.2419, 0.9703, 0, -0.034, 0.056)
+cast_shadow = 0
+mesh = SubResource("Mesh_5")
+
+[node name="TriggerGuard" type="MeshInstance3D" parent="Viewmodel"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.01)
+cast_shadow = 0
+mesh = SubResource("Mesh_6")
+
+[node name="EjectPort" type="MeshInstance3D" parent="Viewmodel"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0155, 0.062, -0.02)
+cast_shadow = 0
+mesh = SubResource("Mesh_7")
+
+[node name="RearSightLeft" type="MeshInstance3D" parent="Viewmodel"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.009, 0.0795, 0.06)
+cast_shadow = 0
+mesh = SubResource("Mesh_8")
+
+[node name="RearSightRight" type="MeshInstance3D" parent="Viewmodel"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.009, 0.0795, 0.06)
+cast_shadow = 0
+mesh = SubResource("Mesh_9")
+
+[node name="FrontSight" type="MeshInstance3D" parent="Viewmodel"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0785, -0.12)
+cast_shadow = 0
+mesh = SubResource("Mesh_10")
+
+[node name="HandRightPalm" type="MeshInstance3D" parent="Viewmodel"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.004, -0.024, 0.09)
+cast_shadow = 0
+mesh = SubResource("Mesh_11")
+
+[node name="HandRightKnuckles" type="MeshInstance3D" parent="Viewmodel"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.004, 0.01, 0.082)
+cast_shadow = 0
+mesh = SubResource("Mesh_12")
+
+[node name="HandRightFinger0" type="MeshInstance3D" parent="Viewmodel"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.002, -0.012, 0.034)
+cast_shadow = 0
+mesh = SubResource("Mesh_13")
+
+[node name="HandRightFinger1" type="MeshInstance3D" parent="Viewmodel"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.002, -0.035, 0.034)
+cast_shadow = 0
+mesh = SubResource("Mesh_14")
+
+[node name="HandRightFinger2" type="MeshInstance3D" parent="Viewmodel"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.002, -0.058, 0.034)
+cast_shadow = 0
+mesh = SubResource("Mesh_15")
+
+[node name="HandRightIndex" type="MeshInstance3D" parent="Viewmodel"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.024, 0.016, 0.03)
+cast_shadow = 0
+mesh = SubResource("Mesh_16")
+
+[node name="HandRightThumb" type="MeshInstance3D" parent="Viewmodel"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.026, 0.01, 0.056)
+cast_shadow = 0
+mesh = SubResource("Mesh_17")
+
+[node name="WristRight" type="MeshInstance3D" parent="Viewmodel"]
+transform = Transform3D(-0.9646, 0.2639, 0, -0.1083, -0.3958, 0.9119, 0.2406, 0.8796, 0.4104, 0.016, -0.049, 0.13)
+cast_shadow = 0
+mesh = SubResource("Mesh_18")
+
+[node name="ArmRight" type="MeshInstance3D" parent="Viewmodel"]
+transform = Transform3D(-0.9542, 0.2992, 0, -0.139, -0.4433, 0.8855, 0.265, 0.845, 0.4645, 0.076, -0.14, 0.3075)
+cast_shadow = 0
+mesh = SubResource("Mesh_19")
+
+[node name="HandLeftPalm" type="MeshInstance3D" parent="Viewmodel"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.04, -0.032, 0.072)
+cast_shadow = 0
+mesh = SubResource("Mesh_20")
+
+[node name="HandLeftFinger0" type="MeshInstance3D" parent="Viewmodel"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.004, -0.018, 0.016)
+cast_shadow = 0
+mesh = SubResource("Mesh_21")
+
+[node name="HandLeftFinger1" type="MeshInstance3D" parent="Viewmodel"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.004, -0.041, 0.016)
+cast_shadow = 0
+mesh = SubResource("Mesh_22")
+
+[node name="HandLeftFinger2" type="MeshInstance3D" parent="Viewmodel"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.004, -0.064, 0.016)
+cast_shadow = 0
+mesh = SubResource("Mesh_23")
+
+[node name="HandLeftThumb" type="MeshInstance3D" parent="Viewmodel"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.03, 0.026, 0.04)
+cast_shadow = 0
+mesh = SubResource("Mesh_24")
+
+[node name="WristLeft" type="MeshInstance3D" parent="Viewmodel"]
+transform = Transform3D(-0.8559, -0.5171, 0, 0.2187, -0.362, 0.9062, -0.4686, 0.7756, 0.4229, -0.06, -0.057, 0.125)
+cast_shadow = 0
+mesh = SubResource("Mesh_25")
+
+[node name="ArmLeft" type="MeshInstance3D" parent="Viewmodel"]
+transform = Transform3D(-0.9101, -0.4144, 0, 0.1643, -0.3609, 0.918, -0.3804, 0.8355, 0.3966, -0.167, -0.149, 0.3325)
+cast_shadow = 0
+mesh = SubResource("Mesh_26")
+
+[node name="Eject" type="Marker3D" parent="Viewmodel"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.03, 0.062, -0.02)
+
+[node name="Muzzle" type="Marker3D" parent="Viewmodel"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, -0.14)
+
+[node name="MuzzleFlash" type="Node3D" parent="Viewmodel/Muzzle"]
+visible = false
+
+[node name="Front" type="MeshInstance3D" parent="Viewmodel/Muzzle/MuzzleFlash"]
+transform = Transform3D(0.7, 0, 0, 0, 0.7, 0, 0, 0, 1, 0, 0, -0.03)
+cast_shadow = 0
+mesh = SubResource("Mesh_flash_front")
+
+[node name="Side0" type="MeshInstance3D" parent="Viewmodel/Muzzle/MuzzleFlash"]
+transform = Transform3D(0.7, 0, 0, 0, 0, -0.7, 0, 1, 0, 0, 0, -0.091)
+cast_shadow = 0
+mesh = SubResource("Mesh_flash_side")
+
+[node name="Side1" type="MeshInstance3D" parent="Viewmodel/Muzzle/MuzzleFlash"]
+transform = Transform3D(0, 0, 0.7, 0.7, 0, 0, 0, 1, 0, 0, 0, -0.091)
+cast_shadow = 0
+mesh = SubResource("Mesh_flash_side")
+
+[node name="Light" type="OmniLight3D" parent="Viewmodel/Muzzle/MuzzleFlash"]
+light_color = Color(1, 0.75, 0.4, 1)
+light_energy = 2.3
+omni_range = 7.0

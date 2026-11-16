@@ -1,0 +1,207 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ai/crow.gd" id="1_enemy"]
+[ext_resource type="Resource" path="res://data/enemies/crow.tres" id="2_data"]
+[ext_resource type="Script" path="res://scripts/combat/hitbox.gd" id="3_hitbox"]
+[ext_resource type="Script" path="res://scripts/combat/health_component.gd" id="4_health"]
+
+[sub_resource type="CapsuleShape3D" id="Shape_body"]
+radius = 0.35
+height = 1.8
+
+[sub_resource type="StandardMaterial3D" id="Mat_flash"]
+shading_mode = 0
+albedo_color = Color(1, 0.8, 0.45, 1)
+
+[sub_resource type="BoxMesh" id="Mesh_flash"]
+material = SubResource("Mat_flash")
+size = Vector3(0.1, 0.1, 0.16)
+
+[sub_resource type="BoxMesh" id="Mesh_Head"]
+size = Vector3(0.24, 0.26, 0.24)
+
+[sub_resource type="BoxShape3D" id="Shape_Head"]
+size = Vector3(0.24, 0.26, 0.24)
+
+[sub_resource type="BoxMesh" id="Mesh_Torso"]
+size = Vector3(0.46, 0.65, 0.26)
+
+[sub_resource type="BoxShape3D" id="Shape_Torso"]
+size = Vector3(0.46, 0.65, 0.26)
+
+[sub_resource type="BoxMesh" id="Mesh_ArmLeft"]
+size = Vector3(0.13, 0.62, 0.13)
+
+[sub_resource type="BoxShape3D" id="Shape_ArmLeft"]
+size = Vector3(0.13, 0.62, 0.13)
+
+[sub_resource type="BoxMesh" id="Mesh_ArmRight"]
+size = Vector3(0.13, 0.62, 0.13)
+
+[sub_resource type="BoxShape3D" id="Shape_ArmRight"]
+size = Vector3(0.13, 0.62, 0.13)
+
+[sub_resource type="BoxMesh" id="Mesh_LegLeft"]
+size = Vector3(0.17, 0.85, 0.19)
+
+[sub_resource type="BoxShape3D" id="Shape_LegLeft"]
+size = Vector3(0.17, 0.85, 0.19)
+
+[sub_resource type="BoxMesh" id="Mesh_LegRight"]
+size = Vector3(0.17, 0.85, 0.19)
+
+[sub_resource type="BoxShape3D" id="Shape_LegRight"]
+size = Vector3(0.17, 0.85, 0.19)
+
+[sub_resource type="BoxMesh" id="Mesh_ArmorShield"]
+size = Vector3(1.5, 2.3, 1.5)
+
+[sub_resource type="BoxShape3D" id="Shape_ArmorShield"]
+size = Vector3(1.5, 2.3, 1.5)
+
+[node name="Crow" type="CharacterBody3D"]
+collision_layer = 4
+collision_mask = 39
+script = ExtResource("1_enemy")
+data = ExtResource("2_data")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("Shape_body")
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="."]
+path_desired_distance = 0.6
+target_desired_distance = 0.5
+path_height_offset = 0.1
+radius = 0.35
+height = 1.8
+
+[node name="HealthComponent" type="Node" parent="."]
+script = ExtResource("4_health")
+
+[node name="Visual" type="Node3D" parent="."]
+
+[node name="Head" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.66, 0)
+mesh = SubResource("Mesh_Head")
+
+[node name="HeadHitbox" type="Area3D" parent="Visual" node_paths=PackedStringArray("health")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.66, 0)
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("3_hitbox")
+zone = 0
+damage_multiplier = 1.0
+health = NodePath("../../HealthComponent")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Visual/HeadHitbox"]
+shape = SubResource("Shape_Head")
+
+[node name="Torso" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+mesh = SubResource("Mesh_Torso")
+
+[node name="TorsoHitbox" type="Area3D" parent="Visual" node_paths=PackedStringArray("health")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("3_hitbox")
+zone = 1
+damage_multiplier = 1.0
+health = NodePath("../../HealthComponent")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Visual/TorsoHitbox"]
+shape = SubResource("Shape_Torso")
+
+[node name="ArmLeft" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.32, 1.2, 0)
+mesh = SubResource("Mesh_ArmLeft")
+
+[node name="ArmLeftHitbox" type="Area3D" parent="Visual" node_paths=PackedStringArray("health")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.32, 1.2, 0)
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("3_hitbox")
+zone = 2
+damage_multiplier = 1.0
+health = NodePath("../../HealthComponent")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Visual/ArmLeftHitbox"]
+shape = SubResource("Shape_ArmLeft")
+
+[node name="ArmRight" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.32, 1.2, 0)
+mesh = SubResource("Mesh_ArmRight")
+
+[node name="ArmRightHitbox" type="Area3D" parent="Visual" node_paths=PackedStringArray("health")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.32, 1.2, 0)
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("3_hitbox")
+zone = 2
+damage_multiplier = 1.0
+health = NodePath("../../HealthComponent")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Visual/ArmRightHitbox"]
+shape = SubResource("Shape_ArmRight")
+
+[node name="LegLeft" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.12, 0.43, 0)
+mesh = SubResource("Mesh_LegLeft")
+
+[node name="LegLeftHitbox" type="Area3D" parent="Visual" node_paths=PackedStringArray("health")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.12, 0.43, 0)
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("3_hitbox")
+zone = 2
+damage_multiplier = 1.0
+health = NodePath("../../HealthComponent")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Visual/LegLeftHitbox"]
+shape = SubResource("Shape_LegLeft")
+
+[node name="LegRight" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.12, 0.43, 0)
+mesh = SubResource("Mesh_LegRight")
+
+[node name="LegRightHitbox" type="Area3D" parent="Visual" node_paths=PackedStringArray("health")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.12, 0.43, 0)
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("3_hitbox")
+zone = 2
+damage_multiplier = 1.0
+health = NodePath("../../HealthComponent")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Visual/LegRightHitbox"]
+shape = SubResource("Shape_LegRight")
+
+[node name="ArmorShield" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.15, 0)
+mesh = SubResource("Mesh_ArmorShield")
+
+[node name="ArmorShieldHitbox" type="Area3D" parent="Visual" node_paths=PackedStringArray("health")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.15, 0)
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("3_hitbox")
+zone = 1
+damage_multiplier = 0.0
+health = NodePath("../../HealthComponent")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Visual/ArmorShieldHitbox"]
+shape = SubResource("Shape_ArmorShield")
+
+[node name="Muzzle" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 1.35, -0.55)
+visible = false
+cast_shadow = 0
+mesh = SubResource("Mesh_flash")

@@ -1,0 +1,40 @@
+name: Release
+
+# v* 태그를 푸시하면 Windows · macOS · Linux 빌드를 만들어 아티팩트로 올린다.
+# (비공개 레포의 무료 Actions 시간을 아끼기 위해 태그에서만 돈다.)
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+jobs:
+  export:
+    name: 내보내기
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+
+      - name: Godot · 템플릿 캐시
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.local/share/godot-bin
+            ~/.local/share/godot/export_templates
+          key: godot-export-${{ runner.os }}-${{ hashFiles('tools/GODOT_VERSION') }}
+
+      - name: Godot · 템플릿 설치
+        run: |
+          GODOT_BIN_DIR="$HOME/.local/bin" tools/setup_godot.sh --with-templates
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+
+      - name: 내보내기 · 점검 · 묶기
+        run: tools/export.sh
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: LastSignal-builds
+          path: builds/*.zip
+          retention-days: 14

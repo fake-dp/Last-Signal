@@ -1,0 +1,389 @@
+[gd_resource type="Resource" script_class="SoundBank" format=3]
+
+[ext_resource type="Script" path="res://scripts/audio/sound_bank.gd" id="s_bank"]
+[ext_resource type="Script" path="res://scripts/audio/sound_entry.gd" id="s_entry"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/enemy_shot.wav" id="a1"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/explosion.wav" id="a2"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/acid_splash.wav" id="a3"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/impact_default.wav" id="a4"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/impact_flesh.wav" id="a5"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/hit_tick.wav" id="a6"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/kill_tick.wav" id="a7"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/footstep_a.wav" id="a8"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/footstep_b.wav" id="a9"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/land.wav" id="a10"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/player_hurt.wav" id="a11"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/infected_growl.wav" id="a12"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/infected_attack.wav" id="a13"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/infected_death.wav" id="a14"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/soldier_growl.wav" id="a15"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/soldier_attack.wav" id="a16"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/soldier_death.wav" id="a17"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/creature_growl.wav" id="a18"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/creature_attack.wav" id="a19"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/creature_death.wav" id="a20"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/boss_roar.wav" id="a21"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/alert_sting.wav" id="a22"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/ui_click.wav" id="a23"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/ui_confirm.wav" id="a24"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/pickup.wav" id="a25"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/objective_done.wav" id="a26"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/stage_clear.wav" id="a27"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/stage_fail.wav" id="a28"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/radio_static.wav" id="a29"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/hazard_steam.wav" id="a30"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/hazard_electric.wav" id="a31"]
+[ext_resource type="AudioStream" path="res://assets/audio/ambient/amb_wind.wav" id="a32"]
+[ext_resource type="AudioStream" path="res://assets/audio/ambient/amb_forest.wav" id="a33"]
+[ext_resource type="AudioStream" path="res://assets/audio/ambient/amb_city_night.wav" id="a34"]
+[ext_resource type="AudioStream" path="res://assets/audio/ambient/amb_lab_hum.wav" id="a35"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/music_calm.wav" id="a36"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/music_combat.wav" id="a37"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/music_title.wav" id="a38"]
+
+[sub_resource type="Resource" id="e_enemy_shot"]
+script = ExtResource("s_entry")
+id = &"enemy_shot"
+streams = Array[AudioStream]([ExtResource("a1")])
+bus = &"Gunfire"
+volume_db = -4.0
+pitch_variation = 0.06
+max_distance = 90.0
+
+[sub_resource type="Resource" id="e_explosion"]
+script = ExtResource("s_entry")
+id = &"explosion"
+streams = Array[AudioStream]([ExtResource("a2")])
+bus = &"Gunfire"
+volume_db = 0.0
+pitch_variation = 0.08
+max_distance = 120.0
+
+[sub_resource type="Resource" id="e_acid_splash"]
+script = ExtResource("s_entry")
+id = &"acid_splash"
+streams = Array[AudioStream]([ExtResource("a3")])
+bus = &"Enemies"
+volume_db = -4.0
+pitch_variation = 0.1
+max_distance = 50.0
+
+[sub_resource type="Resource" id="e_impact_default"]
+script = ExtResource("s_entry")
+id = &"impact_default"
+streams = Array[AudioStream]([ExtResource("a4")])
+bus = &"Gunfire"
+volume_db = -12.0
+pitch_variation = 0.2
+max_distance = 35.0
+
+[sub_resource type="Resource" id="e_impact_flesh"]
+script = ExtResource("s_entry")
+id = &"impact_flesh"
+streams = Array[AudioStream]([ExtResource("a5")])
+bus = &"Gunfire"
+volume_db = -9.0
+pitch_variation = 0.2
+max_distance = 35.0
+
+[sub_resource type="Resource" id="e_hit_tick"]
+script = ExtResource("s_entry")
+id = &"hit_tick"
+streams = Array[AudioStream]([ExtResource("a6")])
+bus = &"UI"
+volume_db = -10.0
+pitch_variation = 0.0
+max_distance = 0.0
+
+[sub_resource type="Resource" id="e_kill_tick"]
+script = ExtResource("s_entry")
+id = &"kill_tick"
+streams = Array[AudioStream]([ExtResource("a7")])
+bus = &"UI"
+volume_db = -7.0
+pitch_variation = 0.0
+max_distance = 0.0
+
+[sub_resource type="Resource" id="e_footstep"]
+script = ExtResource("s_entry")
+id = &"footstep"
+streams = Array[AudioStream]([ExtResource("a8"), ExtResource("a9")])
+bus = &"Ambient"
+volume_db = -16.0
+pitch_variation = 0.12
+max_distance = 0.0
+
+[sub_resource type="Resource" id="e_land"]
+script = ExtResource("s_entry")
+id = &"land"
+streams = Array[AudioStream]([ExtResource("a10")])
+bus = &"Ambient"
+volume_db = -10.0
+pitch_variation = 0.08
+max_distance = 0.0
+
+[sub_resource type="Resource" id="e_player_hurt"]
+script = ExtResource("s_entry")
+id = &"player_hurt"
+streams = Array[AudioStream]([ExtResource("a11")])
+bus = &"UI"
+volume_db = -6.0
+pitch_variation = 0.08
+max_distance = 0.0
+
+[sub_resource type="Resource" id="e_infected_growl"]
+script = ExtResource("s_entry")
+id = &"infected_growl"
+streams = Array[AudioStream]([ExtResource("a12")])
+bus = &"Enemies"
+volume_db = -8.0
+pitch_variation = 0.2
+max_distance = 40.0
+
+[sub_resource type="Resource" id="e_infected_attack"]
+script = ExtResource("s_entry")
+id = &"infected_attack"
+streams = Array[AudioStream]([ExtResource("a13")])
+bus = &"Enemies"
+volume_db = -4.0
+pitch_variation = 0.15
+max_distance = 40.0
+
+[sub_resource type="Resource" id="e_infected_death"]
+script = ExtResource("s_entry")
+id = &"infected_death"
+streams = Array[AudioStream]([ExtResource("a14")])
+bus = &"Enemies"
+volume_db = -6.0
+pitch_variation = 0.15
+max_distance = 40.0
+
+[sub_resource type="Resource" id="e_soldier_growl"]
+script = ExtResource("s_entry")
+id = &"soldier_growl"
+streams = Array[AudioStream]([ExtResource("a15")])
+bus = &"Enemies"
+volume_db = -8.0
+pitch_variation = 0.12
+max_distance = 50.0
+
+[sub_resource type="Resource" id="e_soldier_attack"]
+script = ExtResource("s_entry")
+id = &"soldier_attack"
+streams = Array[AudioStream]([ExtResource("a16")])
+bus = &"Gunfire"
+volume_db = -4.0
+pitch_variation = 0.06
+max_distance = 90.0
+
+[sub_resource type="Resource" id="e_soldier_death"]
+script = ExtResource("s_entry")
+id = &"soldier_death"
+streams = Array[AudioStream]([ExtResource("a17")])
+bus = &"Enemies"
+volume_db = -6.0
+pitch_variation = 0.12
+max_distance = 50.0
+
+[sub_resource type="Resource" id="e_creature_growl"]
+script = ExtResource("s_entry")
+id = &"creature_growl"
+streams = Array[AudioStream]([ExtResource("a18")])
+bus = &"Enemies"
+volume_db = -9.0
+pitch_variation = 0.2
+max_distance = 50.0
+
+[sub_resource type="Resource" id="e_creature_attack"]
+script = ExtResource("s_entry")
+id = &"creature_attack"
+streams = Array[AudioStream]([ExtResource("a19")])
+bus = &"Enemies"
+volume_db = -5.0
+pitch_variation = 0.15
+max_distance = 45.0
+
+[sub_resource type="Resource" id="e_creature_death"]
+script = ExtResource("s_entry")
+id = &"creature_death"
+streams = Array[AudioStream]([ExtResource("a20")])
+bus = &"Enemies"
+volume_db = -6.0
+pitch_variation = 0.15
+max_distance = 45.0
+
+[sub_resource type="Resource" id="e_boss_roar"]
+script = ExtResource("s_entry")
+id = &"boss_roar"
+streams = Array[AudioStream]([ExtResource("a21")])
+bus = &"Enemies"
+volume_db = -2.0
+pitch_variation = 0.05
+max_distance = 0.0
+
+[sub_resource type="Resource" id="e_alert_sting"]
+script = ExtResource("s_entry")
+id = &"alert_sting"
+streams = Array[AudioStream]([ExtResource("a22")])
+bus = &"UI"
+volume_db = -6.0
+pitch_variation = 0.0
+max_distance = 0.0
+
+[sub_resource type="Resource" id="e_ui_click"]
+script = ExtResource("s_entry")
+id = &"ui_click"
+streams = Array[AudioStream]([ExtResource("a23")])
+bus = &"UI"
+volume_db = -12.0
+pitch_variation = 0.0
+max_distance = 0.0
+
+[sub_resource type="Resource" id="e_ui_confirm"]
+script = ExtResource("s_entry")
+id = &"ui_confirm"
+streams = Array[AudioStream]([ExtResource("a24")])
+bus = &"UI"
+volume_db = -9.0
+pitch_variation = 0.0
+max_distance = 0.0
+
+[sub_resource type="Resource" id="e_pickup"]
+script = ExtResource("s_entry")
+id = &"pickup"
+streams = Array[AudioStream]([ExtResource("a25")])
+bus = &"UI"
+volume_db = -8.0
+pitch_variation = 0.0
+max_distance = 0.0
+
+[sub_resource type="Resource" id="e_objective_done"]
+script = ExtResource("s_entry")
+id = &"objective_done"
+streams = Array[AudioStream]([ExtResource("a26")])
+bus = &"UI"
+volume_db = -7.0
+pitch_variation = 0.0
+max_distance = 0.0
+
+[sub_resource type="Resource" id="e_stage_clear"]
+script = ExtResource("s_entry")
+id = &"stage_clear"
+streams = Array[AudioStream]([ExtResource("a27")])
+bus = &"UI"
+volume_db = -5.0
+pitch_variation = 0.0
+max_distance = 0.0
+
+[sub_resource type="Resource" id="e_stage_fail"]
+script = ExtResource("s_entry")
+id = &"stage_fail"
+streams = Array[AudioStream]([ExtResource("a28")])
+bus = &"UI"
+volume_db = -5.0
+pitch_variation = 0.0
+max_distance = 0.0
+
+[sub_resource type="Resource" id="e_radio_static"]
+script = ExtResource("s_entry")
+id = &"radio_static"
+streams = Array[AudioStream]([ExtResource("a29")])
+bus = &"Radio"
+volume_db = -8.0
+pitch_variation = 0.05
+max_distance = 0.0
+
+[sub_resource type="Resource" id="e_hazard_steam"]
+script = ExtResource("s_entry")
+id = &"hazard_steam"
+streams = Array[AudioStream]([ExtResource("a30")])
+bus = &"Ambient"
+volume_db = -4.0
+pitch_variation = 0.05
+max_distance = 40.0
+
+[sub_resource type="Resource" id="e_hazard_electric"]
+script = ExtResource("s_entry")
+id = &"hazard_electric"
+streams = Array[AudioStream]([ExtResource("a31")])
+bus = &"Ambient"
+volume_db = -4.0
+pitch_variation = 0.05
+max_distance = 40.0
+
+[sub_resource type="Resource" id="e_amb_wind"]
+script = ExtResource("s_entry")
+id = &"amb_wind"
+streams = Array[AudioStream]([ExtResource("a32")])
+bus = &"Ambient"
+volume_db = -10.0
+looping = true
+
+[sub_resource type="Resource" id="e_amb_forest"]
+script = ExtResource("s_entry")
+id = &"amb_forest"
+streams = Array[AudioStream]([ExtResource("a33")])
+bus = &"Ambient"
+volume_db = -10.0
+looping = true
+
+[sub_resource type="Resource" id="e_amb_city_night"]
+script = ExtResource("s_entry")
+id = &"amb_city_night"
+streams = Array[AudioStream]([ExtResource("a34")])
+bus = &"Ambient"
+volume_db = -10.0
+looping = true
+
+[sub_resource type="Resource" id="e_amb_lab_hum"]
+script = ExtResource("s_entry")
+id = &"amb_lab_hum"
+streams = Array[AudioStream]([ExtResource("a35")])
+bus = &"Ambient"
+volume_db = -10.0
+looping = true
+
+[sub_resource type="Resource" id="e_music_calm"]
+script = ExtResource("s_entry")
+id = &"music_calm"
+streams = Array[AudioStream]([ExtResource("a36")])
+bus = &"Music"
+volume_db = -6.0
+looping = true
+
+[sub_resource type="Resource" id="e_music_combat"]
+script = ExtResource("s_entry")
+id = &"music_combat"
+streams = Array[AudioStream]([ExtResource("a37")])
+bus = &"Music"
+volume_db = -6.0
+looping = true
+
+[sub_resource type="Resource" id="e_music_title"]
+script = ExtResource("s_entry")
+id = &"music_title"
+streams = Array[AudioStream]([ExtResource("a38")])
+bus = &"Music"
+volume_db = -6.0
+looping = true
+
+[resource]
+script = ExtResource("s_bank")
+entries = Array[ExtResource("s_entry")]([SubResource("e_enemy_shot"), SubResource("e_explosion"), SubResource("e_acid_splash"), SubResource("e_impact_default"), SubResource("e_impact_flesh"), SubResource("e_hit_tick"), SubResource("e_kill_tick"), SubResource("e_footstep"), SubResource("e_land"), SubResource("e_player_hurt"), SubResource("e_infected_growl"), SubResource("e_infected_attack"), SubResource("e_infected_death"), SubResource("e_soldier_growl"), SubResource("e_soldier_attack"), SubResource("e_soldier_death"), SubResource("e_creature_growl"), SubResource("e_creature_attack"), SubResource("e_creature_death"), SubResource("e_boss_roar"), SubResource("e_alert_sting"), SubResource("e_ui_click"), SubResource("e_ui_confirm"), SubResource("e_pickup"), SubResource("e_objective_done"), SubResource("e_stage_clear"), SubResource("e_stage_fail"), SubResource("e_radio_static"), SubResource("e_hazard_steam"), SubResource("e_hazard_electric"), SubResource("e_amb_wind"), SubResource("e_amb_forest"), SubResource("e_amb_city_night"), SubResource("e_amb_lab_hum"), SubResource("e_music_calm"), SubResource("e_music_combat"), SubResource("e_music_title")])
+chapter_ambience = {1: &"amb_city_night", 2: &"amb_forest", 3: &"amb_lab_hum"}
+dark_ambience = &"amb_lab_hum"
+indoor_ambiences = Array[StringName]([&"amb_lab_hum"])
+music_calm = &"music_calm"
+music_combat = &"music_combat"
+music_title = &"music_title"
+music_fade_speed = 0.5
+calm_volume_db = -4.0
+radio_duck_db = -8.0
+duck_speed = 24.0
+reverb_room_size = 0.55
+reverb_wet = 0.22
+growl_interval_min = 4.0
+growl_interval_max = 10.0
+growl_max_distance = 35.0
+alert_sting_cooldown = 4.0
+impact_min_interval = 0.03

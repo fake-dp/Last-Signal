@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="WaveSetData" format=3]
+
+[ext_resource type="Script" path="res://scripts/stage/wave_set_data.gd" id="1_e6eyu"]
+[ext_resource type="Script" path="res://scripts/stage/wave_data.gd" id="2_gs6u0"]
+[ext_resource type="Script" path="res://scripts/stage/wave_entry.gd" id="3_g2b5p"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/soldiers/rifleman.tscn" id="4_vbtmu"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/soldiers/shotgunner.tscn" id="5_r3idh"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/soldiers/medic.tscn" id="6_6cu3l"]
+
+[sub_resource type="Resource" id="Resource_e6eyu"]
+script = ExtResource("3_g2b5p")
+enemy_scene = ExtResource("4_vbtmu")
+count = 4
+spawn_interval = 2.0
+
+[sub_resource type="Resource" id="Resource_gs6u0"]
+script = ExtResource("3_g2b5p")
+enemy_scene = ExtResource("5_r3idh")
+count = 2
+start_delay = 2.0
+spawn_interval = 2.5
+
+[sub_resource type="Resource" id="Resource_g2b5p"]
+script = ExtResource("3_g2b5p")
+enemy_scene = ExtResource("6_6cu3l")
+count = 1
+start_delay = 4.0
+spawn_interval = 1.0
+
+[sub_resource type="Resource" id="Resource_vbtmu"]
+script = ExtResource("2_gs6u0")
+entries = Array[ExtResource("3_g2b5p")]([SubResource("Resource_e6eyu"), SubResource("Resource_gs6u0"), SubResource("Resource_g2b5p")])
+
+[resource]
+script = ExtResource("1_e6eyu")
+waves = Array[ExtResource("2_gs6u0")]([SubResource("Resource_vbtmu")])
+first_wave_delay = 3.0
+intermission = 12.0
+max_active_enemies = 12
+min_spawn_distance = 16.0
+spawn_retry_interval = 0.5

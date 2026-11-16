@@ -1,0 +1,65 @@
+[gd_resource type="Resource" script_class="WaveSetData" format=3]
+
+[ext_resource type="Script" path="res://scripts/stage/wave_set_data.gd" id="1_vc044"]
+[ext_resource type="Script" path="res://scripts/stage/wave_data.gd" id="2_pwdmy"]
+[ext_resource type="Script" path="res://scripts/stage/wave_entry.gd" id="3_y104a"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/creatures/hound.tscn" id="4_y1usm"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/creatures/spitter.tscn" id="5_425yh"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/creatures/stalker.tscn" id="6_2ew8w"]
+
+[sub_resource type="Resource" id="Resource_vc044"]
+script = ExtResource("3_y104a")
+enemy_scene = ExtResource("4_y1usm")
+count = 5
+spawn_interval = 1.0
+
+[sub_resource type="Resource" id="Resource_pwdmy"]
+script = ExtResource("3_y104a")
+enemy_scene = ExtResource("5_425yh")
+count = 2
+start_delay = 3.0
+spawn_interval = 4.0
+
+[sub_resource type="Resource" id="Resource_y104a"]
+script = ExtResource("3_y104a")
+enemy_scene = ExtResource("6_2ew8w")
+count = 1
+start_delay = 6.0
+spawn_interval = 1.0
+
+[sub_resource type="Resource" id="Resource_y1usm"]
+script = ExtResource("2_pwdmy")
+entries = Array[ExtResource("3_y104a")]([SubResource("Resource_vc044"), SubResource("Resource_pwdmy"), SubResource("Resource_y104a")])
+
+[sub_resource type="Resource" id="Resource_425yh"]
+script = ExtResource("3_y104a")
+enemy_scene = ExtResource("4_y1usm")
+count = 6
+spawn_interval = 0.9
+
+[sub_resource type="Resource" id="Resource_2ew8w"]
+script = ExtResource("3_y104a")
+enemy_scene = ExtResource("6_2ew8w")
+count = 2
+start_delay = 3.0
+spawn_interval = 4.0
+
+[sub_resource type="Resource" id="Resource_gvgn0"]
+script = ExtResource("3_y104a")
+enemy_scene = ExtResource("5_425yh")
+count = 1
+start_delay = 6.0
+spawn_interval = 1.0
+
+[sub_resource type="Resource" id="Resource_nibut"]
+script = ExtResource("2_pwdmy")
+entries = Array[ExtResource("3_y104a")]([SubResource("Resource_425yh"), SubResource("Resource_2ew8w"), SubResource("Resource_gvgn0")])
+
+[resource]
+script = ExtResource("1_vc044")
+waves = Array[ExtResource("2_pwdmy")]([SubResource("Resource_y1usm"), SubResource("Resource_nibut")])
+first_wave_delay = 4.0
+intermission = 10.0
+max_active_enemies = 10
+min_spawn_distance = 10.0
+spawn_retry_interval = 0.5

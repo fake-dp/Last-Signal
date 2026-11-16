@@ -1,0 +1,18 @@
+[gd_resource type="Environment" format=3]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_s82b0"]
+sky_top_color = Color(0.2, 0.27, 0.38, 1)
+sky_horizon_color = Color(0.62, 0.56, 0.5, 1)
+ground_bottom_color = Color(0.12, 0.12, 0.13, 1)
+ground_horizon_color = Color(0.62, 0.56, 0.5, 1)
+
+[sub_resource type="Sky" id="Sky_hha2f"]
+sky_material = SubResource("ProceduralSkyMaterial_s82b0")
+
+[resource]
+background_mode = 2
+sky = SubResource("Sky_hha2f")
+ambient_light_source = 3
+ambient_light_energy = 1.8
+tonemap_mode = 2
+ssao_enabled = true

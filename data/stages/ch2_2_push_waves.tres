@@ -1,0 +1,66 @@
+[gd_resource type="Resource" script_class="WaveSetData" format=3]
+
+[ext_resource type="Script" path="res://scripts/stage/wave_set_data.gd" id="1_u6dlk"]
+[ext_resource type="Script" path="res://scripts/stage/wave_data.gd" id="2_n83we"]
+[ext_resource type="Script" path="res://scripts/stage/wave_entry.gd" id="3_o3hvw"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/soldiers/rifleman.tscn" id="4_e3rh8"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/soldiers/sniper.tscn" id="5_5e0sx"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/soldiers/shotgunner.tscn" id="6_qn2nk"]
+
+[sub_resource type="Resource" id="Resource_u6dlk"]
+script = ExtResource("3_o3hvw")
+enemy_scene = ExtResource("4_e3rh8")
+count = 3
+spawn_interval = 2.5
+
+[sub_resource type="Resource" id="Resource_n83we"]
+script = ExtResource("3_o3hvw")
+enemy_scene = ExtResource("5_5e0sx")
+count = 1
+spawn_interval = 1.0
+spawn_group = &"roof"
+
+[sub_resource type="Resource" id="Resource_o3hvw"]
+script = ExtResource("3_o3hvw")
+enemy_scene = ExtResource("6_qn2nk")
+count = 1
+start_delay = 6.0
+spawn_interval = 1.0
+
+[sub_resource type="Resource" id="Resource_e3rh8"]
+script = ExtResource("2_n83we")
+entries = Array[ExtResource("3_o3hvw")]([SubResource("Resource_u6dlk"), SubResource("Resource_n83we"), SubResource("Resource_o3hvw")])
+
+[sub_resource type="Resource" id="Resource_5e0sx"]
+script = ExtResource("3_o3hvw")
+enemy_scene = ExtResource("4_e3rh8")
+count = 3
+spawn_interval = 2.5
+
+[sub_resource type="Resource" id="Resource_qn2nk"]
+script = ExtResource("3_o3hvw")
+enemy_scene = ExtResource("5_5e0sx")
+count = 1
+start_delay = 2.0
+spawn_interval = 1.0
+spawn_group = &"roof"
+
+[sub_resource type="Resource" id="Resource_nuajd"]
+script = ExtResource("3_o3hvw")
+enemy_scene = ExtResource("6_qn2nk")
+count = 2
+start_delay = 4.0
+spawn_interval = 3.0
+
+[sub_resource type="Resource" id="Resource_pvnxf"]
+script = ExtResource("2_n83we")
+entries = Array[ExtResource("3_o3hvw")]([SubResource("Resource_5e0sx"), SubResource("Resource_qn2nk"), SubResource("Resource_nuajd")])
+
+[resource]
+script = ExtResource("1_u6dlk")
+waves = Array[ExtResource("2_n83we")]([SubResource("Resource_e3rh8"), SubResource("Resource_pvnxf")])
+first_wave_delay = 3.0
+intermission = 11.0
+max_active_enemies = 8
+min_spawn_distance = 16.0
+spawn_retry_interval = 0.5

@@ -1,0 +1,148 @@
+[gd_resource type="Resource" script_class="WaveSetData" format=3]
+
+[ext_resource type="Script" path="res://scripts/stage/wave_set_data.gd" id="1_r5hjr"]
+[ext_resource type="Script" path="res://scripts/stage/wave_data.gd" id="2_i4aur"]
+[ext_resource type="Script" path="res://scripts/stage/wave_entry.gd" id="3_21i1y"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/infected/walker.tscn" id="4_lgqci"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/infected/runner.tscn" id="5_an6h3"]
+
+[sub_resource type="Resource" id="Resource_r5hjr"]
+script = ExtResource("3_21i1y")
+enemy_scene = ExtResource("4_lgqci")
+count = 6
+spawn_interval = 2.0
+spawn_group = &"north"
+
+[sub_resource type="Resource" id="Resource_i4aur"]
+script = ExtResource("2_i4aur")
+entries = Array[ExtResource("3_21i1y")]([SubResource("Resource_r5hjr")])
+
+[sub_resource type="Resource" id="Resource_21i1y"]
+script = ExtResource("3_21i1y")
+enemy_scene = ExtResource("4_lgqci")
+count = 6
+spawn_interval = 1.8
+spawn_group = &"west"
+
+[sub_resource type="Resource" id="Resource_lgqci"]
+script = ExtResource("3_21i1y")
+enemy_scene = ExtResource("4_lgqci")
+count = 3
+start_delay = 5.0
+spawn_interval = 2.0
+spawn_group = &"east"
+
+[sub_resource type="Resource" id="Resource_an6h3"]
+script = ExtResource("3_21i1y")
+enemy_scene = ExtResource("5_an6h3")
+count = 2
+start_delay = 10.0
+spawn_interval = 3.0
+spawn_group = &"north"
+
+[sub_resource type="Resource" id="Resource_3xmm5"]
+script = ExtResource("2_i4aur")
+entries = Array[ExtResource("3_21i1y")]([SubResource("Resource_21i1y"), SubResource("Resource_lgqci"), SubResource("Resource_an6h3")])
+
+[sub_resource type="Resource" id="Resource_w813r"]
+script = ExtResource("3_21i1y")
+enemy_scene = ExtResource("4_lgqci")
+count = 7
+spawn_interval = 1.5
+spawn_group = &"north"
+
+[sub_resource type="Resource" id="Resource_a2ej5"]
+script = ExtResource("3_21i1y")
+enemy_scene = ExtResource("4_lgqci")
+count = 4
+start_delay = 3.0
+spawn_interval = 2.0
+spawn_group = &"east"
+
+[sub_resource type="Resource" id="Resource_up8w0"]
+script = ExtResource("3_21i1y")
+enemy_scene = ExtResource("5_an6h3")
+count = 5
+start_delay = 7.0
+spawn_interval = 2.2
+spawn_group = &"west"
+
+[sub_resource type="Resource" id="Resource_mfv85"]
+script = ExtResource("2_i4aur")
+entries = Array[ExtResource("3_21i1y")]([SubResource("Resource_w813r"), SubResource("Resource_a2ej5"), SubResource("Resource_up8w0")])
+
+[sub_resource type="Resource" id="Resource_6vcpu"]
+script = ExtResource("3_21i1y")
+enemy_scene = ExtResource("4_lgqci")
+count = 8
+spawn_interval = 1.3
+spawn_group = &"east"
+
+[sub_resource type="Resource" id="Resource_jsx3b"]
+script = ExtResource("3_21i1y")
+enemy_scene = ExtResource("4_lgqci")
+count = 7
+spawn_interval = 1.3
+spawn_group = &"west"
+
+[sub_resource type="Resource" id="Resource_47ycg"]
+script = ExtResource("3_21i1y")
+enemy_scene = ExtResource("5_an6h3")
+count = 5
+start_delay = 6.0
+spawn_interval = 1.8
+spawn_group = &"north"
+
+[sub_resource type="Resource" id="Resource_hinru"]
+script = ExtResource("3_21i1y")
+enemy_scene = ExtResource("5_an6h3")
+count = 4
+start_delay = 14.0
+spawn_interval = 1.8
+
+[sub_resource type="Resource" id="Resource_a02fs"]
+script = ExtResource("2_i4aur")
+entries = Array[ExtResource("3_21i1y")]([SubResource("Resource_6vcpu"), SubResource("Resource_jsx3b"), SubResource("Resource_47ycg"), SubResource("Resource_hinru")])
+
+[sub_resource type="Resource" id="Resource_2uukm"]
+script = ExtResource("3_21i1y")
+enemy_scene = ExtResource("4_lgqci")
+count = 10
+spawn_interval = 1.2
+spawn_group = &"north"
+
+[sub_resource type="Resource" id="Resource_il0a7"]
+script = ExtResource("3_21i1y")
+enemy_scene = ExtResource("4_lgqci")
+count = 8
+start_delay = 4.0
+spawn_interval = 1.5
+
+[sub_resource type="Resource" id="Resource_bb1ph"]
+script = ExtResource("3_21i1y")
+enemy_scene = ExtResource("5_an6h3")
+count = 6
+start_delay = 6.0
+spawn_interval = 1.6
+spawn_group = &"east"
+
+[sub_resource type="Resource" id="Resource_j54rr"]
+script = ExtResource("3_21i1y")
+enemy_scene = ExtResource("5_an6h3")
+count = 6
+start_delay = 10.0
+spawn_interval = 1.6
+spawn_group = &"west"
+
+[sub_resource type="Resource" id="Resource_wkcns"]
+script = ExtResource("2_i4aur")
+entries = Array[ExtResource("3_21i1y")]([SubResource("Resource_2uukm"), SubResource("Resource_il0a7"), SubResource("Resource_bb1ph"), SubResource("Resource_j54rr")])
+
+[resource]
+script = ExtResource("1_r5hjr")
+waves = Array[ExtResource("2_i4aur")]([SubResource("Resource_i4aur"), SubResource("Resource_3xmm5"), SubResource("Resource_mfv85"), SubResource("Resource_a02fs"), SubResource("Resource_wkcns")])
+first_wave_delay = 6.0
+intermission = 14.0
+max_active_enemies = 30
+min_spawn_distance = 14.0
+spawn_retry_interval = 0.5

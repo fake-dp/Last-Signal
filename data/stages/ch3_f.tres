@@ -1,0 +1,151 @@
+[gd_resource type="Resource" script_class="StageData" format=3]
+
+[ext_resource type="Script" path="res://scripts/stage/phase_data.gd" id="1_2mq0m"]
+[ext_resource type="Script" path="res://scripts/stage/radio_line.gd" id="2_yff7f"]
+[ext_resource type="Resource" path="res://data/stages/ch3_f_stealth_waves.tres" id="3_sjs47"]
+[ext_resource type="Resource" path="res://data/stages/ch3_f_chase_waves.tres" id="4_kcv83"]
+[ext_resource type="Resource" path="res://data/stages/ch3_f_boss_waves.tres" id="5_77r6e"]
+[ext_resource type="Resource" path="res://data/stages/ch3_f_transmit_waves.tres" id="6_et0om"]
+[ext_resource type="Script" path="res://scripts/stage/stage_data.gd" id="7_8kgug"]
+
+[sub_resource type="Resource" id="Resource_2mq0m"]
+script = ExtResource("2_yff7f")
+speaker = "시그널"
+text = "회랑 입구다. 그가 봤다 — 관제실로 물러나고 있다."
+
+[sub_resource type="Resource" id="Resource_yff7f"]
+script = ExtResource("2_yff7f")
+speaker = "시그널"
+text = "들켰다. 분대 전체가 온다 — 밀어붙여라."
+
+[sub_resource type="Resource" id="Resource_sjs47"]
+script = ExtResource("2_yff7f")
+speaker = "시그널"
+text = "최심부다. 크로우의 경호는 실험체가 아니라 아이언베일의 마지막 분대다."
+
+[sub_resource type="Resource" id="Resource_kcv83"]
+script = ExtResource("2_yff7f")
+speaker = "시그널"
+text = "여기서 총성이 나면 그가 먼저 움직인다. 가능하면 조용히."
+
+[sub_resource type="Resource" id="Resource_77r6e"]
+script = ExtResource("1_2mq0m")
+id = &"stealth"
+kind = 4
+objective = "경호 병력을 피해 관제실 쪽으로 들어가라"
+start_delay = 4.0
+wave_set = ExtResource("3_sjs47")
+radio_on_start = Array[ExtResource("2_yff7f")]([SubResource("Resource_sjs47"), SubResource("Resource_kcv83")])
+radio_on_event = Array[ExtResource("2_yff7f")]([SubResource("Resource_yff7f")])
+radio_on_complete = Array[ExtResource("2_yff7f")]([SubResource("Resource_2mq0m")])
+
+[sub_resource type="Resource" id="Resource_et0om"]
+script = ExtResource("2_yff7f")
+speaker = "시그널"
+text = "관제실이다. …저 캡슐 안이 크로우다. 그리고 저 옆의 격리조가 열리고 있다."
+
+[sub_resource type="Resource" id="Resource_8kgug"]
+script = ExtResource("2_yff7f")
+speaker = "시그널"
+text = "쫓아라. 회랑에 남은 병력이 시간을 끌 거다."
+
+[sub_resource type="Resource" id="Resource_c264w"]
+script = ExtResource("1_2mq0m")
+id = &"chase"
+kind = 2
+objective = "크로우를 쫓아 회랑을 돌파하라"
+start_delay = 6.0
+wave_set = ExtResource("4_kcv83")
+loop_waves = true
+radio_on_start = Array[ExtResource("2_yff7f")]([SubResource("Resource_8kgug")])
+radio_on_complete = Array[ExtResource("2_yff7f")]([SubResource("Resource_et0om")])
+
+[sub_resource type="Resource" id="Resource_hg14w"]
+script = ExtResource("2_yff7f")
+speaker = "시그널"
+text = "…끝났다. 에이브러햄 크로우는 죽었다."
+
+[sub_resource type="Resource" id="Resource_hncdn"]
+script = ExtResource("2_yff7f")
+speaker = "시그널"
+text = "마지막 하나가 남았다. 뒤쪽 문 — 연구소의 비상 송신기다. 우리가 모은 걸 전부 내보낸다."
+
+[sub_resource type="Resource" id="Resource_om11y"]
+script = ExtResource("2_yff7f")
+speaker = "시그널"
+text = "알파가 격해진다! 돌진이 온다 — 기둥을 등지지 말고 옆에 둬라."
+
+[sub_resource type="Resource" id="Resource_7ou13"]
+script = ExtResource("2_yff7f")
+speaker = "시그널"
+text = "알파. 그가 '완성품'이라고 부르던 것이다. 내가 설계했고, 약점도 내가 안다."
+
+[sub_resource type="Resource" id="Resource_v6yqt"]
+script = ExtResource("2_yff7f")
+speaker = "시그널"
+text = "어깨와 등의 산성 주머니를 쏴라. 몸통은 거의 안 박힌다. 돌진은 기둥으로 받아내라 — 박히면 등이 드러난다."
+
+[sub_resource type="Resource" id="Resource_me8h0"]
+script = ExtResource("2_yff7f")
+speaker = "시그널"
+text = "캡슐은 알파와 같은 전원을 쓴다. 알파가 쓰러지면 캡슐도 열린다."
+
+[sub_resource type="Resource" id="Resource_mkfik"]
+script = ExtResource("1_2mq0m")
+id = &"boss"
+kind = 6
+objective = "실험체 알파를 쓰러뜨리고 크로우를 사살하라"
+start_delay = 8.0
+wave_set = ExtResource("5_77r6e")
+loop_waves = true
+radio_on_start = Array[ExtResource("2_yff7f")]([SubResource("Resource_7ou13"), SubResource("Resource_v6yqt"), SubResource("Resource_me8h0")])
+radio_on_event = Array[ExtResource("2_yff7f")]([SubResource("Resource_om11y")])
+radio_on_complete = Array[ExtResource("2_yff7f")]([SubResource("Resource_hg14w"), SubResource("Resource_hncdn")])
+
+[sub_resource type="Resource" id="Resource_56cfn"]
+script = ExtResource("2_yff7f")
+speaker = "시그널"
+text = "전송 완료."
+
+[sub_resource type="Resource" id="Resource_yodvw"]
+script = ExtResource("2_yff7f")
+speaker = "시그널"
+text = "송신기를 켰다. 전송에 시간이 걸린다. 연구소에 남은 것들이 전부 이쪽으로 온다."
+
+[sub_resource type="Resource" id="Resource_moit0"]
+script = ExtResource("2_yff7f")
+speaker = "시그널"
+text = "조금만 더 버텨라, 에코. 이게 마지막이다."
+
+[sub_resource type="Resource" id="Resource_46qjn"]
+script = ExtResource("1_2mq0m")
+id = &"transmit"
+kind = 5
+objective = "전송이 끝날 때까지 송신기를 지켜라"
+start_delay = 10.0
+wave_set = ExtResource("6_et0om")
+loop_waves = true
+duration = 80.0
+radio_on_start = Array[ExtResource("2_yff7f")]([SubResource("Resource_yodvw"), SubResource("Resource_moit0")])
+radio_on_complete = Array[ExtResource("2_yff7f")]([SubResource("Resource_56cfn")])
+
+[resource]
+script = ExtResource("7_8kgug")
+id = "3-F"
+chapter = 3
+title = "크로우 암살"
+location = "헬릭스 연구소 최심부 관제실"
+briefing = "연구소장 에이브러햄 크로우. 감염을 설계하고, 유출을 지시하고, 은폐를 명령한 사람이다. 이 문 너머 관제실에 있다.
+
+· 경호 병력을 지나 관제실까지 쫓아라
+· 크로우는 방호 캡슐 안에 있고, 캡슐이 있는 한 어떤 무기도 통하지 않는다
+· 그가 풀어놓는 최종 실험체 '알파'를 쓰러뜨리면 캡슐이 열린다 — 그때 크로우를 사살하라
+· 그 뒤 비상 송신기로 모든 증거를 외부에 전송한다
+
+보급 상자는 증원을 처리할 때마다 다시 열린다."
+phases = Array[ExtResource("1_2mq0m")]([SubResource("Resource_77r6e"), SubResource("Resource_c264w"), SubResource("Resource_mkfik"), SubResource("Resource_46qjn")])
+scene_path = "res://scenes/stages/ch3_f/ch3_f.tscn"
+is_finale = true
+clear_credits = 2500
+clear_parts = 12
+parts_per_pickup = 1

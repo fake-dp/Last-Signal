@@ -1,0 +1,75 @@
+[gd_resource type="Resource" script_class="CastelData" format=3]
+
+[ext_resource type="Script" path="res://scripts/ai/castel_data.gd" id="1"]
+[ext_resource type="Resource" path="res://data/throwables/frag_grenade.tres" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/soldiers/drone.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/soldiers/rifleman.tscn" id="4"]
+
+[resource]
+script = ExtResource("1")
+stride_length = 1.8
+leg_swing = 20
+arm_swing = 3
+arm_raise = 48
+id = &"castel"
+display_name = "카스텔 대령"
+sound_set = &"soldier"
+credit_reward = 500
+max_health = 6000.0
+color = Color(0.24, 0.26, 0.24, 1)
+accent_color = Color(0.1, 0.11, 0.12, 1)
+move_speed = 1.6
+acceleration = 6.0
+turn_speed = 2.4
+repath_interval = 0.35
+role = 7
+engage_min = 6.0
+engage_max = 34.0
+weapon_range = 60.0
+shot_damage = 4.0
+burst_size = 36
+shot_interval = 0.06
+aim_time = 1.3
+hide_time = 2.2
+spread = 3.6
+spread_moving = 2.6
+magazine = 360
+reload_time = 3.0
+grenade = ExtResource("2")
+grenade_cooldown = 9.0
+grenade_min_range = 8.0
+grenade_max_range = 30.0
+grenade_stationary_time = 2.5
+stagger_damage = 100000.0
+stagger_time = 0.0
+phase_thresholds = PackedFloat32Array(0.66, 0.33)
+head_multiplier_by_phase = PackedFloat32Array(0.15, 1.2, 1.2)
+core_multiplier_by_phase = PackedFloat32Array(0.15, 0.15, 1.6)
+summon_cooldown = 16.0
+drone_scene = ExtResource("3")
+drone_count = 2
+drones_from_phase = 1
+squad_scene = ExtResource("4")
+squad_count = 3
+squad_from_phase = 2
+grenade_from_phase = 2
+far_distance = 40.0
+far_repath_multiplier = 2.0
+sight_range = 22.0
+sight_angle = 110.0
+detect_time = 2.0
+detect_close_multiplier = 5.0
+detect_decay = 0.4
+sight_crouch_multiplier = 0.55
+attack_range = 0.0
+attack_reach = 0.0
+stagger_immunity = 1.5
+flash_time = 0.15
+fall_time = 0.3
+corpse_time = 10.0
+fade_time = 0.5
+hit_color = Color(1, 0.45, 0.1, 1)
+muzzle_flash_time = 0.05
+alert_radius = 25.0
+crouch_drop = 0.0
+cover_search_radius = 30.0
