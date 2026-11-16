@@ -1,14 +1,18 @@
 extends Node
 ## 현재 진행 상태(장·스테이지·난이도). 영구 저장은 SaveManager가 맡는다.
 
-enum Difficulty { NORMAL, HARD, NIGHTMARE }
+## 값은 저장 파일에 숫자로 남는다 → 새 단계는 뒤에 붙인다(쉬움이 나중에 생겨 3번이다).
+enum Difficulty { NORMAL, HARD, NIGHTMARE, EASY }
 
-## 난이도별 규칙(Difficulty 순서).
+## 난이도별 규칙(Difficulty 값 순서).
 const RULES: Array[DifficultyData] = [
 	preload("res://data/difficulty/normal.tres"),
 	preload("res://data/difficulty/hard.tres"),
 	preload("res://data/difficulty/nightmare.tres"),
+	preload("res://data/difficulty/easy.tres"),
 ]
+## 화면에 보여 주는 순서(쉬운 것부터).
+const ORDER: Array[Difficulty] = [Difficulty.EASY, Difficulty.NORMAL, Difficulty.HARD, Difficulty.NIGHTMARE]
 
 signal difficulty_changed(difficulty: Difficulty)
 signal stage_changed(chapter: int, stage_id: String)

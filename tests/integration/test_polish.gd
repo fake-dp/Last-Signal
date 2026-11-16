@@ -48,8 +48,18 @@ func _stats(time: float = 100.0) -> StageStats:
 
 # ---------- 난이도 ----------
 
-func test_three_difficulties_get_harder() -> void:
-	assert_eq(GameState.RULES.size(), 3)
+func test_four_difficulties_get_harder() -> void:
+	assert_eq(GameState.RULES.size(), 4)
+	assert_eq(GameState.ORDER.size(), 4, "화면에는 쉬움부터 차례로")
+	var easy: DifficultyData = GameState.RULES[GameState.Difficulty.EASY]
+	assert_eq(GameState.ORDER[0], GameState.Difficulty.EASY)
+	assert_lt(easy.enemy_health_multiplier, 1.0)
+	assert_lt(easy.enemy_damage_multiplier, 1.0)
+	assert_lt(easy.wave_count_multiplier, 1.0)
+	assert_gt(easy.ammo_multiplier, 1.0)
+	assert_false(easy.earns_hard_star)
+	assert_true(GameState.RULES[1].earns_hard_star and GameState.RULES[2].earns_hard_star, "어려움 · 악몽은 별을 준다")
+	assert_false(GameState.RULES[0].earns_hard_star)
 	var normal: DifficultyData = GameState.RULES[0]
 	var hard: DifficultyData = GameState.RULES[1]
 	var nightmare: DifficultyData = GameState.RULES[2]
@@ -154,7 +164,9 @@ func test_difficulty_is_chosen_in_the_armory_and_saved() -> void:
 	assert_eq(GameState.difficulty, GameState.Difficulty.HARD, "저장 파일에 남는다")
 	armory.cycle_difficulty()
 	armory.cycle_difficulty()
-	assert_eq(GameState.difficulty, GameState.Difficulty.NORMAL, "악몽 다음은 다시 보통")
+	assert_eq(GameState.difficulty, GameState.Difficulty.EASY, "악몽 다음은 쉬움")
+	armory.cycle_difficulty()
+	assert_eq(GameState.difficulty, GameState.Difficulty.NORMAL, "쉬움 다음은 보통")
 
 
 # ---------- 별 · 도전 과제 ----------
@@ -357,8 +369,19 @@ func test_new_game_asks_twice_before_wiping_progress() -> void:
 	assert_true(title.confirming_new_game)
 	assert_true(PlayerProfile.is_stage_cleared("1-1"), "한 번 눌러서는 지워지지 않는다")
 	title.new_game()
+	assert_true(title.choosing_difficulty, "두 번째에는 난이도를 묻는다")
+	assert_true(title._difficulty_panel.visible)
+	assert_false(title._menu.visible)
+	assert_eq(title._difficulty_buttons.size(), 4)
+	assert_true(PlayerProfile.is_stage_cleared("1-1"), "난이도를 고르기 전에는 지워지지 않는다")
+	title.cancel_new_game()
+	assert_false(title.choosing_difficulty)
+	assert_true(title._menu.visible)
+	title.new_game()
+	title.new_game()
+	title.start_new_game(GameState.Difficulty.EASY)
 	assert_false(PlayerProfile.is_stage_cleared("1-1"))
-	assert_eq(GameState.difficulty, GameState.Difficulty.NORMAL)
+	assert_eq(GameState.difficulty, GameState.Difficulty.EASY)
 	assert_true(PlayerProfile.load_profile())
 	assert_false(PlayerProfile.is_stage_cleared("1-1"), "지운 상태가 저장된다")
 
@@ -482,3 +505,11 @@ func test_settings_menu_second_page() -> void:
 			"두 쪽에 다 있는 옵션은 함께 바뀐다")
 	Settings.set_value(&"master_volume", 1.0)
 	menu.close()
+
+
+func test_easy_weakens_enemies_and_gives_no_hard_star() -> void:
+	GameState.set_difficulty(GameState.Difficulty.EASY)
+	PlayerProfile.record_clear("1-1", _stats())
+	assert_eq(PlayerProfile.stars.get("1-1", 0) & PlayerProfile.STAR_HARD, 0, "쉬움으로는 어려움 별이 없다")
+	assert_true(PlayerProfile.is_stage_cleared("1-1"))
+	GameState.set_difficulty(GameState.Difficulty.NORMAL)

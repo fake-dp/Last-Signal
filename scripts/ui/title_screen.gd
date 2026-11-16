@@ -6,10 +6,15 @@ const ARMORY_SCENE: String = "res://scenes/ui/armory.tscn"
 
 ## 새 게임을 한 번 눌러 확인을 기다리는 중.
 var confirming_new_game: bool = false
+## 새 게임의 난이도를 고르는 중.
+var choosing_difficulty: bool = false
 
 var _continue_button: Button
 var _new_button: Button
 var _status: Label
+var _menu: VBoxContainer
+var _difficulty_panel: VBoxContainer
+var _difficulty_buttons: Array[Button] = []
 var _settings: SettingsMenu
 var _guide: FirstRunGuide
 
@@ -30,6 +35,8 @@ func _ready() -> void:
 	column.offset_left = 150.0
 	column.offset_right = 590.0
 	add_child(column)
+	_menu = column
+	_build_difficulty_panel()
 	column.add_child(MenuBuilder.label("LAST SIGNAL", 84, MenuBuilder.TEXT, true))
 	column.add_child(MenuBuilder.label("마지막 신호", 26, MenuBuilder.ACCENT))
 	column.add_child(MenuBuilder.spacer(0.0, 40.0))
@@ -84,6 +91,31 @@ static func version_text() -> String:
 	return text
 
 
+## 새 게임을 누르면 나오는 난이도 선택: 단계마다 이름 단추와 설명 한 줄.
+func _build_difficulty_panel() -> void:
+	_difficulty_panel = MenuBuilder.vbox(8)
+	_difficulty_panel.set_anchors_and_offsets_preset(Control.PRESET_LEFT_WIDE)
+	_difficulty_panel.alignment = BoxContainer.ALIGNMENT_CENTER
+	_difficulty_panel.offset_left = 150.0
+	_difficulty_panel.offset_right = 760.0
+	_difficulty_panel.visible = false
+	add_child(_difficulty_panel)
+	_difficulty_panel.add_child(MenuBuilder.label("난이도 선택", 44, MenuBuilder.TEXT, true))
+	_difficulty_panel.add_child(MenuBuilder.label("나중에 정비 화면에서 언제든 바꿀 수 있다.", 18, MenuBuilder.DIM))
+	_difficulty_panel.add_child(MenuBuilder.spacer(0.0, 18.0))
+	for level: GameState.Difficulty in GameState.ORDER:
+		var rules: DifficultyData = GameState.RULES[level]
+		var button: Button = MenuBuilder.button(rules.display_name, start_new_game.bind(level))
+		_difficulty_buttons.append(button)
+		_difficulty_panel.add_child(button)
+		var note: Label = MenuBuilder.label(rules.description, 17, MenuBuilder.DIM)
+		note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		_difficulty_panel.add_child(note)
+		_difficulty_panel.add_child(MenuBuilder.spacer(0.0, 6.0))
+	_difficulty_panel.add_child(MenuBuilder.spacer(0.0, 10.0))
+	_difficulty_panel.add_child(MenuBuilder.button("뒤로", cancel_new_game))
+
+
 func open_guide() -> void:
 	confirming_new_game = false
 	refresh()
@@ -97,6 +129,8 @@ func has_progress() -> bool:
 
 
 func refresh() -> void:
+	_menu.visible = not choosing_difficulty
+	_difficulty_panel.visible = choosing_difficulty
 	_continue_button.visible = has_progress()
 	_new_button.text = "한 번 더 누르면 처음부터 시작" if confirming_new_game else "새 게임"
 	if confirming_new_game:
@@ -113,15 +147,30 @@ func continue_game() -> void:
 	_go_to_armory()
 
 
-## 진행 상황이 있으면 한 번 더 눌러야 지워진다.
+## 진행 상황이 있으면 한 번 더 눌러야 한다. 그다음 난이도를 고른다(그때 지워진다).
 func new_game() -> void:
 	if has_progress() and not confirming_new_game:
 		confirming_new_game = true
 		refresh()
 		return
 	confirming_new_game = false
+	choosing_difficulty = true
+	refresh()
+	# 처음 하는 사람 기준인 "보통"에 초점을 둔다.
+	_difficulty_buttons[GameState.ORDER.find(GameState.Difficulty.NORMAL)].grab_focus()
+
+
+func cancel_new_game() -> void:
+	choosing_difficulty = false
+	refresh()
+	_focus_default()
+
+
+## 고른 난이도로 처음부터 시작한다.
+func start_new_game(level: GameState.Difficulty) -> void:
+	choosing_difficulty = false
 	PlayerProfile.reset()
-	GameState.set_difficulty(GameState.Difficulty.NORMAL)
+	GameState.set_difficulty(level)
 	PlayerProfile.save()
 	_go_to_armory()
 

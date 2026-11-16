@@ -1,6 +1,6 @@
 class_name DifficultyData
 extends Resource
-## 난이도 한 단계의 규칙. data/difficulty/*.tres (GameState.Difficulty 순서: 보통 · 어려움 · 악몽)
+## 난이도 한 단계의 규칙. data/difficulty/*.tres (GameState.RULES 에 등록한다: 쉬움 · 보통 · 어려움 · 악몽)
 
 @export var display_name: String = ""
 @export_multiline var description: String = ""
@@ -15,5 +15,7 @@ extends Resource
 @export var health_regen: bool = true
 ## 국면마다 체크포인트에서 다시 시작할 수 있는 횟수. 0이면 제한 없음. 다 쓰면 스테이지 처음부터.
 @export var retries_per_phase: int = 0
+## 이 난이도로 깨면 "어려움 이상" 별을 받는다.
+@export var earns_hard_star: bool = false
 ## 클리어 크레딧 배율.
 @export var reward_multiplier: float = 1.0

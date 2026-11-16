@@ -111,10 +111,10 @@ func deploy() -> void:
 	get_tree().change_scene_to_file(selected_stage.scene_path)
 
 
-## 난이도를 다음 단계로 바꾼다(보통 → 어려움 → 악몽 → 보통). 저장된다.
+## 난이도를 다음 단계로 바꾼다(쉬움 → 보통 → 어려움 → 악몽 → 쉬움). 저장된다.
 func cycle_difficulty() -> void:
-	var next: int = (int(GameState.difficulty) + 1) % GameState.RULES.size()
-	GameState.set_difficulty(next as GameState.Difficulty)
+	var at: int = GameState.ORDER.find(GameState.difficulty)
+	GameState.set_difficulty(GameState.ORDER[(at + 1) % GameState.ORDER.size()])
 	PlayerProfile.save()
 	refresh()
 

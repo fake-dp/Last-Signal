@@ -328,7 +328,7 @@ func collect_lore(id: StringName) -> bool:
 ## 클리어 보상을 지급하고 기록한 뒤 저장한다. 별(클리어 · 어려움 이상 · 도전 과제)도 여기서 매긴다.
 func record_clear(stage_id: String, stats: StageStats) -> void:
 	var earned: int = STAR_CLEAR
-	if GameState.difficulty >= GameState.Difficulty.HARD:
+	if GameState.rules().earns_hard_star:
 		earned |= STAR_HARD
 	var extra: StageExtraData = CATALOG.extra(stage_id)
 	if extra != null and extra.challenge_met(stats):
