@@ -205,3 +205,68 @@ func test_left_hand_swaps_the_magazine_while_reloading() -> void:
 		assert_almost_eq(palm.position, palm_rest, Vector3.ONE * 0.001, "%s: 왼손이 제자리로" % id)
 		assert_almost_eq(magazine.position, magazine_rest, Vector3.ONE * 0.001, "%s: 탄창이 제자리로" % id)
 		weapon.queue_free()
+
+
+func test_screen_edges_redden_when_hit_and_pulse_at_low_health() -> void:
+	var post: PostProcess = stage.get_node("PostProcess") if stage.has_node("PostProcess") else stage.kit.get_node("PostProcess")
+	assert_eq(post.hurt, 0.0)
+	assert_eq(post.danger, 0.0)
+	EventBus.player_health_changed.emit(100.0, 100.0)
+	var info: DamageInfo = DamageInfo.new()
+	info.amount = 20.0
+	EventBus.player_damaged.emit(info)
+	assert_gt(post.hurt, 0.3, "맞으면 가장자리가 붉어진다")
+	var first: float = post.hurt
+	await wait_seconds(0.3)
+	assert_lt(post.hurt, first, "곧 가라앉는다")
+	EventBus.player_health_changed.emit(80.0, 100.0)
+	assert_eq(post.danger, 0.0, "체력이 넉넉하면 맥동하지 않는다")
+	EventBus.player_health_changed.emit(10.0, 100.0)
+	assert_gt(post.danger, 0.3, "체력이 낮으면 붉게 맥동한다")
+	var low: float = post.danger
+	EventBus.player_health_changed.emit(25.0, 100.0)
+	assert_lt(post.danger, low, "체력이 조금 차면 약해진다")
+	EventBus.player_health_changed.emit(100.0, 100.0)
+	assert_eq(post.danger, 0.0)
+
+
+func test_dead_enemies_leave_spreading_blood_and_the_pool_recycles() -> void:
+	var blood: BloodPools = stage.kit.get_node("BloodPools")
+	assert_eq(blood.active_count(), 0)
+	var walker: PackedScene = load("res://scenes/enemies/infected/walker.tscn")
+	var enemy: Enemy = stage.kit.pool.spawn(walker, player.global_position + Vector3(0.0, 0.0, -6.0), player)
+	await wait_physics_frames(3)
+	var at: Vector3 = enemy.global_position
+	var info: DamageInfo = DamageInfo.new()
+	info.amount = 99999.0
+	info.source = player
+	enemy.health.apply_damage(info)
+	assert_eq(blood.active_count(), 1, "쓰러진 자리에 핏자국")
+	var pool: MeshInstance3D = blood.get_child(0)
+	assert_almost_eq(pool.global_position.x, at.x, 0.01)
+	assert_almost_eq(pool.global_position.z, at.z, 0.01)
+	var small: float = pool.scale.x
+	await wait_seconds(0.6)
+	assert_gt(pool.scale.x, small, "천천히 번진다")
+	for i: int in blood.data.blood_pool_size + 5:
+		EventBus.enemy_died.emit(enemy, info)
+	assert_eq(blood.active_count(), blood.data.blood_pool_size, "개수는 풀 크기를 넘지 않는다")
+
+
+func test_stages_have_ground_grime_and_air_particles() -> void:
+	var grime: Node = stage.get_node("Grime")
+	for kind: String in ["Stains", "Puddles", "Debris", "Litter"]:
+		assert_gt((grime.get_node(kind) as InstancedMesh).transforms.size(), 10, kind)
+	assert_null(grime.find_child("CollisionShape3D", true, false), "흔적에는 충돌이 없다")
+	var air: AirParticles = stage.get_node("AirParticles")
+	assert_true(air.emitting)
+	assert_false(air.local_coords, "입자는 월드에 남는다")
+	await wait_physics_frames(3)
+	assert_almost_eq(air.global_position, player.camera.global_position, Vector3.ONE * 0.5, "카메라를 따라다닌다")
+	# 3장 설산은 얼룩 대신 눈이 내린다.
+	var snow: StageController = (load("res://scenes/stages/ch3_1/ch3_1.tscn") as PackedScene).instantiate()
+	snow.autostart = false
+	add_child_autofree(snow)
+	await wait_physics_frames(5)
+	assert_gt((snow.get_node("AirParticles") as AirParticles).amount, air.amount * 3, "눈은 훨씬 많다")
+	assert_null(snow.get_node("Grime").get_node_or_null("Stains"), "눈 위에는 얼룩이 없다")

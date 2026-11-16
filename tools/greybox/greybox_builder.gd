@@ -659,10 +659,150 @@ func add_player_and_kit(pos: Vector3) -> void:
 
 func save(path: String) -> void:
 	dress_props()
+	scatter_grime()
+	add_air_particles()
 	_own(scene_root)
 	var packed := PackedScene.new()
 	var pack_error: int = packed.pack(scene_root)
 	print("save %s: pack=%d save=%d" % [path, pack_error, ResourceSaver.save(packed, path)])
+
+
+# ---------- 분위기: 바닥의 흔적과 공중의 입자 ----------
+
+## 분위기별 바닥 흔적의 밀도(100㎡당 개수): [얼룩, 물웅덩이, 잔해 조각, 종이].
+const GRIME_DENSITY: Dictionary = {
+	"night": [1.4, 0.5, 1.2, 0.9], "dark": [1.6, 1.0, 1.2, 0.5], "overcast": [1.1, 0.6, 0.9, 0.3],
+	"lab": [0.5, 0.25, 0.2, 0.6], "snow": [0.0, 0.0, 0.3, 0.0], "dusk": [0.8, 0.3, 0.6, 0.3],
+}
+## 한 종류가 한 맵에 놓이는 최대 개수.
+const GRIME_LIMIT: int = 500
+## 분위기별 공중 입자: [개수, 수명(초), 크기(m), 색, 중력, 처음 속도(m/s)].
+const AIR_PARTICLES: Dictionary = {
+	"night": [140, 9.0, 0.014, Color(0.8, 0.78, 0.7, 0.5), Vector3(0.02, -0.01, 0.0), 0.12],
+	"dark": [180, 9.0, 0.014, Color(0.8, 0.78, 0.7, 0.55), Vector3(0.0, -0.01, 0.0), 0.08],
+	"overcast": [110, 9.0, 0.014, Color(0.75, 0.75, 0.7, 0.4), Vector3(0.08, -0.01, 0.03), 0.2],
+	"lab": [70, 9.0, 0.011, Color(0.8, 0.85, 0.9, 0.4), Vector3(0.0, -0.005, 0.0), 0.05],
+	"snow": [900, 5.0, 0.04, Color(0.95, 0.96, 1.0, 0.9), Vector3(1.2, -2.2, 0.4), 0.6],
+	"dusk": [90, 9.0, 0.014, Color(0.85, 0.75, 0.6, 0.4), Vector3(0.03, -0.01, 0.0), 0.12],
+}
+
+
+func _stain_material(key: String, tint: Color, roughness: float, noise_scale: float) -> ShaderMaterial:
+	if not _shared.has("stain_" + key):
+		var m := ShaderMaterial.new()
+		m.resource_name = key
+		m.shader = load("res://shaders/stain.gdshader")
+		m.set_shader_parameter("tint", tint)
+		m.set_shader_parameter("roughness", roughness)
+		m.set_shader_parameter("noise_scale", noise_scale)
+		_shared["stain_" + key] = m
+	return _shared["stain_" + key]
+
+
+func _plane_mesh(m: Material) -> PlaneMesh:
+	var mesh := PlaneMesh.new()
+	mesh.size = Vector2.ONE
+	mesh.material = m
+	return mesh
+
+
+## 땅(이름이 Ground 로 시작하는 상자) 위에 얼룩 · 물웅덩이 · 잔해 조각 · 종이를 흩뿌린다. 다른 상자가 서 있는 자리는 피한다.
+## 보이기만 하고 충돌은 없다. 자리는 스테이지 이름으로 정해져서 다시 생성해도 같다.
+func scatter_grime() -> void:
+	var density: Array = GRIME_DENSITY.get(mood_name, GRIME_DENSITY["dusk"])
+	var rng := RandomNumberGenerator.new()
+	rng.seed = hash(String(scene_root.name))
+	var grounds: Array[Rect2] = []
+	var tops: Array[float] = []
+	var blocked: Array[Rect2] = []
+	for child: Node in geometry.get_children():
+		var body: StaticBody3D = child as StaticBody3D
+		var shape: CollisionShape3D = body.get_node_or_null("CollisionShape3D") as CollisionShape3D if body != null else null
+		if shape == null or not (shape.shape is BoxShape3D):
+			continue
+		var size: Vector3 = (shape.shape as BoxShape3D).size
+		if String(body.name).begins_with("Ground"):
+			grounds.append(Rect2(body.position.x - size.x * 0.5, body.position.z - size.z * 0.5, size.x, size.z))
+			tops.append(body.position.y + size.y * 0.5)
+		elif body.position.y - size.y * 0.5 < 2.0:
+			# 돌려 놓은 상자는 넉넉하게 정사각형으로 본다.
+			var half: Vector2 = Vector2(size.x, size.z) * 0.5 if body.rotation.is_zero_approx() else Vector2.ONE * maxf(size.x, size.z) * 0.5
+			blocked.append(Rect2(body.position.x - half.x, body.position.z - half.y, half.x * 2.0, half.y * 2.0).grow(0.3))
+	var stains: Array = []
+	var puddles: Array = []
+	var debris: Array = []
+	var litter: Array = []
+	var lists: Array = [stains, puddles, debris, litter]
+	for g: int in grounds.size():
+		var area: float = grounds[g].get_area()
+		for kind: int in 4:
+			for i: int in mini(int(area / 100.0 * float(density[kind])), GRIME_LIMIT - (lists[kind] as Array).size()):
+				var at := Vector2(rng.randf_range(grounds[g].position.x, grounds[g].end.x), rng.randf_range(grounds[g].position.y, grounds[g].end.y))
+				var free: bool = true
+				for rect: Rect2 in blocked:
+					if rect.has_point(at):
+						free = false
+						break
+				if not free:
+					continue
+				var yaw := Basis(Vector3.UP, rng.randf() * TAU)
+				match kind:
+					0:
+						stains.append(Transform3D(yaw.scaled_local(Vector3(rng.randf_range(1.5, 5.0), 1.0, rng.randf_range(1.5, 4.0))), Vector3(at.x, tops[g] + rng.randf_range(0.012, 0.02), at.y)))
+					1:
+						puddles.append(Transform3D(yaw.scaled_local(Vector3(rng.randf_range(1.0, 3.2), 1.0, rng.randf_range(0.8, 2.4))), Vector3(at.x, tops[g] + rng.randf_range(0.022, 0.03), at.y)))
+					2:
+						var s: float = rng.randf_range(0.4, 1.6)
+						var tumble := Basis.from_euler(Vector3(rng.randf() * TAU, rng.randf() * TAU, rng.randf() * TAU))
+						debris.append(Transform3D(tumble.scaled_local(Vector3(s, s * rng.randf_range(0.4, 1.0), s * rng.randf_range(0.6, 1.3))), Vector3(at.x, tops[g] + 0.07 * s, at.y)))
+					3:
+						litter.append(Transform3D(yaw, Vector3(at.x, tops[g] + rng.randf_range(0.032, 0.04), at.y)))
+	var holder := Node3D.new()
+	holder.name = "Grime"
+	scene_root.add_child(holder)
+	_many(holder, "Stains", _plane_mesh(_stain_material("grime", Color(0.025, 0.022, 0.02, 0.6), 0.95, 0.9)), stains)
+	_many(holder, "Puddles", _plane_mesh(_stain_material("puddle", Color(0.012, 0.016, 0.02, 0.8), 0.04, 1.6)), puddles)
+	_many(holder, "Debris", _box_mesh(Vector3(0.25, 0.14, 0.2), _paint("rubble", Color(0.2, 0.2, 0.19), 0.95)), debris)
+	var paper := PlaneMesh.new()
+	paper.size = Vector2(0.3, 0.21)
+	paper.material = _paint("paper", Color(0.5, 0.48, 0.42), 0.9)
+	_many(holder, "Litter", paper, litter)
+	print("grime: %d stains, %d puddles, %d debris, %d litter" % [stains.size(), puddles.size(), debris.size(), litter.size()])
+
+
+## 카메라 주변에 떠다니는 먼지(3장 설산은 눈). 손전등 · 조명을 받아 빛난다.
+func add_air_particles() -> void:
+	var spec: Array = AIR_PARTICLES.get(mood_name, AIR_PARTICLES["dusk"])
+	var particles: GPUParticles3D = load("res://scripts/graphics/air_particles.gd").new()
+	particles.name = "AirParticles"
+	particles.amount = spec[0]
+	particles.lifetime = spec[1]
+	particles.preprocess = spec[1]
+	particles.local_coords = false
+	particles.visibility_aabb = AABB(Vector3(-16, -8, -16), Vector3(32, 16, 32))
+	particles.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	var process := ParticleProcessMaterial.new()
+	process.emission_shape = ParticleProcessMaterial.EMISSION_SHAPE_BOX
+	process.emission_box_extents = Vector3(11, 4.5, 11)
+	process.direction = Vector3(1, 0.2, 0.3)
+	process.spread = 180.0
+	process.initial_velocity_min = float(spec[5]) * 0.3
+	process.initial_velocity_max = spec[5]
+	process.gravity = spec[4]
+	process.scale_min = 0.6
+	process.scale_max = 1.5
+	particles.process_material = process
+	var speck := QuadMesh.new()
+	speck.size = Vector2.ONE * float(spec[2])
+	var look := StandardMaterial3D.new()
+	look.albedo_color = spec[3]
+	look.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	look.billboard_mode = BaseMaterial3D.BILLBOARD_PARTICLES
+	look.billboard_keep_scale = true
+	look.roughness = 1.0
+	speck.material = look
+	particles.draw_pass_1 = speck
+	scene_root.add_child(particles)
 
 
 # ---------- 소품 ----------

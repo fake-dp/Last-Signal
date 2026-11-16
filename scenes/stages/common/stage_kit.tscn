@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" path="res://scenes/ui/result_screen.tscn" id="8_result"]
 [ext_resource type="Script" path="res://scripts/ui/pause_menu.gd" id="9_pause"]
 [ext_resource type="PackedScene" path="res://scenes/ui/post_process.tscn" id="10_post"]
+[ext_resource type="Script" path="res://scripts/effects/blood_pools.gd" id="20_blood"]
 [ext_resource type="Script" path="res://scripts/ui/debug_overlay.gd" id="11_debug"]
 [ext_resource type="Script" path="res://scripts/combat/hazard_pool.gd" id="12_hazard"]
 [ext_resource type="Script" path="res://scripts/effects/effects_pool.gd" id="13_effects"]
@@ -34,6 +35,10 @@ data = ExtResource("14_effects_data")
 
 [node name="ImpactPool" type="Node3D" parent="."]
 script = ExtResource("4_impact")
+data = ExtResource("5_impact_data")
+
+[node name="BloodPools" type="Node3D" parent="."]
+script = ExtResource("20_blood")
 data = ExtResource("5_impact_data")
 
 [node name="PostProcess" parent="." instance=ExtResource("10_post")]
